@@ -1,0 +1,67 @@
+{
+  "app_version": "1.0.0",
+  "series_title_en": "Maya and Leo Learn Marathi",
+  "series_title_mr": "माया आणि लिओ शिकतात मराठी",
+  "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+  "sensory_mode": "calm_non_overstimulating",
+  "lessons": [
+    {
+      "id": "marathi-01-morning-routine",
+      "book_number": 1,
+      "status": "available",
+      "title_mr": "सकाळ झाली!",
+      "title_translit": "Sakāḷ Jhālī!",
+      "title_en": "Morning Routine",
+      "word_count": 20,
+      "spread_count": 10,
+      "data_path": "books/marathi-01-morning-routine/book_data.json",
+      "asset_base": "books/marathi-01-morning-routine/",
+      "cover_image": "books/marathi-01-morning-routine/assets/scenes/cover.jpg",
+      "description": "Wake up, brush teeth, eat warm pohe, pack your daptar — and watch Silly Duck turn every step into comedy!"
+    },
+    {
+      "id": "marathi-02-journey-to-school",
+      "book_number": 2,
+      "status": "coming_soon",
+      "title_mr": "शाळेचा रस्ता!",
+      "title_translit": "Shāḷechā Rastā!",
+      "title_en": "Journey to School",
+      "word_count": 20,
+      "spread_count": 10,
+      "description": "Sidewalks, bicycles, trees, traffic lights, and a very determined sock-wearing Duck tagging along!"
+    },
+    {
+      "id": "marathi-03-at-school",
+      "book_number": 3,
+      "status": "coming_soon",
+      "title_mr": "शाळेत!",
+      "title_translit": "Shāḷet!",
+      "title_en": "At School",
+      "word_count": 20,
+      "spread_count": 10,
+      "description": "Books, pencils, friends, recess, and Calling Bird trying to teach the classroom!"
+    },
+    {
+      "id": "marathi-04-back-home",
+      "book_number": 4,
+      "status": "coming_soon",
+      "title_mr": "घरी परत!",
+      "title_translit": "Gharī Parat!",
+      "title_en": "Back Home",
+      "word_count": 20,
+      "spread_count": 10,
+      "description": "Afternoon snacks, playtime, washing hands, and cozy family stories."
+    },
+    {
+      "id": "marathi-05-night-routine",
+      "book_number": 5,
+      "status": "coming_soon",
+      "title_mr": "शुभरात्री!",
+      "title_translit": "Shubharātrī!",
+      "title_en": "Night Routine",
+      "word_count": 20,
+      "spread_count": 10,
+      "description": "Dinner, pajamas, bedtime stories, stars, and sweet dreams."
+    }
+  ]
+}
