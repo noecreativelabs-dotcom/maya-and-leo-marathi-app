@@ -32,8 +32,10 @@
     vocabIndex: 0,
     storyIndex: 0,
     storyPickedType: null, // null | 'routine' | 'comedy'
+    storyLevel: "1", // "1" Beginner | "2" Everyday | "3" Rich
     readaloudIndex: 0,
     readaloudAuto: false,
+    readaloudBeat: null, // null | 'routine' | 'comedy'
     readaloudTimer: null,
     activeAudio: null,
     progress: loadProgress(),
@@ -46,15 +48,21 @@
     } catch (_) {
       /* ignore storage errors in sandboxed iframes */
     }
-    return { seenWords: {}, completedPages: {} };
+    return { seenWords: {}, completedPages: {}, storyLevel: "1" };
   }
 
   function saveProgress() {
     try {
+      state.progress.storyLevel = state.storyLevel;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (_) {
       /* ignore storage errors */
     }
+  }
+
+  // Restore saved reading level cleanly (default Level 1 Beginner)
+  if (state.progress && ["1", "2", "3"].includes(String(state.progress.storyLevel))) {
+    state.storyLevel = String(state.progress.storyLevel);
   }
 
   // ---------- Asset & Audio Resolution (Supports Standalone Bundle OR Relative Files) ----------
@@ -93,7 +101,7 @@
     document.querySelectorAll(".speaking").forEach((el) => el.classList.remove("speaking"));
   }
 
-  function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback) {
+  function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, onProgressCallback) {
     stopAudio();
     if (!state.voiceOn) {
       if (onEndedCallback) onEndedCallback();
@@ -110,6 +118,14 @@
       if (triggerEl) triggerEl.classList.remove("speaking");
       if (state.activeAudio === audio) state.activeAudio = null;
     };
+
+    if (onProgressCallback) {
+      audio.addEventListener("timeupdate", () => {
+        if (audio.duration && isFinite(audio.duration) && audio.duration > 0) {
+          onProgressCallback(audio.currentTime / audio.duration);
+        }
+      });
+    }
 
     audio.addEventListener("ended", () => {
       clearRing();
@@ -436,6 +452,56 @@
     });
   }
 
+  // ---------- Soft Watercolor Spotlight & Dialogue Speech Bubbles ----------
+  function renderVisualOverlays(prefix, sp, activeBeat) {
+    const spotEl = document.getElementById(`${prefix}-spotlight`);
+    const bubbleEl = document.getElementById(`${prefix}-bubbles`);
+    if (!spotEl || !bubbleEl || !sp) return;
+
+    const regions = sp.image_regions || {};
+    const region = activeBeat && regions[activeBeat] ? regions[activeBeat] : null;
+
+    if (region) {
+      const maskId = `spot-mask-${prefix}`;
+      const blurId = `spot-blur-${prefix}`;
+      const strokeColor = activeBeat === "comedy" ? "#B84442" : "#3B6E52";
+      spotEl.innerHTML = `
+        <svg class="spotlight-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="${blurId}" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.6" />
+            </filter>
+            <mask id="${maskId}">
+              <rect x="0" y="0" width="100" height="100" fill="white" />
+              <ellipse cx="${region.cx}" cy="${region.cy}" rx="${region.rx}" ry="${region.ry}" fill="black" filter="url(#${blurId})" />
+            </mask>
+          </defs>
+          <rect x="0" y="0" width="100" height="100" fill="rgba(42, 33, 25, 0.30)" mask="url(#${maskId})" />
+          <ellipse cx="${region.cx}" cy="${region.cy}" rx="${region.rx}" ry="${region.ry}"
+            fill="none" stroke="${strokeColor}" stroke-width="0.65" stroke-dasharray="2.2 1.5" opacity="0.72" />
+        </svg>
+      `;
+      spotEl.classList.add("active");
+    } else {
+      spotEl.classList.remove("active");
+    }
+
+    const bubbles = sp.speech_bubbles || [];
+    bubbleEl.innerHTML = "";
+    bubbles.forEach((b) => {
+      const show = activeBeat === "all" || (activeBeat && b.beat === activeBeat);
+      const div = document.createElement("div");
+      div.className = `speech-bubble bubble-${b.beat}${show ? " visible" : ""}`;
+      div.style.left = `${b.x}%`;
+      div.style.top = `${b.y}%`;
+      div.innerHTML = `
+        <span class="bubble-mr">&ldquo;${escapeHtml(b.mr)}&rdquo;</span>
+        ${state.showEnglish ? `<span class="bubble-en">${escapeHtml(b.en)}</span>` : ""}
+      `;
+      bubbleEl.appendChild(div);
+    });
+  }
+
   function selectStoryChoice(choiceType) {
     const sp = state.bookData.spreads[state.storyIndex];
     const qz = sp.interactive_quiz;
@@ -455,6 +521,7 @@
       }
     });
 
+    renderVisualOverlays("story", sp, choiceType);
     renderOutcomeBox();
 
     const replayBtn = document.getElementById("btn-outcome-replay");
@@ -467,12 +534,14 @@
 
   function renderOutcomeBox() {
     const box = document.getElementById("outcome-box");
+    const sp = state.bookData.spreads[state.storyIndex];
     if (!state.storyPickedType) {
       box.classList.add("hidden");
+      renderVisualOverlays("story", sp, null);
       return;
     }
 
-    const sp = state.bookData.spreads[state.storyIndex];
+    renderVisualOverlays("story", sp, state.storyPickedType);
     const qz = sp.interactive_quiz;
     const isRoutine = state.storyPickedType === "routine";
 
@@ -499,7 +568,7 @@
       : "Silly Duck made a mess — and you just learned a new Marathi word! Try the other word too whenever you're ready.";
   }
 
-  // ---------- View 3B: Full Story Read-Aloud ----------
+  // ---------- View 3B: Full Story Read-Aloud (3 Levels + Spotlights + Speech Bubbles) ----------
   function escapeHtml(str) {
     return str
       .replace(/&/g, "&amp;")
@@ -513,7 +582,6 @@
     const wrapToken = (text, word, cls) => {
       const root = word.replace(/[!?.]+$/g, "").trim();
       if (!root) return text;
-      // Match the full Devanagari word containing root (or root minus final matra for oblique forms like पाण्याने / चमच्यातून)
       const stem = root.length >= 3 ? root.slice(0, -1) : root;
       const escRoot = root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const escStem = stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -529,6 +597,22 @@
     return out;
   }
 
+  function getLevelStory(sp) {
+    const fs = sp.full_story || {};
+    if (fs.levels) {
+      return fs.levels[state.storyLevel] || fs.levels["1"] || fs.levels["3"];
+    }
+    return fs;
+  }
+
+  function syncLevelButtons() {
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      const active = btn.dataset.level === state.storyLevel;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
   function syncAutoplayBtn() {
     const btn = document.getElementById("btn-readaloud-autoplay");
     if (!btn) return;
@@ -537,12 +621,63 @@
       : '<span aria-hidden="true">&#9654;</span> Listen Hands-Free';
   }
 
+  function setReadaloudBeat(sp, beat) {
+    state.readaloudBeat = beat;
+    const rPill = document.getElementById("ra-pill-routine");
+    const cPill = document.getElementById("ra-pill-comedy");
+    if (rPill) rPill.classList.toggle("active-beat", beat === "routine");
+    if (cPill) cPill.classList.toggle("active-beat", beat === "comedy");
+    renderVisualOverlays("readaloud", sp, beat);
+  }
+
+  function playCurrentReadaloudPage(advanceAfter) {
+    const spreads = state.bookData.spreads;
+    const sp = spreads[state.readaloudIndex];
+    if (!sp || !sp.full_story) return;
+    const lvl = getLevelStory(sp);
+    const splitAt = typeof sp.full_story.comedy_split === "number" ? sp.full_story.comedy_split : 0.5;
+    const hearBtn = document.getElementById("btn-readaloud-hear-page");
+
+    setReadaloudBeat(sp, "routine");
+
+    playMarathiAudio(
+      lvl.story_audio_slug,
+      lvl.story_mr,
+      hearBtn,
+      () => {
+        if (state.view === "readaloud" && advanceAfter && state.readaloudAuto) {
+          clearReadaloudTimer();
+          state.readaloudTimer = setTimeout(() => {
+            if (state.view !== "readaloud" || !state.readaloudAuto) return;
+            if (state.readaloudIndex < spreads.length - 1) {
+              state.readaloudIndex += 1;
+              renderReadaloudPage(true);
+            } else {
+              state.readaloudAuto = false;
+              syncAutoplayBtn();
+              setView("complete");
+              renderComplete();
+            }
+          }, 1400);
+        }
+      },
+      (progress) => {
+        if (state.view !== "readaloud") return;
+        const targetBeat = progress >= splitAt ? "comedy" : "routine";
+        if (state.readaloudBeat !== targetBeat) {
+          setReadaloudBeat(sp, targetBeat);
+        }
+      }
+    );
+  }
+
   function renderReadaloudPage(autoSpeak) {
     const spreads = state.bookData.spreads;
     const sp = spreads[state.readaloudIndex];
     if (!sp || !sp.full_story) return;
 
-    const fs = sp.full_story;
+    syncLevelButtons();
+    const lvl = getLevelStory(sp);
     document.getElementById("readaloud-room-title").textContent = ROOM_LABELS[sp.setting] || sp.setting;
     document.getElementById("readaloud-page-num").textContent = `Page ${sp.page_number} of ${spreads.length}`;
 
@@ -556,15 +691,15 @@
     cPill.textContent = `${sp.comedy_word.mr}${state.showEnglish ? " · " + sp.comedy_word.en : ""}`;
 
     document.getElementById("readaloud-mr").innerHTML = highlightStoryWords(
-      fs.story_mr,
+      lvl.story_mr,
       sp.routine_word.mr,
       sp.comedy_word.mr
     );
 
     const phEl = document.getElementById("readaloud-phonetic");
     const enEl = document.getElementById("readaloud-en");
-    phEl.textContent = fs.story_phonetic;
-    enEl.textContent = fs.story_en;
+    phEl.textContent = lvl.story_phonetic;
+    enEl.textContent = lvl.story_en;
     phEl.classList.toggle("hidden", !state.showPhonetic);
     enEl.classList.toggle("hidden", !state.showEnglish);
 
@@ -585,24 +720,10 @@
     syncAutoplayBtn();
 
     if (autoSpeak) {
-      const hearBtn = document.getElementById("btn-readaloud-hear-page");
-      playMarathiAudio(fs.story_audio_slug, fs.story_mr, hearBtn, () => {
-        if (state.view === "readaloud" && state.readaloudAuto) {
-          clearReadaloudTimer();
-          state.readaloudTimer = setTimeout(() => {
-            if (state.view !== "readaloud" || !state.readaloudAuto) return;
-            if (state.readaloudIndex < spreads.length - 1) {
-              state.readaloudIndex += 1;
-              renderReadaloudPage(true);
-            } else {
-              state.readaloudAuto = false;
-              syncAutoplayBtn();
-              setView("complete");
-              renderComplete();
-            }
-          }, 1400);
-        }
-      });
+      playCurrentReadaloudPage(true);
+    } else {
+      // Show gentle routine beat & dialogue bubble even while paused/browsing
+      setReadaloudBeat(sp, state.readaloudBeat || "routine");
     }
   }
 
@@ -717,6 +838,17 @@
     });
 
     // Stage 2 controls
+    document.getElementById("story-frame").addEventListener("click", () => {
+      const sp = state.bookData && state.bookData.spreads[state.storyIndex];
+      if (!sp) return;
+      const spotEl = document.getElementById("story-spotlight");
+      if (spotEl.classList.contains("active")) {
+        renderVisualOverlays("story", sp, null);
+      } else if (state.storyPickedType) {
+        renderVisualOverlays("story", sp, state.storyPickedType);
+      }
+    });
+
     document.getElementById("btn-review-words").addEventListener("click", () => {
       setView("vocab");
       renderVocabCard(false);
@@ -764,33 +896,56 @@
       }
     });
 
-    // Stage 3B Full Story Read-Aloud controls
+    // Stage 3B Full Story Read-Aloud controls (3 Reading Levels + Spotlights + Bubbles)
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.storyLevel = btn.dataset.level;
+        saveProgress();
+        syncLevelButtons();
+        state.readaloudBeat = "routine";
+        renderReadaloudPage(true);
+      });
+    });
+
+    document.getElementById("readaloud-frame").addEventListener("click", () => {
+      const sp = state.bookData && state.bookData.spreads[state.readaloudIndex];
+      if (!sp) return;
+      if (state.readaloudBeat) {
+        setReadaloudBeat(sp, null);
+      } else {
+        setReadaloudBeat(sp, "routine");
+      }
+    });
+
     document.getElementById("ra-pill-routine").addEventListener("click", () => {
       state.readaloudAuto = false;
       syncAutoplayBtn();
       const sp = state.bookData.spreads[state.readaloudIndex];
-      if (sp) playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, document.getElementById("ra-pill-routine"));
+      if (sp) {
+        setReadaloudBeat(sp, "routine");
+        playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, document.getElementById("ra-pill-routine"));
+      }
     });
 
     document.getElementById("ra-pill-comedy").addEventListener("click", () => {
       state.readaloudAuto = false;
       syncAutoplayBtn();
       const sp = state.bookData.spreads[state.readaloudIndex];
-      if (sp) playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, document.getElementById("ra-pill-comedy"));
+      if (sp) {
+        setReadaloudBeat(sp, "comedy");
+        playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, document.getElementById("ra-pill-comedy"));
+      }
     });
 
     document.getElementById("btn-readaloud-hear-page").addEventListener("click", () => {
-      const sp = state.bookData.spreads[state.readaloudIndex];
-      if (sp && sp.full_story) {
-        playMarathiAudio(sp.full_story.story_audio_slug, sp.full_story.story_mr, document.getElementById("btn-readaloud-hear-page"));
-      }
+      playCurrentReadaloudPage(false);
     });
 
     document.getElementById("btn-readaloud-autoplay").addEventListener("click", () => {
       state.readaloudAuto = !state.readaloudAuto;
       syncAutoplayBtn();
       if (state.readaloudAuto) {
-        renderReadaloudPage(true);
+        playCurrentReadaloudPage(true);
       } else {
         stopAudio();
       }
@@ -799,6 +954,7 @@
     document.getElementById("btn-ra-prev").addEventListener("click", () => {
       if (state.readaloudIndex > 0) {
         state.readaloudIndex -= 1;
+        state.readaloudBeat = "routine";
         renderReadaloudPage(true);
       }
     });
@@ -806,6 +962,7 @@
     document.getElementById("btn-ra-next").addEventListener("click", () => {
       if (state.readaloudIndex < state.bookData.spreads.length - 1) {
         state.readaloudIndex += 1;
+        state.readaloudBeat = "routine";
         renderReadaloudPage(true);
       } else {
         state.readaloudAuto = false;
@@ -817,6 +974,7 @@
     // Completion controls
     document.getElementById("btn-replay-readaloud").addEventListener("click", () => {
       state.readaloudIndex = 0;
+      state.readaloudBeat = "routine";
       setView("readaloud");
       state.readaloudAuto = true;
       renderReadaloudPage(true);

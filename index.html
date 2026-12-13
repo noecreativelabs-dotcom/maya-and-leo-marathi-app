@@ -132,8 +132,10 @@
           <button id="btn-review-words" class="ghost-btn" type="button">Review Words</button>
         </div>
 
-        <div class="story-frame">
+        <div id="story-frame" class="story-frame" title="Tap image to show full picture">
           <img id="story-img" class="story-img" src="" alt="" />
+          <div id="story-spotlight" class="spotlight-layer"></div>
+          <div id="story-bubbles" class="bubble-layer" aria-hidden="true"></div>
         </div>
 
         <div class="quiz-panel">
@@ -190,14 +192,32 @@
           </div>
         </div>
 
-        <div class="story-frame">
+        <!-- Calm 3-Level Reading Selector -->
+        <div class="level-bar" role="tablist" aria-label="Story reading level">
+          <button class="level-btn active" data-level="1" type="button" role="tab" aria-selected="true">
+            <span class="lvl-main">Level 1 &middot; Beginner</span>
+            <span class="lvl-sub">Short first sentences</span>
+          </button>
+          <button class="level-btn" data-level="2" type="button" role="tab" aria-selected="false">
+            <span class="lvl-main">Level 2 &middot; Everyday</span>
+            <span class="lvl-sub">Simple spoken Marathi</span>
+          </button>
+          <button class="level-btn" data-level="3" type="button" role="tab" aria-selected="false">
+            <span class="lvl-main">Level 3 &middot; Rich</span>
+            <span class="lvl-sub">Expressive storybook</span>
+          </button>
+        </div>
+
+        <div id="readaloud-frame" class="story-frame" title="Tap image to show full picture">
           <img id="readaloud-img" class="story-img" src="" alt="" />
+          <div id="readaloud-spotlight" class="spotlight-layer"></div>
+          <div id="readaloud-bubbles" class="bubble-layer" aria-hidden="true"></div>
         </div>
 
         <article class="readaloud-panel" aria-live="polite">
           <div class="readaloud-pills">
-            <button id="ra-pill-routine" class="ra-word-pill ra-green" type="button" title="Hear routine word"></button>
-            <button id="ra-pill-comedy" class="ra-word-pill ra-red" type="button" title="Hear comedy word"></button>
+            <button id="ra-pill-routine" class="ra-word-pill ra-green" type="button" title="Hear &amp; spotlight routine part"></button>
+            <button id="ra-pill-comedy" class="ra-word-pill ra-red" type="button" title="Hear &amp; spotlight Silly Duck part"></button>
             <button id="btn-readaloud-hear-page" class="icon-speak-btn" type="button">
               <span aria-hidden="true">&#128266;</span> Hear This Page
             </button>
