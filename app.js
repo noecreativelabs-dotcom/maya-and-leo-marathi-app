@@ -1690,12 +1690,14 @@
 
     const goRaPrev = () => {
       if (state.readaloudIndex > 0) {
+        stopAudio();
         state.readaloudIndex -= 1;
         state.readaloudBeat = null;
         renderReadaloudPage(true);
       }
     };
     const goRaNext = () => {
+      stopAudio();
       if (state.readaloudIndex < state.bookData.spreads.length - 1) {
         state.readaloudIndex += 1;
         state.readaloudBeat = null;
