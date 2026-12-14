@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.9.2";
+  const APP_ASSET_VER = "1.9.3";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -47,6 +47,7 @@
     view: "library", // library | vocab | story | readaloud | complete
     showPhonetic: true,
     showEnglish: true,
+    showStoryText: true,
     voiceOn: true,
     vocabFilter: "all", // all | routine | comedy
     vocabCards: [],
@@ -83,25 +84,29 @@
     } catch (_) {
       /* ignore storage errors in sandboxed iframes */
     }
-    return { seenWords: {}, completedPages: {}, storyLevel: "1", quizLevel: "1" };
+    return { seenWords: {}, completedPages: {}, storyLevel: "1", quizLevel: "1", showStoryText: true };
   }
 
   function saveProgress() {
     try {
       state.progress.storyLevel = state.storyLevel;
       state.progress.quizLevel = state.quizLevel;
+      state.progress.showStoryText = state.showStoryText;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (_) {
       /* ignore storage errors */
     }
   }
 
-  // Restore saved reading & quiz levels cleanly
+  // Restore saved reading, quiz levels, and story text preference cleanly
   if (state.progress && ["1", "2", "3"].includes(String(state.progress.storyLevel))) {
     state.storyLevel = String(state.progress.storyLevel);
   }
   if (state.progress && ["1", "2"].includes(String(state.progress.quizLevel))) {
     state.quizLevel = String(state.progress.quizLevel);
+  }
+  if (state.progress && typeof state.progress.showStoryText === "boolean") {
+    state.showStoryText = state.progress.showStoryText;
   }
 
   // ---------- Asset & Audio Resolution (Supports Standalone Bundle OR Relative Files) ----------
@@ -310,6 +315,17 @@
     }, 1600);
   }
 
+  function syncStoryTextToggle() {
+    document.body.classList.toggle("story-text-hidden", !state.showStoryText);
+    ["btn-ra-text", "btn-ra-fs-text"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("active", state.showStoryText);
+      el.setAttribute("aria-pressed", String(state.showStoryText));
+      el.textContent = state.showStoryText ? "Text" : "Text Off";
+    });
+  }
+
   function enterReadaloudFullscreen() {
     if (state.view !== "readaloud") return;
     state.readaloudFullscreen = true;
@@ -317,6 +333,7 @@
     const fsBar = document.getElementById("ra-fs-bar");
     if (fsBar) fsBar.classList.remove("hidden");
     syncAutoplayBtn();
+    syncStoryTextToggle();
     const el = document.documentElement;
     if (el && el.requestFullscreen && !document.fullscreenElement) {
       el.requestFullscreen().catch(() => {
@@ -1238,7 +1255,10 @@
     if (!sp || !sp.full_story) return;
     const lvl = getLevelStory(sp);
     const beats = getResolvedBeats(sp);
-    const hearBtn = document.getElementById("btn-readaloud-hear-page");
+    const hearBtn =
+      state.readaloudFullscreen && !state.showStoryText
+        ? document.getElementById("btn-ra-fs-listen")
+        : document.getElementById("btn-readaloud-hear-page");
     let maxBeatIdx = 0;
 
     if (beats.length) {
@@ -1377,6 +1397,7 @@
     }
 
     syncAutoplayBtn();
+    syncStoryTextToggle();
 
     const startBeat = () => {
       if (state.readaloudRenderSeq !== seq || state.view !== "readaloud") return;
@@ -2167,9 +2188,22 @@
       });
     }
 
-    document.getElementById("btn-readaloud-hear-page").addEventListener("click", () => {
+    const hearCurrentPage = () => {
       playCurrentReadaloudPage(false);
-    });
+    };
+    document.getElementById("btn-readaloud-hear-page").addEventListener("click", hearCurrentPage);
+    const fsListenBtn = document.getElementById("btn-ra-fs-listen");
+    if (fsListenBtn) fsListenBtn.addEventListener("click", hearCurrentPage);
+
+    const toggleStoryText = () => {
+      state.showStoryText = !state.showStoryText;
+      saveProgress();
+      syncStoryTextToggle();
+    };
+    const raTextBtn = document.getElementById("btn-ra-text");
+    const raFsTextBtn = document.getElementById("btn-ra-fs-text");
+    if (raTextBtn) raTextBtn.addEventListener("click", toggleStoryText);
+    if (raFsTextBtn) raFsTextBtn.addEventListener("click", toggleStoryText);
 
     const toggleAutoplay = () => {
       state.readaloudAuto = !state.readaloudAuto;

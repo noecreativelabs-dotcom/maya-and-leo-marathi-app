@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=1.9.2" />
+  <link rel="stylesheet" href="styles.css?v=1.9.3" />
 </head>
 <body>
   <div class="paper-shell">
@@ -242,6 +242,9 @@
           <div id="ra-fs-bar" class="ra-fs-bar hidden">
             <span id="ra-fs-page" class="quiet-counter">1 / 10</span>
             <div class="ra-fs-right">
+              <button id="btn-ra-fs-text" class="fs-toggle-btn active" type="button" aria-pressed="true" title="Show or hide story text">
+                Text
+              </button>
               <button id="btn-ra-fs-autoplay" class="fs-mini-btn" type="button" aria-label="Play or pause story">
                 <span aria-hidden="true">&#10074;&#10074;</span> Pause
               </button>
@@ -270,6 +273,9 @@
                   <div id="readaloud-dots" class="story-dots" role="group" aria-label="Jump to page"></div>
                   <span id="ra-quick-page" class="quiet-counter">1 / 10</span>
                 </div>
+                <button id="btn-ra-fs-listen" class="fs-listen-pill hidden" type="button" aria-label="Listen to this page">
+                  <span aria-hidden="true">&#128266;</span> Listen
+                </button>
                 <button id="btn-ra-next" class="primary-btn compact-nav-btn" type="button">Next &rarr;</button>
               </nav>
 
@@ -277,6 +283,9 @@
                 <div class="readaloud-panel-top">
                   <span id="readaloud-room-title" class="room-tag">Bedroom &middot; खोली</span>
                   <div class="readaloud-inline-actions">
+                    <button id="btn-ra-text" class="mini-action-btn text-toggle-pill active" type="button" aria-pressed="true" title="Show or hide story text">
+                      Text
+                    </button>
                     <button id="btn-readaloud-hear-page" class="mini-action-btn" type="button">
                       <span aria-hidden="true">&#128266;</span> Listen
                     </button>
@@ -286,9 +295,11 @@
                   </div>
                 </div>
 
-                <p id="readaloud-mr" class="readaloud-mr"></p>
-                <p id="readaloud-phonetic" class="readaloud-phonetic"></p>
-                <p id="readaloud-en" class="readaloud-en"></p>
+                <div id="readaloud-text-body" class="readaloud-text-body">
+                  <p id="readaloud-mr" class="readaloud-mr"></p>
+                  <p id="readaloud-phonetic" class="readaloud-phonetic"></p>
+                  <p id="readaloud-en" class="readaloud-en"></p>
+                </div>
 
                 <!-- Speaking Practice Feedback Drawer (Appears Calmly Only When Used) -->
                 <div class="practice-drawer compact hidden" id="ra-practice-bar" aria-live="polite">
@@ -338,6 +349,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=1.9.2"></script>
+  <script src="app.js?v=1.9.3"></script>
 </body>
 </html>
