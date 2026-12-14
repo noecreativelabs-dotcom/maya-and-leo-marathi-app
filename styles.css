@@ -709,6 +709,13 @@ body {
   border-color: var(--gold);
 }
 
+.quiz-tap-hint {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+
 .choices-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -737,14 +744,44 @@ body {
 }
 
 .choice-card.picked-routine {
-  background: var(--green-tint);
-  border-color: var(--green);
+  background: #E2F2E7;
+  border-color: var(--green-deep);
+  border-width: 2.5px;
+  box-shadow: 0 4px 14px rgba(47, 99, 71, 0.16);
 }
 
 .choice-card.picked-comedy {
-  background: var(--red-tint);
-  border-color: var(--red-border);
+  background: #FBE4E4;
+  border-color: var(--red-deep);
+  border-width: 2.5px;
+  box-shadow: 0 4px 14px rgba(158, 52, 54, 0.16);
   animation: gentleDuckTilt 460ms var(--ease-calm);
+}
+
+.choice-card.not-picked {
+  opacity: 0.72;
+}
+
+.choice-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.choice-status-pill.status-routine {
+  background: var(--green-deep);
+  color: #FFFDF8;
+}
+
+.choice-status-pill.status-comedy {
+  background: var(--red-deep);
+  color: #FFFDF8;
 }
 
 @keyframes gentleDuckTilt {
@@ -779,13 +816,13 @@ body {
 
 .choice-sound-btn {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(200, 146, 50, 0.45);
   background: var(--surface);
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 0.92rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;

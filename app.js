@@ -481,12 +481,22 @@
 
       const subParts = [];
       if (state.showPhonetic) subParts.push(`<span class="choice-ph">${choice.word.phonetic}</span>`);
+      const statusHtml =
+        state.storyPickedType === choice.type
+          ? choice.type === "routine"
+            ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास! Correct</span>'
+            : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck!</span>'
+          : "";
+      if (state.storyPickedType && state.storyPickedType !== choice.type) {
+        card.classList.add("not-picked");
+      }
       card.innerHTML = `
         <div class="choice-main">
           <div class="choice-mr">${choice.word.mr}</div>
           <div class="choice-sub">${subParts.join("")}</div>
+          <div class="choice-status-slot">${statusHtml}</div>
         </div>
-        <button class="choice-sound-btn" type="button" aria-label="Hear ${choice.word.mr}" title="Hear word">
+        <button class="choice-sound-btn" type="button" aria-label="Preview word ${choice.word.mr}" title="Preview single word">
           &#128266;
         </button>
       `;
@@ -610,16 +620,31 @@
     state.progress.completedPages[lessonId][sp.id] = true;
     saveProgress();
 
-    // Update highlight states cleanly without abrupt flashes
+    // Update highlight states + inline status badges cleanly without abrupt flashes
     document.querySelectorAll(".choice-card").forEach((el) => {
-      el.classList.remove("picked-routine", "picked-comedy");
+      el.classList.remove("picked-routine", "picked-comedy", "not-picked");
+      const slot = el.querySelector(".choice-status-slot");
       if (el.dataset.choiceType === choiceType) {
         el.classList.add(choiceType === "routine" ? "picked-routine" : "picked-comedy");
+        if (slot) {
+          slot.innerHTML =
+            choiceType === "routine"
+              ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास! Correct</span>'
+              : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck!</span>';
+        }
+      } else {
+        el.classList.add("not-picked");
+        if (slot) slot.innerHTML = "";
       }
     });
 
     renderVisualOverlays("story", sp, choiceType);
     renderOutcomeBox();
+
+    const box = document.getElementById("outcome-box");
+    if (box && box.scrollIntoView) {
+      setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+    }
 
     const replayBtn = document.getElementById("btn-outcome-replay");
     if (choiceType === "routine") {
