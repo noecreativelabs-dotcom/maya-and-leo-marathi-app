@@ -931,9 +931,17 @@
     phEl.classList.toggle("hidden", !state.showPhonetic);
     enEl.classList.toggle("hidden", !state.showEnglish);
 
-    document.getElementById("btn-ra-prev").disabled = state.readaloudIndex === 0;
-    document.getElementById("btn-ra-next").textContent =
-      state.readaloudIndex === spreads.length - 1 ? "Finish Book →" : "Next Page →";
+    const isFirstRa = state.readaloudIndex === 0;
+    const isLastRa = state.readaloudIndex === spreads.length - 1;
+    document.getElementById("btn-ra-prev").disabled = isFirstRa;
+    document.getElementById("btn-ra-next").textContent = isLastRa ? "Finish Book →" : "Next Page →";
+
+    const topPrev = document.getElementById("btn-ra-prev-top");
+    const topNext = document.getElementById("btn-ra-next-top");
+    const quickPage = document.getElementById("ra-quick-page");
+    if (topPrev) topPrev.disabled = isFirstRa;
+    if (topNext) topNext.textContent = isLastRa ? "Finish →" : "Next →";
+    if (quickPage) quickPage.textContent = `Page ${sp.page_number} of ${spreads.length}`;
 
     const dotsWrap = document.getElementById("readaloud-dots");
     dotsWrap.innerHTML = "";
@@ -1680,15 +1688,14 @@
       }
     });
 
-    document.getElementById("btn-ra-prev").addEventListener("click", () => {
+    const goRaPrev = () => {
       if (state.readaloudIndex > 0) {
         state.readaloudIndex -= 1;
         state.readaloudBeat = null;
         renderReadaloudPage(true);
       }
-    });
-
-    document.getElementById("btn-ra-next").addEventListener("click", () => {
+    };
+    const goRaNext = () => {
       if (state.readaloudIndex < state.bookData.spreads.length - 1) {
         state.readaloudIndex += 1;
         state.readaloudBeat = null;
@@ -1698,7 +1705,38 @@
         setView("complete");
         renderComplete();
       }
-    });
+    };
+
+    document.getElementById("btn-ra-prev").addEventListener("click", goRaPrev);
+    document.getElementById("btn-ra-next").addEventListener("click", goRaNext);
+    const topPrevBtn = document.getElementById("btn-ra-prev-top");
+    const topNextBtn = document.getElementById("btn-ra-next-top");
+    if (topPrevBtn) topPrevBtn.addEventListener("click", goRaPrev);
+    if (topNextBtn) topNextBtn.addEventListener("click", goRaNext);
+
+    // Gentle left/right finger swipe on Full Story picture frame
+    let raTouchX = null;
+    const raFrame = document.getElementById("readaloud-frame");
+    raFrame.addEventListener(
+      "touchstart",
+      (ev) => {
+        if (ev.touches && ev.touches.length === 1) raTouchX = ev.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    raFrame.addEventListener(
+      "touchend",
+      (ev) => {
+        if (raTouchX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+        const dx = ev.changedTouches[0].clientX - raTouchX;
+        raTouchX = null;
+        if (Math.abs(dx) >= 48) {
+          if (dx < 0) goRaNext();
+          else goRaPrev();
+        }
+      },
+      { passive: true }
+    );
 
     // Unified Calm Speaking Practice bindings (Record + Check + Compare Me -> Narrator)
     document.getElementById("btn-vocab-practice").addEventListener("click", () => {

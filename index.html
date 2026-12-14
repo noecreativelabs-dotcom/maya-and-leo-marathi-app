@@ -228,11 +228,18 @@
           </button>
         </div>
 
-        <div id="readaloud-frame" class="story-frame" title="Tap image to show full picture">
+        <div id="readaloud-frame" class="story-frame" title="Tap image to show full picture (or swipe left/right to turn pages)">
           <img id="readaloud-img" class="story-img" src="" alt="" />
           <div id="readaloud-spotlight" class="spotlight-layer"></div>
           <div id="readaloud-bubbles" class="bubble-layer" aria-hidden="true"></div>
         </div>
+
+        <!-- Always-visible calm page-turn bar right below the illustration -->
+        <nav class="ra-quick-nav" aria-label="Quick full story page navigation">
+          <button id="btn-ra-prev-top" class="nav-btn compact-nav-btn" type="button">&larr; Prev</button>
+          <span id="ra-quick-page" class="ra-quick-page">Page 1 of 10</span>
+          <button id="btn-ra-next-top" class="primary-btn compact-nav-btn" type="button">Next &rarr;</button>
+        </nav>
 
         <article class="readaloud-panel" aria-live="polite">
           <div class="readaloud-pills">

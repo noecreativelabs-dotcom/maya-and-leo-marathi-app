@@ -1079,6 +1079,26 @@ body {
   color: var(--ink-muted);
 }
 
+.ra-quick-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -4px 0 12px;
+}
+
+.ra-quick-page {
+  font-family: 'Fraunces', serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #87632E;
+}
+
+.compact-nav-btn {
+  padding: 7px 14px;
+  font-size: 0.86rem;
+}
+
 .readaloud-panel {
   background: var(--surface);
   border: 1.5px solid rgba(200, 146, 50, 0.45);
