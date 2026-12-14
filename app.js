@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.8.0";
+  const APP_ASSET_VER = "1.9.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -32,6 +32,7 @@
     art_music_corner: "Art & Music · कला आणि संगीत",
     playground: "Playground · मैदान",
     living_room: "Living Room · दिवाणखाना",
+    backyard_garden: "Garden · बाग",
     christmas_tree: "Christmas Tree · ख्रिसमस झाड",
     castle_plaza: "Magic Park · जादूची बाग",
   };

@@ -1,5 +1,5 @@
 {
-  "app_version": "1.8.0",
+  "app_version": "1.9.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ शिकतात मराठी",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -50,13 +50,16 @@
     {
       "id": "marathi-04-back-home",
       "book_number": 4,
-      "status": "coming_soon",
+      "status": "available",
       "title_mr": "घरी परत!",
       "title_translit": "Gharī Parat!",
       "title_en": "Back Home",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Afternoon snacks, playtime, washing hands, and cozy family stories."
+      "data_path": "books/marathi-04-back-home/book_data.json",
+      "asset_base": "books/marathi-04-back-home/",
+      "cover_image": "books/marathi-04-back-home/assets/scenes/cover.jpg",
+      "description": "Flying pink soap, sweet mango, hide-and-seek behind curtains & sofa pillows, a sassy garden cat, and cozy family hugs!"
     },
     {
       "id": "marathi-05-night-routine",
