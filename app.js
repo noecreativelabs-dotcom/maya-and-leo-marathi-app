@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.9.3";
+  const APP_ASSET_VER = "1.9.4";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -322,7 +322,7 @@
       if (!el) return;
       el.classList.toggle("active", state.showStoryText);
       el.setAttribute("aria-pressed", String(state.showStoryText));
-      el.textContent = state.showStoryText ? "Text" : "Text Off";
+      el.textContent = state.showStoryText ? "Text On" : "Text Off";
     });
   }
 
@@ -1224,11 +1224,13 @@
   function syncAutoplayBtn() {
     const label = state.readaloudAuto
       ? '<span aria-hidden="true">&#10074;&#10074;</span> Pause'
-      : '<span aria-hidden="true">&#9654;</span> Auto-Play';
+      : '<span aria-hidden="true">&#9654;</span> Play';
     const btn = document.getElementById("btn-readaloud-autoplay");
     if (btn) btn.innerHTML = label;
     const fsBtn = document.getElementById("btn-ra-fs-autoplay");
     if (fsBtn) fsBtn.innerHTML = label;
+    const frame = document.getElementById("readaloud-frame");
+    if (frame) frame.classList.toggle("is-playing", state.readaloudAuto);
   }
 
   function setReadaloudBeat(sp, beatOrKey) {
@@ -2195,7 +2197,8 @@
     const fsListenBtn = document.getElementById("btn-ra-fs-listen");
     if (fsListenBtn) fsListenBtn.addEventListener("click", hearCurrentPage);
 
-    const toggleStoryText = () => {
+    const toggleStoryText = (ev) => {
+      if (ev) ev.stopPropagation();
       state.showStoryText = !state.showStoryText;
       saveProgress();
       syncStoryTextToggle();
@@ -2205,7 +2208,8 @@
     if (raTextBtn) raTextBtn.addEventListener("click", toggleStoryText);
     if (raFsTextBtn) raFsTextBtn.addEventListener("click", toggleStoryText);
 
-    const toggleAutoplay = () => {
+    const toggleAutoplay = (ev) => {
+      if (ev) ev.stopPropagation();
       state.readaloudAuto = !state.readaloudAuto;
       syncAutoplayBtn();
       if (state.readaloudAuto) {
@@ -2218,9 +2222,24 @@
     const fsAutoBtn = document.getElementById("btn-ra-fs-autoplay");
     if (fsAutoBtn) fsAutoBtn.addEventListener("click", toggleAutoplay);
 
+    const centerPlayBtn = document.getElementById("btn-frame-center-play");
+    if (centerPlayBtn) {
+      centerPlayBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!state.readaloudAuto) {
+          state.readaloudAuto = true;
+          syncAutoplayBtn();
+          playCurrentReadaloudPage(true);
+        }
+      });
+    }
+
     const fsEnterBtn = document.getElementById("btn-ra-fullscreen");
     if (fsEnterBtn) {
-      fsEnterBtn.addEventListener("click", enterReadaloudFullscreen);
+      fsEnterBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        enterReadaloudFullscreen();
+      });
     }
 
     // Child-safe Hold-to-Exit (prevents accidental exits from laughing hands!)
