@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.7.0";
+  const APP_ASSET_VER = "1.7.1";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -594,10 +594,20 @@
         sqSt.pickedIds.push(item.id);
         sqSt.status = null;
         sqSt.slotHints = [];
-        if (item.audio_slug && state.voiceOn) {
-          playMarathiAudio(item.audio_slug, item.mr, tile);
-        }
         renderSentenceQuiz(sp);
+        if (state.voiceOn) {
+          if (item.audio_slug) {
+            playMarathiAudio(item.audio_slug, item.mr, null);
+          } else if ("speechSynthesis" in window && item.mr) {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(item.mr);
+              u.lang = "mr-IN";
+              u.rate = 0.88;
+              window.speechSynthesis.speak(u);
+            } catch (_) {}
+          }
+        }
       });
       trayEl.appendChild(tile);
     });

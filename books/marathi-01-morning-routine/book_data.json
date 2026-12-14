@@ -268,25 +268,28 @@
           {
             "mr": "बदक",
             "phonetic": "ba-dak",
-            "en": "Duck"
+            "en": "Duck",
+            "audio_slug": "sq_badak"
           },
           {
             "mr": "अजून",
             "phonetic": "a-zoon",
-            "en": "still"
+            "en": "still",
+            "audio_slug": "sq_ajoon"
           },
           {
             "mr": "झोपलंय!",
             "phonetic": "zho-play",
             "en": "is sleeping",
-            "audio_slug": "mr_01_zhop"
+            "audio_slug": "sq_zhoplay"
           }
         ],
         "distractors": [
           {
             "mr": "माया",
             "phonetic": "mā-yā",
-            "en": "Maya"
+            "en": "Maya",
+            "audio_slug": "sq_maya"
           },
           {
             "mr": "उठा!",
@@ -451,7 +454,8 @@
           {
             "mr": "माया",
             "phonetic": "mā-yā",
-            "en": "Maya"
+            "en": "Maya",
+            "audio_slug": "sq_maya"
           },
           {
             "mr": "दात",
@@ -462,20 +466,22 @@
           {
             "mr": "घासतेय.",
             "phonetic": "ghās-tey",
-            "en": "is brushing"
+            "en": "is brushing",
+            "audio_slug": "sq_ghastey"
           }
         ],
         "distractors": [
           {
             "mr": "बदक",
             "phonetic": "ba-dak",
-            "en": "Duck"
+            "en": "Duck",
+            "audio_slug": "sq_badak"
           },
           {
             "mr": "फुगे",
             "phonetic": "fu-ge",
             "en": "bubbles",
-            "audio_slug": "mr_02_fuge"
+            "audio_slug": "mr_02_phuge"
           }
         ]
       }
@@ -635,7 +641,8 @@
           {
             "mr": "पक्षी",
             "phonetic": "pak-shī",
-            "en": "Bird"
+            "en": "Bird",
+            "audio_slug": "sq_pakshi"
           },
           {
             "mr": "ओला",
@@ -646,14 +653,16 @@
           {
             "mr": "झाला!",
             "phonetic": "jhā-lā",
-            "en": "got / became"
+            "en": "got / became",
+            "audio_slug": "sq_jhala"
           }
         ],
         "distractors": [
           {
             "mr": "लिओ",
             "phonetic": "li-o",
-            "en": "Leo"
+            "en": "Leo",
+            "audio_slug": "sq_leo"
           },
           {
             "mr": "पाणी",
@@ -819,25 +828,28 @@
           {
             "mr": "माया",
             "phonetic": "mā-yā",
-            "en": "Maya"
+            "en": "Maya",
+            "audio_slug": "sq_maya"
           },
           {
             "mr": "कपडे",
             "phonetic": "kap-ḍe",
             "en": "clothes",
-            "audio_slug": "mr_04_kapde"
+            "audio_slug": "mr_04_kapade"
           },
           {
             "mr": "घालतेय.",
             "phonetic": "ghāl-tey",
-            "en": "is putting on"
+            "en": "is putting on",
+            "audio_slug": "sq_ghaltey"
           }
         ],
         "distractors": [
           {
             "mr": "बदक",
             "phonetic": "ba-dak",
-            "en": "Duck"
+            "en": "Duck",
+            "audio_slug": "sq_badak"
           },
           {
             "mr": "मोजा",
@@ -987,12 +999,14 @@
           {
             "mr": "आई",
             "phonetic": "ā-ī",
-            "en": "Mom"
+            "en": "Mom",
+            "audio_slug": "sq_aai"
           },
           {
             "mr": "मायाचे",
             "phonetic": "mā-yā-che",
-            "en": "Maya's"
+            "en": "Maya's",
+            "audio_slug": "sq_mayache"
           },
           {
             "mr": "केस",
@@ -1003,14 +1017,16 @@
           {
             "mr": "विंचरतेय.",
             "phonetic": "vin-char-tey",
-            "en": "is combing"
+            "en": "is combing",
+            "audio_slug": "sq_vinchartey"
           }
         ],
         "distractors": [
           {
             "mr": "पक्षी",
             "phonetic": "pak-shī",
-            "en": "Bird"
+            "en": "Bird",
+            "audio_slug": "sq_pakshi"
           },
           {
             "mr": "पीस",
@@ -1182,19 +1198,22 @@
           {
             "mr": "पक्ष्यावर",
             "phonetic": "pak-shyā-var",
-            "en": "onto the bird"
+            "en": "onto the bird",
+            "audio_slug": "sq_pakshyavar"
           },
           {
             "mr": "उडाले!",
             "phonetic": "u-ḍā-le",
-            "en": "flew"
+            "en": "flew",
+            "audio_slug": "sq_udale"
           }
         ],
         "distractors": [
           {
             "mr": "आई",
             "phonetic": "ā-ī",
-            "en": "Mom"
+            "en": "Mom",
+            "audio_slug": "sq_aai"
           },
           {
             "mr": "चमचा",
@@ -1393,7 +1412,8 @@
           {
             "mr": "अरेरे,",
             "phonetic": "a-re-re",
-            "en": "Oh no"
+            "en": "Oh no",
+            "audio_slug": "sq_arere"
           },
           {
             "mr": "दूध",
@@ -1405,19 +1425,21 @@
             "mr": "सांडले!",
             "phonetic": "sāṇḍ-le",
             "en": "spilled",
-            "audio_slug": "mr_07_sandle"
+            "audio_slug": "mr_07_saandle"
           }
         ],
         "distractors": [
           {
             "mr": "लिओ",
             "phonetic": "li-o",
-            "en": "Leo"
+            "en": "Leo",
+            "audio_slug": "sq_leo"
           },
           {
             "mr": "पोहे",
             "phonetic": "po-he",
-            "en": "pohe"
+            "en": "pohe",
+            "audio_slug": "mr_06_pohe"
           }
         ]
       }
@@ -1577,7 +1599,8 @@
           {
             "mr": "लिओ",
             "phonetic": "li-o",
-            "en": "Leo"
+            "en": "Leo",
+            "audio_slug": "sq_leo"
           },
           {
             "mr": "बूट",
@@ -1588,20 +1611,22 @@
           {
             "mr": "घालतोय.",
             "phonetic": "ghāl-toy",
-            "en": "is putting on"
+            "en": "is putting on",
+            "audio_slug": "sq_ghaltoy"
           }
         ],
         "distractors": [
           {
             "mr": "बदक",
             "phonetic": "ba-dak",
-            "en": "Duck"
+            "en": "Duck",
+            "audio_slug": "sq_badak"
           },
           {
             "mr": "पडलं!",
             "phonetic": "paḍ-la",
             "en": "fell",
-            "audio_slug": "mr_08_padle"
+            "audio_slug": "sq_padla"
           }
         ]
       }
@@ -1760,25 +1785,28 @@
           {
             "mr": "आत",
             "phonetic": "āt",
-            "en": "Inside"
+            "en": "Inside",
+            "audio_slug": "sq_aat"
           },
           {
             "mr": "बदक",
             "phonetic": "ba-dak",
-            "en": "Duck"
+            "en": "Duck",
+            "audio_slug": "sq_badak"
           },
           {
             "mr": "लपलंय!",
             "phonetic": "lap-lay",
             "en": "is hiding",
-            "audio_slug": "mr_09_laple"
+            "audio_slug": "sq_laplay"
           }
         ],
         "distractors": [
           {
             "mr": "माया",
             "phonetic": "mā-yā",
-            "en": "Maya"
+            "en": "Maya",
+            "audio_slug": "sq_maya"
           },
           {
             "mr": "दप्तर",
@@ -1959,24 +1987,28 @@
           {
             "mr": "आई",
             "phonetic": "ā-ī",
-            "en": "Mom"
+            "en": "Mom",
+            "audio_slug": "sq_aai"
           },
           {
             "mr": "टाटा",
             "phonetic": "ṭā-ṭā",
-            "en": "bye-bye"
+            "en": "bye-bye",
+            "audio_slug": "sq_taataa"
           },
           {
             "mr": "करतेय.",
             "phonetic": "kar-tey",
-            "en": "is waving"
+            "en": "is waving",
+            "audio_slug": "sq_kartey"
           }
         ],
         "distractors": [
           {
             "mr": "बदक",
             "phonetic": "ba-dak",
-            "en": "Duck"
+            "en": "Duck",
+            "audio_slug": "sq_badak"
           },
           {
             "mr": "थांबा!",
