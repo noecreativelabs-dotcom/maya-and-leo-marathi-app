@@ -16,7 +16,19 @@
     bathroom: "Bathroom · बाथरूम",
     kitchen: "Kitchen · स्वयंपाकघर",
     entryway: "Front Door · दार",
+    sidewalk: "Sidewalk · रस्ता",
+    crosswalk: "Crosswalk · चौक",
+    school_gate: "School Gate · शाळेचे दार",
+    bus_stop: "Bus Stop · बस स्टॉप",
+    park_path: "Park Path · बाग",
+    classroom: "Classroom · वर्ग",
+    playground: "Playground · मैदान",
+    living_room: "Living Room · दिवाणखाना",
+    christmas_tree: "Christmas Tree · ख्रिसमस झाड",
+    castle_plaza: "Magic Park · जादूची बाग",
   };
+
+  const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
   const state = {
     lessonsRegistry: null,
@@ -35,9 +47,17 @@
     storyLevel: "1", // "1" Beginner | "2" Everyday | "3" Rich
     readaloudIndex: 0,
     readaloudAuto: false,
-    readaloudBeat: null, // null | 'routine' | 'comedy'
+    readaloudBeat: null, // beat object | 'routine' | 'comedy' | null
     readaloudTimer: null,
     activeAudio: null,
+    // Calm speaking practice state (Option A MediaRecorder + Option B SpeechRecognition)
+    mediaRecorder: null,
+    mediaStream: null,
+    recordStopTimer: null,
+    recordChunks: [],
+    recordings: { vocab: null, ra: null }, // { url, audio }
+    recognition: null,
+    activePracticeCtx: null, // 'vocab' | 'ra' | null
     progress: loadProgress(),
   };
 
@@ -87,6 +107,60 @@
       clearTimeout(state.readaloudTimer);
       state.readaloudTimer = null;
     }
+  }
+
+  function stopPractice(clearRecordingCtx) {
+    if (state.recordStopTimer) {
+      clearTimeout(state.recordStopTimer);
+      state.recordStopTimer = null;
+    }
+    if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
+      try {
+        state.mediaRecorder.stop();
+      } catch (_) {}
+    }
+    if (state.mediaStream) {
+      state.mediaStream.getTracks().forEach((t) => t.stop());
+      state.mediaStream = null;
+    }
+    state.mediaRecorder = null;
+
+    if (state.recognition) {
+      try {
+        state.recognition.abort();
+      } catch (_) {}
+      state.recognition = null;
+    }
+    state.activePracticeCtx = null;
+
+    ["vocab", "ra"].forEach((ctx) => {
+      const recBtn = document.getElementById(`btn-${ctx}-record`);
+      if (recBtn) {
+        recBtn.classList.remove("is-recording");
+        recBtn.innerHTML = '<span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself';
+      }
+      const chkBtn = document.getElementById(`btn-${ctx}-check`);
+      if (chkBtn) {
+        chkBtn.classList.remove("is-recording");
+        chkBtn.innerHTML =
+          ctx === "vocab"
+            ? '<span aria-hidden="true">&#10024;</span> Check Word'
+            : '<span aria-hidden="true">&#10024;</span> Check My Marathi';
+      }
+      if (clearRecordingCtx === ctx || clearRecordingCtx === "all") {
+        if (state.recordings[ctx] && state.recordings[ctx].url) {
+          URL.revokeObjectURL(state.recordings[ctx].url);
+        }
+        state.recordings[ctx] = null;
+        const playBtn = document.getElementById(`btn-${ctx}-play-me`);
+        if (playBtn) playBtn.classList.add("hidden");
+        const msgEl = document.getElementById(`${ctx}-practice-msg`);
+        if (msgEl) {
+          msgEl.textContent = "";
+          msgEl.className = "practice-msg hidden";
+        }
+      }
+    });
   }
 
   function stopAudio() {
@@ -156,6 +230,7 @@
   // ---------- View Switching ----------
   function setView(viewName) {
     state.readaloudAuto = false;
+    stopPractice("all");
     stopAudio();
     state.view = viewName;
     ["library", "vocab", "story", "readaloud", "complete"].forEach((v) => {
@@ -316,6 +391,7 @@
   function renderVocabCard(autoSpeak) {
     const card = state.vocabCards[state.vocabIndex];
     if (!card) return;
+    stopPractice("vocab");
 
     const lessonId = state.activeLessonMeta.id;
     state.progress.seenWords[lessonId] = state.progress.seenWords[lessonId] || {};
@@ -453,32 +529,38 @@
   }
 
   // ---------- Soft Watercolor Spotlight & Dialogue Speech Bubbles ----------
-  function renderVisualOverlays(prefix, sp, activeBeat) {
+  function renderVisualOverlays(prefix, sp, beatOrKey) {
     const spotEl = document.getElementById(`${prefix}-spotlight`);
     const bubbleEl = document.getElementById(`${prefix}-bubbles`);
     if (!spotEl || !bubbleEl || !sp) return;
 
+    const isObj = beatOrKey && typeof beatOrKey === "object";
+    const beatType = isObj ? beatOrKey.type : beatOrKey;
     const regions = sp.image_regions || {};
-    const region = activeBeat && regions[activeBeat] ? regions[activeBeat] : null;
+    const region = isObj
+      ? beatOrKey.region || null
+      : beatType && regions[beatType]
+        ? regions[beatType]
+        : null;
 
     if (region) {
       const maskId = `spot-mask-${prefix}`;
       const blurId = `spot-blur-${prefix}`;
-      const strokeColor = activeBeat === "comedy" ? "#B84442" : "#3B6E52";
+      const strokeColor = beatType === "comedy" ? "#B84442" : "#3B6E52";
       spotEl.innerHTML = `
         <svg class="spotlight-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="${blurId}" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="2.6" />
+              <feGaussianBlur stdDeviation="1.5" />
             </filter>
             <mask id="${maskId}">
               <rect x="0" y="0" width="100" height="100" fill="white" />
               <ellipse cx="${region.cx}" cy="${region.cy}" rx="${region.rx}" ry="${region.ry}" fill="black" filter="url(#${blurId})" />
             </mask>
           </defs>
-          <rect x="0" y="0" width="100" height="100" fill="rgba(42, 33, 25, 0.30)" mask="url(#${maskId})" />
+          <rect x="0" y="0" width="100" height="100" fill="rgba(42, 33, 25, 0.34)" mask="url(#${maskId})" />
           <ellipse cx="${region.cx}" cy="${region.cy}" rx="${region.rx}" ry="${region.ry}"
-            fill="none" stroke="${strokeColor}" stroke-width="0.65" stroke-dasharray="2.2 1.5" opacity="0.72" />
+            fill="none" stroke="${strokeColor}" stroke-width="0.65" stroke-dasharray="2.1 1.4" opacity="0.78" />
         </svg>
       `;
       spotEl.classList.add("active");
@@ -486,20 +568,35 @@
       spotEl.classList.remove("active");
     }
 
-    const bubbles = sp.speech_bubbles || [];
     bubbleEl.innerHTML = "";
-    bubbles.forEach((b) => {
-      const show = activeBeat === "all" || (activeBeat && b.beat === activeBeat);
-      const div = document.createElement("div");
-      div.className = `speech-bubble bubble-${b.beat}${show ? " visible" : ""}`;
-      div.style.left = `${b.x}%`;
-      div.style.top = `${b.y}%`;
-      div.innerHTML = `
-        <span class="bubble-mr">&ldquo;${escapeHtml(b.mr)}&rdquo;</span>
-        ${state.showEnglish ? `<span class="bubble-en">${escapeHtml(b.en)}</span>` : ""}
-      `;
-      bubbleEl.appendChild(div);
-    });
+    if (isObj) {
+      if (beatOrKey.bubble) {
+        const b = beatOrKey.bubble;
+        const div = document.createElement("div");
+        div.className = `speech-bubble bubble-${beatType} visible`;
+        div.style.left = `${b.x}%`;
+        div.style.top = `${b.y}%`;
+        div.innerHTML = `
+          <span class="bubble-mr">&ldquo;${escapeHtml(b.mr)}&rdquo;</span>
+          ${state.showEnglish ? `<span class="bubble-en">${escapeHtml(b.en)}</span>` : ""}
+        `;
+        bubbleEl.appendChild(div);
+      }
+    } else {
+      const bubbles = sp.speech_bubbles || [];
+      bubbles.forEach((b) => {
+        const show = beatType === "all" || (beatType && b.beat === beatType);
+        const div = document.createElement("div");
+        div.className = `speech-bubble bubble-${b.beat}${show ? " visible" : ""}`;
+        div.style.left = `${b.x}%`;
+        div.style.top = `${b.y}%`;
+        div.innerHTML = `
+          <span class="bubble-mr">&ldquo;${escapeHtml(b.mr)}&rdquo;</span>
+          ${state.showEnglish ? `<span class="bubble-en">${escapeHtml(b.en)}</span>` : ""}
+        `;
+        bubbleEl.appendChild(div);
+      });
+    }
   }
 
   function selectStoryChoice(choiceType) {
@@ -568,7 +665,7 @@
       : "Silly Duck made a mess — and you just learned a new Marathi word! Try the other word too whenever you're ready.";
   }
 
-  // ---------- View 3B: Full Story Read-Aloud (3 Levels + Spotlights + Speech Bubbles) ----------
+  // ---------- View 3B: Full Story Read-Aloud (3 Levels + Multi-Beat Spotlights + Speech Bubbles) ----------
   function escapeHtml(str) {
     return str
       .replace(/&/g, "&amp;")
@@ -605,6 +702,67 @@
     return fs;
   }
 
+  function getResolvedBeats(sp) {
+    const lvl = getLevelStory(sp);
+    const storyMr = (lvl && lvl.story_mr) || "";
+    const rawBeats = sp.story_beats || [];
+    if (!rawBeats.length) {
+      const splitAt = typeof sp.full_story.comedy_split === "number" ? sp.full_story.comedy_split : 0.5;
+      const regions = sp.image_regions || {};
+      return [
+        { id: "routine", type: "routine", region: regions.routine, startFrac: 0, startIdx: -1, endIdx: -1 },
+        { id: "comedy", type: "comedy", region: regions.comedy, startFrac: splitAt, startIdx: -1, endIdx: -1 },
+      ];
+    }
+
+    const totalLen = Math.max(storyMr.length, 1);
+    const resolved = [];
+    rawBeats.forEach((b) => {
+      const m = b.match && b.match[state.storyLevel];
+      if (!m) return;
+      const idx = storyMr.indexOf(m);
+      if (idx === -1) return;
+      resolved.push({
+        ...b,
+        matchText: m,
+        startIdx: idx,
+        endIdx: idx + m.length,
+        startFrac: idx / totalLen,
+      });
+    });
+
+    resolved.sort((a, b) => a.startIdx - b.startIdx);
+    resolved.forEach((b, i) => {
+      b.startFrac = i === 0 ? 0 : Math.max(0.02, b.startFrac - 0.018);
+    });
+    return resolved;
+  }
+
+  function buildReadaloudTextHtml(sp, beats) {
+    const lvl = getLevelStory(sp);
+    const storyMr = lvl.story_mr || "";
+    const hasSpans = beats.length && beats[0].startIdx >= 0;
+    if (!hasSpans) {
+      return highlightStoryWords(storyMr, sp.routine_word.mr, sp.comedy_word.mr);
+    }
+
+    let cursor = 0;
+    let html = "";
+    beats.forEach((b) => {
+      if (b.startIdx > cursor) {
+        html += highlightStoryWords(storyMr.slice(cursor, b.startIdx), sp.routine_word.mr, sp.comedy_word.mr);
+      }
+      const chunk = storyMr.slice(b.startIdx, b.endIdx);
+      const inner = highlightStoryWords(chunk, sp.routine_word.mr, sp.comedy_word.mr);
+      html += `<span class="beat-phrase beat-${b.type}" data-beat-id="${escapeHtml(b.id)}" role="button" tabindex="0" title="${escapeHtml(b.label_en || "Spotlight this moment")}">${inner}</span>`;
+      cursor = b.endIdx;
+    });
+    if (cursor < storyMr.length) {
+      html += highlightStoryWords(storyMr.slice(cursor), sp.routine_word.mr, sp.comedy_word.mr);
+    }
+    return html;
+  }
+
   function syncLevelButtons() {
     document.querySelectorAll(".level-btn").forEach((btn) => {
       const active = btn.dataset.level === state.storyLevel;
@@ -621,13 +779,22 @@
       : '<span aria-hidden="true">&#9654;</span> Listen Hands-Free';
   }
 
-  function setReadaloudBeat(sp, beat) {
-    state.readaloudBeat = beat;
+  function setReadaloudBeat(sp, beatOrKey) {
+    state.readaloudBeat = beatOrKey;
+    const isObj = beatOrKey && typeof beatOrKey === "object";
+    const beatType = isObj ? beatOrKey.type : beatOrKey;
+    const beatId = isObj ? beatOrKey.id : null;
+
     const rPill = document.getElementById("ra-pill-routine");
     const cPill = document.getElementById("ra-pill-comedy");
-    if (rPill) rPill.classList.toggle("active-beat", beat === "routine");
-    if (cPill) cPill.classList.toggle("active-beat", beat === "comedy");
-    renderVisualOverlays("readaloud", sp, beat);
+    if (rPill) rPill.classList.toggle("active-beat", beatType === "routine");
+    if (cPill) cPill.classList.toggle("active-beat", beatType === "comedy");
+
+    document.querySelectorAll("#readaloud-mr .beat-phrase").forEach((el) => {
+      el.classList.toggle("active-phrase", Boolean(beatId && el.dataset.beatId === beatId));
+    });
+
+    renderVisualOverlays("readaloud", sp, beatOrKey);
   }
 
   function playCurrentReadaloudPage(advanceAfter) {
@@ -635,10 +802,14 @@
     const sp = spreads[state.readaloudIndex];
     if (!sp || !sp.full_story) return;
     const lvl = getLevelStory(sp);
-    const splitAt = typeof sp.full_story.comedy_split === "number" ? sp.full_story.comedy_split : 0.5;
+    const beats = getResolvedBeats(sp);
     const hearBtn = document.getElementById("btn-readaloud-hear-page");
 
-    setReadaloudBeat(sp, "routine");
+    if (beats.length) {
+      setReadaloudBeat(sp, beats[0]);
+    } else {
+      setReadaloudBeat(sp, "routine");
+    }
 
     playMarathiAudio(
       lvl.story_audio_slug,
@@ -662,9 +833,13 @@
         }
       },
       (progress) => {
-        if (state.view !== "readaloud") return;
-        const targetBeat = progress >= splitAt ? "comedy" : "routine";
-        if (state.readaloudBeat !== targetBeat) {
+        if (state.view !== "readaloud" || !beats.length) return;
+        let targetBeat = beats[0];
+        for (let i = 0; i < beats.length; i += 1) {
+          if (progress >= beats[i].startFrac) targetBeat = beats[i];
+        }
+        const curId = state.readaloudBeat && state.readaloudBeat.id;
+        if (curId !== targetBeat.id) {
           setReadaloudBeat(sp, targetBeat);
         }
       }
@@ -675,9 +850,11 @@
     const spreads = state.bookData.spreads;
     const sp = spreads[state.readaloudIndex];
     if (!sp || !sp.full_story) return;
+    stopPractice("ra");
 
     syncLevelButtons();
     const lvl = getLevelStory(sp);
+    const beats = getResolvedBeats(sp);
     document.getElementById("readaloud-room-title").textContent = ROOM_LABELS[sp.setting] || sp.setting;
     document.getElementById("readaloud-page-num").textContent = `Page ${sp.page_number} of ${spreads.length}`;
 
@@ -690,11 +867,21 @@
     rPill.textContent = `${sp.routine_word.mr}${state.showEnglish ? " · " + sp.routine_word.en : ""}`;
     cPill.textContent = `${sp.comedy_word.mr}${state.showEnglish ? " · " + sp.comedy_word.en : ""}`;
 
-    document.getElementById("readaloud-mr").innerHTML = highlightStoryWords(
-      lvl.story_mr,
-      sp.routine_word.mr,
-      sp.comedy_word.mr
-    );
+    const mrEl = document.getElementById("readaloud-mr");
+    mrEl.innerHTML = buildReadaloudTextHtml(sp, beats);
+    mrEl.querySelectorAll(".beat-phrase").forEach((el) => {
+      const focusBeat = () => {
+        const found = beats.find((b) => b.id === el.dataset.beatId);
+        if (found) setReadaloudBeat(sp, found);
+      };
+      el.addEventListener("click", focusBeat);
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          focusBeat();
+        }
+      });
+    });
 
     const phEl = document.getElementById("readaloud-phonetic");
     const enEl = document.getElementById("readaloud-en");
@@ -722,8 +909,208 @@
     if (autoSpeak) {
       playCurrentReadaloudPage(true);
     } else {
-      // Show gentle routine beat & dialogue bubble even while paused/browsing
-      setReadaloudBeat(sp, state.readaloudBeat || "routine");
+      const initialBeat =
+        state.readaloudBeat && typeof state.readaloudBeat === "object"
+          ? beats.find((b) => b.id === state.readaloudBeat.id) || beats[0]
+          : beats[0] || "routine";
+      setReadaloudBeat(sp, initialBeat);
+    }
+  }
+
+  // ---------- Calm Speaking Practice (Option A: MediaRecorder + Option B: mr-IN Web Speech API) ----------
+  function showPracticeMsg(ctx, text, tone) {
+    const el = document.getElementById(`${ctx}-practice-msg`);
+    if (!el) return;
+    el.textContent = text;
+    el.className = `practice-msg ${tone ? "msg-" + tone : ""}`.trim();
+  }
+
+  function normalizeMarathi(str) {
+    return (str || "")
+      .replace(/[^\u0900-\u097F\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function checkMarathiMatch(spoken, target) {
+    const s = normalizeMarathi(spoken);
+    const t = normalizeMarathi(target);
+    if (!s || !t) return { matched: false, ratio: 0 };
+    if (s.includes(t) || t.includes(s)) return { matched: true, ratio: 1 };
+    const tWords = t.split(" ").filter(Boolean);
+    const sWords = s.split(" ").filter(Boolean);
+    let hits = 0;
+    tWords.forEach((tw) => {
+      const stem = tw.length >= 3 ? tw.slice(0, -1) : tw;
+      if (sWords.some((sw) => sw === tw || sw.startsWith(stem) || tw.startsWith(sw))) {
+        hits += 1;
+      }
+    });
+    const ratio = hits / Math.max(tWords.length, 1);
+    return { matched: ratio >= 0.45, ratio };
+  }
+
+  async function toggleSelfRecord(ctx) {
+    if (state.activePracticeCtx === ctx && state.mediaRecorder && state.mediaRecorder.state === "recording") {
+      stopPractice(null);
+      return;
+    }
+
+    stopAudio();
+    stopPractice(null);
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      showPracticeMsg(
+        ctx,
+        "Voice recording isn't supported in this browser — try Safari on iPhone or Chrome on Android.",
+        "warm"
+      );
+      return;
+    }
+
+    const recBtn = document.getElementById(`btn-${ctx}-record`);
+    const playBtn = document.getElementById(`btn-${ctx}-play-me`);
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      state.mediaStream = stream;
+      state.recordChunks = [];
+
+      const mimeCandidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
+      const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+      const recorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
+
+      state.mediaRecorder = recorder;
+      state.activePracticeCtx = ctx;
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) state.recordChunks.push(ev.data);
+      };
+
+      recorder.onstop = () => {
+        if (state.mediaStream) {
+          state.mediaStream.getTracks().forEach((t) => t.stop());
+          state.mediaStream = null;
+        }
+        if (state.recordChunks.length > 0) {
+          const blob = new Blob(state.recordChunks, { type: recorder.mimeType || "audio/webm" });
+          if (state.recordings[ctx] && state.recordings[ctx].url) {
+            URL.revokeObjectURL(state.recordings[ctx].url);
+          }
+          const url = URL.createObjectURL(blob);
+          state.recordings[ctx] = { url };
+          if (playBtn) playBtn.classList.remove("hidden");
+          showPracticeMsg(ctx, "Recorded! Tap 'Hear Me' to listen to your own voice.", "good");
+        }
+        if (recBtn) {
+          recBtn.classList.remove("is-recording");
+          recBtn.innerHTML = '<span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself';
+        }
+        state.mediaRecorder = null;
+        state.activePracticeCtx = null;
+      };
+
+      recorder.start();
+      recBtn.classList.add("is-recording");
+      recBtn.innerHTML = '<span aria-hidden="true">&#9632;</span> Listening... Tap to Stop';
+      showPracticeMsg(ctx, "Speak calmly whenever you're ready — tap Stop when done.", "warm");
+
+      const maxMs = ctx === "vocab" ? 5000 : 9000;
+      state.recordStopTimer = setTimeout(() => {
+        if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+          state.mediaRecorder.stop();
+        }
+      }, maxMs);
+    } catch (_) {
+      stopPractice(null);
+      showPracticeMsg(
+        ctx,
+        "Please allow microphone permission in your browser to record and hear your voice.",
+        "warm"
+      );
+    }
+  }
+
+  function playOwnRecording(ctx) {
+    const rec = state.recordings[ctx];
+    if (!rec || !rec.url) return;
+    stopAudio();
+    const btn = document.getElementById(`btn-${ctx}-play-me`);
+    const audio = new Audio(rec.url);
+    state.activeAudio = audio;
+    if (btn) btn.classList.add("speaking");
+    const done = () => {
+      if (btn) btn.classList.remove("speaking");
+      if (state.activeAudio === audio) state.activeAudio = null;
+    };
+    audio.addEventListener("ended", done);
+    audio.addEventListener("error", done);
+    audio.play().catch(done);
+  }
+
+  function startMarathiCheck(ctx, targetMr) {
+    if (!SpeechRecCtor) return;
+    if (state.activePracticeCtx === `${ctx}_check` && state.recognition) {
+      stopPractice(null);
+      return;
+    }
+
+    stopAudio();
+    stopPractice(null);
+
+    const chkBtn = document.getElementById(`btn-${ctx}-check`);
+    const rec = new SpeechRecCtor();
+    rec.lang = "mr-IN";
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+
+    state.recognition = rec;
+    state.activePracticeCtx = `${ctx}_check`;
+    chkBtn.classList.add("is-recording");
+    chkBtn.innerHTML = '<span aria-hidden="true">&#10024;</span> Listening (mr-IN)...';
+    showPracticeMsg(ctx, `Say calmly: "${targetMr}"`, "warm");
+
+    rec.onresult = (ev) => {
+      const alts = [];
+      for (let i = 0; i < ev.results[0].length; i += 1) {
+        alts.push(ev.results[0][i].transcript);
+      }
+      const best = alts.find((a) => checkMarathiMatch(a, targetMr).matched);
+      if (best) {
+        showPracticeMsg(ctx, `शाब्बास! Heard "${best}" — wonderful Marathi!`, "good");
+      } else {
+        showPracticeMsg(
+          ctx,
+          `Heard "${alts[0] || "..."}". Nice try! Listen once more and try again whenever you'd like.`,
+          "warm"
+        );
+      }
+    };
+
+    rec.onerror = () => {
+      showPracticeMsg(
+        ctx,
+        "Marathi speech recognition isn't active on this phone — use 'Say & Hear Yourself' right beside it!",
+        "warm"
+      );
+    };
+
+    rec.onend = () => {
+      if (chkBtn) {
+        chkBtn.classList.remove("is-recording");
+        chkBtn.innerHTML =
+          ctx === "vocab"
+            ? '<span aria-hidden="true">&#10024;</span> Check Word'
+            : '<span aria-hidden="true">&#10024;</span> Check My Marathi';
+      }
+      state.recognition = null;
+      state.activePracticeCtx = null;
+    };
+
+    try {
+      rec.start();
+    } catch (_) {
+      stopPractice(null);
     }
   }
 
@@ -732,6 +1119,15 @@
     const spreads = state.bookData.spreads;
     const lastSpread = spreads[spreads.length - 1];
     document.getElementById("complete-img").src = resolveAsset(lastSpread.image);
+
+    const bookNum = (state.bookData.series && state.bookData.series.book_number) || 1;
+    const bookTitleEn = (state.bookData.book && state.bookData.book.title_en) || "this Marathi book";
+    const kickerEl = document.getElementById("complete-kicker");
+    const subEl = document.getElementById("complete-sub");
+    if (kickerEl) kickerEl.textContent = `BOOK ${bookNum} COMPLETE`;
+    if (subEl) {
+      subEl.textContent = `You finished ${bookTitleEn}! Tap any Marathi word below to hear it again calmly:`;
+    }
 
     const wall = document.getElementById("complete-word-wall");
     wall.innerHTML = "";
@@ -896,13 +1292,13 @@
       }
     });
 
-    // Stage 3B Full Story Read-Aloud controls (3 Reading Levels + Spotlights + Bubbles)
+    // Stage 3B Full Story Read-Aloud controls (3 Reading Levels + Multi-Beat Spotlights + Bubbles)
     document.querySelectorAll(".level-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.storyLevel = btn.dataset.level;
         saveProgress();
         syncLevelButtons();
-        state.readaloudBeat = "routine";
+        state.readaloudBeat = null;
         renderReadaloudPage(true);
       });
     });
@@ -913,7 +1309,8 @@
       if (state.readaloudBeat) {
         setReadaloudBeat(sp, null);
       } else {
-        setReadaloudBeat(sp, "routine");
+        const beats = getResolvedBeats(sp);
+        setReadaloudBeat(sp, beats[0] || "routine");
       }
     });
 
@@ -922,7 +1319,9 @@
       syncAutoplayBtn();
       const sp = state.bookData.spreads[state.readaloudIndex];
       if (sp) {
-        setReadaloudBeat(sp, "routine");
+        const beats = getResolvedBeats(sp);
+        const firstRoutine = beats.find((b) => b.type === "routine") || "routine";
+        setReadaloudBeat(sp, firstRoutine);
         playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, document.getElementById("ra-pill-routine"));
       }
     });
@@ -932,7 +1331,9 @@
       syncAutoplayBtn();
       const sp = state.bookData.spreads[state.readaloudIndex];
       if (sp) {
-        setReadaloudBeat(sp, "comedy");
+        const beats = getResolvedBeats(sp);
+        const firstComedy = beats.find((b) => b.type === "comedy") || "comedy";
+        setReadaloudBeat(sp, firstComedy);
         playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, document.getElementById("ra-pill-comedy"));
       }
     });
@@ -954,7 +1355,7 @@
     document.getElementById("btn-ra-prev").addEventListener("click", () => {
       if (state.readaloudIndex > 0) {
         state.readaloudIndex -= 1;
-        state.readaloudBeat = "routine";
+        state.readaloudBeat = null;
         renderReadaloudPage(true);
       }
     });
@@ -962,7 +1363,7 @@
     document.getElementById("btn-ra-next").addEventListener("click", () => {
       if (state.readaloudIndex < state.bookData.spreads.length - 1) {
         state.readaloudIndex += 1;
-        state.readaloudBeat = "routine";
+        state.readaloudBeat = null;
         renderReadaloudPage(true);
       } else {
         state.readaloudAuto = false;
@@ -971,10 +1372,47 @@
       }
     });
 
+    // Calm Speaking Practice bindings (Option A MediaRecorder + Option B mr-IN SpeechRecognition)
+    const vocabCheckBtn = document.getElementById("btn-vocab-check");
+    const raCheckBtn = document.getElementById("btn-ra-check");
+    if (SpeechRecCtor) {
+      if (vocabCheckBtn) vocabCheckBtn.classList.remove("hidden");
+      if (raCheckBtn) raCheckBtn.classList.remove("hidden");
+    }
+
+    document.getElementById("btn-vocab-record").addEventListener("click", () => toggleSelfRecord("vocab"));
+    document.getElementById("btn-vocab-play-me").addEventListener("click", () => playOwnRecording("vocab"));
+    if (vocabCheckBtn) {
+      vocabCheckBtn.addEventListener("click", () => {
+        const card = state.vocabCards[state.vocabIndex];
+        if (card) startMarathiCheck("vocab", card.mr);
+      });
+    }
+
+    document.getElementById("btn-ra-record").addEventListener("click", () => {
+      state.readaloudAuto = false;
+      syncAutoplayBtn();
+      toggleSelfRecord("ra");
+    });
+    document.getElementById("btn-ra-play-me").addEventListener("click", () => playOwnRecording("ra"));
+    if (raCheckBtn) {
+      raCheckBtn.addEventListener("click", () => {
+        state.readaloudAuto = false;
+        syncAutoplayBtn();
+        const sp = state.bookData && state.bookData.spreads[state.readaloudIndex];
+        if (!sp) return;
+        const activeMatch =
+          state.readaloudBeat && typeof state.readaloudBeat === "object" && state.readaloudBeat.matchText
+            ? state.readaloudBeat.matchText
+            : getLevelStory(sp).story_mr;
+        startMarathiCheck("ra", activeMatch);
+      });
+    }
+
     // Completion controls
     document.getElementById("btn-replay-readaloud").addEventListener("click", () => {
       state.readaloudIndex = 0;
-      state.readaloudBeat = "routine";
+      state.readaloudBeat = null;
       setView("readaloud");
       state.readaloudAuto = true;
       renderReadaloudPage(true);

@@ -106,10 +106,29 @@
                 <span id="vocab-meta-sep" class="meta-dot">&middot;</span>
                 <span id="vocab-en" class="vocab-en"></span>
               </div>
-              <button id="btn-vocab-speak" class="speak-btn" type="button">
-                <span class="speak-wave" aria-hidden="true">&#128266;</span>
-                <span>Listen in Marathi</span>
-              </button>
+              <div class="vocab-audio-row">
+                <button id="btn-vocab-speak" class="speak-btn" type="button">
+                  <span class="speak-wave" aria-hidden="true">&#128266;</span>
+                  <span>Listen in Marathi</span>
+                </button>
+              </div>
+
+              <!-- Calm Speaking Practice (Option A: Record & Hear Yourself + Option B: Optional mr-IN Check) -->
+              <div class="practice-bar" id="vocab-practice-bar" aria-live="polite">
+                <span class="practice-label">Your turn to say it:</span>
+                <div class="practice-btns">
+                  <button id="btn-vocab-record" class="practice-btn" type="button">
+                    <span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself
+                  </button>
+                  <button id="btn-vocab-play-me" class="practice-btn play-me hidden" type="button">
+                    <span aria-hidden="true">&#9654;</span> Hear Me
+                  </button>
+                  <button id="btn-vocab-check" class="practice-btn check-btn hidden" type="button" title="Live Marathi speech check (when supported by device)">
+                    <span aria-hidden="true">&#10024;</span> Check Word
+                  </button>
+                </div>
+                <p id="vocab-practice-msg" class="practice-msg hidden"></p>
+              </div>
             </div>
           </article>
 
@@ -226,6 +245,24 @@
           <p id="readaloud-mr" class="readaloud-mr"></p>
           <p id="readaloud-phonetic" class="readaloud-phonetic"></p>
           <p id="readaloud-en" class="readaloud-en"></p>
+          <p class="beat-tap-hint">Tip: tap any sentence above to spotlight that part of the picture.</p>
+
+          <!-- Calm Sentence Practice Bar -->
+          <div class="practice-bar compact" id="ra-practice-bar" aria-live="polite">
+            <span class="practice-label">Practice saying this page:</span>
+            <div class="practice-btns">
+              <button id="btn-ra-record" class="practice-btn" type="button">
+                <span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself
+              </button>
+              <button id="btn-ra-play-me" class="practice-btn play-me hidden" type="button">
+                <span aria-hidden="true">&#9654;</span> Hear Me
+              </button>
+              <button id="btn-ra-check" class="practice-btn check-btn hidden" type="button" title="Live Marathi speech check (when supported by device)">
+                <span aria-hidden="true">&#10024;</span> Check My Marathi
+              </button>
+            </div>
+            <p id="ra-practice-msg" class="practice-msg hidden"></p>
+          </div>
         </article>
 
         <nav class="stage-nav story-nav" aria-label="Full story page navigation">
@@ -238,16 +275,16 @@
       <!-- ==================== VIEW 4: CALM COMPLETION & WORD WALL ==================== -->
       <section id="view-complete" class="view hidden" aria-labelledby="complete-heading">
         <div class="complete-card">
-          <p class="stage-kicker">BOOK 1 COMPLETE</p>
+          <p id="complete-kicker" class="stage-kicker">BOOK COMPLETE</p>
           <h2 id="complete-heading" class="complete-title">
             <span class="mr-serif">शाब्बास!</span> &middot; Well Done!
           </h2>
-          <p class="complete-sub">
-            Maya, Leo, Calling Bird, and Silly Duck are ready for school. Tap any Marathi word below to hear it again calmly:
+          <p id="complete-sub" class="complete-sub">
+            Tap any Marathi word below to hear it again calmly:
           </p>
 
           <div class="complete-art-wrap">
-            <img id="complete-img" class="complete-img" src="" alt="Maya and Leo heading to school" />
+            <img id="complete-img" class="complete-img" src="" alt="Storybook finale illustration" />
           </div>
 
           <div id="complete-word-wall" class="word-wall"></div>

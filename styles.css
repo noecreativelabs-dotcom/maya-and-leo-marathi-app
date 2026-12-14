@@ -936,15 +936,15 @@ body {
 .speech-bubble {
   position: absolute;
   transform: translate(-50%, 0);
-  background: rgba(255, 253, 248, 0.96);
-  border: 1.8px solid var(--gold);
-  border-radius: 16px;
-  padding: 6px 13px 7px;
-  box-shadow: 0 5px 16px rgba(47, 39, 34, 0.14);
+  background: rgba(255, 253, 248, 0.95);
+  border: 1.6px solid var(--gold);
+  border-radius: 14px;
+  padding: 4px 10px 5px;
+  box-shadow: 0 4px 14px rgba(47, 39, 34, 0.13);
   text-align: center;
-  max-width: 44%;
+  max-width: 38%;
   opacity: 0;
-  transition: opacity 360ms var(--ease-calm), transform 360ms var(--ease-calm);
+  transition: opacity 340ms var(--ease-calm), transform 340ms var(--ease-calm);
 }
 
 .speech-bubble.visible {
@@ -962,13 +962,13 @@ body {
 .speech-bubble::after {
   content: "";
   position: absolute;
-  bottom: -7px;
+  bottom: -6px;
   left: 24%;
-  width: 12px;
-  height: 12px;
-  background: rgba(255, 253, 248, 0.96);
-  border-right: 1.8px solid;
-  border-bottom: 1.8px solid;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 253, 248, 0.95);
+  border-right: 1.6px solid;
+  border-bottom: 1.6px solid;
   border-color: inherit;
   transform: rotate(45deg);
 }
@@ -976,9 +976,9 @@ body {
 .bubble-mr {
   display: block;
   font-family: 'Noto Serif Devanagari', serif;
-  font-size: clamp(0.84rem, 2.3vw, 1.18rem);
+  font-size: clamp(0.76rem, 2vw, 1.04rem);
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.22;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -988,7 +988,7 @@ body {
 
 .bubble-en {
   display: block;
-  font-size: clamp(0.66rem, 1.5vw, 0.78rem);
+  font-size: clamp(0.6rem, 1.3vw, 0.72rem);
   font-weight: 700;
   color: var(--ink-muted);
   margin-top: 1px;
@@ -1097,9 +1097,37 @@ body {
   font-family: 'Noto Serif Devanagari', serif;
   font-size: 1.38rem;
   font-weight: 600;
-  line-height: 1.65;
+  line-height: 1.72;
   color: var(--ink);
   margin-bottom: 8px;
+}
+
+.beat-phrase {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 2px 3px;
+  transition: background 280ms var(--ease-calm), box-shadow 280ms var(--ease-calm);
+}
+
+.beat-phrase:hover {
+  background: rgba(200, 146, 50, 0.14);
+}
+
+.beat-phrase.active-phrase {
+  background: rgba(200, 146, 50, 0.22);
+  box-shadow: inset 0 -2px 0 rgba(168, 114, 34, 0.55);
+}
+
+.beat-phrase.active-phrase.beat-comedy {
+  background: rgba(217, 155, 153, 0.22);
+  box-shadow: inset 0 -2px 0 rgba(158, 52, 54, 0.5);
+}
+
+.beat-tap-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 8px;
 }
 
 .hl-routine {
@@ -1127,6 +1155,106 @@ body {
   font-size: 1rem;
   font-weight: 700;
   color: #463B33;
+}
+
+/* Calm Speaking Practice Bar (Option A: Self-Echo + Option B: Optional mr-IN Check) */
+.practice-bar {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: rgba(250, 245, 234, 0.85);
+  border: 1px dashed rgba(200, 146, 50, 0.55);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.practice-bar.compact {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.practice-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7D6035;
+  margin-bottom: 8px;
+}
+
+.practice-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.practice-bar.compact .practice-btns {
+  justify-content: flex-start;
+}
+
+.practice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.2px solid rgba(200, 146, 50, 0.52);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 220ms var(--ease-calm), border-color 220ms var(--ease-calm), box-shadow 220ms var(--ease-calm);
+}
+
+.practice-btn:hover {
+  background: #F9F0DD;
+  border-color: var(--gold);
+}
+
+.practice-btn.is-recording {
+  background: var(--red-tint);
+  border-color: var(--red-border);
+  color: var(--red-deep);
+  box-shadow: 0 0 0 4px rgba(158, 52, 54, 0.14);
+}
+
+.practice-btn.play-me {
+  background: var(--green-tint);
+  border-color: var(--green-border);
+  color: var(--green-deep);
+}
+
+.practice-btn.check-btn {
+  background: #F7F1E2;
+  border-color: rgba(168, 114, 34, 0.45);
+  color: #6B4D1E;
+}
+
+.practice-msg {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(200, 146, 50, 0.28);
+}
+
+.practice-msg.msg-good {
+  background: var(--green-tint);
+  border-color: var(--green-border);
+  color: var(--green-deep);
+}
+
+.practice-msg.msg-warm {
+  background: #FBF4E3;
+  border-color: rgba(200, 146, 50, 0.5);
+  color: #6B4D1E;
 }
 
 /* ---------------- View 4: Completion ---------------- */
@@ -1275,6 +1403,10 @@ body {
   .featured-actions button {
     width: 100%;
     text-align: center;
+  }
+  .vocab-art-btn {
+    max-width: 245px;
+    margin-bottom: 12px;
   }
   .vocab-word-mr {
     font-size: 2.35rem;
