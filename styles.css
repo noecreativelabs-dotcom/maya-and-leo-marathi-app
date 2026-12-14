@@ -1194,19 +1194,43 @@ body {
   color: #463B33;
 }
 
-/* Calm Speaking Practice Bar (Option A: Self-Echo + Option B: Optional mr-IN Check) */
+/* Unified Calm Speaking Practice Bar (Record + Check + Compare Me -> Narrator) */
 .practice-bar {
   margin-top: 16px;
-  padding: 12px 14px;
-  background: rgba(250, 245, 234, 0.85);
-  border: 1px dashed rgba(200, 146, 50, 0.55);
+  padding: 14px 16px;
+  background: rgba(250, 245, 234, 0.9);
+  border: 1.5px dashed rgba(200, 146, 50, 0.58);
   border-radius: var(--radius-md);
   text-align: center;
+  transition: background 320ms var(--ease-calm), border-color 320ms var(--ease-calm), box-shadow 320ms var(--ease-calm);
 }
 
 .practice-bar.compact {
   margin-top: 14px;
   text-align: left;
+}
+
+.practice-bar.state-listening {
+  background: #FCF5E4;
+  border-style: solid;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(200, 146, 50, 0.14);
+}
+
+.practice-bar.state-good {
+  background: #DFF1E4;
+  border-style: solid;
+  border-width: 2.5px;
+  border-color: var(--green-deep);
+  box-shadow: 0 6px 18px rgba(47, 99, 71, 0.16);
+}
+
+.practice-bar.state-retry {
+  background: #FDF2D6;
+  border-style: solid;
+  border-width: 2px;
+  border-color: #C89232;
+  box-shadow: 0 6px 16px rgba(180, 126, 36, 0.14);
 }
 
 .practice-label {
@@ -1216,7 +1240,11 @@ body {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #7D6035;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
+}
+
+.practice-bar.state-good .practice-label {
+  color: var(--green-deep);
 }
 
 .practice-btns {
@@ -1235,13 +1263,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1.2px solid rgba(200, 146, 50, 0.52);
+  border: 1.4px solid rgba(200, 146, 50, 0.58);
   background: #FFFDF8;
   color: var(--ink);
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background 220ms var(--ease-calm), border-color 220ms var(--ease-calm), box-shadow 220ms var(--ease-calm);
@@ -1252,46 +1280,122 @@ body {
   border-color: var(--gold);
 }
 
+.practice-btn.primary-practice {
+  background: #FFFDF8;
+  border-color: var(--gold);
+}
+
 .practice-btn.is-recording {
   background: var(--red-tint);
-  border-color: var(--red-border);
+  border-color: var(--red-deep);
   color: var(--red-deep);
-  box-shadow: 0 0 0 4px rgba(158, 52, 54, 0.14);
+  box-shadow: 0 0 0 4px rgba(158, 52, 54, 0.15);
+}
+
+.practice-btn.compare-btn {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: #FFFDF8;
+}
+
+.practice-btn.compare-btn:hover {
+  background: #25523A;
 }
 
 .practice-btn.play-me {
-  background: var(--green-tint);
+  background: #FFFDF8;
   border-color: var(--green-border);
   color: var(--green-deep);
 }
 
-.practice-btn.check-btn {
-  background: #F7F1E2;
-  border-color: rgba(168, 114, 34, 0.45);
-  color: #6B4D1E;
+.practice-feedback {
+  margin-top: 12px;
+  text-align: left;
+  background: rgba(255, 253, 248, 0.88);
+  border-radius: 12px;
+  padding: 10px 13px;
+  border: 1px solid rgba(58, 50, 44, 0.12);
 }
 
-.practice-msg {
-  margin-top: 8px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-  padding: 6px 10px;
+.practice-bar.state-good .practice-feedback {
+  background: rgba(255, 253, 248, 0.92);
+  border-color: rgba(47, 99, 71, 0.35);
+}
+
+.pf-headline {
+  font-size: 0.98rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.pf-headline.good {
+  color: var(--green-deep);
+}
+
+.pf-headline.retry {
+  color: #7D5315;
+}
+
+.pf-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+
+@media (max-width: 520px) {
+  .pf-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-col {
+  background: #FFFDF8;
+  border: 1px solid rgba(200, 146, 50, 0.34);
   border-radius: 10px;
-  background: rgba(255, 253, 248, 0.9);
-  border: 1px solid rgba(200, 146, 50, 0.28);
+  padding: 7px 10px;
 }
 
-.practice-msg.msg-good {
-  background: var(--green-tint);
+.pf-col.target-col {
+  background: #EDF7F0;
   border-color: var(--green-border);
+}
+
+.pf-col-lbl {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.pf-col-mr {
+  display: block;
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pf-col-ph {
+  display: block;
+  font-size: 0.86rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #6B4D1E;
+}
+
+.pf-col.target-col .pf-col-ph {
   color: var(--green-deep);
 }
 
-.practice-msg.msg-warm {
-  background: #FBF4E3;
-  border-color: rgba(200, 146, 50, 0.5);
-  color: #6B4D1E;
+.pf-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 4px;
 }
 
 /* ---------------- View 4: Completion ---------------- */

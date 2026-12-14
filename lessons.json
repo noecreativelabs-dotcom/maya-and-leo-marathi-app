@@ -1,5 +1,5 @@
 {
-  "app_version": "1.4.0",
+  "app_version": "1.5.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ शिकतात मराठी",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -22,13 +22,16 @@
     {
       "id": "marathi-02-journey-to-school",
       "book_number": 2,
-      "status": "coming_soon",
+      "status": "available",
       "title_mr": "शाळेचा रस्ता!",
       "title_translit": "Shāḷechā Rastā!",
       "title_en": "Journey to School",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Sidewalks, marigolds, bicycles, traffic lights, school bus, rain umbrellas — and Silly Duck's outdoor mischief! (Printable PDF ready; interactive audio finishing soon.)"
+      "data_path": "books/marathi-02-journey-to-school/book_data.json",
+      "asset_base": "books/marathi-02-journey-to-school/",
+      "cover_image": "books/marathi-02-journey-to-school/assets/scenes/cover.jpg",
+      "description": "Sidewalks, marigolds, bicycles, traffic lights, school bus, rain umbrellas — and Silly Duck's outdoor mischief!"
     },
     {
       "id": "marathi-03-at-school",

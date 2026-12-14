@@ -114,8 +114,19 @@
       clearTimeout(state.recordStopTimer);
       state.recordStopTimer = null;
     }
+    if (state.practiceFinalizeTimer) {
+      clearTimeout(state.practiceFinalizeTimer);
+      state.practiceFinalizeTimer = null;
+    }
+    if (state.compareTimer) {
+      clearTimeout(state.compareTimer);
+      state.compareTimer = null;
+    }
+    state.practiceSessionId = (state.practiceSessionId || 0) + 1;
+
     if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
       try {
+        state.mediaRecorder.onstop = null;
         state.mediaRecorder.stop();
       } catch (_) {}
     }
@@ -127,6 +138,10 @@
 
     if (state.recognition) {
       try {
+        state.recognition.onresult = null;
+        state.recognition.onerror = null;
+        state.recognition.onnomatch = null;
+        state.recognition.onend = null;
         state.recognition.abort();
       } catch (_) {}
       state.recognition = null;
@@ -134,30 +149,31 @@
     state.activePracticeCtx = null;
 
     ["vocab", "ra"].forEach((ctx) => {
-      const recBtn = document.getElementById(`btn-${ctx}-record`);
-      if (recBtn) {
-        recBtn.classList.remove("is-recording");
-        recBtn.innerHTML = '<span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself';
-      }
-      const chkBtn = document.getElementById(`btn-${ctx}-check`);
-      if (chkBtn) {
-        chkBtn.classList.remove("is-recording");
-        chkBtn.innerHTML =
+      const btn = document.getElementById(`btn-${ctx}-practice`);
+      if (btn) {
+        btn.classList.remove("is-recording");
+        btn.innerHTML =
           ctx === "vocab"
-            ? '<span aria-hidden="true">&#10024;</span> Check Word'
-            : '<span aria-hidden="true">&#10024;</span> Check My Marathi';
+            ? '<span aria-hidden="true">&#127908;</span> Tap &amp; Say It'
+            : '<span aria-hidden="true">&#127908;</span> Tap &amp; Say This Page';
       }
+      const bar = document.getElementById(`${ctx}-practice-bar`);
+      if (bar) bar.classList.remove("state-listening");
+
       if (clearRecordingCtx === ctx || clearRecordingCtx === "all") {
         if (state.recordings[ctx] && state.recordings[ctx].url) {
           URL.revokeObjectURL(state.recordings[ctx].url);
         }
         state.recordings[ctx] = null;
+        if (bar) bar.classList.remove("state-good", "state-retry");
         const playBtn = document.getElementById(`btn-${ctx}-play-me`);
         if (playBtn) playBtn.classList.add("hidden");
-        const msgEl = document.getElementById(`${ctx}-practice-msg`);
-        if (msgEl) {
-          msgEl.textContent = "";
-          msgEl.className = "practice-msg hidden";
+        const cmpBtn = document.getElementById(`btn-${ctx}-compare`);
+        if (cmpBtn) cmpBtn.classList.add("hidden");
+        const fbEl = document.getElementById(`${ctx}-practice-feedback`);
+        if (fbEl) {
+          fbEl.innerHTML = "";
+          fbEl.classList.add("hidden");
         }
       }
     });
@@ -942,12 +958,94 @@
     }
   }
 
-  // ---------- Calm Speaking Practice (Option A: MediaRecorder + Option B: mr-IN Web Speech API) ----------
-  function showPracticeMsg(ctx, text, tone) {
-    const el = document.getElementById(`${ctx}-practice-msg`);
-    if (!el) return;
-    el.textContent = text;
-    el.className = `practice-msg ${tone ? "msg-" + tone : ""}`.trim();
+  // ---------- Unified Calm Speaking Practice (Record + Check + Phonetic Breakdown + Compare) ----------
+  function devanagariToPhonetic(text) {
+    const raw = (text || "").trim();
+    if (!raw) return "";
+    // If browser recognized English/Latin characters directly, return as-is
+    if (!/[\u0900-\u097F]/.test(raw)) return raw;
+
+    const VOWELS = {
+      "अ": "a", "आ": "aa", "इ": "i", "ई": "ee", "उ": "oo", "ऊ": "oo",
+      "ऋ": "ru", "ए": "ay", "ऐ": "ai", "ओ": "o", "औ": "au", "अं": "am", "ऑ": "aw", "ॲ": "ae",
+    };
+    const MATRAS = {
+      "ा": "aa", "ि": "i", "ी": "ee", "ु": "oo", "ू": "oo", "ृ": "ru",
+      "े": "ay", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "aw", "ॅ": "ae",
+    };
+    const CONS = {
+      "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "ng",
+      "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "ny",
+      "ट": "ṭ", "ठ": "ṭh", "ड": "ḍ", "ढ": "ḍh", "ण": "ṇ",
+      "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n",
+      "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m",
+      "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh",
+      "ष": "sh", "स": "s", "ह": "h", "ळ": "ḷ",
+    };
+
+    const convertWord = (w) => {
+      const syls = [];
+      let i = 0;
+      while (i < w.length) {
+        const ch = w[i];
+        if (VOWELS[ch]) {
+          let v = VOWELS[ch];
+          if (w[i + 1] === "ं" || w[i + 1] === "ँ") {
+            v += "n";
+            i += 1;
+          }
+          syls.push(v);
+          i += 1;
+          continue;
+        }
+        if (CONS[ch]) {
+          // Handle conjuncts (consonant + halant + consonant)
+          let onset = CONS[ch];
+          let j = i;
+          while (w[j + 1] === "्" && CONS[w[j + 2]]) {
+            if (w[j] === "क" && w[j + 2] === "ष") onset = onset.slice(0, -1) + "ksh";
+            else if (w[j] === "ज" && w[j + 2] === "ञ") onset = onset.slice(0, -1) + "dny";
+            else onset += CONS[w[j + 2]];
+            j += 2;
+          }
+          const next = w[j + 1];
+          let coda = "";
+          if (next === "्") {
+            // Trailing halant
+            syls.push(onset);
+            i = j + 2;
+            continue;
+          }
+          if (MATRAS[next]) {
+            coda = MATRAS[next];
+            j += 1;
+          } else {
+            // Marathi word-final schwa deletion when word has >1 syllable
+            const isWordEnd = j + 1 >= w.length || !/[\u0900-\u097F]/.test(w[j + 1]);
+            coda = isWordEnd && syls.length > 0 ? "" : "a";
+          }
+          if (w[j + 1] === "ं" || w[j + 1] === "ँ") {
+            coda += "n";
+            j += 1;
+          }
+          if (coda === "" && syls.length > 0) {
+            syls[syls.length - 1] += onset;
+          } else {
+            syls.push(onset + coda);
+          }
+          i = j + 1;
+          continue;
+        }
+        i += 1;
+      }
+      return syls.join("-");
+    };
+
+    return raw
+      .split(/\s+/)
+      .map((tok) => (/[\u0900-\u097F]/.test(tok) ? convertWord(tok) : tok))
+      .filter(Boolean)
+      .join(" ");
   }
 
   function normalizeMarathi(str) {
@@ -975,168 +1073,373 @@
     return { matched: ratio >= 0.45, ratio };
   }
 
-  async function toggleSelfRecord(ctx) {
-    if (state.activePracticeCtx === ctx && state.mediaRecorder && state.mediaRecorder.state === "recording") {
-      stopPractice(null);
+  function setPracticeBarVisual(ctx, visualState, htmlContent) {
+    const bar = document.getElementById(`${ctx}-practice-bar`);
+    const fb = document.getElementById(`${ctx}-practice-feedback`);
+    if (bar) {
+      bar.classList.remove("state-listening", "state-good", "state-retry");
+      if (visualState) bar.classList.add(`state-${visualState}`);
+    }
+    if (fb) {
+      if (htmlContent) {
+        fb.innerHTML = htmlContent;
+        fb.classList.remove("hidden");
+      } else {
+        fb.innerHTML = "";
+        fb.classList.add("hidden");
+      }
+    }
+  }
+
+  function finalizeUnifiedPractice(ctx, session, target) {
+    if (session.finalized || session.id !== state.practiceSessionId) return;
+    session.finalized = true;
+
+    if (state.practiceFinalizeTimer) {
+      clearTimeout(state.practiceFinalizeTimer);
+      state.practiceFinalizeTimer = null;
+    }
+
+    const btn = document.getElementById(`btn-${ctx}-practice`);
+    if (btn) {
+      btn.classList.remove("is-recording");
+      btn.innerHTML =
+        ctx === "vocab"
+          ? '<span aria-hidden="true">&#127908;</span> Try Again'
+          : '<span aria-hidden="true">&#127908;</span> Try Page Again';
+    }
+    const playBtn = document.getElementById(`btn-${ctx}-play-me`);
+    const cmpBtn = document.getElementById(`btn-${ctx}-compare`);
+    const hasRec = Boolean(state.recordings[ctx] && state.recordings[ctx].url);
+    if (playBtn) playBtn.classList.toggle("hidden", !hasRec);
+    if (cmpBtn) cmpBtn.classList.toggle("hidden", !hasRec);
+
+    state.activePracticeCtx = null;
+
+    const targetPh = target.phonetic || devanagariToPhonetic(target.mr);
+    const alts = session.heardAlts || [];
+
+    if (alts.length > 0) {
+      const matchedText = alts.find((a) => checkMarathiMatch(a, target.mr).matched);
+      if (matchedText) {
+        const heardPh = devanagariToPhonetic(matchedText);
+        setPracticeBarVisual(
+          ctx,
+          "good",
+          `
+            <div class="pf-headline good">&#10003; शाब्बास! Wonderful Marathi!</div>
+            <div class="pf-note">
+              You said <strong>&ldquo;${escapeHtml(matchedText)}&rdquo;</strong> (${escapeHtml(heardPh)}).
+              ${hasRec ? "Tap <strong>Hear Me &rarr; Narrator</strong> to celebrate your voice!" : ""}
+            </div>
+          `
+        );
+        return;
+      }
+
+      // Heard speech, but didn't match target -> Warm Honey-Gold phonetic breakdown!
+      const heard = alts[0];
+      const heardPh = devanagariToPhonetic(heard) || heard;
+      setPracticeBarVisual(
+        ctx,
+        "retry",
+        `
+          <div class="pf-headline retry">Almost! Let&rsquo;s hear the difference:</div>
+          <div class="pf-compare-grid">
+            <div class="pf-col">
+              <span class="pf-col-lbl">Sounded like</span>
+              <span class="pf-col-mr">${escapeHtml(heard)}</span>
+              <span class="pf-col-ph">${escapeHtml(heardPh)}</span>
+            </div>
+            <div class="pf-col target-col">
+              <span class="pf-col-lbl">Should sound like</span>
+              <span class="pf-col-mr">${escapeHtml(target.mr)}</span>
+              <span class="pf-col-ph">${escapeHtml(targetPh)}</span>
+            </div>
+          </div>
+          <div class="pf-note">
+            ${hasRec ? "Tap <strong>Hear Me &rarr; Narrator</strong> above to hear your voice followed by the narrator, then try once more!" : "Tap Listen above to hear the narrator, then try once more!"}
+          </div>
+        `
+      );
+      return;
+    }
+
+    // No transcript arrived (either silence/nomatch, or phone OS doesn't run mr-IN dictation with recording)
+    const noSpeechReason =
+      !SpeechRecCtor || session.recError === "audio-capture" || session.recError === "service-not-allowed"
+        ? "Great speaking! Compare your voice with the narrator:"
+        : "I didn&rsquo;t quite catch that &mdash; try speaking a little closer!";
+
+    setPracticeBarVisual(
+      ctx,
+      "retry",
+      `
+        <div class="pf-headline retry">${noSpeechReason}</div>
+        <div class="pf-compare-grid">
+          <div class="pf-col">
+            <span class="pf-col-lbl">What happened</span>
+            <span class="pf-col-ph">${hasRec ? "Your voice was recorded cleanly!" : "No clear voice was picked up."}</span>
+          </div>
+          <div class="pf-col target-col">
+            <span class="pf-col-lbl">Should sound like</span>
+            <span class="pf-col-mr">${escapeHtml(target.mr)}</span>
+            <span class="pf-col-ph">${escapeHtml(targetPh)}</span>
+          </div>
+        </div>
+        <div class="pf-note">
+          ${hasRec ? "Tap <strong>Hear Me &rarr; Narrator</strong> to hear your recording followed right away by the correct Marathi pronunciation." : "Make sure microphone permission is allowed, tap Listen once, and try again!"}
+        </div>
+      `
+    );
+  }
+
+  async function toggleUnifiedPractice(ctx, target) {
+    // If already listening in this context, finish calmly so feedback renders!
+    if (state.activePracticeCtx === ctx) {
+      if (state.recordStopTimer) {
+        clearTimeout(state.recordStopTimer);
+        state.recordStopTimer = null;
+      }
+      if (state.recognition) {
+        try {
+          state.recognition.stop();
+        } catch (_) {}
+      }
+      if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+        try {
+          state.mediaRecorder.stop();
+        } catch (_) {}
+      }
       return;
     }
 
     stopAudio();
     stopPractice(null);
 
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-      showPracticeMsg(
-        ctx,
-        "Voice recording isn't supported in this browser — try Safari on iPhone or Chrome on Android.",
-        "warm"
-      );
-      return;
+    const sessionId = (state.practiceSessionId || 0) + 1;
+    state.practiceSessionId = sessionId;
+    state.activePracticeCtx = ctx;
+
+    const session = {
+      id: sessionId,
+      heardAlts: [],
+      recError: null,
+      recorderDone: false,
+      recDone: !SpeechRecCtor,
+      finalized: false,
+    };
+
+    const btn = document.getElementById(`btn-${ctx}-practice`);
+    const playBtn = document.getElementById(`btn-${ctx}-play-me`);
+    const cmpBtn = document.getElementById(`btn-${ctx}-compare`);
+    if (playBtn) playBtn.classList.add("hidden");
+    if (cmpBtn) cmpBtn.classList.add("hidden");
+
+    const targetPh = target.phonetic || devanagariToPhonetic(target.mr);
+    if (btn) {
+      btn.classList.add("is-recording");
+      btn.innerHTML = '<span aria-hidden="true">&#9632;</span> Listening... Tap when done';
+    }
+    setPracticeBarVisual(
+      ctx,
+      "listening",
+      `<div class="pf-note">Say calmly: <strong>&ldquo;${escapeHtml(target.mr)}&rdquo;</strong> (<em>${escapeHtml(targetPh)}</em>) &mdash; tap when done.</div>`
+    );
+
+    const maybeFinish = () => {
+      if (session.id !== state.practiceSessionId || session.finalized) return;
+      if (session.recorderDone && session.recDone) {
+        finalizeUnifiedPractice(ctx, session, target);
+      } else if (session.recorderDone && !session.recDone) {
+        // Safety cap so UI never stalls waiting for speech engine
+        if (!state.practiceFinalizeTimer) {
+          state.practiceFinalizeTimer = setTimeout(() => {
+            session.recDone = true;
+            finalizeUnifiedPractice(ctx, session, target);
+          }, 1200);
+        }
+      }
+    };
+
+    // 1) Start MediaRecorder so the child can always hear themselves + compare with narrator
+    const canRecord =
+      Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined");
+
+    if (canRecord) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (session.id !== state.practiceSessionId) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        state.mediaStream = stream;
+        state.recordChunks = [];
+
+        const mimeCandidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
+        const supportedMime = mimeCandidates.find(
+          (m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)
+        );
+        const recorder = supportedMime
+          ? new MediaRecorder(stream, { mimeType: supportedMime })
+          : new MediaRecorder(stream);
+
+        state.mediaRecorder = recorder;
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) state.recordChunks.push(ev.data);
+        };
+        recorder.onstop = () => {
+          if (state.mediaStream) {
+            state.mediaStream.getTracks().forEach((t) => t.stop());
+            state.mediaStream = null;
+          }
+          state.mediaRecorder = null;
+          if (session.id !== state.practiceSessionId) return;
+          if (state.recordChunks.length > 0) {
+            const blob = new Blob(state.recordChunks, { type: recorder.mimeType || "audio/webm" });
+            if (state.recordings[ctx] && state.recordings[ctx].url) {
+              URL.revokeObjectURL(state.recordings[ctx].url);
+            }
+            state.recordings[ctx] = {
+              url: URL.createObjectURL(blob),
+              target,
+            };
+          }
+          session.recorderDone = true;
+          maybeFinish();
+        };
+
+        recorder.start();
+        const maxMs = ctx === "vocab" ? 4800 : 8500;
+        state.recordStopTimer = setTimeout(() => {
+          if (session.id !== state.practiceSessionId) return;
+          if (state.recognition) {
+            try {
+              state.recognition.stop();
+            } catch (_) {}
+          }
+          if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+            try {
+              state.mediaRecorder.stop();
+            } catch (_) {}
+          }
+        }, maxMs);
+      } catch (_) {
+        session.recorderDone = true;
+        if (!SpeechRecCtor) {
+          finalizeUnifiedPractice(ctx, session, target);
+          return;
+        }
+      }
+    } else {
+      session.recorderDone = true;
     }
 
-    const recBtn = document.getElementById(`btn-${ctx}-record`);
-    const playBtn = document.getElementById(`btn-${ctx}-play-me`);
+    // 2) Start live Marathi SpeechRecognition (mr-IN) alongside recording when supported
+    if (SpeechRecCtor) {
+      try {
+        const rec = new SpeechRecCtor();
+        rec.lang = "mr-IN";
+        rec.interimResults = false;
+        rec.maxAlternatives = 4;
+        state.recognition = rec;
 
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      state.mediaStream = stream;
-      state.recordChunks = [];
-
-      const mimeCandidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
-      const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
-      const recorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
-
-      state.mediaRecorder = recorder;
-      state.activePracticeCtx = ctx;
-
-      recorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) state.recordChunks.push(ev.data);
-      };
-
-      recorder.onstop = () => {
-        if (state.mediaStream) {
-          state.mediaStream.getTracks().forEach((t) => t.stop());
-          state.mediaStream = null;
-        }
-        if (state.recordChunks.length > 0) {
-          const blob = new Blob(state.recordChunks, { type: recorder.mimeType || "audio/webm" });
-          if (state.recordings[ctx] && state.recordings[ctx].url) {
-            URL.revokeObjectURL(state.recordings[ctx].url);
+        rec.onresult = (ev) => {
+          if (session.id !== state.practiceSessionId) return;
+          const alts = [];
+          for (let i = 0; i < ev.results[0].length; i += 1) {
+            const tr = ev.results[0][i].transcript;
+            if (tr && !alts.includes(tr)) alts.push(tr);
           }
-          const url = URL.createObjectURL(blob);
-          state.recordings[ctx] = { url };
-          if (playBtn) playBtn.classList.remove("hidden");
-          showPracticeMsg(ctx, "Recorded! Tap 'Hear Me' to listen to your own voice.", "good");
-        }
-        if (recBtn) {
-          recBtn.classList.remove("is-recording");
-          recBtn.innerHTML = '<span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself';
-        }
-        state.mediaRecorder = null;
-        state.activePracticeCtx = null;
-      };
+          session.heardAlts = alts;
+          session.recDone = true;
+          // Stop recording shortly after recognition finishes so child doesn't have to tap Stop
+          if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+            setTimeout(() => {
+              if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+                try {
+                  state.mediaRecorder.stop();
+                } catch (_) {}
+              }
+            }, 300);
+          } else {
+            maybeFinish();
+          }
+        };
 
-      recorder.start();
-      recBtn.classList.add("is-recording");
-      recBtn.innerHTML = '<span aria-hidden="true">&#9632;</span> Listening... Tap to Stop';
-      showPracticeMsg(ctx, "Speak calmly whenever you're ready — tap Stop when done.", "warm");
+        rec.onnomatch = () => {
+          if (session.id !== state.practiceSessionId) return;
+          session.recError = "no-match";
+          session.recDone = true;
+          maybeFinish();
+        };
 
-      const maxMs = ctx === "vocab" ? 5000 : 9000;
-      state.recordStopTimer = setTimeout(() => {
-        if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-          state.mediaRecorder.stop();
-        }
-      }, maxMs);
-    } catch (_) {
-      stopPractice(null);
-      showPracticeMsg(
-        ctx,
-        "Please allow microphone permission in your browser to record and hear your voice.",
-        "warm"
-      );
+        rec.onerror = (ev) => {
+          if (session.id !== state.practiceSessionId) return;
+          session.recError = (ev && ev.error) || "error";
+          session.recDone = true;
+          maybeFinish();
+        };
+
+        rec.onend = () => {
+          state.recognition = null;
+          if (session.id !== state.practiceSessionId) return;
+          session.recDone = true;
+          if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+            setTimeout(() => {
+              if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+                try {
+                  state.mediaRecorder.stop();
+                } catch (_) {}
+              }
+            }, 250);
+          } else {
+            maybeFinish();
+          }
+        };
+
+        rec.start();
+      } catch (_) {
+        session.recError = "start-failed";
+        session.recDone = true;
+        maybeFinish();
+      }
+    } else if (session.recorderDone) {
+      maybeFinish();
     }
   }
 
-  function playOwnRecording(ctx) {
+  function playOwnRecording(ctx, afterCallback) {
     const rec = state.recordings[ctx];
-    if (!rec || !rec.url) return;
+    if (!rec || !rec.url) {
+      if (afterCallback) afterCallback();
+      return;
+    }
     stopAudio();
-    const btn = document.getElementById(`btn-${ctx}-play-me`);
+    const btn = document.getElementById(afterCallback ? `btn-${ctx}-compare` : `btn-${ctx}-play-me`);
     const audio = new Audio(rec.url);
     state.activeAudio = audio;
     if (btn) btn.classList.add("speaking");
     const done = () => {
       if (btn) btn.classList.remove("speaking");
       if (state.activeAudio === audio) state.activeAudio = null;
+      if (afterCallback) afterCallback();
     };
     audio.addEventListener("ended", done);
     audio.addEventListener("error", done);
     audio.play().catch(done);
   }
 
-  function startMarathiCheck(ctx, targetMr) {
-    if (!SpeechRecCtor) return;
-    if (state.activePracticeCtx === `${ctx}_check` && state.recognition) {
-      stopPractice(null);
-      return;
-    }
-
-    stopAudio();
-    stopPractice(null);
-
-    const chkBtn = document.getElementById(`btn-${ctx}-check`);
-    const rec = new SpeechRecCtor();
-    rec.lang = "mr-IN";
-    rec.interimResults = false;
-    rec.maxAlternatives = 3;
-
-    state.recognition = rec;
-    state.activePracticeCtx = `${ctx}_check`;
-    chkBtn.classList.add("is-recording");
-    chkBtn.innerHTML = '<span aria-hidden="true">&#10024;</span> Listening (mr-IN)...';
-    showPracticeMsg(ctx, `Say calmly: "${targetMr}"`, "warm");
-
-    rec.onresult = (ev) => {
-      const alts = [];
-      for (let i = 0; i < ev.results[0].length; i += 1) {
-        alts.push(ev.results[0][i].transcript);
-      }
-      const best = alts.find((a) => checkMarathiMatch(a, targetMr).matched);
-      if (best) {
-        showPracticeMsg(ctx, `शाब्बास! Heard "${best}" — wonderful Marathi!`, "good");
-      } else {
-        showPracticeMsg(
-          ctx,
-          `Heard "${alts[0] || "..."}". Nice try! Listen once more and try again whenever you'd like.`,
-          "warm"
-        );
-      }
-    };
-
-    rec.onerror = () => {
-      showPracticeMsg(
-        ctx,
-        "Marathi speech recognition isn't active on this phone — use 'Say & Hear Yourself' right beside it!",
-        "warm"
-      );
-    };
-
-    rec.onend = () => {
-      if (chkBtn) {
-        chkBtn.classList.remove("is-recording");
-        chkBtn.innerHTML =
-          ctx === "vocab"
-            ? '<span aria-hidden="true">&#10024;</span> Check Word'
-            : '<span aria-hidden="true">&#10024;</span> Check My Marathi';
-      }
-      state.recognition = null;
-      state.activePracticeCtx = null;
-    };
-
-    try {
-      rec.start();
-    } catch (_) {
-      stopPractice(null);
-    }
+  function playCompareMeThenNarrator(ctx) {
+    const rec = state.recordings[ctx];
+    if (!rec || !rec.target) return;
+    const cmpBtn = document.getElementById(`btn-${ctx}-compare`);
+    playOwnRecording(ctx, () => {
+      state.compareTimer = setTimeout(() => {
+        state.compareTimer = null;
+        playMarathiAudio(rec.target.audio_slug, rec.target.mr, cmpBtn);
+      }, 360);
+    });
   }
 
   // ---------- View 4: Completion ----------
@@ -1397,42 +1700,33 @@
       }
     });
 
-    // Calm Speaking Practice bindings (Option A MediaRecorder + Option B mr-IN SpeechRecognition)
-    const vocabCheckBtn = document.getElementById("btn-vocab-check");
-    const raCheckBtn = document.getElementById("btn-ra-check");
-    if (SpeechRecCtor) {
-      if (vocabCheckBtn) vocabCheckBtn.classList.remove("hidden");
-      if (raCheckBtn) raCheckBtn.classList.remove("hidden");
-    }
-
-    document.getElementById("btn-vocab-record").addEventListener("click", () => toggleSelfRecord("vocab"));
-    document.getElementById("btn-vocab-play-me").addEventListener("click", () => playOwnRecording("vocab"));
-    if (vocabCheckBtn) {
-      vocabCheckBtn.addEventListener("click", () => {
-        const card = state.vocabCards[state.vocabIndex];
-        if (card) startMarathiCheck("vocab", card.mr);
+    // Unified Calm Speaking Practice bindings (Record + Check + Compare Me -> Narrator)
+    document.getElementById("btn-vocab-practice").addEventListener("click", () => {
+      const card = state.vocabCards[state.vocabIndex];
+      if (!card) return;
+      toggleUnifiedPractice("vocab", {
+        mr: card.mr,
+        phonetic: card.phonetic,
+        audio_slug: card.audio_slug,
       });
-    }
+    });
+    document.getElementById("btn-vocab-compare").addEventListener("click", () => playCompareMeThenNarrator("vocab"));
+    document.getElementById("btn-vocab-play-me").addEventListener("click", () => playOwnRecording("vocab"));
 
-    document.getElementById("btn-ra-record").addEventListener("click", () => {
+    document.getElementById("btn-ra-practice").addEventListener("click", () => {
       state.readaloudAuto = false;
       syncAutoplayBtn();
-      toggleSelfRecord("ra");
-    });
-    document.getElementById("btn-ra-play-me").addEventListener("click", () => playOwnRecording("ra"));
-    if (raCheckBtn) {
-      raCheckBtn.addEventListener("click", () => {
-        state.readaloudAuto = false;
-        syncAutoplayBtn();
-        const sp = state.bookData && state.bookData.spreads[state.readaloudIndex];
-        if (!sp) return;
-        const activeMatch =
-          state.readaloudBeat && typeof state.readaloudBeat === "object" && state.readaloudBeat.matchText
-            ? state.readaloudBeat.matchText
-            : getLevelStory(sp).story_mr;
-        startMarathiCheck("ra", activeMatch);
+      const sp = state.bookData && state.bookData.spreads[state.readaloudIndex];
+      if (!sp) return;
+      const lvl = getLevelStory(sp);
+      toggleUnifiedPractice("ra", {
+        mr: lvl.story_mr,
+        phonetic: lvl.story_phonetic,
+        audio_slug: lvl.story_audio_slug,
       });
-    }
+    });
+    document.getElementById("btn-ra-compare").addEventListener("click", () => playCompareMeThenNarrator("ra"));
+    document.getElementById("btn-ra-play-me").addEventListener("click", () => playOwnRecording("ra"));
 
     // Completion controls
     document.getElementById("btn-replay-readaloud").addEventListener("click", () => {

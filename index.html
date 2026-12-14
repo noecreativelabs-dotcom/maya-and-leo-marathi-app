@@ -113,21 +113,21 @@
                 </button>
               </div>
 
-              <!-- Calm Speaking Practice (Option A: Record & Hear Yourself + Option B: Optional mr-IN Check) -->
+              <!-- Unified Calm Speaking Practice (Records + Checks + Compare Me -> Narrator) -->
               <div class="practice-bar" id="vocab-practice-bar" aria-live="polite">
-                <span class="practice-label">Your turn to say it:</span>
+                <span class="practice-label" id="vocab-practice-label">Your turn to say it:</span>
                 <div class="practice-btns">
-                  <button id="btn-vocab-record" class="practice-btn" type="button">
-                    <span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself
+                  <button id="btn-vocab-practice" class="practice-btn primary-practice" type="button">
+                    <span aria-hidden="true">&#127908;</span> Tap &amp; Say It
+                  </button>
+                  <button id="btn-vocab-compare" class="practice-btn compare-btn hidden" type="button">
+                    <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
                   </button>
                   <button id="btn-vocab-play-me" class="practice-btn play-me hidden" type="button">
                     <span aria-hidden="true">&#9654;</span> Hear Me
                   </button>
-                  <button id="btn-vocab-check" class="practice-btn check-btn hidden" type="button" title="Live Marathi speech check (when supported by device)">
-                    <span aria-hidden="true">&#10024;</span> Check Word
-                  </button>
                 </div>
-                <p id="vocab-practice-msg" class="practice-msg hidden"></p>
+                <div id="vocab-practice-feedback" class="practice-feedback hidden"></div>
               </div>
             </div>
           </article>
@@ -248,21 +248,21 @@
           <p id="readaloud-en" class="readaloud-en"></p>
           <p class="beat-tap-hint">Tip: tap any sentence above to spotlight that part of the picture.</p>
 
-          <!-- Calm Sentence Practice Bar -->
+          <!-- Unified Calm Sentence Practice Bar -->
           <div class="practice-bar compact" id="ra-practice-bar" aria-live="polite">
-            <span class="practice-label">Practice saying this page:</span>
+            <span class="practice-label" id="ra-practice-label">Your turn to say this page:</span>
             <div class="practice-btns">
-              <button id="btn-ra-record" class="practice-btn" type="button">
-                <span aria-hidden="true">&#127908;</span> Say &amp; Hear Yourself
+              <button id="btn-ra-practice" class="practice-btn primary-practice" type="button">
+                <span aria-hidden="true">&#127908;</span> Tap &amp; Say This Page
+              </button>
+              <button id="btn-ra-compare" class="practice-btn compare-btn hidden" type="button">
+                <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
               </button>
               <button id="btn-ra-play-me" class="practice-btn play-me hidden" type="button">
                 <span aria-hidden="true">&#9654;</span> Hear Me
               </button>
-              <button id="btn-ra-check" class="practice-btn check-btn hidden" type="button" title="Live Marathi speech check (when supported by device)">
-                <span aria-hidden="true">&#10024;</span> Check My Marathi
-              </button>
             </div>
-            <p id="ra-practice-msg" class="practice-msg hidden"></p>
+            <div id="ra-practice-feedback" class="practice-feedback hidden"></div>
           </div>
         </article>
 
