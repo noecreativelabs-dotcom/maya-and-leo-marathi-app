@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=1.9.1" />
+  <link rel="stylesheet" href="styles.css?v=1.9.2" />
 </head>
 <body>
   <div class="paper-shell">
@@ -219,64 +219,92 @@
 
       <!-- ==================== VIEW 3B: FULL STORY ==================== -->
       <section id="view-readaloud" class="view hidden" aria-label="Listen to full story">
-        <div class="book-stage">
-          <div class="sub-control-bar">
+        <div class="book-stage" id="ra-stage">
+          <!-- Normal View Controls -->
+          <div class="sub-control-bar ra-normal-controls">
             <div class="segmented-bar level-bar" role="tablist" aria-label="Reading level">
               <button class="level-btn active" data-level="1" type="button" role="tab" aria-selected="true">Beginner</button>
               <button class="level-btn" data-level="2" type="button" role="tab" aria-selected="false">Everyday</button>
               <button class="level-btn" data-level="3" type="button" role="tab" aria-selected="false">Rich</button>
             </div>
-            <button id="btn-readaloud-autoplay" class="autoplay-pill" type="button">
-              <span aria-hidden="true">&#9654;</span> Auto-Play
-            </button>
-          </div>
-
-          <div id="readaloud-frame" class="story-frame" title="Tap image to toggle highlight, or swipe to turn page">
-            <img id="readaloud-img" class="story-img" src="" alt="" />
-            <div id="readaloud-spotlight" class="spotlight-layer"></div>
-            <div id="readaloud-bubbles" class="bubble-layer" aria-hidden="true"></div>
-          </div>
-
-          <!-- Single Clean Page Navigation Bar -->
-          <nav class="stage-nav ra-nav" aria-label="Story page navigation">
-            <button id="btn-ra-prev" class="nav-btn compact-nav-btn" type="button">&larr; Prev</button>
-            <div class="ra-page-center">
-              <div id="readaloud-dots" class="story-dots" role="group" aria-label="Jump to page"></div>
-              <span id="ra-quick-page" class="quiet-counter">1 / 10</span>
+            <div class="ra-top-actions">
+              <button id="btn-readaloud-autoplay" class="autoplay-pill" type="button">
+                <span aria-hidden="true">&#9654;</span> Auto-Play
+              </button>
+              <button id="btn-ra-fullscreen" class="fs-enter-btn" type="button" aria-label="Wide full-screen story mode" title="Wide full-screen story mode">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>
+                <span class="fs-lbl">Wide</span>
+              </button>
             </div>
-            <button id="btn-ra-next" class="primary-btn compact-nav-btn" type="button">Next &rarr;</button>
-          </nav>
+          </div>
 
-          <article class="readaloud-panel" aria-live="polite">
-            <div class="readaloud-panel-top">
-              <span id="readaloud-room-title" class="room-tag">Bedroom &middot; खोली</span>
-              <div class="readaloud-inline-actions">
-                <button id="btn-readaloud-hear-page" class="mini-action-btn" type="button">
-                  <span aria-hidden="true">&#128266;</span> Listen
-                </button>
-                <button id="btn-ra-practice" class="mini-action-btn" type="button">
-                  <span aria-hidden="true">&#127908;</span> Say It
-                </button>
+          <!-- Child-Safe Full-Screen Top Bar (Visible ONLY in Wide / Full-Screen Mode) -->
+          <div id="ra-fs-bar" class="ra-fs-bar hidden">
+            <span id="ra-fs-page" class="quiet-counter">1 / 10</span>
+            <div class="ra-fs-right">
+              <button id="btn-ra-fs-autoplay" class="fs-mini-btn" type="button" aria-label="Play or pause story">
+                <span aria-hidden="true">&#10074;&#10074;</span> Pause
+              </button>
+              <button id="btn-ra-fs-exit" class="fs-exit-btn" type="button" aria-label="Hold to exit wide mode" title="Press and hold to exit">
+                <span class="hold-fill" aria-hidden="true"></span>
+                <span class="hold-label">&#10005; Hold to Exit</span>
+              </button>
+            </div>
+            <span id="ra-fs-toast" class="ra-fs-toast hidden" role="status" aria-live="polite">Hold a moment to exit</span>
+          </div>
+
+          <div class="ra-theater-layout">
+            <div class="ra-media-col">
+              <div id="readaloud-frame" class="story-frame" title="Tap image to toggle highlight, or swipe to turn page">
+                <img id="readaloud-img" class="story-img" src="" alt="" />
+                <div id="readaloud-spotlight" class="spotlight-layer"></div>
+                <div id="readaloud-bubbles" class="bubble-layer" aria-hidden="true"></div>
               </div>
             </div>
 
-            <p id="readaloud-mr" class="readaloud-mr"></p>
-            <p id="readaloud-phonetic" class="readaloud-phonetic"></p>
-            <p id="readaloud-en" class="readaloud-en"></p>
+            <div class="ra-text-col">
+              <!-- Single Clean Page Navigation Bar -->
+              <nav class="stage-nav ra-nav" aria-label="Story page navigation">
+                <button id="btn-ra-prev" class="nav-btn compact-nav-btn" type="button">&larr; Prev</button>
+                <div class="ra-page-center">
+                  <div id="readaloud-dots" class="story-dots" role="group" aria-label="Jump to page"></div>
+                  <span id="ra-quick-page" class="quiet-counter">1 / 10</span>
+                </div>
+                <button id="btn-ra-next" class="primary-btn compact-nav-btn" type="button">Next &rarr;</button>
+              </nav>
 
-            <!-- Speaking Practice Feedback Drawer (Appears Calmly Only When Used) -->
-            <div class="practice-drawer compact hidden" id="ra-practice-bar" aria-live="polite">
-              <div class="practice-btns">
-                <button id="btn-ra-compare" class="practice-btn compare-btn hidden" type="button">
-                  <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
-                </button>
-                <button id="btn-ra-play-me" class="practice-btn play-me hidden" type="button">
-                  <span aria-hidden="true">&#9654;</span> Hear Me
-                </button>
-              </div>
-              <div id="ra-practice-feedback" class="practice-feedback hidden"></div>
+              <article class="readaloud-panel" aria-live="polite">
+                <div class="readaloud-panel-top">
+                  <span id="readaloud-room-title" class="room-tag">Bedroom &middot; खोली</span>
+                  <div class="readaloud-inline-actions">
+                    <button id="btn-readaloud-hear-page" class="mini-action-btn" type="button">
+                      <span aria-hidden="true">&#128266;</span> Listen
+                    </button>
+                    <button id="btn-ra-practice" class="mini-action-btn" type="button">
+                      <span aria-hidden="true">&#127908;</span> Say It
+                    </button>
+                  </div>
+                </div>
+
+                <p id="readaloud-mr" class="readaloud-mr"></p>
+                <p id="readaloud-phonetic" class="readaloud-phonetic"></p>
+                <p id="readaloud-en" class="readaloud-en"></p>
+
+                <!-- Speaking Practice Feedback Drawer (Appears Calmly Only When Used) -->
+                <div class="practice-drawer compact hidden" id="ra-practice-bar" aria-live="polite">
+                  <div class="practice-btns">
+                    <button id="btn-ra-compare" class="practice-btn compare-btn hidden" type="button">
+                      <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
+                    </button>
+                    <button id="btn-ra-play-me" class="practice-btn play-me hidden" type="button">
+                      <span aria-hidden="true">&#9654;</span> Hear Me
+                    </button>
+                  </div>
+                  <div id="ra-practice-feedback" class="practice-feedback hidden"></div>
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
@@ -310,6 +338,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=1.9.1"></script>
+  <script src="app.js?v=1.9.2"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.9.1";
+  const APP_ASSET_VER = "1.9.2";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -58,6 +58,9 @@
     storyLevel: "1", // "1" Beginner | "2" Everyday | "3" Rich
     readaloudIndex: 0,
     readaloudAuto: false,
+    readaloudFullscreen: false,
+    fsHoldTimer: null,
+    fsToastTimer: null,
     readaloudBeat: null, // beat object | 'routine' | 'comedy' | null
     readaloudTimer: null,
     readaloudRenderSeq: 0,
@@ -296,7 +299,58 @@
     }
   }
 
+  function showFsHoldToast() {
+    const toast = document.getElementById("ra-fs-toast");
+    if (!toast) return;
+    toast.classList.remove("hidden");
+    if (state.fsToastTimer) clearTimeout(state.fsToastTimer);
+    state.fsToastTimer = setTimeout(() => {
+      toast.classList.add("hidden");
+      state.fsToastTimer = null;
+    }, 1600);
+  }
+
+  function enterReadaloudFullscreen() {
+    if (state.view !== "readaloud") return;
+    state.readaloudFullscreen = true;
+    document.body.classList.add("story-fullscreen");
+    const fsBar = document.getElementById("ra-fs-bar");
+    if (fsBar) fsBar.classList.remove("hidden");
+    syncAutoplayBtn();
+    const el = document.documentElement;
+    if (el && el.requestFullscreen && !document.fullscreenElement) {
+      el.requestFullscreen().catch(() => {
+        /* CSS full-viewport wide mode works seamlessly even on iOS Safari */
+      });
+    }
+  }
+
+  function exitReadaloudFullscreen(skipNativeExit) {
+    if (state.fsHoldTimer) {
+      clearTimeout(state.fsHoldTimer);
+      state.fsHoldTimer = null;
+    }
+    if (state.fsToastTimer) {
+      clearTimeout(state.fsToastTimer);
+      state.fsToastTimer = null;
+    }
+    state.readaloudFullscreen = false;
+    document.body.classList.remove("story-fullscreen");
+    const fsBar = document.getElementById("ra-fs-bar");
+    if (fsBar) fsBar.classList.add("hidden");
+    const toast = document.getElementById("ra-fs-toast");
+    if (toast) toast.classList.add("hidden");
+    const exitBtn = document.getElementById("btn-ra-fs-exit");
+    if (exitBtn) exitBtn.classList.remove("is-holding");
+    if (!skipNativeExit && document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
   function setView(viewName) {
+    if (viewName !== "readaloud" && state.readaloudFullscreen) {
+      exitReadaloudFullscreen();
+    }
     state.readaloudAuto = false;
     stopPractice("all");
     stopAudio();
@@ -1151,11 +1205,13 @@
   }
 
   function syncAutoplayBtn() {
-    const btn = document.getElementById("btn-readaloud-autoplay");
-    if (!btn) return;
-    btn.innerHTML = state.readaloudAuto
+    const label = state.readaloudAuto
       ? '<span aria-hidden="true">&#10074;&#10074;</span> Pause'
       : '<span aria-hidden="true">&#9654;</span> Auto-Play';
+    const btn = document.getElementById("btn-readaloud-autoplay");
+    if (btn) btn.innerHTML = label;
+    const fsBtn = document.getElementById("btn-ra-fs-autoplay");
+    if (fsBtn) fsBtn.innerHTML = label;
   }
 
   function setReadaloudBeat(sp, beatOrKey) {
@@ -1296,6 +1352,8 @@
 
     const quickPage = document.getElementById("ra-quick-page");
     if (quickPage) quickPage.textContent = `${sp.page_number} / ${spreads.length}`;
+    const fsPage = document.getElementById("ra-fs-page");
+    if (fsPage) fsPage.textContent = `${sp.page_number} / ${spreads.length}`;
 
     const dotsWrap = document.getElementById("readaloud-dots");
     if (dotsWrap) {
@@ -2113,13 +2171,62 @@
       playCurrentReadaloudPage(false);
     });
 
-    document.getElementById("btn-readaloud-autoplay").addEventListener("click", () => {
+    const toggleAutoplay = () => {
       state.readaloudAuto = !state.readaloudAuto;
       syncAutoplayBtn();
       if (state.readaloudAuto) {
         playCurrentReadaloudPage(true);
       } else {
         stopAudio();
+      }
+    };
+    document.getElementById("btn-readaloud-autoplay").addEventListener("click", toggleAutoplay);
+    const fsAutoBtn = document.getElementById("btn-ra-fs-autoplay");
+    if (fsAutoBtn) fsAutoBtn.addEventListener("click", toggleAutoplay);
+
+    const fsEnterBtn = document.getElementById("btn-ra-fullscreen");
+    if (fsEnterBtn) {
+      fsEnterBtn.addEventListener("click", enterReadaloudFullscreen);
+    }
+
+    // Child-safe Hold-to-Exit (prevents accidental exits from laughing hands!)
+    const fsExitBtn = document.getElementById("btn-ra-fs-exit");
+    if (fsExitBtn) {
+      let holdCompleted = false;
+      const startHold = (ev) => {
+        if (!state.readaloudFullscreen) return;
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        ev.preventDefault();
+        holdCompleted = false;
+        fsExitBtn.classList.add("is-holding");
+        if (state.fsHoldTimer) clearTimeout(state.fsHoldTimer);
+        state.fsHoldTimer = setTimeout(() => {
+          holdCompleted = true;
+          state.fsHoldTimer = null;
+          exitReadaloudFullscreen();
+        }, 700);
+      };
+      const cancelHold = (showHint) => {
+        if (state.fsHoldTimer) {
+          clearTimeout(state.fsHoldTimer);
+          state.fsHoldTimer = null;
+        }
+        const wasHolding = fsExitBtn.classList.contains("is-holding");
+        fsExitBtn.classList.remove("is-holding");
+        if (showHint && wasHolding && !holdCompleted && state.readaloudFullscreen) {
+          showFsHoldToast();
+        }
+      };
+      fsExitBtn.addEventListener("pointerdown", startHold);
+      fsExitBtn.addEventListener("pointerup", () => cancelHold(true));
+      fsExitBtn.addEventListener("pointerleave", () => cancelHold(false));
+      fsExitBtn.addEventListener("pointercancel", () => cancelHold(false));
+      fsExitBtn.addEventListener("contextmenu", (ev) => ev.preventDefault());
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (state.readaloudFullscreen && !document.fullscreenElement) {
+        exitReadaloudFullscreen(true);
       }
     });
 
@@ -2232,6 +2339,10 @@
 
     // Calm keyboard navigation
     document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && state.readaloudFullscreen) {
+        exitReadaloudFullscreen();
+        return;
+      }
       if (state.view === "vocab") {
         if (ev.key === "ArrowRight") document.getElementById("btn-vocab-next").click();
         if (ev.key === "ArrowLeft") document.getElementById("btn-vocab-prev").click();
