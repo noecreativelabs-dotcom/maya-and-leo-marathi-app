@@ -207,7 +207,51 @@
             "3": "आणि खोडकर बदकाने चक्क डबक्यात धबकन उडी मारली!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Duck jumped in the puddle!",
+        "target_mr": "बदकाने डबक्यात उडी मारली!",
+        "target_phonetic": "Ba-da-kā-ne ḍab-kyāt u-ḍī mār-lī!",
+        "audio_slug": "story_l1_01",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदकाने) + where (डबक्यात) + jump (उडी मारली!) at the end!",
+        "tokens": [
+          {
+            "mr": "बदकाने",
+            "phonetic": "ba-da-kā-ne",
+            "en": "Duck"
+          },
+          {
+            "mr": "डबक्यात",
+            "phonetic": "ḍab-kyāt",
+            "en": "in puddle",
+            "audio_slug": "mr_01_dabke"
+          },
+          {
+            "mr": "उडी",
+            "phonetic": "u-ḍī",
+            "en": "a jump"
+          },
+          {
+            "mr": "मारली!",
+            "phonetic": "mār-lī",
+            "en": "made / jumped"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "mā-yā",
+            "en": "Maya"
+          },
+          {
+            "mr": "रस्ता",
+            "phonetic": "ras-tā",
+            "en": "path",
+            "audio_slug": "mr_01_rasta"
+          }
+        ]
+      }
     },
     {
       "id": "scene_02",
@@ -251,16 +295,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 29,
-          "cy": 54,
-          "rx": 13,
-          "ry": 27
+          "cx": 31,
+          "cy": 64,
+          "rx": 28,
+          "ry": 31
         },
         "comedy": {
-          "cx": 72,
-          "cy": 69,
-          "rx": 15,
-          "ry": 17
+          "cx": 74,
+          "cy": 71,
+          "rx": 14,
+          "ry": 24
         }
       },
       "speech_bubbles": [],
@@ -291,11 +335,11 @@
         {
           "id": "maya_flower",
           "type": "routine",
-          "label_en": "Maya spots a flower",
+          "label_en": "Maya & Leo look at the yellow flower",
           "region": {
-            "cx": 29,
-            "cy": 52,
-            "rx": 12,
+            "cx": 26,
+            "cy": 62,
+            "rx": 22,
             "ry": 28
           },
           "match": {
@@ -305,31 +349,19 @@
           }
         },
         {
-          "id": "yellow_marigolds",
-          "type": "routine",
-          "label_en": "Bright yellow flower",
-          "region": {
-            "cx": 50,
-            "cy": 85,
-            "rx": 16,
-            "ry": 12
-          },
-          "match": {}
-        },
-        {
           "id": "duck_sniffs",
           "type": "comedy",
-          "label_en": "Duck leans close",
+          "label_en": "Duck goes near the flowers",
           "region": {
-            "cx": 77,
-            "cy": 71,
-            "rx": 15,
-            "ry": 18
+            "cx": 75,
+            "cy": 72,
+            "rx": 14,
+            "ry": 23
           },
           "match": {
+            "1": "बदक फुलाजवळ गेलं.",
             "2": "बदक जवळ गेले,",
-            "3": "बदकाने फुलाचा वास घ्यायला चोच पुढे केली,",
-            "1": "बदक फुलाजवळ गेलं."
+            "3": "बदकाने फुलाचा वास घ्यायला चोच पुढे केली,"
           }
         },
         {
@@ -337,10 +369,10 @@
           "type": "comedy",
           "label_en": "Bee on Duck's beak!",
           "region": {
-            "cx": 68,
-            "cy": 67,
-            "rx": 11,
-            "ry": 14
+            "cx": 73,
+            "cy": 59,
+            "rx": 9,
+            "ry": 11
           },
           "match": {
             "1": "त्याच्या चोचीवर एक मधमाशी बसली!",
@@ -348,7 +380,51 @@
             "3": "तशीच एक गुंगुणणारी मधमाशी त्याच्या चोचीवर येऊन बसली!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Maya is looking at a yellow flower.",
+        "target_mr": "माया पिवळे फूल बघतेय.",
+        "target_phonetic": "Mā-yā piv-ḷe phūl bagh-tey.",
+        "audio_slug": "story_l1_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + color & flower (पिवळे फूल) + action (बघतेय) last!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "mā-yā",
+            "en": "Maya"
+          },
+          {
+            "mr": "पिवळे",
+            "phonetic": "piv-ḷe",
+            "en": "yellow"
+          },
+          {
+            "mr": "फूल",
+            "phonetic": "phūl",
+            "en": "flower",
+            "audio_slug": "mr_02_phool"
+          },
+          {
+            "mr": "बघतेय.",
+            "phonetic": "bagh-tey",
+            "en": "is looking at"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "मधमाशी",
+            "phonetic": "madh-mā-shī",
+            "en": "bee",
+            "audio_slug": "mr_02_madhmashi"
+          }
+        ]
+      }
     },
     {
       "id": "scene_03",
@@ -490,7 +566,46 @@
             "3": "पण थकलेले बदक चक्क पुढे असलेल्या टोपलीत आरामात जाऊन बसले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "The bird sits on the bicycle.",
+        "target_mr": "पक्षी सायकलवर बसतो.",
+        "target_phonetic": "Pak-shī sāy-kal-var bas-to.",
+        "audio_slug": "story_l1_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (पक्षी) + where (सायकलवर) + action (बसतो) at the end!",
+        "tokens": [
+          {
+            "mr": "पक्षी",
+            "phonetic": "pak-shī",
+            "en": "Bird"
+          },
+          {
+            "mr": "सायकलवर",
+            "phonetic": "sāy-kal-var",
+            "en": "on the bicycle",
+            "audio_slug": "mr_03_cycle"
+          },
+          {
+            "mr": "बसतो.",
+            "phonetic": "bas-to",
+            "en": "sits"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "टोपलीत",
+            "phonetic": "ṭop-līt",
+            "en": "in the basket",
+            "audio_slug": "mr_03_topli"
+          }
+        ]
+      }
     },
     {
       "id": "scene_04",
@@ -635,7 +750,46 @@
             "3": "तर बदकाने थेट पंख पसरले आणि ते आकाशातून वरून उडाले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "The duck flew overhead!",
+        "target_mr": "बदक वरून उडालं!",
+        "target_phonetic": "Ba-dak va-rūn u-ḍā-la!",
+        "audio_slug": "ans_04_comedy",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (वरून) + action (उडालं!) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "वरून",
+            "phonetic": "va-rūn",
+            "en": "overhead"
+          },
+          {
+            "mr": "उडालं!",
+            "phonetic": "u-ḍā-la",
+            "en": "flew",
+            "audio_slug": "mr_04_udale"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लाल",
+            "phonetic": "lāl",
+            "en": "red",
+            "audio_slug": "mr_04_laal"
+          },
+          {
+            "mr": "माया",
+            "phonetic": "mā-yā",
+            "en": "Maya"
+          }
+        ]
+      }
     },
     {
       "id": "scene_05",
@@ -763,7 +917,51 @@
             "3": "अचानक एक मोठे पान घरंगळत खाली आले आणि चक्क बदकाच्या डोळ्यांवर झाकणसारखे बसले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "There is a big green tree.",
+        "target_mr": "मोठे हिरवे झाड आहे.",
+        "target_phonetic": "Mo-ṭhe hir-ve jhāḍ ā-he.",
+        "audio_slug": "ans_05_correct",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Size (मोठे) + color (हिरवे) + tree (झाड) + is (आहे) at the end!",
+        "tokens": [
+          {
+            "mr": "मोठे",
+            "phonetic": "mo-ṭhe",
+            "en": "Big"
+          },
+          {
+            "mr": "हिरवे",
+            "phonetic": "hir-ve",
+            "en": "green"
+          },
+          {
+            "mr": "झाड",
+            "phonetic": "jhāḍ",
+            "en": "tree",
+            "audio_slug": "mr_05_jhaad"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "ā-he",
+            "en": "there is"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "छोटे",
+            "phonetic": "chho-ṭe",
+            "en": "small"
+          },
+          {
+            "mr": "पान",
+            "phonetic": "pān",
+            "en": "leaf",
+            "audio_slug": "mr_05_paan"
+          }
+        ]
+      }
     },
     {
       "id": "scene_06",
@@ -892,7 +1090,50 @@
             "3": "पण खेळकर कुत्रा जवळ येताच घाबरलेले बदक पंख फडफडवत धावले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "A small dog has come.",
+        "target_mr": "एक छोटा कुत्रा आलाय.",
+        "target_phonetic": "Ek chho-ṭā ku-trā ā-lāy.",
+        "audio_slug": "story_l1_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "एक (A) + छोटा (small) + कुत्रा (dog) + आलाय (came) at the end!",
+        "tokens": [
+          {
+            "mr": "एक",
+            "phonetic": "ek",
+            "en": "A / One"
+          },
+          {
+            "mr": "छोटा",
+            "phonetic": "chho-ṭā",
+            "en": "small"
+          },
+          {
+            "mr": "कुत्रा",
+            "phonetic": "ku-trā",
+            "en": "dog",
+            "audio_slug": "mr_06_kutra"
+          },
+          {
+            "mr": "आलाय.",
+            "phonetic": "ā-lāy",
+            "en": "has come"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "मोठा",
+            "phonetic": "mo-ṭhā",
+            "en": "big"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          }
+        ]
+      }
     },
     {
       "id": "scene_07",
@@ -1021,7 +1262,51 @@
             "3": "तर कुतूहलाने बदकाने चक्क आपली चोच बसच्या खिडकीला चिकटवली!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "A yellow bus came.",
+        "target_mr": "एक पिवळी बस आली.",
+        "target_phonetic": "Ek piv-ḷī bas ā-lī.",
+        "audio_slug": "story_l1_07",
+        "spotlight_type": "routine",
+        "sov_hint_en": "एक (A) + पिवळी (yellow) + बस (bus) + आली (came) at the end!",
+        "tokens": [
+          {
+            "mr": "एक",
+            "phonetic": "ek",
+            "en": "A / One"
+          },
+          {
+            "mr": "पिवळी",
+            "phonetic": "piv-ḷī",
+            "en": "yellow"
+          },
+          {
+            "mr": "बस",
+            "phonetic": "bas",
+            "en": "bus",
+            "audio_slug": "mr_07_bus"
+          },
+          {
+            "mr": "आली.",
+            "phonetic": "ā-lī",
+            "en": "came"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लाल",
+            "phonetic": "lāl",
+            "en": "red"
+          },
+          {
+            "mr": "खिडकी",
+            "phonetic": "khiḍ-kī",
+            "en": "window",
+            "audio_slug": "mr_07_khidki"
+          }
+        ]
+      }
     },
     {
       "id": "scene_08",
@@ -1166,7 +1451,46 @@
             "3": "त्यांना पाहून बदकाने ऐटीत सलाम ठोकला, पण तोल जाऊन सगळे खळखळून हसले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Friends met near school.",
+        "target_mr": "शाळेजवळ मित्र भेटले.",
+        "target_phonetic": "Shā-ḷe-ja-vaḷ mi-tra bheṭ-le.",
+        "audio_slug": "ans_08_correct",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Where (शाळेजवळ) + who (मित्र) + action (भेटले) at the end!",
+        "tokens": [
+          {
+            "mr": "शाळेजवळ",
+            "phonetic": "shā-ḷe-ja-vaḷ",
+            "en": "Near school"
+          },
+          {
+            "mr": "मित्र",
+            "phonetic": "mi-tra",
+            "en": "friends",
+            "audio_slug": "mr_08_mitra"
+          },
+          {
+            "mr": "भेटले.",
+            "phonetic": "bheṭ-le",
+            "en": "met"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "हसले!",
+            "phonetic": "has-le",
+            "en": "laughed",
+            "audio_slug": "mr_08_hasle"
+          }
+        ]
+      }
     },
     {
       "id": "scene_09",
@@ -1311,7 +1635,46 @@
             "3": "आणि बदकाची छत्री चक्क उलटी पलटली!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Maya opened the umbrella.",
+        "target_mr": "मायाने छत्री उघडली.",
+        "target_phonetic": "Mā-yā-ne chha-trī u-ghaḍ-lī.",
+        "audio_slug": "ans_09_correct",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (मायाने) + what (छत्री) + action (उघडली) at the end!",
+        "tokens": [
+          {
+            "mr": "मायाने",
+            "phonetic": "mā-yā-ne",
+            "en": "Maya"
+          },
+          {
+            "mr": "छत्री",
+            "phonetic": "chha-trī",
+            "en": "umbrella",
+            "audio_slug": "mr_09_chhatri"
+          },
+          {
+            "mr": "उघडली.",
+            "phonetic": "u-ghaḍ-lī",
+            "en": "opened"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "वारा",
+            "phonetic": "vā-rā",
+            "en": "wind",
+            "audio_slug": "mr_09_vaara"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          }
+        ]
+      }
     },
     {
       "id": "scene_10",
@@ -1471,7 +1834,46 @@
             "3": "तर बदक दाराआडून आत डोकावू लागले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "The bird is ringing the bell.",
+        "target_mr": "पक्षी घंटा वाजवतोय.",
+        "target_phonetic": "Pak-shī ghaṇ-ṭā vā-jav-toy.",
+        "audio_slug": "story_l1_10",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (पक्षी) + what (घंटा) + action (वाजवतोय) at the end!",
+        "tokens": [
+          {
+            "mr": "पक्षी",
+            "phonetic": "pak-shī",
+            "en": "Bird"
+          },
+          {
+            "mr": "घंटा",
+            "phonetic": "ghaṇ-ṭā",
+            "en": "bell",
+            "audio_slug": "mr_10_ghanta"
+          },
+          {
+            "mr": "वाजवतोय.",
+            "phonetic": "vā-jav-toy",
+            "en": "is ringing"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "शाळा",
+            "phonetic": "shā-ḷā",
+            "en": "school",
+            "audio_slug": "mr_10_shaala"
+          }
+        ]
+      }
     }
   ]
 }

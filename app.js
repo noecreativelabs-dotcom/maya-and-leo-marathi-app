@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.6.0";
+  const APP_ASSET_VER = "1.7.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -51,11 +51,14 @@
     vocabIndex: 0,
     storyIndex: 0,
     storyPickedType: null, // null | 'routine' | 'comedy'
+    quizLevel: "1", // "1" Word Choice | "2" Build a Sentence
+    sqState: null, // active sentence-builder state for current spread
     storyLevel: "1", // "1" Beginner | "2" Everyday | "3" Rich
     readaloudIndex: 0,
     readaloudAuto: false,
     readaloudBeat: null, // beat object | 'routine' | 'comedy' | null
     readaloudTimer: null,
+    readaloudRenderSeq: 0,
     activeAudio: null,
     // Calm speaking practice state (Option A MediaRecorder + Option B SpeechRecognition)
     mediaRecorder: null,
@@ -75,21 +78,25 @@
     } catch (_) {
       /* ignore storage errors in sandboxed iframes */
     }
-    return { seenWords: {}, completedPages: {}, storyLevel: "1" };
+    return { seenWords: {}, completedPages: {}, storyLevel: "1", quizLevel: "1" };
   }
 
   function saveProgress() {
     try {
       state.progress.storyLevel = state.storyLevel;
+      state.progress.quizLevel = state.quizLevel;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (_) {
       /* ignore storage errors */
     }
   }
 
-  // Restore saved reading level cleanly (default Level 1 Beginner)
+  // Restore saved reading & quiz levels cleanly
   if (state.progress && ["1", "2", "3"].includes(String(state.progress.storyLevel))) {
     state.storyLevel = String(state.progress.storyLevel);
+  }
+  if (state.progress && ["1", "2"].includes(String(state.progress.quizLevel))) {
+    state.quizLevel = String(state.progress.quizLevel);
   }
 
   // ---------- Asset & Audio Resolution (Supports Standalone Bundle OR Relative Files) ----------
@@ -195,11 +202,12 @@
   function stopAudio() {
     clearReadaloudTimer();
     if (state.activeAudio) {
-      try {
-        state.activeAudio.pause();
-        state.activeAudio.currentTime = 0;
-      } catch (_) {}
+      const prev = state.activeAudio;
+      prev._cancelled = true;
       state.activeAudio = null;
+      try {
+        prev.pause();
+      } catch (_) {}
     }
     document.querySelectorAll(".speaking").forEach((el) => el.classList.remove("speaking"));
   }
@@ -214,6 +222,7 @@
     const relPath = `assets/audio/${audioSlug}.mp3`;
     const src = resolveAsset(relPath);
     const audio = new Audio(src);
+    audio._cancelled = false;
     state.activeAudio = audio;
 
     if (triggerEl) triggerEl.classList.add("speaking");
@@ -224,6 +233,7 @@
 
     if (onProgressCallback) {
       audio.addEventListener("timeupdate", () => {
+        if (audio._cancelled || state.activeAudio !== audio || audio.ended || audio.paused) return;
         if (audio.duration && isFinite(audio.duration) && audio.duration > 0) {
           onProgressCallback(audio.currentTime / audio.duration);
         }
@@ -231,10 +241,12 @@
     }
 
     audio.addEventListener("ended", () => {
+      if (audio._cancelled) return;
       clearRing();
       if (onEndedCallback) onEndedCallback();
     });
     audio.addEventListener("error", () => {
+      if (audio._cancelled) return;
       clearRing();
       if ("speechSynthesis" in window && fallbackMrText) {
         try {
@@ -328,7 +340,7 @@
           </div>
           <div class="featured-actions">
             <button class="primary-btn" data-action="start-vocab" type="button">1. Meet the Words</button>
-            <button class="secondary-btn" data-action="start-story" type="button">2. Play Choice Quiz</button>
+            <button class="secondary-btn" data-action="start-story" type="button">2. Play Quizzes</button>
             <button class="gold-btn" data-action="start-readaloud" type="button">3. Listen to Full Story</button>
           </div>
         </div>
@@ -348,6 +360,7 @@
         await loadLesson(lesson);
         state.storyIndex = 0;
         state.storyPickedType = null;
+        state.sqState = null;
         setView("story");
         renderStoryPage();
       });
@@ -460,11 +473,260 @@
     }
   }
 
-  // ---------- View 3: Stage 2 Interactive Choice Story ----------
+  // ---------- View 3: Stage 2 Interactive Quiz (Level 1 Word Choice + Level 2 Build a Sentence) ----------
+  function syncQuizLevelButtons() {
+    document.querySelectorAll(".quiz-level-btn").forEach((btn) => {
+      const active = btn.dataset.quizLevel === state.quizLevel;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  function shuffleDeterministic(list, seed) {
+    const arr = list.slice();
+    let s = seed >>> 0;
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      const j = s % (i + 1);
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function ensureSentenceQuizState(sp, forceReset) {
+    const sq = sp && sp.sentence_quiz;
+    if (!sq) {
+      state.sqState = null;
+      return null;
+    }
+    const pageKey = `${state.activeLessonMeta ? state.activeLessonMeta.id : "book"}::${sp.id}`;
+    if (!forceReset && state.sqState && state.sqState.pageKey === pageKey) {
+      return state.sqState;
+    }
+    const pool = [];
+    sq.tokens.forEach((t, idx) => {
+      pool.push({ ...t, id: `tok_${idx}`, isTarget: true });
+    });
+    (sq.distractors || []).forEach((d, idx) => {
+      pool.push({ ...d, id: `dis_${idx}`, isTarget: false });
+    });
+    const seed = sp.page_number * 97 + (sp.id ? sp.id.length * 13 : 7);
+    let shuffled = shuffleDeterministic(pool, seed);
+    // Avoid starting already in exact target order in the tray
+    if (shuffled.slice(0, sq.tokens.length).every((item, idx) => item.mr === sq.tokens[idx].mr) && shuffled.length > 1) {
+      const first = shuffled.shift();
+      shuffled.push(first);
+    }
+    state.sqState = {
+      pageKey,
+      pool: shuffled,
+      pickedIds: [], // ordered array of pool item ids
+      status: null, // null | 'good' | 'duck' | 'order'
+      slotHints: [], // per-slot 'ok' | 'swap' | ''
+    };
+    return state.sqState;
+  }
+
+  function renderSentenceQuiz(sp) {
+    const sq = sp && sp.sentence_quiz;
+    const body2 = document.getElementById("quiz-level2-body");
+    if (!sq || !body2) return;
+
+    const sqSt = ensureSentenceQuizState(sp, false);
+    const promptEl = document.getElementById("sq-prompt-en");
+    promptEl.textContent = `"${sq.prompt_en}"`;
+
+    // Show gentle spotlight on the target scene part once solved, or clear while building
+    renderVisualOverlays("story", sp, sqSt.status === "good" ? (sq.spotlight_type || "routine") : null);
+
+    const slotsEl = document.getElementById("sentence-slots");
+    slotsEl.innerHTML = "";
+    slotsEl.classList.toggle("strip-solved", sqSt.status === "good");
+
+    const targetLen = sq.tokens.length;
+    for (let i = 0; i < targetLen; i += 1) {
+      const pid = sqSt.pickedIds[i];
+      const item = pid ? sqSt.pool.find((p) => p.id === pid) : null;
+      const slotBtn = document.createElement("button");
+      slotBtn.type = "button";
+      slotBtn.className = "sentence-slot";
+      if (item) {
+        slotBtn.classList.add("filled");
+        if (sqSt.slotHints[i] === "ok") slotBtn.classList.add("slot-ok");
+        else if (sqSt.slotHints[i] === "swap") slotBtn.classList.add("slot-swap");
+        slotBtn.setAttribute("aria-label", `Remove ${item.mr}`);
+        slotBtn.innerHTML = `
+          <span class="slot-mr">${escapeHtml(item.mr)}</span>
+          ${state.showPhonetic ? `<span class="slot-sub">${escapeHtml(item.phonetic)}</span>` : ""}
+        `;
+        slotBtn.addEventListener("click", () => {
+          sqSt.pickedIds.splice(i, 1);
+          sqSt.status = null;
+          sqSt.slotHints = [];
+          renderSentenceQuiz(sp);
+        });
+      } else {
+        slotBtn.disabled = true;
+        slotBtn.textContent = `${i + 1}`;
+      }
+      slotsEl.appendChild(slotBtn);
+    }
+
+    const trayEl = document.getElementById("sentence-tray");
+    trayEl.innerHTML = "";
+    sqSt.pool.forEach((item) => {
+      const used = sqSt.pickedIds.includes(item.id);
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = `word-tile${used ? " is-used" : ""}`;
+      tile.disabled = used || sqSt.pickedIds.length >= targetLen;
+      const metaParts = [];
+      if (state.showPhonetic) metaParts.push(`<span class="tile-ph">${escapeHtml(item.phonetic)}</span>`);
+      if (state.showEnglish) metaParts.push(`<span>${escapeHtml(item.en)}</span>`);
+      tile.innerHTML = `
+        <span class="tile-mr">${escapeHtml(item.mr)}</span>
+        ${metaParts.length ? `<span class="tile-meta">${metaParts.join(" · ")}</span>` : ""}
+      `;
+      tile.addEventListener("click", () => {
+        if (sqSt.pickedIds.includes(item.id) || sqSt.pickedIds.length >= targetLen) return;
+        sqSt.pickedIds.push(item.id);
+        sqSt.status = null;
+        sqSt.slotHints = [];
+        if (item.audio_slug && state.voiceOn) {
+          playMarathiAudio(item.audio_slug, item.mr, tile);
+        }
+        renderSentenceQuiz(sp);
+      });
+      trayEl.appendChild(tile);
+    });
+
+    const checkBtn = document.getElementById("btn-sq-check");
+    checkBtn.disabled = sqSt.pickedIds.length < targetLen;
+
+    const fbEl = document.getElementById("sentence-feedback");
+    if (!sqSt.status) {
+      fbEl.className = "sentence-feedback hidden";
+      fbEl.innerHTML = "";
+    } else if (sqSt.status === "good") {
+      fbEl.className = "sentence-feedback state-good";
+      fbEl.innerHTML = `
+        <div class="sq-fb-head">
+          <span class="sq-fb-tag">&#10003; शाब्बास! Real Marathi Sentence!</span>
+          <button id="btn-sq-hear" class="mini-speak-btn" type="button">&#128266; Hear Story Line</button>
+        </div>
+        <p class="sq-fb-mr">${escapeHtml(sq.target_mr)}</p>
+        ${state.showPhonetic ? `<p class="outcome-phonetic">${escapeHtml(sq.target_phonetic)}</p>` : ""}
+        ${state.showEnglish ? `<p class="outcome-en">${escapeHtml(sq.prompt_en)}</p>` : ""}
+      `;
+      const hearBtn = document.getElementById("btn-sq-hear");
+      if (hearBtn) {
+        hearBtn.addEventListener("click", () => {
+          playMarathiAudio(sq.audio_slug || "ui_shabbas", sq.target_mr, hearBtn);
+        });
+      }
+    } else if (sqSt.status === "duck") {
+      fbEl.className = "sentence-feedback state-duck";
+      fbEl.innerHTML = `
+        <div class="sq-fb-head">
+          <span class="sq-fb-tag">&#129414; Silly Duck snuck into your sentence!</span>
+        </div>
+        <p class="sq-fb-msg">One of those words belongs to a different part of the page. Tap any highlighted word above to take it back and try another word tile!</p>
+      `;
+    } else if (sqSt.status === "order") {
+      fbEl.className = "sentence-feedback state-order";
+      fbEl.innerHTML = `
+        <div class="sq-fb-head">
+          <span class="sq-fb-tag">Almost there! Great word choices!</span>
+        </div>
+        <p class="sq-fb-msg">${escapeHtml(sq.sov_hint_en || "Try rearranging the highlighted words into Marathi order (action word last!).")}</p>
+      `;
+    }
+  }
+
+  function checkSentenceQuiz() {
+    const sp = state.bookData && state.bookData.spreads[state.storyIndex];
+    if (!sp || !sp.sentence_quiz || !state.sqState) return;
+    const sq = sp.sentence_quiz;
+    const sqSt = state.sqState;
+    if (sqSt.pickedIds.length < sq.tokens.length) return;
+
+    const pickedItems = sqSt.pickedIds.map((id) => sqSt.pool.find((p) => p.id === id));
+    const exactMatch = pickedItems.every((item, idx) => item && item.mr === sq.tokens[idx].mr);
+
+    if (exactMatch) {
+      sqSt.status = "good";
+      sqSt.slotHints = sq.tokens.map(() => "ok");
+      const lessonId = state.activeLessonMeta.id;
+      state.progress.completedPages[lessonId] = state.progress.completedPages[lessonId] || {};
+      state.progress.completedPages[lessonId][sp.id] = true;
+      saveProgress();
+      renderSentenceQuiz(sp);
+      if (state.voiceOn) {
+        playMarathiAudio("ui_shabbas", "शाब्बास!", null);
+      }
+      const fbEl = document.getElementById("sentence-feedback");
+      if (fbEl && fbEl.scrollIntoView) {
+        setTimeout(() => fbEl.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+      }
+      return;
+    }
+
+    const hasDistractor = pickedItems.some((item) => !item || !item.isTarget);
+    sqSt.slotHints = pickedItems.map((item, idx) => (item && item.mr === sq.tokens[idx].mr ? "ok" : "swap"));
+    sqSt.status = hasDistractor ? "duck" : "order";
+    renderSentenceQuiz(sp);
+  }
+
+  function giveSentenceHint() {
+    const sp = state.bookData && state.bookData.spreads[state.storyIndex];
+    if (!sp || !sp.sentence_quiz) return;
+    const sq = sp.sentence_quiz;
+    const sqSt = ensureSentenceQuizState(sp, false);
+    if (!sqSt) return;
+
+    // Keep any leading prefix that is already exact; fill the very next right word!
+    let matchLen = 0;
+    while (matchLen < sqSt.pickedIds.length && matchLen < sq.tokens.length) {
+      const item = sqSt.pool.find((p) => p.id === sqSt.pickedIds[matchLen]);
+      if (item && item.mr === sq.tokens[matchLen].mr) matchLen += 1;
+      else break;
+    }
+    if (matchLen >= sq.tokens.length) {
+      checkSentenceQuiz();
+      return;
+    }
+    const nextExpectedMr = sq.tokens[matchLen].mr;
+    const nextItem = sqSt.pool.find((p) => p.isTarget && p.mr === nextExpectedMr);
+    if (!nextItem) return;
+
+    const newPicked = sqSt.pickedIds.slice(0, matchLen);
+    newPicked.push(nextItem.id);
+    sqSt.pickedIds = newPicked;
+    sqSt.status = null;
+    sqSt.slotHints = newPicked.map(() => "ok");
+    if (nextItem.audio_slug && state.voiceOn) {
+      playMarathiAudio(nextItem.audio_slug, nextItem.mr, null);
+    }
+    renderSentenceQuiz(sp);
+  }
+
+  function clearSentenceQuiz() {
+    const sp = state.bookData && state.bookData.spreads[state.storyIndex];
+    if (!sp || !sp.sentence_quiz) return;
+    ensureSentenceQuizState(sp, true);
+    renderSentenceQuiz(sp);
+  }
+
   function renderStoryPage() {
     const spreads = state.bookData.spreads;
     const sp = spreads[state.storyIndex];
     if (!sp) return;
+
+    syncQuizLevelButtons();
+    const hasLevel2 = Boolean(sp.sentence_quiz);
+    const activeQuizLevel = state.quizLevel === "2" && hasLevel2 ? "2" : "1";
 
     const qz = sp.interactive_quiz;
     document.getElementById("story-room-title").textContent = ROOM_LABELS[sp.setting] || sp.setting;
@@ -474,81 +736,90 @@
     storyImg.src = resolveAsset(sp.image);
     storyImg.alt = sp.visual_summary;
 
-    const qEn = document.getElementById("question-en");
-    const qMr = document.getElementById("question-mr");
-    const qPh = document.getElementById("question-phonetic");
-    qEn.textContent = qz.question_en;
-    qMr.textContent = qz.question_mr;
-    qPh.textContent = qz.question_phonetic;
-    qEn.classList.toggle("hidden", !state.showEnglish);
-    qPh.classList.toggle("hidden", !state.showPhonetic);
+    const body1 = document.getElementById("quiz-level1-body");
+    const body2 = document.getElementById("quiz-level2-body");
+    if (body1) body1.classList.toggle("hidden", activeQuizLevel !== "1");
+    if (body2) body2.classList.toggle("hidden", activeQuizLevel !== "2");
 
-    // Deterministic balanced ordering so Routine isn't always on the left
-    const swapOrder = sp.page_number % 2 === 0;
-    const choices = swapOrder
-      ? [
-          { type: "comedy", word: sp.comedy_word },
-          { type: "routine", word: sp.routine_word },
-        ]
-      : [
-          { type: "routine", word: sp.routine_word },
-          { type: "comedy", word: sp.comedy_word },
-        ];
+    if (activeQuizLevel === "2") {
+      renderSentenceQuiz(sp);
+    } else {
+      const qEn = document.getElementById("question-en");
+      const qMr = document.getElementById("question-mr");
+      const qPh = document.getElementById("question-phonetic");
+      qEn.textContent = qz.question_en;
+      qMr.textContent = qz.question_mr;
+      qPh.textContent = qz.question_phonetic;
+      qEn.classList.toggle("hidden", !state.showEnglish);
+      qPh.classList.toggle("hidden", !state.showPhonetic);
 
-    const grid = document.getElementById("choices-grid");
-    grid.innerHTML = "";
-    choices.forEach((choice) => {
-      const card = document.createElement("div");
-      card.className = "choice-card";
-      card.setAttribute("role", "button");
-      card.setAttribute("tabindex", "0");
-      card.dataset.choiceType = choice.type;
+      // Deterministic balanced ordering so Routine isn't always on the left
+      const swapOrder = sp.page_number % 2 === 0;
+      const choices = swapOrder
+        ? [
+            { type: "comedy", word: sp.comedy_word },
+            { type: "routine", word: sp.routine_word },
+          ]
+        : [
+            { type: "routine", word: sp.routine_word },
+            { type: "comedy", word: sp.comedy_word },
+          ];
 
-      if (state.storyPickedType === choice.type) {
-        card.classList.add(choice.type === "routine" ? "picked-routine" : "picked-comedy");
-      }
+      const grid = document.getElementById("choices-grid");
+      grid.innerHTML = "";
+      choices.forEach((choice) => {
+        const card = document.createElement("div");
+        card.className = "choice-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.dataset.choiceType = choice.type;
 
-      const subParts = [];
-      if (state.showPhonetic) subParts.push(`<span class="choice-ph">${choice.word.phonetic}</span>`);
-      const statusHtml =
-        state.storyPickedType === choice.type
-          ? choice.type === "routine"
-            ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास! Correct</span>'
-            : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck!</span>'
-          : "";
-      if (state.storyPickedType && state.storyPickedType !== choice.type) {
-        card.classList.add("not-picked");
-      }
-      card.innerHTML = `
-        <div class="choice-main">
-          <div class="choice-mr">${choice.word.mr}</div>
-          <div class="choice-sub">${subParts.join("")}</div>
-          <div class="choice-status-slot">${statusHtml}</div>
-        </div>
-        <button class="choice-sound-btn" type="button" aria-label="Preview word ${choice.word.mr}" title="Preview single word">
-          &#128266;
-        </button>
-      `;
-
-      const soundBtn = card.querySelector(".choice-sound-btn");
-      soundBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        playMarathiAudio(choice.word.audio_slug, choice.word.mr, soundBtn);
-      });
-
-      const handlePick = () => selectStoryChoice(choice.type);
-      card.addEventListener("click", handlePick);
-      card.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          handlePick();
+        if (state.storyPickedType === choice.type) {
+          card.classList.add(choice.type === "routine" ? "picked-routine" : "picked-comedy");
         }
+
+        const subParts = [];
+        if (state.showPhonetic) subParts.push(`<span class="choice-ph">${choice.word.phonetic}</span>`);
+        const statusHtml =
+          state.storyPickedType === choice.type
+            ? choice.type === "routine"
+              ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास! Correct</span>'
+              : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck!</span>'
+            : "";
+        if (state.storyPickedType && state.storyPickedType !== choice.type) {
+          card.classList.add("not-picked");
+        }
+        card.innerHTML = `
+          <div class="choice-main">
+            <div class="choice-mr">${choice.word.mr}</div>
+            <div class="choice-sub">${subParts.join("")}</div>
+            <div class="choice-status-slot">${statusHtml}</div>
+          </div>
+          <button class="choice-sound-btn" type="button" aria-label="Preview word ${choice.word.mr}" title="Preview single word">
+            &#128266;
+          </button>
+        `;
+
+        const soundBtn = card.querySelector(".choice-sound-btn");
+        soundBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          playMarathiAudio(choice.word.audio_slug, choice.word.mr, soundBtn);
+        });
+
+        const handlePick = () => selectStoryChoice(choice.type);
+        card.addEventListener("click", handlePick);
+        card.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            handlePick();
+          }
+        });
+
+        grid.appendChild(card);
       });
 
-      grid.appendChild(card);
-    });
-
-    renderOutcomeBox();
+      renderOutcomeBox();
+    }
 
     document.getElementById("btn-story-prev").disabled = state.storyIndex === 0;
     document.getElementById("btn-story-next").textContent =
@@ -858,6 +1129,7 @@
     const lvl = getLevelStory(sp);
     const beats = getResolvedBeats(sp);
     const hearBtn = document.getElementById("btn-readaloud-hear-page");
+    let maxBeatIdx = 0;
 
     if (beats.length) {
       setReadaloudBeat(sp, beats[0]);
@@ -876,6 +1148,7 @@
             if (state.view !== "readaloud" || !state.readaloudAuto) return;
             if (state.readaloudIndex < spreads.length - 1) {
               state.readaloudIndex += 1;
+              state.readaloudBeat = null;
               renderReadaloudPage(true);
             } else {
               state.readaloudAuto = false;
@@ -888,13 +1161,14 @@
       },
       (progress) => {
         if (state.view !== "readaloud" || !beats.length) return;
-        let targetBeat = beats[0];
+        let targetIdx = 0;
         for (let i = 0; i < beats.length; i += 1) {
-          if (progress >= beats[i].startFrac) targetBeat = beats[i];
+          if (progress >= beats[i].startFrac) targetIdx = i;
         }
-        const curId = state.readaloudBeat && state.readaloudBeat.id;
-        if (curId !== targetBeat.id) {
-          setReadaloudBeat(sp, targetBeat);
+        // Strictly monotonic forward progression so highlights never jump back to beat 0 at clip end
+        if (targetIdx > maxBeatIdx) {
+          maxBeatIdx = targetIdx;
+          setReadaloudBeat(sp, beats[maxBeatIdx]);
         }
       }
     );
@@ -905,6 +1179,9 @@
     const sp = spreads[state.readaloudIndex];
     if (!sp || !sp.full_story) return;
     stopPractice("ra");
+    stopAudio();
+
+    const seq = (state.readaloudRenderSeq = (state.readaloudRenderSeq || 0) + 1);
 
     syncLevelButtons();
     const lvl = getLevelStory(sp);
@@ -913,8 +1190,20 @@
     document.getElementById("readaloud-page-num").textContent = `Page ${sp.page_number} of ${spreads.length}`;
 
     const img = document.getElementById("readaloud-img");
-    img.src = resolveAsset(sp.image);
+    const nextSrc = resolveAsset(sp.image);
+    const isNewImage = img.dataset.loadedSrc !== nextSrc;
+    if (isNewImage) {
+      // Clear previous spotlight immediately so the old image never displays the new page's first beat
+      renderVisualOverlays("readaloud", sp, null);
+      img.src = nextSrc;
+    }
     img.alt = sp.visual_summary;
+
+    // Quietly preload the upcoming spread so mobile page turns are instant
+    if (state.readaloudIndex + 1 < spreads.length) {
+      const pre = new Image();
+      pre.src = resolveAsset(spreads[state.readaloudIndex + 1].image);
+    }
 
     const rPill = document.getElementById("ra-pill-routine");
     const cPill = document.getElementById("ra-pill-comedy");
@@ -968,14 +1257,32 @@
 
     syncAutoplayBtn();
 
-    if (autoSpeak) {
-      playCurrentReadaloudPage(true);
+    const startBeat = () => {
+      if (state.readaloudRenderSeq !== seq || state.view !== "readaloud") return;
+      img.dataset.loadedSrc = nextSrc;
+      if (autoSpeak) {
+        playCurrentReadaloudPage(true);
+      } else {
+        const initialBeat =
+          state.readaloudBeat && typeof state.readaloudBeat === "object"
+            ? beats.find((b) => b.id === state.readaloudBeat.id) || beats[0]
+            : beats[0] || "routine";
+        setReadaloudBeat(sp, initialBeat);
+      }
+    };
+
+    if (!isNewImage || (img.complete && img.naturalWidth > 0)) {
+      startBeat();
     } else {
-      const initialBeat =
-        state.readaloudBeat && typeof state.readaloudBeat === "object"
-          ? beats.find((b) => b.id === state.readaloudBeat.id) || beats[0]
-          : beats[0] || "routine";
-      setReadaloudBeat(sp, initialBeat);
+      let started = false;
+      const fireOnce = () => {
+        if (started) return;
+        started = true;
+        startBeat();
+      };
+      img.addEventListener("load", fireOnce, { once: true });
+      img.addEventListener("error", fireOnce, { once: true });
+      setTimeout(fireOnce, 400);
     }
   }
 
@@ -1582,13 +1889,32 @@
       renderStoryPage();
     });
 
-    // Stage 2 controls
+    // Stage 2 controls (Level 1 Word Quiz + Level 2 Build a Sentence)
+    document.querySelectorAll(".quiz-level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAudio();
+        state.quizLevel = btn.dataset.quizLevel;
+        saveProgress();
+        syncQuizLevelButtons();
+        renderStoryPage();
+      });
+    });
+
+    const sqCheckBtn = document.getElementById("btn-sq-check");
+    const sqHintBtn = document.getElementById("btn-sq-hint");
+    const sqClearBtn = document.getElementById("btn-sq-clear");
+    if (sqCheckBtn) sqCheckBtn.addEventListener("click", checkSentenceQuiz);
+    if (sqHintBtn) sqHintBtn.addEventListener("click", giveSentenceHint);
+    if (sqClearBtn) sqClearBtn.addEventListener("click", clearSentenceQuiz);
+
     document.getElementById("story-frame").addEventListener("click", () => {
       const sp = state.bookData && state.bookData.spreads[state.storyIndex];
       if (!sp) return;
       const spotEl = document.getElementById("story-spotlight");
       if (spotEl.classList.contains("active")) {
         renderVisualOverlays("story", sp, null);
+      } else if (state.quizLevel === "2" && state.sqState && state.sqState.status === "good" && sp.sentence_quiz) {
+        renderVisualOverlays("story", sp, sp.sentence_quiz.spotlight_type || "routine");
       } else if (state.storyPickedType) {
         renderVisualOverlays("story", sp, state.storyPickedType);
       }
@@ -1626,6 +1952,7 @@
       if (state.storyIndex > 0) {
         state.storyIndex -= 1;
         state.storyPickedType = null;
+        state.sqState = null;
         renderStoryPage();
       }
     });
@@ -1634,6 +1961,7 @@
       if (state.storyIndex < state.bookData.spreads.length - 1) {
         state.storyIndex += 1;
         state.storyPickedType = null;
+        state.sqState = null;
         renderStoryPage();
       } else {
         setView("complete");

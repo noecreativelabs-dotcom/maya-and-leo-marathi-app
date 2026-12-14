@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=1.6.0" />
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
 </head>
 <body>
   <div class="paper-shell">
@@ -151,6 +151,17 @@
           <button id="btn-review-words" class="ghost-btn" type="button">Review Words</button>
         </div>
 
+        <div class="quiz-level-bar" role="tablist" aria-label="Quiz level">
+          <button class="quiz-level-btn active" data-quiz-level="1" type="button" role="tab" aria-selected="true">
+            <span class="lvl-main">Level 1 &middot; Word Quiz</span>
+            <span class="lvl-sub">Pick the right Marathi word</span>
+          </button>
+          <button class="quiz-level-btn" data-quiz-level="2" type="button" role="tab" aria-selected="false">
+            <span class="lvl-main">Level 2 &middot; Build a Sentence</span>
+            <span class="lvl-sub">Tap word options in order</span>
+          </button>
+        </div>
+
         <div id="story-frame" class="story-frame" title="Tap image to show full picture">
           <img id="story-img" class="story-img" src="" alt="" />
           <div id="story-spotlight" class="spotlight-layer"></div>
@@ -158,33 +169,60 @@
         </div>
 
         <div class="quiz-panel">
-          <div class="question-row">
-            <div class="question-texts">
-              <p id="question-en" class="question-en"></p>
-              <p id="question-mr" class="question-mr"></p>
-              <p id="question-phonetic" class="question-phonetic"></p>
-            </div>
-            <button id="btn-question-speak" class="icon-speak-btn" type="button" aria-label="Hear question in Marathi" title="Hear question in Marathi">
-              <span aria-hidden="true">&#128266;</span>
-              <span class="icon-speak-lbl">Ask in Marathi</span>
-            </button>
-          </div>
-
-          <p class="quiz-tap-hint">Tap a word card to pick your answer (tap &#128266; to preview the word first):</p>
-          <div id="choices-grid" class="choices-grid" role="group" aria-label="Choose the Marathi word"></div>
-
-          <!-- Calm Outcome Banner (Routine Celebration OR Silly Duck Comedy — Zero Buzzers!) -->
-          <div id="outcome-box" class="outcome-box hidden" aria-live="polite">
-            <div class="outcome-head">
-              <span id="outcome-tag" class="outcome-tag"></span>
-              <button id="btn-outcome-replay" class="mini-speak-btn" type="button">
-                <span aria-hidden="true">&#128266;</span> Hear again
+          <!-- LEVEL 1: Comedy-Branch Word Choice Quiz -->
+          <div id="quiz-level1-body">
+            <div class="question-row">
+              <div class="question-texts">
+                <p id="question-en" class="question-en"></p>
+                <p id="question-mr" class="question-mr"></p>
+                <p id="question-phonetic" class="question-phonetic"></p>
+              </div>
+              <button id="btn-question-speak" class="icon-speak-btn" type="button" aria-label="Hear question in Marathi" title="Hear question in Marathi">
+                <span aria-hidden="true">&#128266;</span>
+                <span class="icon-speak-lbl">Ask in Marathi</span>
               </button>
             </div>
-            <p id="outcome-mr" class="outcome-mr"></p>
-            <p id="outcome-phonetic" class="outcome-phonetic"></p>
-            <p id="outcome-en" class="outcome-en"></p>
-            <p id="outcome-nudge" class="outcome-nudge"></p>
+
+            <p class="quiz-tap-hint">Tap a word card to pick your answer (tap &#128266; to preview the word first):</p>
+            <div id="choices-grid" class="choices-grid" role="group" aria-label="Choose the Marathi word"></div>
+
+            <!-- Calm Outcome Banner (Routine Celebration OR Silly Duck Comedy — Zero Buzzers!) -->
+            <div id="outcome-box" class="outcome-box hidden" aria-live="polite">
+              <div class="outcome-head">
+                <span id="outcome-tag" class="outcome-tag"></span>
+                <button id="btn-outcome-replay" class="mini-speak-btn" type="button">
+                  <span aria-hidden="true">&#128266;</span> Hear again
+                </button>
+              </div>
+              <p id="outcome-mr" class="outcome-mr"></p>
+              <p id="outcome-phonetic" class="outcome-phonetic"></p>
+              <p id="outcome-en" class="outcome-en"></p>
+              <p id="outcome-nudge" class="outcome-nudge"></p>
+            </div>
+          </div>
+
+          <!-- LEVEL 2: Calm Sentence Formation Quiz (Tap Word Options, Zero Audio Input Needed) -->
+          <div id="quiz-level2-body" class="hidden">
+            <div class="sentence-head">
+              <div>
+                <p class="sentence-kicker">BUILD THIS MARATHI SENTENCE</p>
+                <p id="sq-prompt-en" class="sentence-prompt-en"></p>
+              </div>
+              <div class="sentence-tools">
+                <button id="btn-sq-hint" class="mini-tool-btn" type="button" title="Fill the next word gently">&#128161; Hint</button>
+                <button id="btn-sq-clear" class="mini-tool-btn" type="button" title="Clear sentence strip">&#8634; Clear</button>
+              </div>
+            </div>
+
+            <p class="quiz-tap-hint">Tap words below in Marathi order (tap any placed word to take it back):</p>
+            <div id="sentence-slots" class="sentence-slots" aria-label="Your Marathi sentence"></div>
+            <div id="sentence-tray" class="sentence-tray" role="group" aria-label="Word options"></div>
+
+            <div class="sentence-actions">
+              <button id="btn-sq-check" class="primary-btn" type="button" disabled>Check My Sentence</button>
+            </div>
+
+            <div id="sentence-feedback" class="sentence-feedback hidden" aria-live="polite"></div>
           </div>
         </div>
 
@@ -313,6 +351,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=1.6.0"></script>
+  <script src="app.js?v=1.7.0"></script>
 </body>
 </html>

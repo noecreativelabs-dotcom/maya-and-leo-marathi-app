@@ -256,7 +256,46 @@
             "3": "पण खोडकर बदक मात्र उशीवर पालथे पडून अजून झोपले होते!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "The duck is still sleeping!",
+        "target_mr": "बदक अजून झोपलंय!",
+        "target_phonetic": "Ba-dak a-zoon zho-play!",
+        "audio_slug": "ans_01_comedy",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "In Marathi, the action word (झोपलंय) comes at the very end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "अजून",
+            "phonetic": "a-zoon",
+            "en": "still"
+          },
+          {
+            "mr": "झोपलंय!",
+            "phonetic": "zho-play",
+            "en": "is sleeping",
+            "audio_slug": "mr_01_zhop"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "mā-yā",
+            "en": "Maya"
+          },
+          {
+            "mr": "उठा!",
+            "phonetic": "u-ṭhā",
+            "en": "wake up",
+            "audio_slug": "mr_01_utha"
+          }
+        ]
+      }
     },
     {
       "id": "scene_02",
@@ -400,7 +439,46 @@
             "3": "आणि पाहता पाहता सगळीकडे रंगीबेरंगी फुगे उडू लागले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Maya is brushing her teeth.",
+        "target_mr": "माया दात घासतेय.",
+        "target_phonetic": "Mā-yā dāt ghās-tey.",
+        "audio_slug": "story_l1_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "In Marathi, the action word (घासतेय) comes at the very end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "mā-yā",
+            "en": "Maya"
+          },
+          {
+            "mr": "दात",
+            "phonetic": "dāt",
+            "en": "teeth",
+            "audio_slug": "mr_02_daat"
+          },
+          {
+            "mr": "घासतेय.",
+            "phonetic": "ghās-tey",
+            "en": "is brushing"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "फुगे",
+            "phonetic": "fu-ge",
+            "en": "bubbles",
+            "audio_slug": "mr_02_fuge"
+          }
+        ]
+      }
     },
     {
       "id": "scene_03",
@@ -545,7 +623,46 @@
             "3": "आणि बिचारा पक्षी पार ओला झाला!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "The bird got wet!",
+        "target_mr": "पक्षी ओला झाला!",
+        "target_phonetic": "Pak-shī o-lā jhā-lā!",
+        "audio_slug": "ans_03_comedy",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Put who (पक्षी), then how (ओला), and the action (झाला) last!",
+        "tokens": [
+          {
+            "mr": "पक्षी",
+            "phonetic": "pak-shī",
+            "en": "Bird"
+          },
+          {
+            "mr": "ओला",
+            "phonetic": "o-lā",
+            "en": "wet",
+            "audio_slug": "mr_03_ola"
+          },
+          {
+            "mr": "झाला!",
+            "phonetic": "jhā-lā",
+            "en": "got / became"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "li-o",
+            "en": "Leo"
+          },
+          {
+            "mr": "पाणी",
+            "phonetic": "pā-ṇī",
+            "en": "water",
+            "audio_slug": "mr_03_paani"
+          }
+        ]
+      }
     },
     {
       "id": "scene_04",
@@ -690,7 +807,46 @@
             "3": "अचानक त्याने पाहिले—बदक तोच मोजा स्वेटरसारखा घालून ऐटीत फिरत होते!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Maya is putting on clothes.",
+        "target_mr": "माया कपडे घालतेय.",
+        "target_phonetic": "Mā-yā kap-ḍe ghāl-tey.",
+        "audio_slug": "story_l1_04",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (कपडे) + action (घालतेय) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "mā-yā",
+            "en": "Maya"
+          },
+          {
+            "mr": "कपडे",
+            "phonetic": "kap-ḍe",
+            "en": "clothes",
+            "audio_slug": "mr_04_kapde"
+          },
+          {
+            "mr": "घालतेय.",
+            "phonetic": "ghāl-tey",
+            "en": "is putting on"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "मोजा",
+            "phonetic": "mo-jā",
+            "en": "sock",
+            "audio_slug": "mr_04_moja"
+          }
+        ]
+      }
     },
     {
       "id": "scene_05",
@@ -819,7 +975,51 @@
             "3": "आरशासमोर बसलेल्या बदकाचे एकुलते एक कुरळे पीस मात्र पक्षाने मोठ्या थाटात विंचरले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Mom is combing Maya's hair.",
+        "target_mr": "आई मायाचे केस विंचरतेय.",
+        "target_phonetic": "Ā-ī Mā-yā-che kes vin-char-tey.",
+        "audio_slug": "ans_05_correct",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Start with आई (Mom), then मायाचे केस (Maya's hair), and विंचरतेय (combs) last!",
+        "tokens": [
+          {
+            "mr": "आई",
+            "phonetic": "ā-ī",
+            "en": "Mom"
+          },
+          {
+            "mr": "मायाचे",
+            "phonetic": "mā-yā-che",
+            "en": "Maya's"
+          },
+          {
+            "mr": "केस",
+            "phonetic": "kes",
+            "en": "hair",
+            "audio_slug": "mr_05_kes"
+          },
+          {
+            "mr": "विंचरतेय.",
+            "phonetic": "vin-char-tey",
+            "en": "is combing"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "पक्षी",
+            "phonetic": "pak-shī",
+            "en": "Bird"
+          },
+          {
+            "mr": "पीस",
+            "phonetic": "pīs",
+            "en": "feather",
+            "audio_slug": "mr_05_pees"
+          }
+        ]
+      }
     },
     {
       "id": "scene_06",
@@ -964,7 +1164,46 @@
             "3": "पोहे चक्क हवेत उडाले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Pohe flew onto the bird!",
+        "target_mr": "पोहे पक्ष्यावर उडाले!",
+        "target_phonetic": "Po-he pak-shyā-var u-ḍā-le!",
+        "audio_slug": "story_l1_06",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "What (पोहे) + where (पक्ष्यावर) + action (उडाले!) at the end!",
+        "tokens": [
+          {
+            "mr": "पोहे",
+            "phonetic": "po-he",
+            "en": "Pohe",
+            "audio_slug": "mr_06_pohe"
+          },
+          {
+            "mr": "पक्ष्यावर",
+            "phonetic": "pak-shyā-var",
+            "en": "onto the bird"
+          },
+          {
+            "mr": "उडाले!",
+            "phonetic": "u-ḍā-le",
+            "en": "flew"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "आई",
+            "phonetic": "ā-ī",
+            "en": "Mom"
+          },
+          {
+            "mr": "चमचा",
+            "phonetic": "cham-chā",
+            "en": "spoon",
+            "audio_slug": "mr_06_chamcha"
+          }
+        ]
+      }
     },
     {
       "id": "scene_07",
@@ -1037,10 +1276,10 @@
           "ry": 19
         },
         "comedy": {
-          "cx": 75,
-          "cy": 63,
-          "rx": 15,
-          "ry": 18
+          "cx": 72,
+          "cy": 67,
+          "rx": 22,
+          "ry": 26
         }
       },
       "speech_bubbles": [
@@ -1074,17 +1313,37 @@
         {
           "id": "duck_spill",
           "type": "comedy",
-          "label_en": "Duck spills milk",
+          "label_en": "Duck tips the cup",
           "region": {
-            "cx": 76,
-            "cy": 62,
+            "cx": 78,
+            "cy": 56,
             "rx": 13,
-            "ry": 18
+            "ry": 20
           },
           "match": {
             "1": "बदकाचा कप पडला.",
             "2": "बदकाचा कप पडला",
             "3": "बदकाने स्ट्रॉने दूध ओढायचा प्रयत्न केला, कप कलंडला, दूध सांडले—"
+          }
+        },
+        {
+          "id": "milk_spilled",
+          "type": "comedy",
+          "label_en": "Milk spilled on the table!",
+          "region": {
+            "cx": 68,
+            "cy": 79,
+            "rx": 15,
+            "ry": 14
+          },
+          "bubble": {
+            "mr": "अरेरे, दूध सांडले!",
+            "en": "Oh no, milk spilled!",
+            "x": 68,
+            "y": 20
+          },
+          "match": {
+            "1": "अरेरे, दूध सांडले!"
           }
         },
         {
@@ -1104,7 +1363,6 @@
             "y": 16
           },
           "match": {
-            "1": "अरेरे, दूध सांडले!",
             "2": "आणि लिओ ओरडला, \"अरेरे, दूध सांडले!\""
           }
         },
@@ -1123,7 +1381,46 @@
             "3": "आणि पक्षाला पांढरी मिशी आली!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Oh no, the milk spilled!",
+        "target_mr": "अरेरे, दूध सांडले!",
+        "target_phonetic": "A-re-re, dūdh sāṇḍ-le!",
+        "audio_slug": "ans_07_comedy",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Start with अरेरे (Oh no), then दूध (milk), then सांडले! (spilled)!",
+        "tokens": [
+          {
+            "mr": "अरेरे,",
+            "phonetic": "a-re-re",
+            "en": "Oh no"
+          },
+          {
+            "mr": "दूध",
+            "phonetic": "dūdh",
+            "en": "milk",
+            "audio_slug": "mr_07_doodh"
+          },
+          {
+            "mr": "सांडले!",
+            "phonetic": "sāṇḍ-le",
+            "en": "spilled",
+            "audio_slug": "mr_07_sandle"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "li-o",
+            "en": "Leo"
+          },
+          {
+            "mr": "पोहे",
+            "phonetic": "po-he",
+            "en": "pohe"
+          }
+        ]
+      }
     },
     {
       "id": "scene_08",
@@ -1268,7 +1565,46 @@
             "3": "दोन पावले टाकली—आणि धडाप करून जमिनीवर पडले!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Leo is putting on his shoes.",
+        "target_mr": "लिओ बूट घालतोय.",
+        "target_phonetic": "Li-o būṭ ghāl-toy.",
+        "audio_slug": "story_l1_08",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओ) + what (बूट) + action (घालतोय) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "li-o",
+            "en": "Leo"
+          },
+          {
+            "mr": "बूट",
+            "phonetic": "būṭ",
+            "en": "shoes",
+            "audio_slug": "mr_08_boot"
+          },
+          {
+            "mr": "घालतोय.",
+            "phonetic": "ghāl-toy",
+            "en": "is putting on"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "पडलं!",
+            "phonetic": "paḍ-la",
+            "en": "fell",
+            "audio_slug": "mr_08_padle"
+          }
+        ]
+      }
     },
     {
       "id": "scene_09",
@@ -1412,7 +1748,46 @@
             "3": "शाळेत जायला बदक चक्क दप्तरात लपले होते!"
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Inside, the duck is hiding!",
+        "target_mr": "आत बदक लपलंय!",
+        "target_phonetic": "Āt ba-dak lap-lay!",
+        "audio_slug": "ans_09_comedy",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Where (आत) + who (बदक) + action (लपलंय!) at the end!",
+        "tokens": [
+          {
+            "mr": "आत",
+            "phonetic": "āt",
+            "en": "Inside"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "लपलंय!",
+            "phonetic": "lap-lay",
+            "en": "is hiding",
+            "audio_slug": "mr_09_laple"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "mā-yā",
+            "en": "Maya"
+          },
+          {
+            "mr": "दप्तर",
+            "phonetic": "dap-tar",
+            "en": "schoolbag",
+            "audio_slug": "mr_09_daptar"
+          }
+        ]
+      }
     },
     {
       "id": "scene_10",
@@ -1572,7 +1947,45 @@
             "3": "दाराबाहेर पाऊल टाकताच मागून एकच बूट घालून धावत बदक ओरडले, \"अरे, माझ्यासाठी थांबा!\""
           }
         }
-      ]
+      ],
+      "sentence_quiz": {
+        "prompt_en": "Mom is waving bye-bye.",
+        "target_mr": "आई टाटा करतेय.",
+        "target_phonetic": "Ā-ī ṭā-ṭā kar-tey.",
+        "audio_slug": "story_l1_10",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (आई) + what (टाटा) + action (करतेय) at the end!",
+        "tokens": [
+          {
+            "mr": "आई",
+            "phonetic": "ā-ī",
+            "en": "Mom"
+          },
+          {
+            "mr": "टाटा",
+            "phonetic": "ṭā-ṭā",
+            "en": "bye-bye"
+          },
+          {
+            "mr": "करतेय.",
+            "phonetic": "kar-tey",
+            "en": "is waving"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck"
+          },
+          {
+            "mr": "थांबा!",
+            "phonetic": "thām-bā",
+            "en": "wait!",
+            "audio_slug": "mr_10_thamba"
+          }
+        ]
+      }
     }
   ]
 }
