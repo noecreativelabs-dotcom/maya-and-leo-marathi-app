@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maya and Leo Learn Marathi — Calm Picture-Book App</title>
-  <meta name="description" content="A calm, non-overstimulating interactive Marathi picture-book learning app starring Maya, Leo, Āī, Calling Bird, and Silly Duck." />
+  <title>Maya and Leo Learn Marathi</title>
+  <meta name="description" content="Maya and Leo Learn Marathi — calm interactive Marathi picture books with voice narration." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Serif+Devanagari:wght@600;700&family=Nunito:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
@@ -14,89 +14,91 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=1.9.0" />
+  <link rel="stylesheet" href="styles.css?v=1.9.1" />
 </head>
 <body>
   <div class="paper-shell">
-    <!-- Quiet Top Navigation & Calm Sensory Controls -->
-    <header class="app-header">
+    <!-- Clean Single-Line Top Bar -->
+    <header class="app-header" id="app-header">
       <div class="header-left">
-        <button id="btn-back-library" class="ghost-btn hidden" type="button" aria-label="Back to Library">
-          <span aria-hidden="true">&larr;</span> Library
+        <button id="btn-back-library" class="back-btn hidden" type="button" aria-label="Back to Library">
+          <span aria-hidden="true">&larr;</span> Books
         </button>
         <div class="brand-lockup" id="brand-lockup">
           <span class="brand-mr">माया आणि लिओ</span>
-          <span class="brand-sep">&middot;</span>
+          <span class="brand-sep" aria-hidden="true">&middot;</span>
           <span class="brand-en">Learn Marathi</span>
         </div>
+        <span id="active-book-title" class="active-book-title hidden"></span>
       </div>
 
-      <div class="header-controls" role="group" aria-label="Reading and calm audio preferences">
-        <button id="toggle-phonetic" class="ctrl-pill active" type="button" aria-pressed="true" title="Show pronunciation hints">
-          Pronunciation
+      <div class="header-controls" role="group" aria-label="Reading and voice options">
+        <button id="toggle-phonetic" class="ctrl-pill active" type="button" aria-pressed="true" title="Toggle pronunciation hints">
+          <span class="lbl-full">Pronunciation</span>
+          <span class="lbl-short" aria-hidden="true">Aa</span>
         </button>
-        <button id="toggle-english" class="ctrl-pill active" type="button" aria-pressed="true" title="Show English meaning">
-          English
+        <button id="toggle-english" class="ctrl-pill active" type="button" aria-pressed="true" title="Toggle English meaning">
+          <span class="lbl-full">English</span>
+          <span class="lbl-short" aria-hidden="true">EN</span>
         </button>
-        <button id="toggle-sound" class="ctrl-pill active" type="button" aria-pressed="true" title="Calm Marathi voice on or off">
-          <span class="icon-vol" aria-hidden="true">&#128266;</span> Voice On
+        <button id="toggle-sound" class="ctrl-pill active" type="button" aria-pressed="true" title="Toggle Marathi voice">
+          <span class="icon-vol" aria-hidden="true">&#128266;</span>
+          <span class="lbl-full">Voice</span>
         </button>
       </div>
     </header>
+
+    <!-- 1-Tap In-Book Mode Switcher (Hidden on Library) -->
+    <nav id="book-mode-bar" class="book-mode-bar hidden" role="tablist" aria-label="Switch learning mode">
+      <button class="mode-tab-btn" data-mode="vocab" type="button" role="tab" aria-selected="false">Words</button>
+      <button class="mode-tab-btn" data-mode="story" type="button" role="tab" aria-selected="false">Quiz</button>
+      <button class="mode-tab-btn" data-mode="readaloud" type="button" role="tab" aria-selected="false">Story</button>
+    </nav>
 
     <main class="app-main">
       <!-- ==================== VIEW 1: LIBRARY ==================== -->
       <section id="view-library" class="view active" aria-labelledby="library-heading">
         <div class="library-hero">
-          <p class="hero-kicker">CALM PICTURE-BOOK MARATHI</p>
           <h1 id="library-heading" class="hero-title">
             <span class="mr-serif">माया आणि लिओ शिकतात मराठी</span>
           </h1>
-          <p class="hero-sub">
-            Unhurried, non-overstimulating lessons: meet each Marathi word with a single watercolor card first, then play the story where picking the funny word triggers Silly Duck&rsquo;s comedy!
-          </p>
+          <p class="hero-sub">Maya &amp; Leo Learn Marathi</p>
         </div>
 
-        <div id="featured-lesson-slot" class="featured-slot">
-          <div class="featured-book" style="display:block; text-align:center; padding:24px;">
-            <p style="font-weight:700; color:#9E3436; margin-bottom:6px;">Interactive App Preview Notice</p>
-            <p style="color:#65574C; font-size:0.95rem;">
-              If you are viewing this file inside Google Drive&rsquo;s built-in previewer, Drive blocks interactive scripts.
-              Download this file and open it in Safari or Chrome (or open the interactive app card inside Antigravity) to play all 3 Marathi modes with voice audio!
+        <div id="featured-lesson-slot" class="books-grid">
+          <div class="book-card preview-notice">
+            <p class="notice-title">Interactive App Preview</p>
+            <p class="notice-body">
+              Google Drive&rsquo;s built-in previewer blocks interactive scripts. Download and open this file in Safari or Chrome to play with Marathi voice audio.
             </p>
           </div>
         </div>
 
-        <div class="shelf-section">
-          <h2 class="shelf-heading">Series Roadmap</h2>
+        <div class="shelf-section" id="upcoming-section">
+          <h2 class="shelf-heading">Coming Soon</h2>
           <div id="upcoming-shelf" class="upcoming-grid"></div>
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: STAGE 1 VOCAB CARDS ==================== -->
-      <section id="view-vocab" class="view hidden" aria-labelledby="vocab-stage-title">
-        <div class="stage-header">
-          <div>
-            <p class="stage-kicker">STAGE 1 &bull; MEET THE WORDS</p>
-            <h2 id="vocab-stage-title" class="stage-title">Single-Image Watercolor Cards</h2>
-          </div>
-          <div class="filter-group" role="tablist" aria-label="Filter vocabulary cards">
-            <button class="filter-btn active" data-filter="all" type="button" role="tab" aria-selected="true">All 20</button>
-            <button class="filter-btn" data-filter="routine" type="button" role="tab" aria-selected="false">Routine (10)</button>
-            <button class="filter-btn" data-filter="comedy" type="button" role="tab" aria-selected="false">Silly Duck (10)</button>
-          </div>
-        </div>
-
+      <!-- ==================== VIEW 2: MEET THE WORDS ==================== -->
+      <section id="view-vocab" class="view hidden" aria-label="Meet the Marathi words">
         <div class="vocab-stage">
+          <div class="vocab-top-bar">
+            <div class="filter-group" role="tablist" aria-label="Filter words">
+              <button class="filter-btn active" data-filter="all" type="button" role="tab" aria-selected="true">All 20</button>
+              <button class="filter-btn" data-filter="routine" type="button" role="tab" aria-selected="false">Routine</button>
+              <button class="filter-btn" data-filter="comedy" type="button" role="tab" aria-selected="false">Silly Duck</button>
+            </div>
+            <span id="vocab-counter" class="quiet-counter">1 / 20</span>
+          </div>
+
           <article id="vocab-card" class="vocab-card" aria-live="polite">
-            <div class="vocab-card-top">
-              <span id="vocab-badge" class="word-badge badge-routine">Maya &amp; Leo &bull; Routine</span>
-              <span id="vocab-counter" class="vocab-counter">1 / 20</span>
+            <div class="vocab-card-meta">
+              <span id="vocab-badge" class="word-badge badge-routine">Routine</span>
             </div>
 
-            <button id="vocab-art-trigger" class="vocab-art-btn" type="button" aria-label="Tap to hear Marathi word">
+            <button id="vocab-art-trigger" class="vocab-art-btn" type="button" aria-label="Tap picture to hear Marathi word">
               <img id="vocab-img" class="vocab-img" src="" alt="" />
-              <span class="tap-hint">Tap picture or speaker to listen</span>
             </button>
 
             <div class="vocab-text-block">
@@ -106,20 +108,19 @@
                 <span id="vocab-meta-sep" class="meta-dot">&middot;</span>
                 <span id="vocab-en" class="vocab-en"></span>
               </div>
-              <div class="vocab-audio-row">
+
+              <div class="card-action-row">
                 <button id="btn-vocab-speak" class="speak-btn" type="button">
-                  <span class="speak-wave" aria-hidden="true">&#128266;</span>
-                  <span>Listen in Marathi</span>
+                  <span aria-hidden="true">&#128266;</span> Listen
+                </button>
+                <button id="btn-vocab-practice" class="practice-btn primary-practice" type="button">
+                  <span aria-hidden="true">&#127908;</span> Say It
                 </button>
               </div>
 
-              <!-- Unified Calm Speaking Practice (Records + Checks + Compare Me -> Narrator) -->
-              <div class="practice-bar" id="vocab-practice-bar" aria-live="polite">
-                <span class="practice-label" id="vocab-practice-label">Your turn to say it:</span>
+              <!-- Speaking Practice Feedback Drawer (Appears Calmly Only When Used) -->
+              <div class="practice-drawer hidden" id="vocab-practice-bar" aria-live="polite">
                 <div class="practice-btns">
-                  <button id="btn-vocab-practice" class="practice-btn primary-practice" type="button">
-                    <span aria-hidden="true">&#127908;</span> Tap &amp; Say It
-                  </button>
                   <button id="btn-vocab-compare" class="practice-btn compare-btn hidden" type="button">
                     <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
                   </button>
@@ -132,202 +133,161 @@
             </div>
           </article>
 
-          <nav class="stage-nav" aria-label="Flashcard navigation">
-            <button id="btn-vocab-prev" class="nav-btn" type="button">&larr; Previous</button>
-            <button id="btn-vocab-to-story" class="primary-btn" type="button">Play the Story &rarr;</button>
-            <button id="btn-vocab-next" class="nav-btn nav-next" type="button">Next Word &rarr;</button>
+          <nav class="stage-nav" aria-label="Word card navigation">
+            <button id="btn-vocab-prev" class="nav-btn" type="button">&larr; Prev</button>
+            <button id="btn-vocab-next" class="primary-btn" type="button">Next &rarr;</button>
           </nav>
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: STAGE 2 INTERACTIVE STORY ==================== -->
-      <section id="view-story" class="view hidden" aria-labelledby="story-room-title">
-        <div class="stage-header story-header">
-          <div class="story-meta-left">
-            <span id="story-room-title" class="room-label">Bedroom &middot; खोली</span>
-            <span class="meta-dot">&bull;</span>
-            <span id="story-page-num" class="page-label">Page 1 of 10</span>
-          </div>
-          <button id="btn-review-words" class="ghost-btn" type="button">Review Words</button>
-        </div>
-
-        <div class="quiz-level-bar" role="tablist" aria-label="Quiz level">
-          <button class="quiz-level-btn active" data-quiz-level="1" type="button" role="tab" aria-selected="true">
-            <span class="lvl-main">Level 1 &middot; Word Quiz</span>
-            <span class="lvl-sub">Pick the right Marathi word</span>
-          </button>
-          <button class="quiz-level-btn" data-quiz-level="2" type="button" role="tab" aria-selected="false">
-            <span class="lvl-main">Level 2 &middot; Build a Sentence</span>
-            <span class="lvl-sub">Tap word options in order</span>
-          </button>
-        </div>
-
-        <div id="story-frame" class="story-frame" title="Tap image to show full picture">
-          <img id="story-img" class="story-img" src="" alt="" />
-          <div id="story-spotlight" class="spotlight-layer"></div>
-          <div id="story-bubbles" class="bubble-layer" aria-hidden="true"></div>
-        </div>
-
-        <div class="quiz-panel">
-          <!-- LEVEL 1: Comedy-Branch Word Choice Quiz -->
-          <div id="quiz-level1-body">
-            <div class="question-row">
-              <div class="question-texts">
-                <p id="question-en" class="question-en"></p>
-                <p id="question-mr" class="question-mr"></p>
-                <p id="question-phonetic" class="question-phonetic"></p>
-              </div>
-              <button id="btn-question-speak" class="icon-speak-btn" type="button" aria-label="Hear question in Marathi" title="Hear question in Marathi">
-                <span aria-hidden="true">&#128266;</span>
-                <span class="icon-speak-lbl">Ask in Marathi</span>
-              </button>
+      <!-- ==================== VIEW 3: QUIZZES ==================== -->
+      <section id="view-story" class="view hidden" aria-label="Marathi quizzes">
+        <div class="book-stage">
+          <div class="sub-control-bar">
+            <div class="segmented-bar" role="tablist" aria-label="Quiz level">
+              <button class="quiz-level-btn active" data-quiz-level="1" type="button" role="tab" aria-selected="true">Word Quiz</button>
+              <button class="quiz-level-btn" data-quiz-level="2" type="button" role="tab" aria-selected="false">Build Sentence</button>
             </div>
+            <span id="story-page-num" class="quiet-counter">1 / 10</span>
+          </div>
 
-            <p class="quiz-tap-hint">Tap a word card to pick your answer (tap &#128266; to preview the word first):</p>
-            <div id="choices-grid" class="choices-grid" role="group" aria-label="Choose the Marathi word"></div>
+          <div id="story-frame" class="story-frame" title="Tap image to toggle highlight">
+            <img id="story-img" class="story-img" src="" alt="" />
+            <div id="story-spotlight" class="spotlight-layer"></div>
+            <div id="story-bubbles" class="bubble-layer" aria-hidden="true"></div>
+          </div>
 
-            <!-- Calm Outcome Banner (Routine Celebration OR Silly Duck Comedy — Zero Buzzers!) -->
-            <div id="outcome-box" class="outcome-box hidden" aria-live="polite">
-              <div class="outcome-head">
-                <span id="outcome-tag" class="outcome-tag"></span>
-                <button id="btn-outcome-replay" class="mini-speak-btn" type="button">
-                  <span aria-hidden="true">&#128266;</span> Hear again
+          <div class="quiz-panel">
+            <!-- LEVEL 1: Word Choice Quiz -->
+            <div id="quiz-level1-body">
+              <div class="question-row">
+                <div class="question-texts">
+                  <p id="question-en" class="question-en"></p>
+                  <p id="question-mr" class="question-mr"></p>
+                  <p id="question-phonetic" class="question-phonetic"></p>
+                </div>
+                <button id="btn-question-speak" class="round-speak-btn" type="button" aria-label="Hear question in Marathi" title="Hear question in Marathi">
+                  <span aria-hidden="true">&#128266;</span>
                 </button>
               </div>
-              <p id="outcome-mr" class="outcome-mr"></p>
-              <p id="outcome-phonetic" class="outcome-phonetic"></p>
-              <p id="outcome-en" class="outcome-en"></p>
-              <p id="outcome-nudge" class="outcome-nudge"></p>
-            </div>
-          </div>
 
-          <!-- LEVEL 2: Calm Sentence Formation Quiz (Tap Word Options, Zero Audio Input Needed) -->
-          <div id="quiz-level2-body" class="hidden">
-            <div class="sentence-head">
-              <div>
-                <p class="sentence-kicker">BUILD THIS MARATHI SENTENCE</p>
+              <div id="choices-grid" class="choices-grid" role="group" aria-label="Choose the Marathi word"></div>
+
+              <!-- Calm Outcome Banner -->
+              <div id="outcome-box" class="outcome-box hidden" aria-live="polite">
+                <div class="outcome-head">
+                  <span id="outcome-tag" class="outcome-tag"></span>
+                  <button id="btn-outcome-replay" class="mini-speak-btn" type="button">
+                    <span aria-hidden="true">&#128266;</span> Hear again
+                  </button>
+                </div>
+                <p id="outcome-mr" class="outcome-mr"></p>
+                <p id="outcome-phonetic" class="outcome-phonetic"></p>
+                <p id="outcome-en" class="outcome-en"></p>
+                <p id="outcome-nudge" class="outcome-nudge"></p>
+              </div>
+            </div>
+
+            <!-- LEVEL 2: Build a Sentence -->
+            <div id="quiz-level2-body" class="hidden">
+              <div class="sentence-head">
                 <p id="sq-prompt-en" class="sentence-prompt-en"></p>
+                <div class="sentence-tools">
+                  <button id="btn-sq-hint" class="mini-tool-btn" type="button" title="Fill next word">&#128161; Hint</button>
+                  <button id="btn-sq-clear" class="mini-tool-btn" type="button" title="Clear strip">&#8634; Clear</button>
+                </div>
               </div>
-              <div class="sentence-tools">
-                <button id="btn-sq-hint" class="mini-tool-btn" type="button" title="Fill the next word gently">&#128161; Hint</button>
-                <button id="btn-sq-clear" class="mini-tool-btn" type="button" title="Clear sentence strip">&#8634; Clear</button>
+
+              <div id="sentence-slots" class="sentence-slots" aria-label="Your Marathi sentence"></div>
+              <div id="sentence-tray" class="sentence-tray" role="group" aria-label="Word options"></div>
+
+              <div class="sentence-actions">
+                <button id="btn-sq-check" class="primary-btn" type="button" disabled>Check Sentence</button>
               </div>
+
+              <div id="sentence-feedback" class="sentence-feedback hidden" aria-live="polite"></div>
             </div>
-
-            <p class="quiz-tap-hint">Tap words below in Marathi order (tap any placed word to take it back):</p>
-            <div id="sentence-slots" class="sentence-slots" aria-label="Your Marathi sentence"></div>
-            <div id="sentence-tray" class="sentence-tray" role="group" aria-label="Word options"></div>
-
-            <div class="sentence-actions">
-              <button id="btn-sq-check" class="primary-btn" type="button" disabled>Check My Sentence</button>
-            </div>
-
-            <div id="sentence-feedback" class="sentence-feedback hidden" aria-live="polite"></div>
           </div>
-        </div>
 
-        <nav class="stage-nav story-nav" aria-label="Story page navigation">
-          <button id="btn-story-prev" class="nav-btn" type="button">&larr; Previous Page</button>
-          <div id="story-dots" class="story-dots" aria-hidden="true"></div>
-          <button id="btn-story-next" class="primary-btn" type="button">Next Page &rarr;</button>
-        </nav>
+          <nav class="stage-nav story-nav" aria-label="Quiz page navigation">
+            <button id="btn-story-prev" class="nav-btn" type="button">&larr; Prev</button>
+            <div id="story-dots" class="story-dots" role="group" aria-label="Jump to page"></div>
+            <button id="btn-story-next" class="primary-btn" type="button">Next &rarr;</button>
+          </nav>
+        </div>
       </section>
 
-      <!-- ==================== VIEW 3B: FULL STORY READ-ALOUD ==================== -->
-      <section id="view-readaloud" class="view hidden" aria-labelledby="readaloud-room-title">
-        <div class="stage-header story-header">
-          <div class="story-meta-left">
-            <span class="room-label">FULL STORY &middot; संपूर्ण गोष्ट</span>
-            <span class="meta-dot">&bull;</span>
-            <span id="readaloud-room-title" class="room-label">Bedroom</span>
-            <span class="meta-dot">&bull;</span>
-            <span id="readaloud-page-num" class="page-label">Page 1 of 10</span>
-          </div>
-          <div class="readaloud-top-actions">
-            <button id="btn-readaloud-autoplay" class="primary-btn compact-btn" type="button">
-              <span aria-hidden="true">&#9654;</span> Listen Hands-Free
-            </button>
-          </div>
-        </div>
-
-        <!-- Calm 3-Level Reading Selector -->
-        <div class="level-bar" role="tablist" aria-label="Story reading level">
-          <button class="level-btn active" data-level="1" type="button" role="tab" aria-selected="true">
-            <span class="lvl-main">Level 1 &middot; Beginner</span>
-            <span class="lvl-sub">Short first sentences</span>
-          </button>
-          <button class="level-btn" data-level="2" type="button" role="tab" aria-selected="false">
-            <span class="lvl-main">Level 2 &middot; Everyday</span>
-            <span class="lvl-sub">Simple spoken Marathi</span>
-          </button>
-          <button class="level-btn" data-level="3" type="button" role="tab" aria-selected="false">
-            <span class="lvl-main">Level 3 &middot; Rich</span>
-            <span class="lvl-sub">Expressive storybook</span>
-          </button>
-        </div>
-
-        <div id="readaloud-frame" class="story-frame" title="Tap image to show full picture (or swipe left/right to turn pages)">
-          <img id="readaloud-img" class="story-img" src="" alt="" />
-          <div id="readaloud-spotlight" class="spotlight-layer"></div>
-          <div id="readaloud-bubbles" class="bubble-layer" aria-hidden="true"></div>
-        </div>
-
-        <!-- Always-visible calm page-turn bar right below the illustration -->
-        <nav class="ra-quick-nav" aria-label="Quick full story page navigation">
-          <button id="btn-ra-prev-top" class="nav-btn compact-nav-btn" type="button">&larr; Prev</button>
-          <span id="ra-quick-page" class="ra-quick-page">Page 1 of 10</span>
-          <button id="btn-ra-next-top" class="primary-btn compact-nav-btn" type="button">Next &rarr;</button>
-        </nav>
-
-        <article class="readaloud-panel" aria-live="polite">
-          <div class="readaloud-pills">
-            <button id="ra-pill-routine" class="ra-word-pill ra-green" type="button" title="Hear &amp; spotlight routine part"></button>
-            <button id="ra-pill-comedy" class="ra-word-pill ra-red" type="button" title="Hear &amp; spotlight Silly Duck part"></button>
-            <button id="btn-readaloud-hear-page" class="icon-speak-btn" type="button">
-              <span aria-hidden="true">&#128266;</span> Hear This Page
+      <!-- ==================== VIEW 3B: FULL STORY ==================== -->
+      <section id="view-readaloud" class="view hidden" aria-label="Listen to full story">
+        <div class="book-stage">
+          <div class="sub-control-bar">
+            <div class="segmented-bar level-bar" role="tablist" aria-label="Reading level">
+              <button class="level-btn active" data-level="1" type="button" role="tab" aria-selected="true">Beginner</button>
+              <button class="level-btn" data-level="2" type="button" role="tab" aria-selected="false">Everyday</button>
+              <button class="level-btn" data-level="3" type="button" role="tab" aria-selected="false">Rich</button>
+            </div>
+            <button id="btn-readaloud-autoplay" class="autoplay-pill" type="button">
+              <span aria-hidden="true">&#9654;</span> Auto-Play
             </button>
           </div>
 
-          <p id="readaloud-mr" class="readaloud-mr"></p>
-          <p id="readaloud-phonetic" class="readaloud-phonetic"></p>
-          <p id="readaloud-en" class="readaloud-en"></p>
-          <p class="beat-tap-hint">Tip: tap any sentence above to spotlight that part of the picture.</p>
-
-          <!-- Unified Calm Sentence Practice Bar -->
-          <div class="practice-bar compact" id="ra-practice-bar" aria-live="polite">
-            <span class="practice-label" id="ra-practice-label">Your turn to say this page:</span>
-            <div class="practice-btns">
-              <button id="btn-ra-practice" class="practice-btn primary-practice" type="button">
-                <span aria-hidden="true">&#127908;</span> Tap &amp; Say This Page
-              </button>
-              <button id="btn-ra-compare" class="practice-btn compare-btn hidden" type="button">
-                <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
-              </button>
-              <button id="btn-ra-play-me" class="practice-btn play-me hidden" type="button">
-                <span aria-hidden="true">&#9654;</span> Hear Me
-              </button>
-            </div>
-            <div id="ra-practice-feedback" class="practice-feedback hidden"></div>
+          <div id="readaloud-frame" class="story-frame" title="Tap image to toggle highlight, or swipe to turn page">
+            <img id="readaloud-img" class="story-img" src="" alt="" />
+            <div id="readaloud-spotlight" class="spotlight-layer"></div>
+            <div id="readaloud-bubbles" class="bubble-layer" aria-hidden="true"></div>
           </div>
-        </article>
 
-        <nav class="stage-nav story-nav" aria-label="Full story page navigation">
-          <button id="btn-ra-prev" class="nav-btn" type="button">&larr; Previous Page</button>
-          <div id="readaloud-dots" class="story-dots" aria-hidden="true"></div>
-          <button id="btn-ra-next" class="primary-btn" type="button">Next Page &rarr;</button>
-        </nav>
+          <!-- Single Clean Page Navigation Bar -->
+          <nav class="stage-nav ra-nav" aria-label="Story page navigation">
+            <button id="btn-ra-prev" class="nav-btn compact-nav-btn" type="button">&larr; Prev</button>
+            <div class="ra-page-center">
+              <div id="readaloud-dots" class="story-dots" role="group" aria-label="Jump to page"></div>
+              <span id="ra-quick-page" class="quiet-counter">1 / 10</span>
+            </div>
+            <button id="btn-ra-next" class="primary-btn compact-nav-btn" type="button">Next &rarr;</button>
+          </nav>
+
+          <article class="readaloud-panel" aria-live="polite">
+            <div class="readaloud-panel-top">
+              <span id="readaloud-room-title" class="room-tag">Bedroom &middot; खोली</span>
+              <div class="readaloud-inline-actions">
+                <button id="btn-readaloud-hear-page" class="mini-action-btn" type="button">
+                  <span aria-hidden="true">&#128266;</span> Listen
+                </button>
+                <button id="btn-ra-practice" class="mini-action-btn" type="button">
+                  <span aria-hidden="true">&#127908;</span> Say It
+                </button>
+              </div>
+            </div>
+
+            <p id="readaloud-mr" class="readaloud-mr"></p>
+            <p id="readaloud-phonetic" class="readaloud-phonetic"></p>
+            <p id="readaloud-en" class="readaloud-en"></p>
+
+            <!-- Speaking Practice Feedback Drawer (Appears Calmly Only When Used) -->
+            <div class="practice-drawer compact hidden" id="ra-practice-bar" aria-live="polite">
+              <div class="practice-btns">
+                <button id="btn-ra-compare" class="practice-btn compare-btn hidden" type="button">
+                  <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
+                </button>
+                <button id="btn-ra-play-me" class="practice-btn play-me hidden" type="button">
+                  <span aria-hidden="true">&#9654;</span> Hear Me
+                </button>
+              </div>
+              <div id="ra-practice-feedback" class="practice-feedback hidden"></div>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <!-- ==================== VIEW 4: CALM COMPLETION & WORD WALL ==================== -->
+      <!-- ==================== VIEW 4: COMPLETION ==================== -->
       <section id="view-complete" class="view hidden" aria-labelledby="complete-heading">
         <div class="complete-card">
-          <p id="complete-kicker" class="stage-kicker">BOOK COMPLETE</p>
+          <p id="complete-kicker" class="quiet-kicker">BOOK COMPLETE</p>
           <h2 id="complete-heading" class="complete-title">
             <span class="mr-serif">शाब्बास!</span> &middot; Well Done!
           </h2>
-          <p id="complete-sub" class="complete-sub">
-            Tap any Marathi word below to hear it again calmly:
-          </p>
+          <p id="complete-sub" class="complete-sub">Tap any word below to hear it again.</p>
 
           <div class="complete-art-wrap">
             <img id="complete-img" class="complete-img" src="" alt="Storybook finale illustration" />
@@ -336,21 +296,20 @@
           <div id="complete-word-wall" class="word-wall"></div>
 
           <div class="complete-actions">
-            <button id="btn-replay-readaloud" class="primary-btn" type="button">Listen to Full Story</button>
-            <button id="btn-replay-story" class="secondary-btn" type="button">Play Choice Quiz</button>
-            <button id="btn-replay-vocab" class="nav-btn" type="button">Practice Single Cards</button>
-            <button id="btn-complete-library" class="ghost-btn" type="button">Back to Library</button>
+            <button id="btn-replay-readaloud" class="primary-btn" type="button">Read Story</button>
+            <button id="btn-replay-story" class="secondary-btn" type="button">Play Quiz</button>
+            <button id="btn-replay-vocab" class="nav-btn" type="button">Review Words</button>
+            <button id="btn-complete-library" class="back-btn" type="button">All Books</button>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="app-footer">
-      <span>By Sukhada Fadnavis &bull; Created with Antigravity</span>
-      <span>Calm, Non-Overstimulating Design &bull; Zero Buzzers or Timers</span>
+      <span>By Sukhada Fadnavis &middot; Created with Antigravity</span>
     </footer>
   </div>
 
-  <script src="app.js?v=1.9.0"></script>
+  <script src="app.js?v=1.9.1"></script>
 </body>
 </html>

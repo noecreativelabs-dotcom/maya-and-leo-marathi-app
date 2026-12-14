@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.9.0";
+  const APP_ASSET_VER = "1.9.1";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -174,10 +174,7 @@
       const btn = document.getElementById(`btn-${ctx}-practice`);
       if (btn) {
         btn.classList.remove("is-recording");
-        btn.innerHTML =
-          ctx === "vocab"
-            ? '<span aria-hidden="true">&#127908;</span> Tap &amp; Say It'
-            : '<span aria-hidden="true">&#127908;</span> Tap &amp; Say This Page';
+        btn.innerHTML = '<span aria-hidden="true">&#127908;</span> Say It';
       }
       const bar = document.getElementById(`${ctx}-practice-bar`);
       if (bar) bar.classList.remove("state-listening");
@@ -187,7 +184,10 @@
           URL.revokeObjectURL(state.recordings[ctx].url);
         }
         state.recordings[ctx] = null;
-        if (bar) bar.classList.remove("state-good", "state-retry");
+        if (bar) {
+          bar.classList.remove("state-good", "state-retry");
+          bar.classList.add("hidden");
+        }
         const playBtn = document.getElementById(`btn-${ctx}-play-me`);
         if (playBtn) playBtn.classList.add("hidden");
         const cmpBtn = document.getElementById(`btn-${ctx}-compare`);
@@ -271,6 +271,31 @@
   }
 
   // ---------- View Switching ----------
+  function syncModeBar(viewName) {
+    const modeBar = document.getElementById("book-mode-bar");
+    const inBookMode = ["vocab", "story", "readaloud"].includes(viewName);
+    if (modeBar) {
+      modeBar.classList.toggle("hidden", !inBookMode);
+      modeBar.querySelectorAll(".mode-tab-btn").forEach((btn) => {
+        const active = btn.dataset.mode === viewName;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+    }
+    const brand = document.getElementById("brand-lockup");
+    const backBtn = document.getElementById("btn-back-library");
+    const bookTitleEl = document.getElementById("active-book-title");
+    const isLibrary = viewName === "library";
+    if (brand) brand.classList.toggle("hidden", !isLibrary);
+    if (backBtn) backBtn.classList.toggle("hidden", isLibrary);
+    if (bookTitleEl) {
+      bookTitleEl.classList.toggle("hidden", isLibrary || !state.activeLessonMeta);
+      if (!isLibrary && state.activeLessonMeta) {
+        bookTitleEl.textContent = state.activeLessonMeta.title_mr;
+      }
+    }
+  }
+
   function setView(viewName) {
     state.readaloudAuto = false;
     stopPractice("all");
@@ -282,7 +307,7 @@
       el.classList.toggle("hidden", v !== viewName);
       el.classList.toggle("active", v === viewName);
     });
-    document.getElementById("btn-back-library").classList.toggle("hidden", viewName === "library");
+    syncModeBar(viewName);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -324,26 +349,28 @@
     available.forEach((lesson) => {
       const seenCount = Object.keys(state.progress.seenWords[lesson.id] || {}).length;
       const donePages = Object.keys(state.progress.completedPages[lesson.id] || {}).length;
+      const metaText =
+        seenCount > 0 || donePages > 0
+          ? `${seenCount}/${lesson.word_count} words · ${donePages}/${lesson.spread_count} pages`
+          : `${lesson.word_count} words · ${lesson.spread_count} pages`;
 
       const card = document.createElement("article");
-      card.className = "featured-book";
+      card.className = "book-card";
       card.innerHTML = `
-        <div class="featured-cover-wrap">
-          <img class="featured-cover" src="${resolveCover(lesson)}" alt="${lesson.title_en}" />
+        <div class="book-cover-wrap">
+          <img class="book-cover" src="${resolveCover(lesson)}" alt="${lesson.title_en}" />
+          <span class="book-badge-pill">Book ${lesson.book_number}</span>
         </div>
-        <div class="featured-info">
-          <span class="book-num-tag">BOOK ${lesson.book_number} &bull; READY TO PLAY</span>
-          <h2 class="book-title-mr">${lesson.title_mr}</h2>
-          <div class="book-title-en">${lesson.title_translit} &middot; ${lesson.title_en}</div>
-          <p class="book-desc">${lesson.description}</p>
-          <div class="book-progress-row">
-            <span class="progress-chip">Words met: ${seenCount} / ${lesson.word_count}</span>
-            <span class="progress-chip">Story pages: ${donePages} / ${lesson.spread_count}</span>
+        <div class="book-body">
+          <div class="book-titles">
+            <h2 class="book-title-mr">${lesson.title_mr}</h2>
+            <span class="book-title-en">${lesson.title_en}</span>
           </div>
-          <div class="featured-actions">
-            <button class="primary-btn" data-action="start-vocab" type="button">1. Meet the Words</button>
-            <button class="secondary-btn" data-action="start-story" type="button">2. Play Quizzes</button>
-            <button class="gold-btn" data-action="start-readaloud" type="button">3. Listen to Full Story</button>
+          <p class="book-meta-quiet">${metaText}</p>
+          <div class="book-actions-row">
+            <button class="card-mode-btn btn-words" data-action="start-vocab" type="button">Words</button>
+            <button class="card-mode-btn btn-quiz" data-action="start-story" type="button">Quiz</button>
+            <button class="card-mode-btn btn-story" data-action="start-readaloud" type="button">Story</button>
           </div>
         </div>
       `;
@@ -379,16 +406,19 @@
       featuredSlot.appendChild(card);
     });
 
+    const upcomingSec = document.getElementById("upcoming-section");
     const shelf = document.getElementById("upcoming-shelf");
+    if (upcomingSec) upcomingSec.classList.toggle("hidden", upcoming.length === 0);
     shelf.innerHTML = "";
     upcoming.forEach((lesson) => {
       const div = document.createElement("div");
       div.className = "upcoming-card";
       div.innerHTML = `
-        <span class="upcoming-num">BOOK ${lesson.book_number} &bull; COMING SOON</span>
-        <div class="upcoming-mr">${lesson.title_mr}</div>
-        <div class="upcoming-en">${lesson.title_en}</div>
-        <p class="upcoming-desc">${lesson.description}</p>
+        <div class="upcoming-left">
+          <div class="upcoming-mr">${lesson.title_mr}</div>
+          <div class="upcoming-en">${lesson.title_en}</div>
+        </div>
+        <span class="upcoming-num">Book ${lesson.book_number}</span>
       `;
       shelf.appendChild(div);
     });
@@ -443,7 +473,7 @@
     saveProgress();
 
     const badge = document.getElementById("vocab-badge");
-    badge.textContent = card.type === "routine" ? "Maya & Leo · Routine Word" : "Silly Duck · Comedy Word";
+    badge.textContent = card.type === "routine" ? "Routine" : "Silly Duck";
     badge.className = `word-badge ${card.type === "routine" ? "badge-routine" : "badge-comedy"}`;
 
     document.getElementById("vocab-counter").textContent = `${state.vocabIndex + 1} / ${state.vocabCards.length}`;
@@ -468,7 +498,7 @@
     document.getElementById("btn-vocab-prev").disabled = state.vocabIndex === 0;
     const isLast = state.vocabIndex === state.vocabCards.length - 1;
     const nextBtn = document.getElementById("btn-vocab-next");
-    nextBtn.textContent = isLast ? "Start Story →" : "Next Word →";
+    nextBtn.textContent = isLast ? "Play Quiz →" : "Next →";
 
     if (autoSpeak) {
       playMarathiAudio(card.audio_slug, card.mr, document.getElementById("btn-vocab-speak"));
@@ -741,8 +771,10 @@
     const activeQuizLevel = state.quizLevel === "2" && hasLevel2 ? "2" : "1";
 
     const qz = sp.interactive_quiz;
-    document.getElementById("story-room-title").textContent = ROOM_LABELS[sp.setting] || sp.setting;
-    document.getElementById("story-page-num").textContent = `Page ${sp.page_number} of ${spreads.length}`;
+    const roomTitleEl = document.getElementById("story-room-title");
+    if (roomTitleEl) roomTitleEl.textContent = ROOM_LABELS[sp.setting] || sp.setting;
+    const pageNumEl = document.getElementById("story-page-num");
+    if (pageNumEl) pageNumEl.textContent = `${sp.page_number} / ${spreads.length}`;
 
     const storyImg = document.getElementById("story-img");
     storyImg.src = resolveAsset(sp.image);
@@ -795,7 +827,7 @@
         const statusHtml =
           state.storyPickedType === choice.type
             ? choice.type === "routine"
-              ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास! Correct</span>'
+              ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास!</span>'
               : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck!</span>'
             : "";
         if (state.storyPickedType && state.storyPickedType !== choice.type) {
@@ -807,7 +839,7 @@
             <div class="choice-sub">${subParts.join("")}</div>
             <div class="choice-status-slot">${statusHtml}</div>
           </div>
-          <button class="choice-sound-btn" type="button" aria-label="Preview word ${choice.word.mr}" title="Preview single word">
+          <button class="choice-sound-btn" type="button" aria-label="Preview word ${choice.word.mr}" title="Hear word">
             &#128266;
           </button>
         `;
@@ -835,17 +867,27 @@
 
     document.getElementById("btn-story-prev").disabled = state.storyIndex === 0;
     document.getElementById("btn-story-next").textContent =
-      state.storyIndex === spreads.length - 1 ? "Finish Book →" : "Next Page →";
+      state.storyIndex === spreads.length - 1 ? "Finish →" : "Next →";
 
-    // Calm progress dots
+    // Clickable calm progress dots
     const dotsWrap = document.getElementById("story-dots");
     dotsWrap.innerHTML = "";
     const doneMap = state.progress.completedPages[state.activeLessonMeta.id] || {};
     spreads.forEach((item, idx) => {
-      const dot = document.createElement("span");
+      const dot = document.createElement("button");
+      dot.type = "button";
       dot.className = "story-dot";
+      dot.setAttribute("aria-label", `Go to page ${idx + 1}`);
       if (doneMap[item.id]) dot.classList.add("done");
       if (idx === state.storyIndex) dot.classList.add("current");
+      dot.addEventListener("click", () => {
+        if (idx === state.storyIndex) return;
+        stopAudio();
+        state.storyIndex = idx;
+        state.storyPickedType = null;
+        state.sqState = null;
+        renderStoryPage();
+      });
       dotsWrap.appendChild(dot);
     });
   }
@@ -1112,8 +1154,8 @@
     const btn = document.getElementById("btn-readaloud-autoplay");
     if (!btn) return;
     btn.innerHTML = state.readaloudAuto
-      ? '<span aria-hidden="true">&#10074;&#10074;</span> Pause Story'
-      : '<span aria-hidden="true">&#9654;</span> Listen Hands-Free';
+      ? '<span aria-hidden="true">&#10074;&#10074;</span> Pause'
+      : '<span aria-hidden="true">&#9654;</span> Auto-Play';
   }
 
   function setReadaloudBeat(sp, beatOrKey) {
@@ -1198,8 +1240,10 @@
     syncLevelButtons();
     const lvl = getLevelStory(sp);
     const beats = getResolvedBeats(sp);
-    document.getElementById("readaloud-room-title").textContent = ROOM_LABELS[sp.setting] || sp.setting;
-    document.getElementById("readaloud-page-num").textContent = `Page ${sp.page_number} of ${spreads.length}`;
+    const roomEl = document.getElementById("readaloud-room-title");
+    if (roomEl) roomEl.textContent = ROOM_LABELS[sp.setting] || sp.setting;
+    const raPageNum = document.getElementById("readaloud-page-num");
+    if (raPageNum) raPageNum.textContent = `${sp.page_number} / ${spreads.length}`;
 
     const img = document.getElementById("readaloud-img");
     const nextSrc = resolveAsset(sp.image);
@@ -1219,8 +1263,8 @@
 
     const rPill = document.getElementById("ra-pill-routine");
     const cPill = document.getElementById("ra-pill-comedy");
-    rPill.textContent = `${sp.routine_word.mr}${state.showEnglish ? " · " + sp.routine_word.en : ""}`;
-    cPill.textContent = `${sp.comedy_word.mr}${state.showEnglish ? " · " + sp.comedy_word.en : ""}`;
+    if (rPill) rPill.textContent = `${sp.routine_word.mr}${state.showEnglish ? " · " + sp.routine_word.en : ""}`;
+    if (cPill) cPill.textContent = `${sp.comedy_word.mr}${state.showEnglish ? " · " + sp.comedy_word.en : ""}`;
 
     const mrEl = document.getElementById("readaloud-mr");
     mrEl.innerHTML = buildReadaloudTextHtml(sp, beats);
@@ -1248,24 +1292,31 @@
     const isFirstRa = state.readaloudIndex === 0;
     const isLastRa = state.readaloudIndex === spreads.length - 1;
     document.getElementById("btn-ra-prev").disabled = isFirstRa;
-    document.getElementById("btn-ra-next").textContent = isLastRa ? "Finish Book →" : "Next Page →";
+    document.getElementById("btn-ra-next").textContent = isLastRa ? "Finish →" : "Next →";
 
-    const topPrev = document.getElementById("btn-ra-prev-top");
-    const topNext = document.getElementById("btn-ra-next-top");
     const quickPage = document.getElementById("ra-quick-page");
-    if (topPrev) topPrev.disabled = isFirstRa;
-    if (topNext) topNext.textContent = isLastRa ? "Finish →" : "Next →";
-    if (quickPage) quickPage.textContent = `Page ${sp.page_number} of ${spreads.length}`;
+    if (quickPage) quickPage.textContent = `${sp.page_number} / ${spreads.length}`;
 
     const dotsWrap = document.getElementById("readaloud-dots");
-    dotsWrap.innerHTML = "";
-    spreads.forEach((_, idx) => {
-      const dot = document.createElement("span");
-      dot.className = "story-dot";
-      if (idx < state.readaloudIndex) dot.classList.add("done");
-      if (idx === state.readaloudIndex) dot.classList.add("current");
-      dotsWrap.appendChild(dot);
-    });
+    if (dotsWrap) {
+      dotsWrap.innerHTML = "";
+      spreads.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "story-dot";
+        dot.setAttribute("aria-label", `Go to page ${idx + 1}`);
+        if (idx < state.readaloudIndex) dot.classList.add("done");
+        if (idx === state.readaloudIndex) dot.classList.add("current");
+        dot.addEventListener("click", () => {
+          if (idx === state.readaloudIndex) return;
+          stopAudio();
+          state.readaloudIndex = idx;
+          state.readaloudBeat = null;
+          renderReadaloudPage(true);
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
 
     syncAutoplayBtn();
 
@@ -1417,7 +1468,7 @@
     const bar = document.getElementById(`${ctx}-practice-bar`);
     const fb = document.getElementById(`${ctx}-practice-feedback`);
     if (bar) {
-      bar.classList.remove("state-listening", "state-good", "state-retry");
+      bar.classList.remove("hidden", "state-listening", "state-good", "state-retry");
       if (visualState) bar.classList.add(`state-${visualState}`);
     }
     if (fb) {
@@ -1443,10 +1494,7 @@
     const btn = document.getElementById(`btn-${ctx}-practice`);
     if (btn) {
       btn.classList.remove("is-recording");
-      btn.innerHTML =
-        ctx === "vocab"
-          ? '<span aria-hidden="true">&#127908;</span> Try Again'
-          : '<span aria-hidden="true">&#127908;</span> Try Page Again';
+      btn.innerHTML = '<span aria-hidden="true">&#127908;</span> Try Again';
     }
     const playBtn = document.getElementById(`btn-${ctx}-play-me`);
     const cmpBtn = document.getElementById(`btn-${ctx}-compare`);
@@ -1579,12 +1627,12 @@
     const targetPh = target.phonetic || devanagariToPhonetic(target.mr);
     if (btn) {
       btn.classList.add("is-recording");
-      btn.innerHTML = '<span aria-hidden="true">&#9632;</span> Listening... Tap when done';
+      btn.innerHTML = '<span aria-hidden="true">&#9632;</span> Done';
     }
     setPracticeBarVisual(
       ctx,
       "listening",
-      `<div class="pf-note">Say calmly: <strong>&ldquo;${escapeHtml(target.mr)}&rdquo;</strong> (<em>${escapeHtml(targetPh)}</em>) &mdash; tap when done.</div>`
+      `<div class="pf-note">Listening&hellip; say <strong>&ldquo;${escapeHtml(target.mr)}&rdquo;</strong> (<em>${escapeHtml(targetPh)}</em>), then tap Done.</div>`
     );
 
     const maybeFinish = () => {
@@ -1826,6 +1874,28 @@
       setView("library");
     });
 
+    // 1-tap in-book mode switcher (Words | Quiz | Story)
+    document.querySelectorAll("#book-mode-bar .mode-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!state.bookData) return;
+        const target = btn.dataset.mode;
+        if (target === state.view) return;
+        if (target === "vocab") {
+          setView("vocab");
+          renderVocabCard(false);
+        } else if (target === "story") {
+          state.storyPickedType = null;
+          state.sqState = null;
+          setView("story");
+          renderStoryPage();
+        } else if (target === "readaloud") {
+          state.readaloudBeat = null;
+          setView("readaloud");
+          renderReadaloudPage(false);
+        }
+      });
+    });
+
     const togglePh = document.getElementById("toggle-phonetic");
     togglePh.addEventListener("click", () => {
       state.showPhonetic = !state.showPhonetic;
@@ -1853,8 +1923,8 @@
       toggleSound.classList.toggle("active", state.voiceOn);
       toggleSound.setAttribute("aria-pressed", String(state.voiceOn));
       toggleSound.innerHTML = state.voiceOn
-        ? '<span class="icon-vol" aria-hidden="true">&#128266;</span> Voice On'
-        : '<span class="icon-vol" aria-hidden="true">&#128263;</span> Muted';
+        ? '<span class="icon-vol" aria-hidden="true">&#128266;</span><span class="lbl-full"> Voice</span>'
+        : '<span class="icon-vol" aria-hidden="true">&#128263;</span><span class="lbl-full"> Muted</span>';
     });
 
     // Stage 1 controls
@@ -1894,12 +1964,15 @@
       }
     });
 
-    document.getElementById("btn-vocab-to-story").addEventListener("click", () => {
-      state.storyIndex = 0;
-      state.storyPickedType = null;
-      setView("story");
-      renderStoryPage();
-    });
+    const toStoryBtn = document.getElementById("btn-vocab-to-story");
+    if (toStoryBtn) {
+      toStoryBtn.addEventListener("click", () => {
+        state.storyIndex = 0;
+        state.storyPickedType = null;
+        setView("story");
+        renderStoryPage();
+      });
+    }
 
     // Stage 2 controls (Level 1 Word Quiz + Level 2 Build a Sentence)
     document.querySelectorAll(".quiz-level-btn").forEach((btn) => {
@@ -1932,10 +2005,13 @@
       }
     });
 
-    document.getElementById("btn-review-words").addEventListener("click", () => {
-      setView("vocab");
-      renderVocabCard(false);
-    });
+    const reviewWordsBtn = document.getElementById("btn-review-words");
+    if (reviewWordsBtn) {
+      reviewWordsBtn.addEventListener("click", () => {
+        setView("vocab");
+        renderVocabCard(false);
+      });
+    }
 
     document.getElementById("btn-question-speak").addEventListener("click", () => {
       const sp = state.bookData.spreads[state.storyIndex];
@@ -2003,29 +2079,35 @@
       }
     });
 
-    document.getElementById("ra-pill-routine").addEventListener("click", () => {
-      state.readaloudAuto = false;
-      syncAutoplayBtn();
-      const sp = state.bookData.spreads[state.readaloudIndex];
-      if (sp) {
-        const beats = getResolvedBeats(sp);
-        const firstRoutine = beats.find((b) => b.type === "routine") || "routine";
-        setReadaloudBeat(sp, firstRoutine);
-        playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, document.getElementById("ra-pill-routine"));
-      }
-    });
+    const raRoutinePill = document.getElementById("ra-pill-routine");
+    if (raRoutinePill) {
+      raRoutinePill.addEventListener("click", () => {
+        state.readaloudAuto = false;
+        syncAutoplayBtn();
+        const sp = state.bookData.spreads[state.readaloudIndex];
+        if (sp) {
+          const beats = getResolvedBeats(sp);
+          const firstRoutine = beats.find((b) => b.type === "routine") || "routine";
+          setReadaloudBeat(sp, firstRoutine);
+          playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, raRoutinePill);
+        }
+      });
+    }
 
-    document.getElementById("ra-pill-comedy").addEventListener("click", () => {
-      state.readaloudAuto = false;
-      syncAutoplayBtn();
-      const sp = state.bookData.spreads[state.readaloudIndex];
-      if (sp) {
-        const beats = getResolvedBeats(sp);
-        const firstComedy = beats.find((b) => b.type === "comedy") || "comedy";
-        setReadaloudBeat(sp, firstComedy);
-        playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, document.getElementById("ra-pill-comedy"));
-      }
-    });
+    const raComedyPill = document.getElementById("ra-pill-comedy");
+    if (raComedyPill) {
+      raComedyPill.addEventListener("click", () => {
+        state.readaloudAuto = false;
+        syncAutoplayBtn();
+        const sp = state.bookData.spreads[state.readaloudIndex];
+        if (sp) {
+          const beats = getResolvedBeats(sp);
+          const firstComedy = beats.find((b) => b.type === "comedy") || "comedy";
+          setReadaloudBeat(sp, firstComedy);
+          playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, raComedyPill);
+        }
+      });
+    }
 
     document.getElementById("btn-readaloud-hear-page").addEventListener("click", () => {
       playCurrentReadaloudPage(false);
