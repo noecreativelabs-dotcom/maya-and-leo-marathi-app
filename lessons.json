@@ -1,5 +1,5 @@
 {
-  "app_version": "1.7.1",
+  "app_version": "1.8.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ शिकतात मराठी",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -36,13 +36,16 @@
     {
       "id": "marathi-03-at-school",
       "book_number": 3,
-      "status": "coming_soon",
+      "status": "available",
       "title_mr": "शाळेत!",
       "title_translit": "Shāḷet!",
       "title_en": "At School",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Books, pencils, friends, recess, and Calling Bird trying to teach the classroom!"
+      "data_path": "books/marathi-03-at-school/book_data.json",
+      "asset_base": "books/marathi-03-at-school/",
+      "cover_image": "books/marathi-03-at-school/assets/scenes/cover.jpg",
+      "description": "Classroom desks, upside-down books, chalk clouds, tall blocks, drum music, golden ladoos, playground fun, and gold stars!"
     },
     {
       "id": "marathi-04-back-home",

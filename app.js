@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "1.7.1";
+  const APP_ASSET_VER = "1.8.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -29,6 +29,7 @@
     bus_stop: "Bus Stop · बस स्टॉप",
     park_path: "Park Path · बाग",
     classroom: "Classroom · वर्ग",
+    art_music_corner: "Art & Music · कला आणि संगीत",
     playground: "Playground · मैदान",
     living_room: "Living Room · दिवाणखाना",
     christmas_tree: "Christmas Tree · ख्रिसमस झाड",
