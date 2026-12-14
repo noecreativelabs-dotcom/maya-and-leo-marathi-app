@@ -121,11 +121,11 @@
       "speech_bubbles": [
         {
           "speaker": "leo",
-          "beat": "comedy",
-          "mr": "बघा, डबके!",
+          "beat": "routine",
+          "mr": "बघ, डबके!",
           "en": "Look, a puddle!",
-          "x": 46,
-          "y": 18,
+          "x": 40,
+          "y": 12,
           "tail": "bottom-left"
         }
       ],
@@ -133,9 +133,9 @@
         "comedy_split": 0.48,
         "levels": {
           "1": {
-            "story_mr": "माया आणि लिओ रस्त्याने चालतात. लिओ म्हणतो, \"बघा, डबके!\" धबकन—बदक डबक्यात!",
-            "story_phonetic": "maa-yaa aa-ṇi li-o ras-tyaa-nay chaal-taat. li-o mhaṇ-to, \"ba-ghaa, ḍab-kay!\" dha-ba-kan—ba-dak ḍab-kyaat!",
-            "story_en": "Maya and Leo walk on the path. Leo says, \"Look, a puddle!\" Splash—Duck is in the puddle!",
+            "story_mr": "माया आणि लिओ रस्त्याने चाललेत. लिओ म्हणतो, \"बघ, डबके!\" बदकाने डबक्यात उडी मारली!",
+            "story_phonetic": "maa-yaa aa-ṇi li-o ras-tyaa-nay chaal-layt. li-o mhaṇ-to, \"bagh, ḍab-kay!\" ba-da-kaa-nay ḍab-kyaat oo-ḍee maar-lee!",
+            "story_en": "Maya and Leo are walking down the path. Leo says, \"Look, a puddle!\" Duck jumped into the puddle!",
             "story_audio_slug": "story_l1_01"
           },
           "2": {
@@ -164,7 +164,7 @@
             "ry": 27
           },
           "match": {
-            "1": "माया आणि लिओ रस्त्याने चालतात.",
+            "1": "माया आणि लिओ रस्त्याने चाललेत.",
             "2": "माया आणि लिओ स्वच्छ रस्त्याने शाळेला निघाले.",
             "3": "सकाळच्या शांत रस्त्यावरून माया आणि लिओ आनंदाने शाळेला निघाले."
           }
@@ -180,13 +180,13 @@
             "ry": 25
           },
           "bubble": {
-            "mr": "बघा, डबके!",
+            "mr": "बघ, डबके!",
             "en": "Look, a puddle!",
             "x": 40,
             "y": 12
           },
           "match": {
-            "1": "लिओ म्हणतो, \"बघा, डबके!\"",
+            "1": "लिओ म्हणतो, \"बघ, डबके!\"",
             "2": "लिओ म्हणाला, \"बघा, डबके!\"",
             "3": "लिओ ओरडला, \"बघा, डबके!\"—"
           }
@@ -202,7 +202,7 @@
             "ry": 17
           },
           "match": {
-            "1": "धबकन—बदक डबक्यात!",
+            "1": "बदकाने डबक्यात उडी मारली!",
             "2": "आणि बदकाने थेट डबक्यात उडी मारली!",
             "3": "आणि खोडकर बदकाने चक्क डबक्यात धबकन उडी मारली!"
           }
@@ -268,9 +268,9 @@
         "comedy_split": 0.48,
         "levels": {
           "1": {
-            "story_mr": "माया छान फूल बघते. पिवळे फूल! पण फुलावर कोण? गुंऽऽ—मधमाशी!",
-            "story_phonetic": "maa-yaa chhaan fool bagh-tay. pi-va-ḷay fool! paṇ foo-laa-var koṇ? goon—madh-maa-shee!",
-            "story_en": "Maya sees a pretty flower. A yellow flower! Who is on the flower? Buzz—a bee!",
+            "story_mr": "माया एक पिवळे फूल बघतेय. बदक फुलाजवळ गेलं. त्याच्या चोचीवर एक मधमाशी बसली!",
+            "story_phonetic": "maa-yaa ayk piv-ḷay fool bagh-tay. ba-dak foo-laa-ja-vaḷ gay-la. tyaa-chyaa cho-chee-var ayk madh-maa-shee bas-lee!",
+            "story_en": "Maya is looking at a yellow flower. Duck went near the flower. A bee landed on its beak!",
             "story_audio_slug": "story_l1_02"
           },
           "2": {
@@ -299,7 +299,7 @@
             "ry": 28
           },
           "match": {
-            "1": "माया छान फूल बघते.",
+            "1": "माया एक पिवळे फूल बघतेय.",
             "2": "वाटेत मायाने एक पिवळे फूल पाहिले.",
             "3": "बागेच्या कुंपणाजवळ मायाने ताजे झेंडूचे फूल पाहिले."
           }
@@ -314,9 +314,7 @@
             "rx": 16,
             "ry": 12
           },
-          "match": {
-            "1": "पिवळे फूल!"
-          }
+          "match": {}
         },
         {
           "id": "duck_sniffs",
@@ -330,7 +328,8 @@
           },
           "match": {
             "2": "बदक जवळ गेले,",
-            "3": "बदकाने फुलाचा वास घ्यायला चोच पुढे केली,"
+            "3": "बदकाने फुलाचा वास घ्यायला चोच पुढे केली,",
+            "1": "बदक फुलाजवळ गेलं."
           }
         },
         {
@@ -344,7 +343,7 @@
             "ry": 14
           },
           "match": {
-            "1": "पण फुलावर कोण? गुंऽऽ—मधमाशी!",
+            "1": "त्याच्या चोचीवर एक मधमाशी बसली!",
             "2": "आणि फुलावरून एक मधमाशी त्याच्या चोचीवर बसली!",
             "3": "तशीच एक गुंगुणणारी मधमाशी त्याच्या चोचीवर येऊन बसली!"
           }
@@ -410,9 +409,9 @@
         "comedy_split": 0.5,
         "levels": {
           "1": {
-            "story_mr": "रस्त्यावर सायकल आली! माया आणि लिओ बाजूला थांबतात. बदक कुठे? सायकलच्या टोपलीत!",
-            "story_phonetic": "ras-tyaa-var saa-ya-kal aa-lee! maa-yaa aa-ṇi li-o baa-joo-laa thaamb-taat. ba-dak koo-ṭhay? saa-ya-kal-chyaa ṭop-leet!",
-            "story_en": "A bicycle is on the path! Maya and Leo step aside. Where is Duck? In the bicycle basket!",
+            "story_mr": "झाडाखाली लाल सायकल आहे. पक्षी सायकलवर बसतो. बदक टोपलीत बसते!",
+            "story_phonetic": "jhaa-ḍaa-khaa-lee laal saa-ya-kal aa-hay. pak-shee saa-ya-kal-var bas-to. ba-dak ṭop-leet bas-tay!",
+            "story_en": "There is a red bicycle under the tree. Calling Bird hops on the bicycle. Duck climbs into the basket!",
             "story_audio_slug": "story_l1_03"
           },
           "2": {
@@ -441,9 +440,23 @@
             "ry": 23
           },
           "match": {
-            "1": "रस्त्यावर सायकल आली!",
+            "1": "झाडाखाली लाल सायकल आहे.",
             "2": "वाटेत एक लाल सायकल आली.",
             "3": "रस्त्यावरून टणटण करत एक छान सायकल आली."
+          }
+        },
+        {
+          "id": "bird_bike",
+          "type": "comedy",
+          "label_en": "Calling Bird on bicycle",
+          "region": {
+            "cx": 75,
+            "cy": 38,
+            "rx": 9,
+            "ry": 12
+          },
+          "match": {
+            "1": "पक्षी सायकलवर बसतो."
           }
         },
         {
@@ -457,7 +470,6 @@
             "ry": 26
           },
           "match": {
-            "1": "माया आणि लिओ बाजूला थांबतात.",
             "2": "माया आणि लिओ बाजूला उभे राहिले,",
             "3": "माया आणि लिओ नीट बाजूला सरकले,"
           }
@@ -473,7 +485,7 @@
             "ry": 17
           },
           "match": {
-            "1": "बदक कुठे? सायकलच्या टोपलीत!",
+            "1": "बदक टोपलीत बसते!",
             "2": "पण बदक टुणकन सायकलच्या टोपलीत बसले!",
             "3": "पण थकलेले बदक चक्क पुढे असलेल्या टोपलीत आरामात जाऊन बसले!"
           }
@@ -496,42 +508,42 @@
         "vocab_card_visual": "A friendly street traffic signal glowing bright red on top"
       },
       "comedy_word": {
-        "mr": "उडी!",
-        "translit": "Uḍī!",
-        "phonetic": "oo-ḍee!",
-        "en": "Hop / Jump!",
+        "mr": "उडाले!",
+        "translit": "Uḍāle!",
+        "phonetic": "oo-ḍaa-lay!",
+        "en": "Flew!",
         "pos": "noun",
-        "audio_slug": "mr_04_udi",
+        "audio_slug": "mr_04_udale",
         "vocab_card_image": "assets/vocab_cards/card_04b_udi.jpg",
-        "vocab_card_visual": "Silly Duck springing high into mid-air with wings out and webbed feet dangling"
+        "vocab_card_visual": "Silly Duck flapping both wide wings happily flying high in the sunny sky"
       },
-      "visual_summary": "At the sunny crosswalk, Maya holds Leo's hand patiently waiting for the glowing red traffic light while Calling Bird in a miniature traffic-officer cap blows a tiny whistle at impatient Silly Duck hopping high in mid-air.",
+      "visual_summary": "At the sunny street corner, Maya holds Leo's hand safely up on the raised sidewalk behind the curb waiting at the glowing red traffic light. High up in the open sky above the empty crosswalk, Silly Duck flaps both wings and safely flies right over while Calling Bird in a traffic-officer cap blows a whistle!",
       "interactive_quiz": {
-        "question_en": "They reach the crosswalk! What color light means stop and wait?",
-        "question_mr": "चौकात थांबण्यासाठी सिग्नलचा कोणता रंग लागला?",
-        "question_phonetic": "chau-kaat thaamb-ṇyaa-saa-ṭhee sig-nal-chaa koṇ-taa ran-ga laag-laa?",
+        "question_en": "Maya and Leo wait safely on the sidewalk! Which glowing light means stop?",
+        "question_mr": "माया आणि लिओ फुटपाथवर थांबलेत! कोणता दिवा लागला की थांबायचे?",
+        "question_phonetic": "maa-yaa aa-ṇi li-o fooṭ-paath-var thaamb-layt! koṇ-taa di-vaa laag-laa kee thaam-baay-chay?",
         "question_audio_slug": "q_04_red",
-        "correct_sentence_mr": "सिग्नलचा लाल दिवा लागला, थांबा!",
-        "correct_sentence_phonetic": "sig-nal-chaa laal di-vaa laag-laa, thaam-baa!",
-        "correct_sentence_en": "The red traffic light is on—wait!",
+        "correct_sentence_mr": "लाल दिवा लागलाय—माया आणि लिओ फुटपाथवर थांबलेत!",
+        "correct_sentence_phonetic": "laal di-vaa laag-laay—maa-yaa aa-ṇi li-o fooṭ-paath-var thaamb-layt!",
+        "correct_sentence_en": "The red light is on—Maya and Leo are waiting safely on the sidewalk!",
         "correct_audio_slug": "ans_04_correct",
-        "comedy_sentence_mr": "बदक जागेवरच टुणटुण उडी मारते!",
-        "comedy_sentence_phonetic": "ba-dak jaa-ge-va-rach ṭooṇ-ṭooṇ oo-ḍee maar-tay!",
-        "comedy_sentence_en": "Duck keeps hopping up and down in place!",
+        "comedy_sentence_mr": "बदक रस्त्यावर नाही—ते वरून उडालं!",
+        "comedy_sentence_phonetic": "ba-dak ras-tyaa-var naa-hee—tay va-roon oo-ḍaa-la!",
+        "comedy_sentence_en": "Duck didn't step in the road—it flew right over!",
         "comedy_audio_slug": "ans_04_comedy"
       },
       "image_regions": {
         "routine": {
-          "cx": 34,
-          "cy": 54,
-          "rx": 13,
-          "ry": 27
+          "cx": 27,
+          "cy": 61,
+          "rx": 14,
+          "ry": 26
         },
         "comedy": {
-          "cx": 68,
-          "cy": 55,
+          "cx": 70,
+          "cy": 23,
           "rx": 12,
-          "ry": 21
+          "ry": 16
         }
       },
       "speech_bubbles": [
@@ -540,7 +552,7 @@
           "beat": "routine",
           "mr": "लाल दिवा, थांबा!",
           "en": "Red light, wait!",
-          "x": 36,
+          "x": 22,
           "y": 14,
           "tail": "bottom-left"
         }
@@ -549,21 +561,21 @@
         "comedy_split": 0.52,
         "levels": {
           "1": {
-            "story_mr": "माया म्हणते, \"लाल दिवा, थांबा!\" लिओ थांबतो. पण बदक? बदक टुणटुण उडी मारते!",
-            "story_phonetic": "maa-yaa mhaṇ-tay, \"laal di-vaa, thaam-baa!\" li-o thaamb-to. paṇ ba-dak? ba-dak ṭooṇ-ṭooṇ oo-ḍee maar-tay!",
-            "story_en": "Maya says, \"Red light, wait!\" Leo waits. And Duck? Duck hops up and down!",
+            "story_mr": "लाल दिवा लागलाय. माया आणि लिओ फुटपाथवर थांबलेत. बदक वरून उडालं!",
+            "story_phonetic": "laal di-vaa laag-laay. maa-yaa aa-ṇi li-o fooṭ-paath-var thaamb-layt. ba-dak va-roon oo-ḍaa-la!",
+            "story_en": "The red light is on. Maya and Leo are waiting on the sidewalk. Duck flew right over!",
             "story_audio_slug": "story_l1_04"
           },
           "2": {
-            "story_mr": "चौकात लाल दिवा लागला. माया म्हणाली, \"लाल दिवा, थांबा!\" मुले शांत थांबली, पण बदक जागेवरच उडी मारू लागले!",
-            "story_phonetic": "chau-kaat laal di-vaa laag-laa. maa-yaa mha-ṇaa-lee, \"laal di-vaa, thaam-baa!\" moo-lay shaan-ta thaamb-lee, paṇ ba-dak jaa-ge-va-rach oo-ḍee maa-roo laag-lay!",
-            "story_en": "The red light turned on at the corner. Maya said, \"Red light, wait!\" The kids waited calmly, while Duck started hopping in place!",
+            "story_mr": "चौकात लाल दिवा लागला. माया म्हणाली, \"लाल दिवा, थांबा!\" मुले फुटपाथवर शांत थांबली, पण बदक पंख पसरून वरून उडाले!",
+            "story_phonetic": "chau-kaat laal di-vaa laag-laa. maa-yaa mha-ṇaa-lee, \"laal di-vaa, thaam-baa!\" moo-lay fooṭ-paath-var shaant thaamb-lee, paṇ ba-dak pankh pas-roon va-roon oo-ḍaa-lay!",
+            "story_en": "At the crosswalk the red light turned on. Maya said, \"Red light, wait!\" The kids waited calmly on the sidewalk, while Duck spread its wings and flew right over!",
             "story_audio_slug": "story_l2_04"
           },
           "3": {
-            "story_mr": "चौकाजवळ येताच सिग्नलचा लाल दिवा चमकला. माया म्हणाली, \"लाल दिवा, थांबा!\" मुले शिस्तीने थांबली, पण उतावीळ बदक जागेवरच टुणटुण उडी मारू लागले!",
-            "story_phonetic": "chau-kaa-ja-vaḷ ye-taach sig-nal-chaa laal di-vaa cha-mak-laa. maa-yaa mha-ṇaa-lee, \"laal di-vaa, thaam-baa!\" moo-lay shis-tee-nay thaamb-lee, paṇ oo-taa-veeḷ ba-dak jaa-ge-va-rach ṭooṇ-ṭooṇ oo-ḍee maa-roo laag-lay!",
-            "story_en": "At the intersection, the red signal glowed bright. Maya reminded Leo, \"Red light, wait!\" The children paused politely, while impatient Duck bounced high in mid-air!",
+            "story_mr": "चौकाजवळ येताच सिग्नलचा लाल दिवा चमकला. माया म्हणाली, \"लाल दिवा, थांबा!\" माया आणि लिओ फुटपाथवर शिस्तीने थांबले, तर बदकाने थेट पंख पसरले आणि ते आकाशातून वरून उडाले!",
+            "story_phonetic": "chau-kaa-ja-vaḷ yay-taach sig-nal-chaa laal di-vaa cha-mak-laa. maa-yaa mha-ṇaa-lee, \"laal di-vaa, thaam-baa!\" maa-yaa aa-ṇi li-o fooṭ-paath-var shis-tee-nay thaamb-lay, tar ba-da-kaa-nay thayṭ pankh pas-ra-lay aa-ṇi tay aa-kaa-shaa-toon va-roon oo-ḍaa-lay!",
+            "story_en": "Reaching the corner, the red signal glowed bright. Maya said, \"Red light, wait!\" Maya and Leo waited carefully on the sidewalk, while Duck spread its wings and soared right over through the sky!",
             "story_audio_slug": "story_l3_04"
           }
         }
@@ -574,12 +586,13 @@
           "type": "routine",
           "label_en": "Red traffic light",
           "region": {
-            "cx": 27,
-            "cy": 31,
-            "rx": 7,
+            "cx": 38,
+            "cy": 32,
+            "rx": 6,
             "ry": 13
           },
           "match": {
+            "1": "लाल दिवा लागलाय.",
             "2": "चौकात लाल दिवा लागला.",
             "3": "चौकाजवळ येताच सिग्नलचा लाल दिवा चमकला."
           }
@@ -587,55 +600,39 @@
         {
           "id": "maya_wait",
           "type": "routine",
-          "label_en": "Maya: Red light, wait!",
+          "label_en": "Maya & Leo wait on sidewalk",
           "region": {
-            "cx": 34,
-            "cy": 62,
-            "rx": 10,
-            "ry": 22
+            "cx": 27,
+            "cy": 64,
+            "rx": 13,
+            "ry": 24
           },
           "bubble": {
             "mr": "लाल दिवा, थांबा!",
             "en": "Red light, wait!",
-            "x": 39,
-            "y": 12
+            "x": 22,
+            "y": 14
           },
           "match": {
-            "1": "माया म्हणते, \"लाल दिवा, थांबा!\"",
-            "2": "माया म्हणाली, \"लाल दिवा, थांबा!\"",
-            "3": "माया म्हणाली, \"लाल दिवा, थांबा!\""
+            "1": "माया आणि लिओ फुटपाथवर थांबलेत.",
+            "2": "माया म्हणाली, \"लाल दिवा, थांबा!\" मुले फुटपाथवर शांत थांबली,",
+            "3": "माया म्हणाली, \"लाल दिवा, थांबा!\" माया आणि लिओ फुटपाथवर शिस्तीने थांबले,"
           }
         },
         {
-          "id": "leo_waits",
-          "type": "routine",
-          "label_en": "Kids wait neatly",
-          "region": {
-            "cx": 43,
-            "cy": 66,
-            "rx": 9,
-            "ry": 19
-          },
-          "match": {
-            "1": "लिओ थांबतो.",
-            "2": "मुले शांत थांबली,",
-            "3": "मुले शिस्तीने थांबली,"
-          }
-        },
-        {
-          "id": "duck_hops",
+          "id": "duck_flies",
           "type": "comedy",
-          "label_en": "Duck hops up and down!",
+          "label_en": "Duck flies high overhead!",
           "region": {
-            "cx": 68,
-            "cy": 55,
-            "rx": 11,
-            "ry": 21
+            "cx": 70,
+            "cy": 23,
+            "rx": 12,
+            "ry": 16
           },
           "match": {
-            "1": "पण बदक? बदक टुणटुण उडी मारते!",
-            "2": "पण बदक जागेवरच उडी मारू लागले!",
-            "3": "पण उतावीळ बदक जागेवरच टुणटुण उडी मारू लागले!"
+            "1": "बदक वरून उडालं!",
+            "2": "पण बदक पंख पसरून वरून उडाले!",
+            "3": "तर बदकाने थेट पंख पसरले आणि ते आकाशातून वरून उडाले!"
           }
         }
       ]
@@ -699,9 +696,9 @@
         "comedy_split": 0.48,
         "levels": {
           "1": {
-            "story_mr": "मोठे हिरवे झाड! झाडाखाली सावली. अरेरे! बदकाच्या डोळ्यांवर मोठे पान!",
-            "story_phonetic": "mo-ṭhay hir-vay jhaaḍ! jhaa-ḍaa-khaa-lee saav-lee. a-re-re! ba-da-kaa-chyaa ḍo-ḷyaan-var mo-ṭhay paan!",
-            "story_en": "A big green tree! Cool shade under the tree. Oh no! A big leaf is over Duck's eyes!",
+            "story_mr": "रस्त्यावर एक मोठे हिरवे झाड आहे. माया आणि लिओ सावलीत चाललेत. बदकाच्या डोळ्यांवर एक पान पडलं!",
+            "story_phonetic": "ras-tyaa-var ayk mo-ṭhay hir-vay jhaaḍ aa-hay. maa-yaa aa-ṇi li-o saav-leet chaal-layt. ba-da-kaa-chyaa ḍo-ḷyaan-var ayk paan paḍ-la!",
+            "story_en": "There is a big green tree by the path. Maya and Leo are walking in the shade. A leaf fell over Duck's eyes!",
             "story_audio_slug": "story_l1_05"
           },
           "2": {
@@ -730,7 +727,7 @@
             "ry": 18
           },
           "match": {
-            "1": "मोठे हिरवे झाड!",
+            "1": "रस्त्यावर एक मोठे हिरवे झाड आहे.",
             "2": "रस्त्याच्या कडेला मोठे झाड होते.",
             "3": "रस्त्याच्या कडेला पसरलेल्या हिरव्यागार झाडाखाली"
           }
@@ -746,7 +743,7 @@
             "ry": 25
           },
           "match": {
-            "1": "झाडाखाली सावली.",
+            "1": "माया आणि लिओ सावलीत चाललेत.",
             "3": "थंड सावली होती."
           }
         },
@@ -761,7 +758,7 @@
             "ry": 20
           },
           "match": {
-            "1": "अरेरे! बदकाच्या डोळ्यांवर मोठे पान!",
+            "1": "बदकाच्या डोळ्यांवर एक पान पडलं!",
             "2": "वाऱ्याने एक मोठे पान खाली पडले आणि थेट बदकाच्या डोळ्यांवर बसले!",
             "3": "अचानक एक मोठे पान घरंगळत खाली आले आणि चक्क बदकाच्या डोळ्यांवर झाकणसारखे बसले!"
           }
@@ -827,9 +824,9 @@
         "comedy_split": 0.5,
         "levels": {
           "1": {
-            "story_mr": "छोटा कुत्रा आला! लिओ कुत्र्याला गोंजारतो. कुत्रा भुंकला—आणि बदक धावले!",
-            "story_phonetic": "chho-ṭaa koot-raa aa-laa! li-o koot-ryaa-laa gon-jaar-to. koot-raa bhoon-klaa—aa-ṇi ba-dak dhaav-lay!",
-            "story_en": "A little dog came! Leo pets the dog. The dog barked—and Duck ran!",
+            "story_mr": "एक छोटा कुत्रा आलाय. लिओ कुत्र्याला गोंजारतोय. कुत्रा भुंकला. बदक धावलं!",
+            "story_phonetic": "ayk chho-ṭaa koot-raa aa-laay. li-o koot-ryaa-laa gon-jaar-toy. koot-raa bhoon-klaa. ba-dak dhaav-la!",
+            "story_en": "A little dog came by. Leo is petting the dog. The dog barked. Duck ran off!",
             "story_audio_slug": "story_l1_06"
           },
           "2": {
@@ -858,7 +855,7 @@
             "ry": 14
           },
           "match": {
-            "1": "छोटा कुत्रा आला!",
+            "1": "एक छोटा कुत्रा आलाय.",
             "2": "वाटेत एक गोड छोटा कुत्रा भेटला.",
             "3": "बागेजवळ एक गोंडस छोटा कुत्रा शेपटी हलवत आला."
           }
@@ -874,7 +871,7 @@
             "ry": 22
           },
           "match": {
-            "1": "लिओ कुत्र्याला गोंजारतो.",
+            "1": "लिओ कुत्र्याला गोंजारतोय.",
             "2": "लिओ त्याला प्रेमाने गोंजारतो,",
             "3": "लिओने त्याला प्रेमाने गोंजारले,"
           }
@@ -890,7 +887,7 @@
             "ry": 19
           },
           "match": {
-            "1": "कुत्रा भुंकला—आणि बदक धावले!",
+            "1": "कुत्रा भुंकला. बदक धावलं!",
             "2": "पण कुत्र्याची शेपटी बघून बदक जोरात धावले!",
             "3": "पण खेळकर कुत्रा जवळ येताच घाबरलेले बदक पंख फडफडवत धावले!"
           }
@@ -956,9 +953,9 @@
         "comedy_split": 0.5,
         "levels": {
           "1": {
-            "story_mr": "पिवळी बस आली! मुले बस बघतात. खिडकीत कोण आहे? बदकाची चोच खिडकीवर!",
-            "story_phonetic": "pi-va-ḷee bas aa-lee! moo-lay bas bagh-taat. khiḍ-keet koṇ aa-hay? ba-da-kaa-chee choch khiḍ-kee-var!",
-            "story_en": "The yellow bus came! The kids see the bus. Who is at the window? Duck's beak is on the window!",
+            "story_mr": "एक पिवळी बस आली. मुले हात हलवतायत. बदक खिडकीतून आत बघतंय!",
+            "story_phonetic": "ayk piv-ḷee bas aa-lee. moo-lay haat ha-lav-taa-yat. ba-dak khiḍ-kee-toon aat bagh-tay!",
+            "story_en": "A yellow bus arrived. The kids are waving. Duck is peeking inside through the window!",
             "story_audio_slug": "story_l1_07"
           },
           "2": {
@@ -987,7 +984,7 @@
             "ry": 24
           },
           "match": {
-            "1": "पिवळी बस आली!",
+            "1": "एक पिवळी बस आली.",
             "2": "थांब्यावर पिवळी शाळेची बस आली.",
             "3": "थांब्यावर चमकणारी पिवळी शाळेची बस येऊन थांबली."
           }
@@ -1003,7 +1000,7 @@
             "ry": 24
           },
           "match": {
-            "1": "मुले बस बघतात.",
+            "1": "मुले हात हलवतायत.",
             "2": "मुले बसमधून हात हलवतात,",
             "3": "आतल्या मित्रांनी आनंदाने हात हलवले,"
           }
@@ -1019,7 +1016,7 @@
             "ry": 17
           },
           "match": {
-            "1": "खिडकीत कोण आहे? बदकाची चोच खिडकीवर!",
+            "1": "बदक खिडकीतून आत बघतंय!",
             "2": "आणि बदकाने आपली चोच बसच्या खिडकीवर दाबली!",
             "3": "तर कुतूहलाने बदकाने चक्क आपली चोच बसच्या खिडकीला चिकटवली!"
           }
@@ -1095,9 +1092,9 @@
         "comedy_split": 0.52,
         "levels": {
           "1": {
-            "story_mr": "शाळेजवळ मित्र भेटले! ते म्हणतात, \"हाय!\" बदक सलाम करते—सगळे खूप हसले!",
-            "story_phonetic": "shaa-ḷe-ja-vaḷ mi-tra bheṭ-lay! tay mhaṇ-taat, \"haay!\" ba-dak sa-laam kar-tay—sa-ga-ḷay khoop has-lay!",
-            "story_en": "Friends met near school! They say, \"Hi!\" Duck takes a bow—everyone laughed!",
+            "story_mr": "शाळेजवळ मित्र भेटले. सगळे \"हाय!\" म्हणतायत. बदकाची गंमत बघून सगळे हसले!",
+            "story_phonetic": "shaa-ḷay-ja-vaḷ mi-tra bhayṭ-lay. sa-ga-ḷay \"haay!\" mhaṇ-taa-yat. ba-da-kaa-chee gam-mat ba-ghoon sa-ga-ḷay has-lay!",
+            "story_en": "Friends met near school. Everyone is saying \"Hi!\" Seeing Duck's antics, everyone laughed!",
             "story_audio_slug": "story_l1_08"
           },
           "2": {
@@ -1126,7 +1123,7 @@
             "ry": 23
           },
           "match": {
-            "1": "शाळेजवळ मित्र भेटले!",
+            "1": "शाळेजवळ मित्र भेटले.",
             "2": "शाळेजवळ माया आणि लिओचे मित्र भेटले.",
             "3": "शाळेच्या वाटेवर माया आणि लिओचे आवडते मित्र भेटले"
           }
@@ -1148,7 +1145,7 @@
             "y": 12
           },
           "match": {
-            "1": "ते म्हणतात, \"हाय!\"",
+            "1": "सगळे \"हाय!\" म्हणतायत.",
             "2": "त्यांनी हसून \"हाय!\" म्हटले,",
             "3": "आणि आनंदाने \"हाय!\" म्हणाले."
           }
@@ -1164,7 +1161,7 @@
             "ry": 16
           },
           "match": {
-            "1": "बदक सलाम करते—सगळे खूप हसले!",
+            "1": "बदकाची गंमत बघून सगळे हसले!",
             "2": "आणि बदकाची गंमत पाहून सगळे खूप हसले!",
             "3": "त्यांना पाहून बदकाने ऐटीत सलाम ठोकला, पण तोल जाऊन सगळे खळखळून हसले!"
           }
@@ -1240,9 +1237,9 @@
         "comedy_split": 0.48,
         "levels": {
           "1": {
-            "story_mr": "रिमझिम पाऊस! माया छत्री उघडते. जोरात वारा आला! बदकाची छत्री उलटी झाली!",
-            "story_phonetic": "rim-jhim paa-oos! maa-yaa chat-ree oo-ghaḍ-tay. jo-raat vaa-raa aa-laa! ba-da-kaa-chee chat-ree ool-ṭee jhaa-lee!",
-            "story_en": "Light rain! Maya opens an umbrella. Strong wind blew! Duck's umbrella flipped upside-down!",
+            "story_mr": "पाऊस पडतोय. मायाने छत्री उघडली. जोरात वारा आला. बदकाची छत्री उलटी झाली!",
+            "story_phonetic": "paa-oos paḍ-toy. maa-yaa-nay chat-ree oo-ghaḍ-lee. jo-raat vaa-raa aa-laa. ba-da-kaa-chee chat-ree ool-ṭee jhaa-lee!",
+            "story_en": "It's raining. Maya opened her umbrella. Strong wind blew. Duck's umbrella flipped upside-down!",
             "story_audio_slug": "story_l1_09"
           },
           "2": {
@@ -1271,7 +1268,7 @@
             "ry": 27
           },
           "match": {
-            "1": "रिमझिम पाऊस! माया छत्री उघडते.",
+            "1": "पाऊस पडतोय. मायाने छत्री उघडली.",
             "2": "थोडा पाऊस सुरू झाला म्हणून मायाने छत्री उघडली.",
             "3": "आकाशातून हलकेच पावसाचे थेंब पडू लागले आणि मायाने आपली छत्री उघडली."
           }
@@ -1293,7 +1290,7 @@
             "y": 14
           },
           "match": {
-            "1": "जोरात वारा आला!",
+            "1": "जोरात वारा आला.",
             "2": "पण जोरात वारा सुटला",
             "3": "तितक्यात वाऱ्याची मोठी झुळूक आली"
           }
@@ -1394,9 +1391,9 @@
         "comedy_split": 0.48,
         "levels": {
           "1": {
-            "story_mr": "माया आणि लिओ म्हणतात, \"शाळा आली!\" पक्षी घंटा वाजवतो—\"टण टण!\" बदक दारातून डोकावते!",
-            "story_phonetic": "maa-yaa aa-ṇi li-o mhaṇ-taat, \"shaa-ḷaa aa-lee!\" pak-shee ghaṇ-ṭaa vaaj-va-to—\"ṭaṇ ṭaṇ!\" ba-dak daa-raa-toon ḍo-kaav-tay!",
-            "story_en": "Maya and Leo say, \"Here's school!\" Calling Bird rings the bell—\"Ring-ring!\" Duck peeks through the gate!",
+            "story_mr": "माया आणि लिओ म्हणतात, \"शाळा आली!\" पक्षी घंटा वाजवतोय. बदक दारातून डोकावतंय!",
+            "story_phonetic": "maa-yaa aa-ṇi li-o mhaṇ-taat, \"shaa-ḷaa aa-lee!\" pak-shee ghaṇ-ṭaa vaaj-va-toy. ba-dak daa-raa-toon ḍo-kaav-tay!",
+            "story_en": "Maya and Leo say, \"School is here!\" Calling Bird is ringing the bell. Duck is peeking through the gate!",
             "story_audio_slug": "story_l1_10"
           },
           "2": {
@@ -1453,7 +1450,7 @@
             "y": 6
           },
           "match": {
-            "1": "पक्षी घंटा वाजवतो—\"टण टण!\"",
+            "1": "पक्षी घंटा वाजवतोय.",
             "2": "पक्षाने मोठी घंटा वाजवली",
             "3": "पक्षाने मोठ्या उत्साहात पितळेची घंटा वाजवली,"
           }
@@ -1469,7 +1466,7 @@
             "ry": 12
           },
           "match": {
-            "1": "बदक दारातून डोकावते!",
+            "1": "बदक दारातून डोकावतंय!",
             "2": "आणि बदक दारातून डोकावून पाहू लागले!",
             "3": "तर बदक दाराआडून आत डोकावू लागले!"
           }

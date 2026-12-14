@@ -143,9 +143,9 @@
         "comedy_split": 0.56,
         "levels": {
           "1": {
-            "story_mr": "सकाळ झाली! आई म्हणते, \"उठा!\" माया उठली. पण बदक? बदक झोपले!",
-            "story_phonetic": "sa-kaaḷ jhaa-lee! aa-ee mhaṇ-tay, \"oo-ṭhaa!\" maa-yaa ooṭh-lee. paṇ ba-dak? ba-dak jhop-lay!",
-            "story_en": "It's morning! Āī says, \"Wake up!\" Maya got up. And Duck? Duck is asleep!",
+            "story_mr": "सकाळ झाली. आई म्हणते, \"उठा!\" माया उठली. लिओ उठतोय. बदक अजून झोपलंय!",
+            "story_phonetic": "sa-kaaḷ jhaa-lee. aa-ee mhaṇ-tay, \"oo-ṭhaa!\" maa-yaa ooṭh-lee. li-o ooṭh-toy. ba-dak a-joon jhop-lay!",
+            "story_en": "It's morning. Āī says, \"Wake up!\" Maya got up. Leo is waking up. Duck is still asleep!",
             "story_audio_slug": "story_l1_01"
           },
           "2": {
@@ -205,7 +205,7 @@
             "y": 10
           },
           "match": {
-            "1": "सकाळ झाली! आई म्हणते, \"उठा!\"",
+            "1": "सकाळ झाली. आई म्हणते, \"उठा!\"",
             "2": "सकाळ झाली आणि आई म्हणाली, \"माया, लिओ, उठा!\"",
             "3": "सकाळची सोनेरी उन्हं आली आणि आई म्हणाली, \"माया, लिओ, उठा!\""
           }
@@ -227,6 +227,20 @@
           }
         },
         {
+          "id": "leo_wake",
+          "type": "routine",
+          "label_en": "Leo is waking up",
+          "region": {
+            "cx": 75,
+            "cy": 58,
+            "rx": 11,
+            "ry": 15
+          },
+          "match": {
+            "1": "लिओ उठतोय."
+          }
+        },
+        {
           "id": "duck_sleep",
           "type": "comedy",
           "label_en": "Duck is asleep",
@@ -237,7 +251,7 @@
             "ry": 12
           },
           "match": {
-            "1": "पण बदक? बदक झोपले!",
+            "1": "बदक अजून झोपलंय!",
             "2": "पण बदक अजून उशीवर झोपले आहे!",
             "3": "पण खोडकर बदक मात्र उशीवर पालथे पडून अजून झोपले होते!"
           }
@@ -288,9 +302,9 @@
         "comedy_split": 0.5,
         "levels": {
           "1": {
-            "story_mr": "माया दात घासते. लिओ दात घासतो. बदक बघा! खूप फुगे!",
-            "story_phonetic": "maa-yaa daat ghaas-tay. li-o daat ghaas-to. ba-dak ba-ghaa! khoop foo-gay!",
-            "story_en": "Maya brushes teeth. Leo brushes teeth. Look at Duck! So many bubbles!",
+            "story_mr": "माया दात घासतेय. लिओ दात घासतोय. बदक फुगे बनवतंय!",
+            "story_phonetic": "maa-yaa daat ghaas-tay. li-o daat ghaas-toy. ba-dak foo-gay ba-nav-tay!",
+            "story_en": "Maya is brushing her teeth. Leo is brushing his teeth. Duck is making bubbles!",
             "story_audio_slug": "story_l1_02"
           },
           "2": {
@@ -334,7 +348,7 @@
             "ry": 24
           },
           "match": {
-            "1": "माया दात घासते.",
+            "1": "माया दात घासतेय.",
             "2": "बाथरूममध्ये माया",
             "3": "बाथरूममध्ये माया"
           }
@@ -350,7 +364,7 @@
             "ry": 23
           },
           "match": {
-            "1": "लिओ दात घासतो.",
+            "1": "लिओ दात घासतोय.",
             "2": "आणि लिओ दात घासतात.",
             "3": "आणि लिओ छान दात घासत होते."
           }
@@ -360,13 +374,13 @@
           "type": "comedy",
           "label_en": "Duck brushes",
           "region": {
-            "cx": 68,
-            "cy": 47,
-            "rx": 11,
-            "ry": 16
+            "cx": 71,
+            "cy": 38,
+            "rx": 14,
+            "ry": 23
           },
           "match": {
-            "1": "बदक बघा!",
+            "1": "बदक फुगे बनवतंय!",
             "2": "बदक पण ब्रश करते",
             "3": "तितक्यात बदकाने स्वतःची चोच घासायला घेतली"
           }
@@ -382,7 +396,6 @@
             "ry": 22
           },
           "match": {
-            "1": "खूप फुगे!",
             "2": "आणि सगळीकडे मोठे फुगे उडतात!",
             "3": "आणि पाहता पाहता सगळीकडे रंगीबेरंगी फुगे उडू लागले!"
           }
@@ -433,9 +446,9 @@
         "comedy_split": 0.42,
         "levels": {
           "1": {
-            "story_mr": "लिओ पाणी लावतो. बदक सिंकमध्ये उडी मारते! पक्षी म्हणतो, \"अरेरे!\" पक्षी ओला झाला!",
-            "story_phonetic": "li-o paa-ṇee laav-to. ba-dak sink-ma-dhyay oo-ḍee maar-tay! pak-shee mhaṇ-to, \"a-re-re!\" pak-shee o-laa jhaa-laa!",
-            "story_en": "Leo splashes water. Duck jumps into the sink! Calling Bird says, \"Oh no!\" Calling Bird got soaking wet!",
+            "story_mr": "लिओ पाण्याने तोंड धुतोय. बदकाने पाण्यात उडी मारली. पक्षी ओला झाला. अरेरे!",
+            "story_phonetic": "li-o paa-ṇyaa-nay toṇḍ dhoo-toy. ba-da-kaa-nay paa-ṇyaat oo-ḍee maar-lee. pak-shee o-laa jhaa-laa. a-ray-ray!",
+            "story_en": "Leo is washing his face with water. Duck jumped in the water. Calling Bird got wet. Oh no!",
             "story_audio_slug": "story_l1_03"
           },
           "2": {
@@ -489,7 +502,7 @@
             "ry": 22
           },
           "match": {
-            "1": "लिओ पाणी लावतो.",
+            "1": "लिओ पाण्याने तोंड धुतोय.",
             "2": "लिओ पाण्याने तोंड धुतो.",
             "3": "लिओने थंडगार पाण्याने तोंड धुतले आणि तो खदखदून हसला."
           }
@@ -505,7 +518,7 @@
             "ry": 14
           },
           "match": {
-            "1": "बदक सिंकमध्ये उडी मारते!",
+            "1": "बदकाने पाण्यात उडी मारली.",
             "2": "तितक्यात बदकाने सिंकमध्ये उडी मारली!",
             "3": "पण बदकाने थेट सिंकमध्येच धबकन उडी मारली,"
           }
@@ -527,7 +540,7 @@
             "y": 10
           },
           "match": {
-            "1": "पक्षी म्हणतो, \"अरेरे!\" पक्षी ओला झाला!",
+            "1": "पक्षी ओला झाला. अरेरे!",
             "2": "पक्षी म्हणाला, \"अरेरे!\" तो पूर्ण ओला झाला!",
             "3": "आणि बिचारा पक्षी पार ओला झाला!"
           }
@@ -578,9 +591,9 @@
         "comedy_split": 0.56,
         "levels": {
           "1": {
-            "story_mr": "माया कपडे घालते. लिओ म्हणतो, \"मोजा कुठे आहे?\" बघा, बदकावर मोजा!",
-            "story_phonetic": "maa-yaa kap-day ghaal-tay. li-o mhaṇ-to, \"mo-jaa koo-ṭhay aa-hay?\" ba-ghaa, ba-da-kaa-var mo-jaa!",
-            "story_en": "Maya puts on clothes. Leo says, \"Where is my sock?\" Look, the sock is on Duck!",
+            "story_mr": "माया कपडे घालतेय. लिओ विचारतोय, \"माझा मोजा कुठे आहे?\" बदकाने लिओचा मोजा घातलाय!",
+            "story_phonetic": "maa-yaa kap-ḍay ghaal-tay. li-o vi-chaar-toy, \"maa-jhaa mo-jaa koo-ṭhay aa-hay?\" ba-da-kaa-nay li-o-chaa mo-jaa ghaat-laay!",
+            "story_en": "Maya is getting dressed. Leo is asking, \"Where is my sock?\" Duck is wearing Leo's sock!",
             "story_audio_slug": "story_l1_04"
           },
           "2": {
@@ -634,7 +647,7 @@
             "ry": 24
           },
           "match": {
-            "1": "माया कपडे घालते.",
+            "1": "माया कपडे घालतेय.",
             "2": "माया आणि लिओने कपडे घातले.",
             "3": "माया आणि लिओने आपले उबदार कपडे घातले,"
           }
@@ -656,7 +669,7 @@
             "y": 14
           },
           "match": {
-            "1": "लिओ म्हणतो, \"मोजा कुठे आहे?\"",
+            "1": "लिओ विचारतोय, \"माझा मोजा कुठे आहे?\"",
             "2": "लिओने विचारले, \"माझा मोजा कुठे आहे?\"",
             "3": "पण लिओचा एक मोजा काही सापडेना!"
           }
@@ -672,7 +685,7 @@
             "ry": 17
           },
           "match": {
-            "1": "बघा, बदकावर मोजा!",
+            "1": "बदकाने लिओचा मोजा घातलाय!",
             "2": "बघा, बदकाने तो मोजा घातला आहे!",
             "3": "अचानक त्याने पाहिले—बदक तोच मोजा स्वेटरसारखा घालून ऐटीत फिरत होते!"
           }
@@ -723,9 +736,9 @@
         "comedy_split": 0.52,
         "levels": {
           "1": {
-            "story_mr": "आई मायाचे केस विंचरते. छान रिबन! आणि पक्षी? पक्षी बदकाचे पीस विंचरतो!",
-            "story_phonetic": "aa-ee maa-yaa-chay kays vin-char-tay. chhaan ri-ban! aa-ṇi pak-shee? pak-shee ba-da-kaa-chay pees vin-char-to!",
-            "story_en": "Āī combs Maya's hair. Pretty bow! And Calling Bird? Calling Bird combs Duck's feather!",
+            "story_mr": "आई मायाचे केस विंचरतेय. केसावर रिबन बांधतेय. पक्षी बदकाची पीसं विंचरतोय!",
+            "story_phonetic": "aa-ee maa-yaa-chay kays vin-char-tay. kay-saa-var ri-ban baandh-tay. pak-shee ba-da-kaa-chee pee-sa vin-char-toy!",
+            "story_en": "Āī is combing Maya's hair. Tying a ribbon on her hair. Calling Bird is combing Duck's feathers!",
             "story_audio_slug": "story_l1_05"
           },
           "2": {
@@ -769,7 +782,7 @@
             "ry": 25
           },
           "match": {
-            "1": "आई मायाचे केस विंचरते.",
+            "1": "आई मायाचे केस विंचरतेय.",
             "2": "आईने मायाचे केस विंचरून",
             "3": "आईने मायाचे केस विंचरून"
           }
@@ -785,7 +798,7 @@
             "ry": 13
           },
           "match": {
-            "1": "छान रिबन!",
+            "1": "केसावर रिबन बांधतेय.",
             "2": "लाल रिबन बांधली.",
             "3": "तिला सुंदर लाल रिबन बांधली."
           }
@@ -801,7 +814,7 @@
             "ry": 14
           },
           "match": {
-            "1": "आणि पक्षी? पक्षी बदकाचे पीस विंचरतो!",
+            "1": "पक्षी बदकाची पीसं विंचरतोय!",
             "2": "आरशासमोर पक्षाने बदकाचे एक पीस छान विंचरले!",
             "3": "आरशासमोर बसलेल्या बदकाचे एकुलते एक कुरळे पीस मात्र पक्षाने मोठ्या थाटात विंचरले!"
           }
@@ -852,9 +865,9 @@
         "comedy_split": 0.52,
         "levels": {
           "1": {
-            "story_mr": "आई गरम पोहे देते. माया आणि लिओ पोहे खातात. बदकाकडे मोठा चमचा! पोहे उडाले!",
-            "story_phonetic": "aa-ee ga-ram po-hay de-tay. maa-yaa aa-ṇi li-o po-hay khaa-taat. ba-da-kaa-ka-ḍay mo-ṭhaa cham-chaa! po-hay oo-ḍaa-lay!",
-            "story_en": "Āī gives warm pohe. Maya and Leo eat pohe. Duck has a big spoon! Pohe flew!",
+            "story_mr": "आई गरम पोहे देतेय. माया आणि लिओ पोहे खातायत. बदकाने मोठा चमचा घेतलाय. पोहे पक्ष्यावर उडाले!",
+            "story_phonetic": "aa-ee ga-ram po-hay day-tay. maa-yaa aa-ṇi li-o po-hay khaa-taa-yat. ba-da-kaa-nay mo-ṭhaa cham-chaa ghet-laay. po-hay pak-shyaa-var oo-ḍaa-lay!",
+            "story_en": "Āī is serving warm pohe. Maya and Leo are eating pohe. Duck took a big spoon. Pohe flew onto Calling Bird!",
             "story_audio_slug": "story_l1_06"
           },
           "2": {
@@ -898,7 +911,7 @@
             "ry": 21
           },
           "match": {
-            "1": "आई गरम पोहे देते.",
+            "1": "आई गरम पोहे देतेय.",
             "2": "नाश्त्याला आईने गरम पोहे दिले.",
             "3": "स्वयंपाकघरातून गरमागरम पोह्यांचा मस्त सुगंध आला!"
           }
@@ -914,7 +927,7 @@
             "ry": 17
           },
           "match": {
-            "1": "माया आणि लिओ पोहे खातात.",
+            "1": "माया आणि लिओ पोहे खातायत.",
             "2": "माया आणि लिओ छान खातात,",
             "3": "माया आणि लिओ आवडीने पोहे खात होते,"
           }
@@ -930,7 +943,7 @@
             "ry": 17
           },
           "match": {
-            "1": "बदकाकडे मोठा चमचा!",
+            "1": "बदकाने मोठा चमचा घेतलाय.",
             "2": "पण बदकाने मोठ्या चमच्याने",
             "3": "पण बदकाच्या मोठ्या चमच्यातून"
           }
@@ -946,7 +959,7 @@
             "ry": 18
           },
           "match": {
-            "1": "पोहे उडाले!",
+            "1": "पोहे पक्ष्यावर उडाले!",
             "2": "पोहे उडवले!",
             "3": "पोहे चक्क हवेत उडाले!"
           }
@@ -997,9 +1010,9 @@
         "comedy_split": 0.44,
         "levels": {
           "1": {
-            "story_mr": "माया आणि लिओ दूध पितात. बदकाचा कप पडला! लिओ म्हणतो, \"अरेरे, दूध सांडले!\"",
-            "story_phonetic": "maa-yaa aa-ṇi li-o doodh pi-taat. ba-da-kaa-chaa kap paḍ-laa! li-o mhaṇ-to, \"a-re-re, doodh saand-lay!\"",
-            "story_en": "Maya and Leo drink milk. Duck's mug tipped over! Leo says, \"Oh no, the milk spilled!\"",
+            "story_mr": "माया आणि लिओ दूध पितायत. बदकाचा कप पडला. अरेरे, दूध सांडले!",
+            "story_phonetic": "maa-yaa aa-ṇi li-o doodh pi-taa-yat. ba-da-kaa-chaa kap paḍ-laa. a-ray-ray, doodh saanḍ-lay!",
+            "story_en": "Maya and Leo are drinking milk. Duck's cup tipped over. Oh no, the milk spilled!",
             "story_audio_slug": "story_l1_07"
           },
           "2": {
@@ -1053,7 +1066,7 @@
             "ry": 19
           },
           "match": {
-            "1": "माया आणि लिओ दूध पितात.",
+            "1": "माया आणि लिओ दूध पितायत.",
             "2": "माया आणि लिओ गरम दूध पितात.",
             "3": "नंतर माया आणि लिओने गरम दूध प्यायले."
           }
@@ -1069,7 +1082,7 @@
             "ry": 18
           },
           "match": {
-            "1": "बदकाचा कप पडला!",
+            "1": "बदकाचा कप पडला.",
             "2": "बदकाचा कप पडला",
             "3": "बदकाने स्ट्रॉने दूध ओढायचा प्रयत्न केला, कप कलंडला, दूध सांडले—"
           }
@@ -1091,7 +1104,7 @@
             "y": 16
           },
           "match": {
-            "1": "लिओ म्हणतो, \"अरेरे, दूध सांडले!\"",
+            "1": "अरेरे, दूध सांडले!",
             "2": "आणि लिओ ओरडला, \"अरेरे, दूध सांडले!\""
           }
         },
@@ -1156,9 +1169,9 @@
         "comedy_split": 0.48,
         "levels": {
           "1": {
-            "story_mr": "माया बूट घालते. लिओ बूट घालतो. बदकाच्या पायात मोठा बूट! धडाप—बदक पडले!",
-            "story_phonetic": "maa-yaa boot ghaal-tay. li-o boot ghaal-to. ba-da-kaa-chyaa paa-yaat mo-ṭhaa boot! dha-ḍaap—ba-dak paḍ-lay!",
-            "story_en": "Maya puts on shoes. Leo puts on shoes. Duck has a big shoe on its foot! Plop—Duck fell down!",
+            "story_mr": "माया बूट घालतेय. लिओ बूट घालतोय. बदकाने एक मोठा बूट घातलाय. धडाप—बदक पडलं!",
+            "story_phonetic": "maa-yaa booṭ ghaal-tay. li-o booṭ ghaal-toy. ba-da-kaa-nay ayk mo-ṭhaa booṭ ghaat-laay. dha-ḍaap—ba-dak paḍ-la!",
+            "story_en": "Maya is putting on shoes. Leo is putting on shoes. Duck put on one big shoe. Plop—Duck fell down!",
             "story_audio_slug": "story_l1_08"
           },
           "2": {
@@ -1202,7 +1215,7 @@
             "ry": 21
           },
           "match": {
-            "1": "माया बूट घालते.",
+            "1": "माया बूट घालतेय.",
             "2": "बाकावर बसून माया",
             "3": "बाकावर बसून माया"
           }
@@ -1218,7 +1231,7 @@
             "ry": 20
           },
           "match": {
-            "1": "लिओ बूट घालतो.",
+            "1": "लिओ बूट घालतोय.",
             "2": "आणि लिओ बूट घालतात.",
             "3": "आणि लिओने पटापट आपले बूट घातले."
           }
@@ -1234,7 +1247,7 @@
             "ry": 14
           },
           "match": {
-            "1": "बदकाच्या पायात मोठा बूट!",
+            "1": "बदकाने एक मोठा बूट घातलाय.",
             "2": "बदकाने मोठा बूट घातला",
             "3": "बदकाने एका पायात मोठा बूट चढवला,"
           }
@@ -1250,7 +1263,7 @@
             "ry": 16
           },
           "match": {
-            "1": "धडाप—बदक पडले!",
+            "1": "धडाप—बदक पडलं!",
             "2": "आणि ते धडाप करून खाली पडले!",
             "3": "दोन पावले टाकली—आणि धडाप करून जमिनीवर पडले!"
           }
@@ -1301,9 +1314,9 @@
         "comedy_split": 0.48,
         "levels": {
           "1": {
-            "story_mr": "माया दप्तर घेते. लिओचे दप्तर हलते! आत कोण आहे? बदक दप्तरात लपले!",
-            "story_phonetic": "maa-yaa dap-tar ghe-tay. li-o-chay dap-tar hal-tay! aat koṇ aa-hay? ba-dak dap-ta-raat lap-lay!",
-            "story_en": "Maya picks up her school bag. Leo's school bag wiggles! Who is inside? Duck hid in the school bag!",
+            "story_mr": "मायाने दप्तर घेतलं. लिओ दप्तर उघडतोय. आत बदक लपलंय!",
+            "story_phonetic": "maa-yaa-nay dap-tar ghet-la. li-o dap-tar oo-ghaḍ-toy. aat ba-dak lap-lay!",
+            "story_en": "Maya took her school bag. Leo is opening his school bag. Inside, Duck is hiding!",
             "story_audio_slug": "story_l1_09"
           },
           "2": {
@@ -1347,7 +1360,7 @@
             "ry": 28
           },
           "match": {
-            "1": "माया दप्तर घेते.",
+            "1": "मायाने दप्तर घेतलं.",
             "2": "मायाने आपले दप्तर घेतले,",
             "3": "मायाने आपले दप्तर पाठीवर घेतले,"
           }
@@ -1363,7 +1376,7 @@
             "ry": 20
           },
           "match": {
-            "1": "लिओचे दप्तर हलते! आत कोण आहे?",
+            "1": "लिओ दप्तर उघडतोय.",
             "2": "पण लिओचे दप्तर हलू लागले!",
             "3": "पण लिओचे दप्तर अचानक हलू लागले!"
           }
@@ -1394,7 +1407,7 @@
             "ry": 14
           },
           "match": {
-            "1": "बदक दप्तरात लपले!",
+            "1": "आत बदक लपलंय!",
             "2": "बदक दप्तरात लपले आहे!",
             "3": "शाळेत जायला बदक चक्क दप्तरात लपले होते!"
           }
@@ -1445,9 +1458,9 @@
         "comedy_split": 0.52,
         "levels": {
           "1": {
-            "story_mr": "माया आणि लिओ म्हणतात, \"चला!\" आई टाटा करते. बदक धावत येते—\"थांबा!\"",
-            "story_phonetic": "maa-yaa aa-ṇi li-o mhaṇ-taat, \"cha-laa!\" aa-ee ṭaa-ṭaa kar-tay. ba-dak dhaa-vat ye-tay—\"thaam-baa!\"",
-            "story_en": "Maya and Leo say, \"Let's go!\" Āī waves bye-bye. Duck comes running—\"Wait!\"",
+            "story_mr": "माया आणि लिओ म्हणतात, \"चला!\" आई टाटा करतेय. बदक उलटं धावतंय—\"थांबा!\"",
+            "story_phonetic": "maa-yaa aa-ṇi li-o mhaṇ-taat, \"cha-laa!\" aa-ee taa-taa kar-tay. ba-dak oo-la-ṭa dhaav-tay—\"thaam-baa!\"",
+            "story_en": "Maya and Leo say, \"Let's go!\" Āī is waving bye-bye. Duck runs the wrong way—\"Wait!\"",
             "story_audio_slug": "story_l1_10"
           },
           "2": {
@@ -1532,7 +1545,7 @@
             "ry": 26
           },
           "match": {
-            "1": "आई टाटा करते.",
+            "1": "आई टाटा करतेय.",
             "2": "आईने टाटा केले",
             "3": "आईने हसून निरोप दिला"
           }
@@ -1554,7 +1567,7 @@
             "y": 24
           },
           "match": {
-            "1": "बदक धावत येते—\"थांबा!\"",
+            "1": "बदक उलटं धावतंय—\"थांबा!\"",
             "2": "मागून एक बूट घालून धावत बदक ओरडले, \"थांबा!\"",
             "3": "दाराबाहेर पाऊल टाकताच मागून एकच बूट घालून धावत बदक ओरडले, \"अरे, माझ्यासाठी थांबा!\""
           }

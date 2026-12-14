@@ -10,6 +10,13 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
+  const APP_ASSET_VER = "1.6.0";
+
+  function withVer(url) {
+    if (!url || /^(data:|blob:)/i.test(url)) return url;
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}v=${APP_ASSET_VER}`;
+  }
 
   const ROOM_LABELS = {
     bedroom: "Bedroom · खोली",
@@ -88,10 +95,16 @@
   // ---------- Asset & Audio Resolution (Supports Standalone Bundle OR Relative Files) ----------
   function resolveAsset(relPath) {
     const bundle = window.__STANDALONE_BUNDLE__;
-    if (bundle && bundle.assets && bundle.assets[relPath]) {
-      return bundle.assets[relPath];
+    if (bundle && bundle.assets) {
+      const lessonId = state.activeLessonMeta && state.activeLessonMeta.id;
+      if (lessonId && bundle.assets[`${lessonId}::${relPath}`]) {
+        return bundle.assets[`${lessonId}::${relPath}`];
+      }
+      if (bundle.assets[relPath]) {
+        return bundle.assets[relPath];
+      }
     }
-    return state.assetBase + relPath;
+    return withVer(state.assetBase + relPath);
   }
 
   function resolveCover(lessonMeta) {
@@ -99,7 +112,7 @@
     if (bundle && bundle.covers && bundle.covers[lessonMeta.id]) {
       return bundle.covers[lessonMeta.id];
     }
-    return lessonMeta.cover_image;
+    return withVer(lessonMeta.cover_image);
   }
 
   function clearReadaloudTimer() {
@@ -266,7 +279,7 @@
     if (bundle && bundle.lessonsRegistry) {
       state.lessonsRegistry = bundle.lessonsRegistry;
     } else {
-      const resp = await fetch("lessons.json");
+      const resp = await fetch(withVer("lessons.json"));
       state.lessonsRegistry = await resp.json();
     }
     renderLibrary();
@@ -279,7 +292,7 @@
     if (bundle && bundle.books && bundle.books[lessonMeta.id]) {
       state.bookData = bundle.books[lessonMeta.id];
     } else {
-      const resp = await fetch(lessonMeta.data_path);
+      const resp = await fetch(withVer(lessonMeta.data_path));
       state.bookData = await resp.json();
     }
     buildVocabDeck();
