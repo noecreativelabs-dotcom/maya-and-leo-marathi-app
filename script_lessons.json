@@ -7,11 +7,18 @@
       "id": "script-01",
       "lesson_number": 1,
       "paired_book_id": "marathi-01-morning-routine",
-      "paired_book_label": "Book 1 · Morning Routine",
+      "paired_book_label": "Book 1 · Morning",
       "status": "available",
       "title_mr": "अक्षरगट १ · आई आणि माया",
       "title_en": "Āī & Maya",
-      "summary_letters": ["अ", "आ", "ई", "म", "य", "ल"],
+      "summary_letters": [
+        "अ",
+        "आ",
+        "ई",
+        "म",
+        "य",
+        "ल"
+      ],
       "new_matra": {
         "sign": "ा",
         "name_mr": "काना",
@@ -82,21 +89,66 @@
       ],
       "mixer": {
         "consonants": [
-          { "base": "म", "phonetic": "m" },
-          { "base": "य", "phonetic": "y" },
-          { "base": "ल", "phonetic": "l" }
+          {
+            "base": "म",
+            "phonetic": "m"
+          },
+          {
+            "base": "य",
+            "phonetic": "y"
+          },
+          {
+            "base": "ल",
+            "phonetic": "l"
+          }
         ],
         "matras": [
-          { "id": "a", "label": "अ", "sign": "", "sound": "a", "desc": "plain" },
-          { "id": "aa", "label": "आ (ा)", "sign": "ा", "sound": "aa", "desc": "काना" }
+          {
+            "id": "a",
+            "label": "अ",
+            "sign": "",
+            "sound": "a",
+            "desc": "plain"
+          },
+          {
+            "id": "aa",
+            "label": "आ (ा)",
+            "sign": "ा",
+            "sound": "aa",
+            "desc": "काना"
+          }
         ],
         "forms": {
-          "म+a":  { "text": "म",  "phonetic": "ma",  "audio_slug": "let_ma" },
-          "म+aa": { "text": "मा", "phonetic": "maa", "audio_slug": "syl_maa" },
-          "य+a":  { "text": "य",  "phonetic": "ya",  "audio_slug": "let_ya" },
-          "य+aa": { "text": "या", "phonetic": "yaa", "audio_slug": "syl_yaa" },
-          "ल+a":  { "text": "ल",  "phonetic": "la",  "audio_slug": "let_la" },
-          "ल+aa": { "text": "ला", "phonetic": "laa", "audio_slug": "syl_laa" }
+          "म+a": {
+            "text": "म",
+            "phonetic": "ma",
+            "audio_slug": "let_ma"
+          },
+          "म+aa": {
+            "text": "मा",
+            "phonetic": "maa",
+            "audio_slug": "syl_maa"
+          },
+          "य+a": {
+            "text": "य",
+            "phonetic": "ya",
+            "audio_slug": "let_ya"
+          },
+          "य+aa": {
+            "text": "या",
+            "phonetic": "yaa",
+            "audio_slug": "syl_yaa"
+          },
+          "ल+a": {
+            "text": "ल",
+            "phonetic": "la",
+            "audio_slug": "let_la"
+          },
+          "ल+aa": {
+            "text": "ला",
+            "phonetic": "laa",
+            "audio_slug": "syl_laa"
+          }
         }
       },
       "words": [
@@ -107,12 +159,28 @@
           "audio_slug": "w_aai",
           "image": "script_assets/images/w_aai.jpg",
           "parts": [
-            { "mr": "आ", "phonetic": "aa", "audio_slug": "let_aa" },
-            { "mr": "ई", "phonetic": "ee", "audio_slug": "let_ee" }
+            {
+              "mr": "आ",
+              "phonetic": "aa",
+              "audio_slug": "let_aa"
+            },
+            {
+              "mr": "ई",
+              "phonetic": "ee",
+              "audio_slug": "let_ee"
+            }
           ],
           "distractors": [
-            { "mr": "ला", "phonetic": "laa", "audio_slug": "syl_laa" },
-            { "mr": "म",  "phonetic": "ma",  "audio_slug": "let_ma" }
+            {
+              "mr": "ला",
+              "phonetic": "laa",
+              "audio_slug": "syl_laa"
+            },
+            {
+              "mr": "म",
+              "phonetic": "ma",
+              "audio_slug": "let_ma"
+            }
           ]
         },
         {
@@ -122,12 +190,28 @@
           "audio_slug": "w_maya",
           "image": "script_assets/images/w_maya.jpg",
           "parts": [
-            { "mr": "मा", "phonetic": "maa", "audio_slug": "syl_maa" },
-            { "mr": "या", "phonetic": "yaa", "audio_slug": "syl_yaa" }
+            {
+              "mr": "मा",
+              "phonetic": "maa",
+              "audio_slug": "syl_maa"
+            },
+            {
+              "mr": "या",
+              "phonetic": "yaa",
+              "audio_slug": "syl_yaa"
+            }
           ],
           "distractors": [
-            { "mr": "ल", "phonetic": "la", "audio_slug": "let_la" },
-            { "mr": "ई", "phonetic": "ee", "audio_slug": "let_ee" }
+            {
+              "mr": "ल",
+              "phonetic": "la",
+              "audio_slug": "let_la"
+            },
+            {
+              "mr": "ई",
+              "phonetic": "ee",
+              "audio_slug": "let_ee"
+            }
           ]
         },
         {
@@ -137,12 +221,28 @@
           "audio_slug": "w_laal",
           "image": "script_assets/images/w_laal.jpg",
           "parts": [
-            { "mr": "ला", "phonetic": "laa", "audio_slug": "syl_laa" },
-            { "mr": "ल",  "phonetic": "la",  "audio_slug": "let_la" }
+            {
+              "mr": "ला",
+              "phonetic": "laa",
+              "audio_slug": "syl_laa"
+            },
+            {
+              "mr": "ल",
+              "phonetic": "la",
+              "audio_slug": "let_la"
+            }
           ],
           "distractors": [
-            { "mr": "मा", "phonetic": "maa", "audio_slug": "syl_maa" },
-            { "mr": "आ",  "phonetic": "aa",  "audio_slug": "let_aa" }
+            {
+              "mr": "मा",
+              "phonetic": "maa",
+              "audio_slug": "syl_maa"
+            },
+            {
+              "mr": "आ",
+              "phonetic": "aa",
+              "audio_slug": "let_aa"
+            }
           ]
         },
         {
@@ -152,12 +252,28 @@
           "audio_slug": "w_mama",
           "image": "",
           "parts": [
-            { "mr": "मा", "phonetic": "maa", "audio_slug": "syl_maa" },
-            { "mr": "मा", "phonetic": "maa", "audio_slug": "syl_maa" }
+            {
+              "mr": "मा",
+              "phonetic": "maa",
+              "audio_slug": "syl_maa"
+            },
+            {
+              "mr": "मा",
+              "phonetic": "maa",
+              "audio_slug": "syl_maa"
+            }
           ],
           "distractors": [
-            { "mr": "या", "phonetic": "yaa", "audio_slug": "syl_yaa" },
-            { "mr": "ला", "phonetic": "laa", "audio_slug": "syl_laa" }
+            {
+              "mr": "या",
+              "phonetic": "yaa",
+              "audio_slug": "syl_yaa"
+            },
+            {
+              "mr": "ला",
+              "phonetic": "laa",
+              "audio_slug": "syl_laa"
+            }
           ]
         },
         {
@@ -167,12 +283,28 @@
           "audio_slug": "w_aala",
           "image": "",
           "parts": [
-            { "mr": "आ",  "phonetic": "aa",  "audio_slug": "let_aa" },
-            { "mr": "ला", "phonetic": "laa", "audio_slug": "syl_laa" }
+            {
+              "mr": "आ",
+              "phonetic": "aa",
+              "audio_slug": "let_aa"
+            },
+            {
+              "mr": "ला",
+              "phonetic": "laa",
+              "audio_slug": "syl_laa"
+            }
           ],
           "distractors": [
-            { "mr": "ई",  "phonetic": "ee",  "audio_slug": "let_ee" },
-            { "mr": "मा", "phonetic": "maa", "audio_slug": "syl_maa" }
+            {
+              "mr": "ई",
+              "phonetic": "ee",
+              "audio_slug": "let_ee"
+            },
+            {
+              "mr": "मा",
+              "phonetic": "maa",
+              "audio_slug": "syl_maa"
+            }
           ]
         }
       ],
@@ -184,9 +316,24 @@
           "target_audio_slug": "w_aai",
           "image": "script_assets/images/w_aai.jpg",
           "options": [
-            { "mr": "आई",  "phonetic": "aa-ee",   "en": "Mom",  "audio_slug": "w_aai" },
-            { "mr": "माया", "phonetic": "maa-yaa", "en": "Maya", "audio_slug": "w_maya" },
-            { "mr": "आला", "phonetic": "aa-laa",  "en": "Came", "audio_slug": "w_aala" }
+            {
+              "mr": "आई",
+              "phonetic": "aa-ee",
+              "en": "Mom",
+              "audio_slug": "w_aai"
+            },
+            {
+              "mr": "माया",
+              "phonetic": "maa-yaa",
+              "en": "Maya",
+              "audio_slug": "w_maya"
+            },
+            {
+              "mr": "आला",
+              "phonetic": "aa-laa",
+              "en": "Came",
+              "audio_slug": "w_aala"
+            }
           ]
         },
         {
@@ -196,9 +343,24 @@
           "target_audio_slug": "w_maya",
           "image": "script_assets/images/w_maya.jpg",
           "options": [
-            { "mr": "मामा", "phonetic": "maa-maa", "en": "Uncle", "audio_slug": "w_mama" },
-            { "mr": "माया", "phonetic": "maa-yaa", "en": "Maya",  "audio_slug": "w_maya" },
-            { "mr": "लाल", "phonetic": "laal",    "en": "Red",   "audio_slug": "w_laal" }
+            {
+              "mr": "मामा",
+              "phonetic": "maa-maa",
+              "en": "Uncle",
+              "audio_slug": "w_mama"
+            },
+            {
+              "mr": "माया",
+              "phonetic": "maa-yaa",
+              "en": "Maya",
+              "audio_slug": "w_maya"
+            },
+            {
+              "mr": "लाल",
+              "phonetic": "laal",
+              "en": "Red",
+              "audio_slug": "w_laal"
+            }
           ]
         },
         {
@@ -208,9 +370,24 @@
           "target_audio_slug": "w_laal",
           "image": "script_assets/images/w_laal.jpg",
           "options": [
-            { "mr": "आला", "phonetic": "aa-laa",  "en": "Came",  "audio_slug": "w_aala" },
-            { "mr": "मामा", "phonetic": "maa-maa", "en": "Uncle", "audio_slug": "w_mama" },
-            { "mr": "लाल", "phonetic": "laal",    "en": "Red",   "audio_slug": "w_laal" }
+            {
+              "mr": "आला",
+              "phonetic": "aa-laa",
+              "en": "Came",
+              "audio_slug": "w_aala"
+            },
+            {
+              "mr": "मामा",
+              "phonetic": "maa-maa",
+              "en": "Uncle",
+              "audio_slug": "w_mama"
+            },
+            {
+              "mr": "लाल",
+              "phonetic": "laal",
+              "en": "Red",
+              "audio_slug": "w_laal"
+            }
           ]
         },
         {
@@ -220,9 +397,24 @@
           "target_audio_slug": "w_mama",
           "image": "",
           "options": [
-            { "mr": "मामा", "phonetic": "maa-maa", "en": "Uncle", "audio_slug": "w_mama" },
-            { "mr": "माया", "phonetic": "maa-yaa", "en": "Maya",  "audio_slug": "w_maya" },
-            { "mr": "आई",  "phonetic": "aa-ee",   "en": "Mom",   "audio_slug": "w_aai" }
+            {
+              "mr": "मामा",
+              "phonetic": "maa-maa",
+              "en": "Uncle",
+              "audio_slug": "w_mama"
+            },
+            {
+              "mr": "माया",
+              "phonetic": "maa-yaa",
+              "en": "Maya",
+              "audio_slug": "w_maya"
+            },
+            {
+              "mr": "आई",
+              "phonetic": "aa-ee",
+              "en": "Mom",
+              "audio_slug": "w_aai"
+            }
           ]
         },
         {
@@ -232,9 +424,24 @@
           "target_audio_slug": "w_aala",
           "image": "",
           "options": [
-            { "mr": "लाल", "phonetic": "laal",   "en": "Red",  "audio_slug": "w_laal" },
-            { "mr": "आला", "phonetic": "aa-laa", "en": "Came", "audio_slug": "w_aala" },
-            { "mr": "आई",  "phonetic": "aa-ee",  "en": "Mom",  "audio_slug": "w_aai" }
+            {
+              "mr": "लाल",
+              "phonetic": "laal",
+              "en": "Red",
+              "audio_slug": "w_laal"
+            },
+            {
+              "mr": "आला",
+              "phonetic": "aa-laa",
+              "en": "Came",
+              "audio_slug": "w_aala"
+            },
+            {
+              "mr": "आई",
+              "phonetic": "aa-ee",
+              "en": "Mom",
+              "audio_slug": "w_aai"
+            }
           ]
         }
       ]
@@ -243,11 +450,15 @@
       "id": "script-02",
       "lesson_number": 2,
       "paired_book_id": "marathi-02-journey-to-school",
-      "paired_book_label": "Book 2 · Journey to School",
+      "paired_book_label": "Book 2 · Way to School",
       "status": "available",
       "title_mr": "अक्षरगट २ · बदक आणि बाबा",
       "title_en": "Duck & Dad",
-      "summary_letters": ["ब", "द", "क"],
+      "summary_letters": [
+        "ब",
+        "द",
+        "क"
+      ],
       "new_matra": {
         "sign": "ा",
         "name_mr": "काना सराव",
@@ -288,27 +499,94 @@
       ],
       "mixer": {
         "consonants": [
-          { "base": "ब", "phonetic": "b" },
-          { "base": "द", "phonetic": "d" },
-          { "base": "क", "phonetic": "k" },
-          { "base": "म", "phonetic": "m" },
-          { "base": "ल", "phonetic": "l" }
+          {
+            "base": "ब",
+            "phonetic": "b"
+          },
+          {
+            "base": "द",
+            "phonetic": "d"
+          },
+          {
+            "base": "क",
+            "phonetic": "k"
+          },
+          {
+            "base": "म",
+            "phonetic": "m"
+          },
+          {
+            "base": "ल",
+            "phonetic": "l"
+          }
         ],
         "matras": [
-          { "id": "a", "label": "अ", "sign": "", "sound": "a", "desc": "plain" },
-          { "id": "aa", "label": "आ (ा)", "sign": "ा", "sound": "aa", "desc": "काना" }
+          {
+            "id": "a",
+            "label": "अ",
+            "sign": "",
+            "sound": "a",
+            "desc": "plain"
+          },
+          {
+            "id": "aa",
+            "label": "आ (ा)",
+            "sign": "ा",
+            "sound": "aa",
+            "desc": "काना"
+          }
         ],
         "forms": {
-          "ब+a":  { "text": "ब",  "phonetic": "ba",  "audio_slug": "let_ba" },
-          "ब+aa": { "text": "बा", "phonetic": "baa", "audio_slug": "syl_baa" },
-          "द+a":  { "text": "द",  "phonetic": "da",  "audio_slug": "let_da" },
-          "द+aa": { "text": "दा", "phonetic": "daa", "audio_slug": "syl_daa" },
-          "क+a":  { "text": "क",  "phonetic": "ka",  "audio_slug": "let_ka" },
-          "क+aa": { "text": "का", "phonetic": "kaa", "audio_slug": "syl_kaa" },
-          "म+a":  { "text": "म",  "phonetic": "ma",  "audio_slug": "let_ma" },
-          "म+aa": { "text": "मा", "phonetic": "maa", "audio_slug": "syl_maa" },
-          "ल+a":  { "text": "ल",  "phonetic": "la",  "audio_slug": "let_la" },
-          "ल+aa": { "text": "ला", "phonetic": "laa", "audio_slug": "syl_laa" }
+          "ब+a": {
+            "text": "ब",
+            "phonetic": "ba",
+            "audio_slug": "let_ba"
+          },
+          "ब+aa": {
+            "text": "बा",
+            "phonetic": "baa",
+            "audio_slug": "syl_baa"
+          },
+          "द+a": {
+            "text": "द",
+            "phonetic": "da",
+            "audio_slug": "let_da"
+          },
+          "द+aa": {
+            "text": "दा",
+            "phonetic": "daa",
+            "audio_slug": "syl_daa"
+          },
+          "क+a": {
+            "text": "क",
+            "phonetic": "ka",
+            "audio_slug": "let_ka"
+          },
+          "क+aa": {
+            "text": "का",
+            "phonetic": "kaa",
+            "audio_slug": "syl_kaa"
+          },
+          "म+a": {
+            "text": "म",
+            "phonetic": "ma",
+            "audio_slug": "let_ma"
+          },
+          "म+aa": {
+            "text": "मा",
+            "phonetic": "maa",
+            "audio_slug": "syl_maa"
+          },
+          "ल+a": {
+            "text": "ल",
+            "phonetic": "la",
+            "audio_slug": "let_la"
+          },
+          "ल+aa": {
+            "text": "ला",
+            "phonetic": "laa",
+            "audio_slug": "syl_laa"
+          }
         }
       },
       "words": [
@@ -319,13 +597,33 @@
           "audio_slug": "w_badak",
           "image": "script_assets/images/w_badak.jpg",
           "parts": [
-            { "mr": "ब", "phonetic": "ba", "audio_slug": "let_ba" },
-            { "mr": "द", "phonetic": "da", "audio_slug": "let_da" },
-            { "mr": "क", "phonetic": "ka", "audio_slug": "let_ka" }
+            {
+              "mr": "ब",
+              "phonetic": "ba",
+              "audio_slug": "let_ba"
+            },
+            {
+              "mr": "द",
+              "phonetic": "da",
+              "audio_slug": "let_da"
+            },
+            {
+              "mr": "क",
+              "phonetic": "ka",
+              "audio_slug": "let_ka"
+            }
           ],
           "distractors": [
-            { "mr": "म", "phonetic": "ma", "audio_slug": "let_ma" },
-            { "mr": "ल", "phonetic": "la", "audio_slug": "let_la" }
+            {
+              "mr": "म",
+              "phonetic": "ma",
+              "audio_slug": "let_ma"
+            },
+            {
+              "mr": "ल",
+              "phonetic": "la",
+              "audio_slug": "let_la"
+            }
           ]
         },
         {
@@ -335,12 +633,28 @@
           "audio_slug": "w_baba",
           "image": "",
           "parts": [
-            { "mr": "बा", "phonetic": "baa", "audio_slug": "syl_baa" },
-            { "mr": "बा", "phonetic": "baa", "audio_slug": "syl_baa" }
+            {
+              "mr": "बा",
+              "phonetic": "baa",
+              "audio_slug": "syl_baa"
+            },
+            {
+              "mr": "बा",
+              "phonetic": "baa",
+              "audio_slug": "syl_baa"
+            }
           ],
           "distractors": [
-            { "mr": "दा", "phonetic": "daa", "audio_slug": "syl_daa" },
-            { "mr": "का", "phonetic": "kaa", "audio_slug": "syl_kaa" }
+            {
+              "mr": "दा",
+              "phonetic": "daa",
+              "audio_slug": "syl_daa"
+            },
+            {
+              "mr": "का",
+              "phonetic": "kaa",
+              "audio_slug": "syl_kaa"
+            }
           ]
         },
         {
@@ -350,12 +664,28 @@
           "audio_slug": "w_kaka",
           "image": "",
           "parts": [
-            { "mr": "का", "phonetic": "kaa", "audio_slug": "syl_kaa" },
-            { "mr": "का", "phonetic": "kaa", "audio_slug": "syl_kaa" }
+            {
+              "mr": "का",
+              "phonetic": "kaa",
+              "audio_slug": "syl_kaa"
+            },
+            {
+              "mr": "का",
+              "phonetic": "kaa",
+              "audio_slug": "syl_kaa"
+            }
           ],
           "distractors": [
-            { "mr": "बा", "phonetic": "baa", "audio_slug": "syl_baa" },
-            { "mr": "मा", "phonetic": "maa", "audio_slug": "syl_maa" }
+            {
+              "mr": "बा",
+              "phonetic": "baa",
+              "audio_slug": "syl_baa"
+            },
+            {
+              "mr": "मा",
+              "phonetic": "maa",
+              "audio_slug": "syl_maa"
+            }
           ]
         },
         {
@@ -365,12 +695,28 @@
           "audio_slug": "w_dada",
           "image": "",
           "parts": [
-            { "mr": "दा", "phonetic": "daa", "audio_slug": "syl_daa" },
-            { "mr": "दा", "phonetic": "daa", "audio_slug": "syl_daa" }
+            {
+              "mr": "दा",
+              "phonetic": "daa",
+              "audio_slug": "syl_daa"
+            },
+            {
+              "mr": "दा",
+              "phonetic": "daa",
+              "audio_slug": "syl_daa"
+            }
           ],
           "distractors": [
-            { "mr": "बा", "phonetic": "baa", "audio_slug": "syl_baa" },
-            { "mr": "ला", "phonetic": "laa", "audio_slug": "syl_laa" }
+            {
+              "mr": "बा",
+              "phonetic": "baa",
+              "audio_slug": "syl_baa"
+            },
+            {
+              "mr": "ला",
+              "phonetic": "laa",
+              "audio_slug": "syl_laa"
+            }
           ]
         }
       ],
@@ -382,9 +728,24 @@
           "target_audio_slug": "w_badak",
           "image": "script_assets/images/w_badak.jpg",
           "options": [
-            { "mr": "बदक", "phonetic": "ba-dak",  "en": "Duck",  "audio_slug": "w_badak" },
-            { "mr": "बाबा", "phonetic": "baa-baa", "en": "Dad",   "audio_slug": "w_baba" },
-            { "mr": "काका", "phonetic": "kaa-kaa", "en": "Uncle", "audio_slug": "w_kaka" }
+            {
+              "mr": "बदक",
+              "phonetic": "ba-dak",
+              "en": "Duck",
+              "audio_slug": "w_badak"
+            },
+            {
+              "mr": "बाबा",
+              "phonetic": "baa-baa",
+              "en": "Dad",
+              "audio_slug": "w_baba"
+            },
+            {
+              "mr": "काका",
+              "phonetic": "kaa-kaa",
+              "en": "Uncle",
+              "audio_slug": "w_kaka"
+            }
           ]
         },
         {
@@ -394,9 +755,24 @@
           "target_audio_slug": "w_baba",
           "image": "",
           "options": [
-            { "mr": "दादा", "phonetic": "daa-daa", "en": "Big brother", "audio_slug": "w_dada" },
-            { "mr": "बाबा", "phonetic": "baa-baa", "en": "Dad",         "audio_slug": "w_baba" },
-            { "mr": "मामा", "phonetic": "maa-maa", "en": "Uncle",       "audio_slug": "w_mama" }
+            {
+              "mr": "दादा",
+              "phonetic": "daa-daa",
+              "en": "Big brother",
+              "audio_slug": "w_dada"
+            },
+            {
+              "mr": "बाबा",
+              "phonetic": "baa-baa",
+              "en": "Dad",
+              "audio_slug": "w_baba"
+            },
+            {
+              "mr": "मामा",
+              "phonetic": "maa-maa",
+              "en": "Uncle",
+              "audio_slug": "w_mama"
+            }
           ]
         },
         {
@@ -406,9 +782,24 @@
           "target_audio_slug": "w_dada",
           "image": "",
           "options": [
-            { "mr": "काका", "phonetic": "kaa-kaa", "en": "Uncle",       "audio_slug": "w_kaka" },
-            { "mr": "बाबा", "phonetic": "baa-baa", "en": "Dad",         "audio_slug": "w_baba" },
-            { "mr": "दादा", "phonetic": "daa-daa", "en": "Big brother", "audio_slug": "w_dada" }
+            {
+              "mr": "काका",
+              "phonetic": "kaa-kaa",
+              "en": "Uncle",
+              "audio_slug": "w_kaka"
+            },
+            {
+              "mr": "बाबा",
+              "phonetic": "baa-baa",
+              "en": "Dad",
+              "audio_slug": "w_baba"
+            },
+            {
+              "mr": "दादा",
+              "phonetic": "daa-daa",
+              "en": "Big brother",
+              "audio_slug": "w_dada"
+            }
           ]
         },
         {
@@ -418,9 +809,24 @@
           "target_audio_slug": "w_kaka",
           "image": "",
           "options": [
-            { "mr": "काका", "phonetic": "kaa-kaa", "en": "Uncle",       "audio_slug": "w_kaka" },
-            { "mr": "दादा", "phonetic": "daa-daa", "en": "Big brother", "audio_slug": "w_dada" },
-            { "mr": "बदक", "phonetic": "ba-dak",  "en": "Duck",        "audio_slug": "w_badak" }
+            {
+              "mr": "काका",
+              "phonetic": "kaa-kaa",
+              "en": "Uncle",
+              "audio_slug": "w_kaka"
+            },
+            {
+              "mr": "दादा",
+              "phonetic": "daa-daa",
+              "en": "Big brother",
+              "audio_slug": "w_dada"
+            },
+            {
+              "mr": "बदक",
+              "phonetic": "ba-dak",
+              "en": "Duck",
+              "audio_slug": "w_badak"
+            }
           ]
         }
       ]
@@ -429,11 +835,16 @@
       "id": "script-03",
       "lesson_number": 3,
       "paired_book_id": "marathi-03-at-school",
-      "paired_book_label": "Book 3 · At School",
+      "paired_book_label": "Book 3 · School",
       "status": "available",
       "title_mr": "अक्षरगट ३ · घर आणि पान",
       "title_en": "Home & Leaf",
-      "summary_letters": ["घ", "र", "प", "न"],
+      "summary_letters": [
+        "घ",
+        "र",
+        "प",
+        "न"
+      ],
       "new_matra": {
         "sign": "ा",
         "name_mr": "शब्द वाचन",
@@ -484,24 +895,80 @@
       ],
       "mixer": {
         "consonants": [
-          { "base": "घ", "phonetic": "gh" },
-          { "base": "र", "phonetic": "r" },
-          { "base": "प", "phonetic": "p" },
-          { "base": "न", "phonetic": "n" }
+          {
+            "base": "घ",
+            "phonetic": "gh"
+          },
+          {
+            "base": "र",
+            "phonetic": "r"
+          },
+          {
+            "base": "प",
+            "phonetic": "p"
+          },
+          {
+            "base": "न",
+            "phonetic": "n"
+          }
         ],
         "matras": [
-          { "id": "a", "label": "अ", "sign": "", "sound": "a", "desc": "plain" },
-          { "id": "aa", "label": "आ (ा)", "sign": "ा", "sound": "aa", "desc": "काना" }
+          {
+            "id": "a",
+            "label": "अ",
+            "sign": "",
+            "sound": "a",
+            "desc": "plain"
+          },
+          {
+            "id": "aa",
+            "label": "आ (ा)",
+            "sign": "ा",
+            "sound": "aa",
+            "desc": "काना"
+          }
         ],
         "forms": {
-          "घ+a":  { "text": "घ",  "phonetic": "gha",  "audio_slug": "let_gha" },
-          "घ+aa": { "text": "घा", "phonetic": "ghaa", "audio_slug": "syl_ghaa" },
-          "र+a":  { "text": "र",  "phonetic": "ra",   "audio_slug": "let_ra" },
-          "र+aa": { "text": "रा", "phonetic": "raa",  "audio_slug": "syl_raa" },
-          "प+a":  { "text": "प",  "phonetic": "pa",   "audio_slug": "let_pa" },
-          "प+aa": { "text": "पा", "phonetic": "paa",  "audio_slug": "syl_paa" },
-          "न+a":  { "text": "न",  "phonetic": "na",   "audio_slug": "let_na" },
-          "न+aa": { "text": "ना", "phonetic": "naa",  "audio_slug": "syl_naa" }
+          "घ+a": {
+            "text": "घ",
+            "phonetic": "gha",
+            "audio_slug": "let_gha"
+          },
+          "घ+aa": {
+            "text": "घा",
+            "phonetic": "ghaa",
+            "audio_slug": "syl_ghaa"
+          },
+          "र+a": {
+            "text": "र",
+            "phonetic": "ra",
+            "audio_slug": "let_ra"
+          },
+          "र+aa": {
+            "text": "रा",
+            "phonetic": "raa",
+            "audio_slug": "syl_raa"
+          },
+          "प+a": {
+            "text": "प",
+            "phonetic": "pa",
+            "audio_slug": "let_pa"
+          },
+          "प+aa": {
+            "text": "पा",
+            "phonetic": "paa",
+            "audio_slug": "syl_paa"
+          },
+          "न+a": {
+            "text": "न",
+            "phonetic": "na",
+            "audio_slug": "let_na"
+          },
+          "न+aa": {
+            "text": "ना",
+            "phonetic": "naa",
+            "audio_slug": "syl_naa"
+          }
         }
       },
       "words": [
@@ -512,12 +979,28 @@
           "audio_slug": "w_ghar",
           "image": "script_assets/images/w_ghar.jpg",
           "parts": [
-            { "mr": "घ", "phonetic": "gha", "audio_slug": "let_gha" },
-            { "mr": "र", "phonetic": "ra",  "audio_slug": "let_ra" }
+            {
+              "mr": "घ",
+              "phonetic": "gha",
+              "audio_slug": "let_gha"
+            },
+            {
+              "mr": "र",
+              "phonetic": "ra",
+              "audio_slug": "let_ra"
+            }
           ],
           "distractors": [
-            { "mr": "प", "phonetic": "pa", "audio_slug": "let_pa" },
-            { "mr": "न", "phonetic": "na", "audio_slug": "let_na" }
+            {
+              "mr": "प",
+              "phonetic": "pa",
+              "audio_slug": "let_pa"
+            },
+            {
+              "mr": "न",
+              "phonetic": "na",
+              "audio_slug": "let_na"
+            }
           ]
         },
         {
@@ -527,12 +1010,28 @@
           "audio_slug": "w_daar",
           "image": "script_assets/images/w_daar.jpg",
           "parts": [
-            { "mr": "दा", "phonetic": "daa", "audio_slug": "syl_daa" },
-            { "mr": "र",  "phonetic": "ra",  "audio_slug": "let_ra" }
+            {
+              "mr": "दा",
+              "phonetic": "daa",
+              "audio_slug": "syl_daa"
+            },
+            {
+              "mr": "र",
+              "phonetic": "ra",
+              "audio_slug": "let_ra"
+            }
           ],
           "distractors": [
-            { "mr": "घ",  "phonetic": "gha", "audio_slug": "let_gha" },
-            { "mr": "पा", "phonetic": "paa", "audio_slug": "syl_paa" }
+            {
+              "mr": "घ",
+              "phonetic": "gha",
+              "audio_slug": "let_gha"
+            },
+            {
+              "mr": "पा",
+              "phonetic": "paa",
+              "audio_slug": "syl_paa"
+            }
           ]
         },
         {
@@ -542,12 +1041,28 @@
           "audio_slug": "w_paan",
           "image": "script_assets/images/w_paan.jpg",
           "parts": [
-            { "mr": "पा", "phonetic": "paa", "audio_slug": "syl_paa" },
-            { "mr": "न",  "phonetic": "na",  "audio_slug": "let_na" }
+            {
+              "mr": "पा",
+              "phonetic": "paa",
+              "audio_slug": "syl_paa"
+            },
+            {
+              "mr": "न",
+              "phonetic": "na",
+              "audio_slug": "let_na"
+            }
           ],
           "distractors": [
-            { "mr": "र",  "phonetic": "ra",  "audio_slug": "let_ra" },
-            { "mr": "का", "phonetic": "kaa", "audio_slug": "syl_kaa" }
+            {
+              "mr": "र",
+              "phonetic": "ra",
+              "audio_slug": "let_ra"
+            },
+            {
+              "mr": "का",
+              "phonetic": "kaa",
+              "audio_slug": "syl_kaa"
+            }
           ]
         },
         {
@@ -557,12 +1072,28 @@
           "audio_slug": "w_naak",
           "image": "script_assets/images/w_naak.jpg",
           "parts": [
-            { "mr": "ना", "phonetic": "naa", "audio_slug": "syl_naa" },
-            { "mr": "क",  "phonetic": "ka",  "audio_slug": "let_ka" }
+            {
+              "mr": "ना",
+              "phonetic": "naa",
+              "audio_slug": "syl_naa"
+            },
+            {
+              "mr": "क",
+              "phonetic": "ka",
+              "audio_slug": "let_ka"
+            }
           ],
           "distractors": [
-            { "mr": "पा", "phonetic": "paa", "audio_slug": "syl_paa" },
-            { "mr": "घ",  "phonetic": "gha", "audio_slug": "let_gha" }
+            {
+              "mr": "पा",
+              "phonetic": "paa",
+              "audio_slug": "syl_paa"
+            },
+            {
+              "mr": "घ",
+              "phonetic": "gha",
+              "audio_slug": "let_gha"
+            }
           ]
         },
         {
@@ -572,12 +1103,28 @@
           "audio_slug": "w_kaan",
           "image": "script_assets/images/w_kaan.jpg",
           "parts": [
-            { "mr": "का", "phonetic": "kaa", "audio_slug": "syl_kaa" },
-            { "mr": "न",  "phonetic": "na",  "audio_slug": "let_na" }
+            {
+              "mr": "का",
+              "phonetic": "kaa",
+              "audio_slug": "syl_kaa"
+            },
+            {
+              "mr": "न",
+              "phonetic": "na",
+              "audio_slug": "let_na"
+            }
           ],
           "distractors": [
-            { "mr": "दा", "phonetic": "daa", "audio_slug": "syl_daa" },
-            { "mr": "र",  "phonetic": "ra",  "audio_slug": "let_ra" }
+            {
+              "mr": "दा",
+              "phonetic": "daa",
+              "audio_slug": "syl_daa"
+            },
+            {
+              "mr": "र",
+              "phonetic": "ra",
+              "audio_slug": "let_ra"
+            }
           ]
         }
       ],
@@ -589,9 +1136,24 @@
           "target_audio_slug": "w_ghar",
           "image": "script_assets/images/w_ghar.jpg",
           "options": [
-            { "mr": "घर", "phonetic": "ghar", "en": "Home", "audio_slug": "w_ghar" },
-            { "mr": "दार", "phonetic": "daar", "en": "Door", "audio_slug": "w_daar" },
-            { "mr": "पान", "phonetic": "paan", "en": "Leaf", "audio_slug": "w_paan" }
+            {
+              "mr": "घर",
+              "phonetic": "ghar",
+              "en": "Home",
+              "audio_slug": "w_ghar"
+            },
+            {
+              "mr": "दार",
+              "phonetic": "daar",
+              "en": "Door",
+              "audio_slug": "w_daar"
+            },
+            {
+              "mr": "पान",
+              "phonetic": "paan",
+              "en": "Leaf",
+              "audio_slug": "w_paan"
+            }
           ]
         },
         {
@@ -601,9 +1163,24 @@
           "target_audio_slug": "w_paan",
           "image": "script_assets/images/w_paan.jpg",
           "options": [
-            { "mr": "कान", "phonetic": "kaan", "en": "Ear",  "audio_slug": "w_kaan" },
-            { "mr": "पान", "phonetic": "paan", "en": "Leaf", "audio_slug": "w_paan" },
-            { "mr": "नाक", "phonetic": "naak", "en": "Nose", "audio_slug": "w_naak" }
+            {
+              "mr": "कान",
+              "phonetic": "kaan",
+              "en": "Ear",
+              "audio_slug": "w_kaan"
+            },
+            {
+              "mr": "पान",
+              "phonetic": "paan",
+              "en": "Leaf",
+              "audio_slug": "w_paan"
+            },
+            {
+              "mr": "नाक",
+              "phonetic": "naak",
+              "en": "Nose",
+              "audio_slug": "w_naak"
+            }
           ]
         },
         {
@@ -613,9 +1190,24 @@
           "target_audio_slug": "w_daar",
           "image": "script_assets/images/w_daar.jpg",
           "options": [
-            { "mr": "घर", "phonetic": "ghar", "en": "Home", "audio_slug": "w_ghar" },
-            { "mr": "दार", "phonetic": "daar", "en": "Door", "audio_slug": "w_daar" },
-            { "mr": "नाक", "phonetic": "naak", "en": "Nose", "audio_slug": "w_naak" }
+            {
+              "mr": "घर",
+              "phonetic": "ghar",
+              "en": "Home",
+              "audio_slug": "w_ghar"
+            },
+            {
+              "mr": "दार",
+              "phonetic": "daar",
+              "en": "Door",
+              "audio_slug": "w_daar"
+            },
+            {
+              "mr": "नाक",
+              "phonetic": "naak",
+              "en": "Nose",
+              "audio_slug": "w_naak"
+            }
           ]
         },
         {
@@ -625,9 +1217,24 @@
           "target_audio_slug": "w_naak",
           "image": "script_assets/images/w_naak.jpg",
           "options": [
-            { "mr": "नाक", "phonetic": "naak", "en": "Nose", "audio_slug": "w_naak" },
-            { "mr": "कान", "phonetic": "kaan", "en": "Ear",  "audio_slug": "w_kaan" },
-            { "mr": "पान", "phonetic": "paan", "en": "Leaf", "audio_slug": "w_paan" }
+            {
+              "mr": "नाक",
+              "phonetic": "naak",
+              "en": "Nose",
+              "audio_slug": "w_naak"
+            },
+            {
+              "mr": "कान",
+              "phonetic": "kaan",
+              "en": "Ear",
+              "audio_slug": "w_kaan"
+            },
+            {
+              "mr": "पान",
+              "phonetic": "paan",
+              "en": "Leaf",
+              "audio_slug": "w_paan"
+            }
           ]
         },
         {
@@ -637,9 +1244,24 @@
           "target_audio_slug": "w_kaan",
           "image": "script_assets/images/w_kaan.jpg",
           "options": [
-            { "mr": "पान", "phonetic": "paan", "en": "Leaf", "audio_slug": "w_paan" },
-            { "mr": "कान", "phonetic": "kaan", "en": "Ear",  "audio_slug": "w_kaan" },
-            { "mr": "दार", "phonetic": "daar", "en": "Door", "audio_slug": "w_daar" }
+            {
+              "mr": "पान",
+              "phonetic": "paan",
+              "en": "Leaf",
+              "audio_slug": "w_paan"
+            },
+            {
+              "mr": "कान",
+              "phonetic": "kaan",
+              "en": "Ear",
+              "audio_slug": "w_kaan"
+            },
+            {
+              "mr": "दार",
+              "phonetic": "daar",
+              "en": "Door",
+              "audio_slug": "w_daar"
+            }
           ]
         }
       ]
@@ -648,21 +1270,31 @@
       "id": "script-04",
       "lesson_number": 4,
       "paired_book_id": "marathi-04-back-home",
-      "paired_book_label": "Book 4 · Back Home",
+      "paired_book_label": "Book 4 · Evening at Home",
       "status": "coming_soon",
       "title_mr": "अक्षरगट ४ · वेलांटी (ि / ी)",
       "title_en": "Short & Long 'ee' (मी, दीदी, पाणी)",
-      "summary_letters": ["ि", "ी", "ण", "ह"]
+      "summary_letters": [
+        "ि",
+        "ी",
+        "ण",
+        "ह"
+      ]
     },
     {
       "id": "script-05",
       "lesson_number": 5,
       "paired_book_id": "marathi-05-night-routine",
-      "paired_book_label": "Book 5 · Night Routine",
+      "paired_book_label": "Book 5 · Bedtime",
       "status": "coming_soon",
       "title_mr": "अक्षरगट ५ · उकार (ु / ू)",
-      "title_en": "Short & Long 'oo' (बस, दूध, बूट)",
-      "summary_letters": ["स", "त", "ु", "ू"]
+      "title_en": "Short & Long 'oo' (कुत्रा, दूध, बूट)",
+      "summary_letters": [
+        "स",
+        "त",
+        "ु",
+        "ू"
+      ]
     },
     {
       "id": "script-06",
@@ -672,17 +1304,27 @@
       "status": "coming_soon",
       "title_mr": "अक्षरगट ६ · एक मात्रा (े)",
       "title_en": "'ay' Sound (केस, केक, वारा, पोहे)",
-      "summary_letters": ["च", "व", "े", "ट"]
+      "summary_letters": [
+        "च",
+        "व",
+        "े",
+        "ट"
+      ]
     },
     {
       "id": "script-07",
       "lesson_number": 7,
       "paired_book_id": "marathi-07-disney-world",
-      "paired_book_label": "Book 7 · Disney World",
+      "paired_book_label": "Book 7 · Trip to Disney World",
       "status": "coming_soon",
       "title_mr": "अक्षरगट ७ · काना-मात्रा (ो / ौ)",
-      "title_en": "'o' Sound (लिओ, झोप, शाळा, मोजा)",
-      "summary_letters": ["ळ", "श", "झ", "ो"]
+      "title_en": "'o' Sound (लिओ, झोप, मोजा, पोहे)",
+      "summary_letters": [
+        "ळ",
+        "श",
+        "झ",
+        "ो"
+      ]
     }
   ]
 }

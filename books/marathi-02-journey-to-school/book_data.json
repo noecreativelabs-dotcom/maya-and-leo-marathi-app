@@ -3,7 +3,7 @@
   "series": {
     "id": "maya-and-leo-learn-marathi",
     "title_en": "Maya and Leo Learn Marathi",
-    "title_mr": "माया आणि लिओ शिकतात मराठी",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
     "book_number": 2,
     "next_book_slug": "marathi-03-at-school",
     "next_book_title_en": "At School",
@@ -14,10 +14,10 @@
   },
   "book": {
     "slug": "marathi-02-journey-to-school",
-    "title_mr": "शाळेचा रस्ता!",
-    "title_translit": "Shāḷechā Rastā!",
+    "title_mr": "शाळेचा रस्ता",
+    "title_translit": "Shāḷechā Rastā",
     "title_phonetic": "shaa-ḷe-chaa ras-taa!",
-    "title_en": "Maya and Leo's Journey to School",
+    "title_en": "Way to School",
     "subtitle": "A Maya and Leo Learn Marathi Picture Book",
     "cover_image": "assets/scenes/cover.jpg",
     "welcome_note": "Read the story right from the pictures! Follow Maya, Leo, Calling Bird, and Silly Duck on their sunny walk to school—two Marathi words on every page."

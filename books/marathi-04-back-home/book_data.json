@@ -3,7 +3,7 @@
   "series": {
     "id": "maya-and-leo-learn-marathi",
     "title_en": "Maya and Leo Learn Marathi",
-    "title_mr": "माया आणि लिओ शिकतात मराठी",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
     "book_number": 4,
     "next_book_slug": "marathi-05-night-routine",
     "next_book_title_en": "Night Routine",
@@ -14,10 +14,10 @@
   },
   "book": {
     "slug": "marathi-04-back-home",
-    "title_mr": "घरी परत!",
-    "title_translit": "Gharī Parat!",
+    "title_mr": "संध्याकाळ",
+    "title_translit": "Sandhyākāḷ",
     "title_phonetic": "gha-ree pa-rat!",
-    "title_en": "Maya and Leo Back Home",
+    "title_en": "Evening at Home",
     "subtitle": "A Maya and Leo Learn Marathi Picture Book",
     "cover_image": "assets/scenes/cover.jpg",
     "welcome_note": "Read the story right from the pictures! Follow Maya, Leo, Āī, Calling Bird, and Silly Duck back home for sweet mango, hide-and-seek, garden fun, and cozy family hugs—two Marathi words on every page."

@@ -3,7 +3,7 @@
   "series": {
     "id": "maya-and-leo-learn-marathi",
     "title_en": "Maya and Leo Learn Marathi",
-    "title_mr": "माया आणि लिओ शिकतात मराठी",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
     "book_number": 1,
     "next_book_slug": "marathi-02-journey-to-school",
     "next_book_title_en": "Journey to School",
@@ -17,7 +17,7 @@
     "title_mr": "सकाळ झाली!",
     "title_translit": "Sakāḷ Jhālī!",
     "title_phonetic": "sa-kaaḷ jhaa-lee!",
-    "title_en": "Maya and Leo's Morning Routine",
+    "title_en": "Morning",
     "subtitle": "A Maya and Leo Learn Marathi Picture Book",
     "cover_image": "assets/scenes/cover.jpg",
     "welcome_note": "Read the story right from the pictures! Every page teaches two everyday Marathi words — one for Maya & Leo's morning routine, and one for Silly Duck's mischief."
