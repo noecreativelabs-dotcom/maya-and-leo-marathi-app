@@ -15,8 +15,8 @@
   "book": {
     "slug": "marathi-01-morning-routine",
     "title_mr": "सकाळ झाली!",
-    "title_translit": "Sakāḷ Jhālī!",
-    "title_phonetic": "sa-kaaḷ jhaa-lee!",
+    "title_translit": "Sakaal Jhaalee!",
+    "title_phonetic": "sa-kaal jhaa-lee!",
     "title_en": "Morning",
     "subtitle": "A Maya and Leo Learn Marathi Picture Book",
     "cover_image": "assets/scenes/cover.jpg",
@@ -81,7 +81,7 @@
     },
     {
       "id": "ai",
-      "name_en": "Āī (Mom)",
+      "name_en": "Aai (Mom)",
       "name_mr": "आई",
       "role": "Mom"
     },
@@ -107,7 +107,7 @@
       "routine_word": {
         "mr": "उठा!",
         "translit": "Uṭhā!",
-        "phonetic": "oo-ṭhaa!",
+        "phonetic": "oo-thaa!",
         "en": "Wake up!",
         "pos": "verb_imperative",
         "audio_slug": "mr_01_utha",
@@ -126,13 +126,13 @@
       },
       "visual_summary": "Golden morning sun streams into the bedroom as Āī opens the curtains and Maya stretches awake. Calling Bird tugs Leo's blanket while Silly Duck snores upside-down under a pillow.",
       "interactive_quiz": {
-        "question_en": "The morning sun is up! What does Āī tell Maya and Leo?",
+        "question_en": "The morning sun is up! What does Mom tell Maya and Leo?",
         "question_mr": "सकाळ झाली! आई माया आणि लिओला काय म्हणते?",
-        "question_phonetic": "sa-kaaḷ jhaa-lee! aa-ee maa-yaa aa-ṇi li-o-laa kaay mhaṇ-te?",
+        "question_phonetic": "sa-kaal jhaa-lee! aa-ee Maya aa-ni Leo-laa kaay mhan-te?",
         "question_audio_slug": "q_01_wake",
         "correct_sentence_mr": "आई म्हणाली, \"उठा!\"",
-        "correct_sentence_phonetic": "aa-ee mha-ṇaa-lee, \"oo-ṭhaa!\"",
-        "correct_sentence_en": "Āī said, \"Wake up!\"",
+        "correct_sentence_phonetic": "aa-ee mha-naa-lee, \"oo-thaa!\"",
+        "correct_sentence_en": "Mom said, \"Wake up!\"",
         "correct_audio_slug": "ans_01_correct",
         "comedy_sentence_mr": "बदक अजून झोपले आहे!",
         "comedy_sentence_phonetic": "ba-dak a-joon jhop-lay aa-hay!",
@@ -144,20 +144,20 @@
         "levels": {
           "1": {
             "story_mr": "सकाळ झाली. आई म्हणते, \"उठा!\" माया उठली. लिओ उठतोय. बदक अजून झोपलंय!",
-            "story_phonetic": "sa-kaaḷ jhaa-lee. aa-ee mhaṇ-tay, \"oo-ṭhaa!\" maa-yaa ooṭh-lee. li-o ooṭh-toy. ba-dak a-joon jhop-lay!",
-            "story_en": "It's morning. Āī says, \"Wake up!\" Maya got up. Leo is waking up. Duck is still asleep!",
+            "story_phonetic": "sa-kaal jhaa-lee. aa-ee mhan-tay, \"oo-thaa!\" Maya ooth-lee. Leo ooth-toy. ba-dak a-joon jhop-lay!",
+            "story_en": "It's morning. Mom says, \"Wake up!\" Maya got up. Leo is waking up. Duck is still asleep!",
             "story_audio_slug": "story_l1_01"
           },
           "2": {
             "story_mr": "सकाळ झाली आणि आई म्हणाली, \"माया, लिओ, उठा!\" माया लगेच उठली, पण बदक अजून उशीवर झोपले आहे!",
-            "story_phonetic": "sa-kaaḷ jhaa-lee aa-ṇi aa-ee mha-ṇaa-lee, \"maa-yaa, li-o, oo-ṭhaa!\" maa-yaa la-gech ooṭh-lee, paṇ ba-dak a-joon oo-shee-var jhop-lay aa-hay!",
-            "story_en": "Morning came and Āī said, \"Maya, Leo, wake up!\" Maya got up right away, but Duck is still sleeping on the pillow!",
+            "story_phonetic": "sa-kaal jhaa-lee aa-ni aa-ee mha-naa-lee, \"Maya, Leo, oo-thaa!\" Maya la-gech ooth-lee, pan ba-dak a-joon oo-shee-var jhop-lay aa-hay!",
+            "story_en": "Morning came and Mom said, \"Maya, Leo, wake up!\" Maya got up right away, but Duck is still sleeping on the pillow!",
             "story_audio_slug": "story_l2_01"
           },
           "3": {
             "story_mr": "सकाळची सोनेरी उन्हं आली आणि आई म्हणाली, \"माया, लिओ, उठा!\" माया लगेच उठली, पण खोडकर बदक मात्र उशीवर पालथे पडून अजून झोपले होते!",
-            "story_phonetic": "sa-kaaḷ-chee so-ne-ree oon-ha aa-lee aa-ṇi aa-ee mha-ṇaa-lee, \"maa-yaa, li-o, oo-ṭhaa!\" maa-yaa la-gech ooṭh-lee, paṇ khoḍ-kar ba-dak maa-tra oo-shee-var paal-thay pa-ḍoon a-joon jhop-lay ho-tay!",
-            "story_en": "Golden morning sunlight poured in, and Āī smiled, \"Maya, Leo, wake up!\" Maya popped right up, while mischievous Duck stayed fast asleep upside-down on a pillow!",
+            "story_phonetic": "sa-kaal-chee so-ne-ree oon-ha aa-lee aa-ni aa-ee mha-naa-lee, \"Maya, Leo, oo-thaa!\" Maya la-gech ooth-lee, pan khod-kar ba-dak maa-tra oo-shee-var paal-thay pa-doon a-joon jhop-lay ho-tay!",
+            "story_en": "Golden morning sunlight poured in, and Mom smiled, \"Maya, Leo, wake up!\" Maya popped right up, while mischievous Duck stayed fast asleep upside-down on a pillow!",
             "story_audio_slug": "story_01"
           }
         }
@@ -191,7 +191,7 @@
         {
           "id": "ai_wake",
           "type": "routine",
-          "label_en": "Āī: Wake up!",
+          "label_en": "Mom: Wake up!",
           "region": {
             "cx": 20,
             "cy": 53,
@@ -287,13 +287,13 @@
         "distractors": [
           {
             "mr": "माया",
-            "phonetic": "mā-yā",
+            "phonetic": "Maya",
             "en": "Maya",
             "audio_slug": "sq_maya"
           },
           {
             "mr": "उठा!",
-            "phonetic": "u-ṭhā",
+            "phonetic": "u-thaa",
             "en": "wake up",
             "audio_slug": "mr_01_utha"
           }
@@ -329,14 +329,14 @@
       "interactive_quiz": {
         "question_en": "Time for the toothbrush! What should we brush in the bathroom?",
         "question_mr": "ब्रश हातात घेतला! सकाळी काय घासायचे?",
-        "question_phonetic": "brush haa-taat ghet-laa! sa-kaa-ḷee kaay ghaa-saay-chay?",
+        "question_phonetic": "brush haa-taat ghet-laa! sa-kaa-lee kaay ghaa-saay-chay?",
         "question_audio_slug": "q_02_teeth",
         "correct_sentence_mr": "माया आणि लिओ दात घासतात.",
-        "correct_sentence_phonetic": "maa-yaa aa-ṇi li-o daat ghaas-taat.",
+        "correct_sentence_phonetic": "Maya aa-ni Leo daat ghaas-taat.",
         "correct_sentence_en": "Maya and Leo brush their teeth.",
         "correct_audio_slug": "ans_02_correct",
         "comedy_sentence_mr": "बदकाने मोठे फुगे काढले!",
-        "comedy_sentence_phonetic": "ba-da-kaa-nay mo-ṭhay foo-gay kaaḍh-lay!",
+        "comedy_sentence_phonetic": "ba-da-kaa-nay mo-thay foo-gay kaadh-lay!",
         "comedy_sentence_en": "The duck made huge bubbles!",
         "comedy_audio_slug": "ans_02_comedy"
       },
@@ -345,19 +345,19 @@
         "levels": {
           "1": {
             "story_mr": "माया दात घासतेय. लिओ दात घासतोय. बदक फुगे बनवतंय!",
-            "story_phonetic": "maa-yaa daat ghaas-tay. li-o daat ghaas-toy. ba-dak foo-gay ba-nav-tay!",
+            "story_phonetic": "Maya daat ghaas-tay. Leo daat ghaas-toy. ba-dak foo-gay ba-nav-tay!",
             "story_en": "Maya is brushing her teeth. Leo is brushing his teeth. Duck is making bubbles!",
             "story_audio_slug": "story_l1_02"
           },
           "2": {
             "story_mr": "बाथरूममध्ये माया आणि लिओ दात घासतात. बदक पण ब्रश करते आणि सगळीकडे मोठे फुगे उडतात!",
-            "story_phonetic": "baa-th-room-ma-dhyay maa-yaa aa-ṇi li-o daat ghaas-taat. ba-dak paṇ brush kar-tay aa-ṇi sa-ga-ḷee-ka-ḍay mo-ṭhay foo-gay ooḍ-taat!",
+            "story_phonetic": "baa-th-room-ma-dhyay Maya aa-ni Leo daat ghaas-taat. ba-dak pan brush kar-tay aa-ni sa-ga-lee-ka-day mo-thay foo-gay ood-taat!",
             "story_en": "In the bathroom, Maya and Leo brush their teeth. Duck brushes too and big bubbles float everywhere!",
             "story_audio_slug": "story_l2_02"
           },
           "3": {
             "story_mr": "बाथरूममध्ये माया आणि लिओ छान दात घासत होते. तितक्यात बदकाने स्वतःची चोच घासायला घेतली आणि पाहता पाहता सगळीकडे रंगीबेरंगी फुगे उडू लागले!",
-            "story_phonetic": "baa-th-room-ma-dhyay maa-yaa aa-ṇi li-o chhaan daat ghaa-sat ho-tay. tit-kyaat ba-da-kaa-nay sva-taa-chee choch ghaa-saay-laa ghet-lee aa-ṇi paa-haa-taa paa-haa-taa sa-ga-ḷee-ka-ḍay ran-gee-be-ran-gee foo-gay oo-ḍoo laag-lay!",
+            "story_phonetic": "baa-th-room-ma-dhyay Maya aa-ni Leo chhaan daat ghaa-sat ho-tay. tit-kyaat ba-da-kaa-nay sva-taa-chee choch ghaa-saay-laa ghet-lee aa-ni paa-haa-taa paa-haa-taa sa-ga-lee-ka-day ran-gee-be-ran-gee foo-gay oo-doo laag-lay!",
             "story_en": "In the bathroom, Maya and Leo happily brushed their teeth. Just then, Duck started scrubbing its beak—and before anyone knew it, rainbow bubbles floated everywhere!",
             "story_audio_slug": "story_02"
           }
@@ -446,26 +446,26 @@
       "sentence_quiz": {
         "prompt_en": "Maya is brushing her teeth.",
         "target_mr": "माया दात घासतेय.",
-        "target_phonetic": "Mā-yā dāt ghās-tey.",
+        "target_phonetic": "Maya daat ghaas-tey.",
         "audio_slug": "story_l1_02",
         "spotlight_type": "routine",
         "sov_hint_en": "In Marathi, the action word (घासतेय) comes at the very end!",
         "tokens": [
           {
             "mr": "माया",
-            "phonetic": "mā-yā",
+            "phonetic": "Maya",
             "en": "Maya",
             "audio_slug": "sq_maya"
           },
           {
             "mr": "दात",
-            "phonetic": "dāt",
+            "phonetic": "daat",
             "en": "teeth",
             "audio_slug": "mr_02_daat"
           },
           {
             "mr": "घासतेय.",
-            "phonetic": "ghās-tey",
+            "phonetic": "ghaas-tey",
             "en": "is brushing",
             "audio_slug": "sq_ghastey"
           }
@@ -515,10 +515,10 @@
       "interactive_quiz": {
         "question_en": "Leo wants to wash his face! What does he need from the tap?",
         "question_mr": "लिओला तोंड धुवायचे आहे! नळातून काय येते?",
-        "question_phonetic": "li-o-laa toṇḍ dhoo-vaay-chay aa-hay! na-ḷaa-toon kaay ye-tay?",
+        "question_phonetic": "Leo-laa tond dhoo-vaay-chay aa-hay! na-laa-toon kaay ye-tay?",
         "question_audio_slug": "q_03_water",
         "correct_sentence_mr": "लिओ पाण्याने तोंड धुतो.",
-        "correct_sentence_phonetic": "li-o paa-ṇyaa-nay toṇḍ dhoo-to.",
+        "correct_sentence_phonetic": "Leo paa-nyaa-nay tond dhoo-to.",
         "correct_sentence_en": "Leo washes his face with water.",
         "correct_audio_slug": "ans_03_correct",
         "comedy_sentence_mr": "अरेरे! पक्षी ओला झाला!",
@@ -531,19 +531,19 @@
         "levels": {
           "1": {
             "story_mr": "लिओ पाण्याने तोंड धुतोय. बदकाने पाण्यात उडी मारली. पक्षी ओला झाला. अरेरे!",
-            "story_phonetic": "li-o paa-ṇyaa-nay toṇḍ dhoo-toy. ba-da-kaa-nay paa-ṇyaat oo-ḍee maar-lee. pak-shee o-laa jhaa-laa. a-ray-ray!",
+            "story_phonetic": "Leo paa-nyaa-nay tond dhoo-toy. ba-da-kaa-nay paa-nyaat oo-dee maar-lee. pak-shee o-laa jhaa-laa. a-ray-ray!",
             "story_en": "Leo is washing his face with water. Duck jumped in the water. Calling Bird got wet. Oh no!",
             "story_audio_slug": "story_l1_03"
           },
           "2": {
             "story_mr": "लिओ पाण्याने तोंड धुतो. तितक्यात बदकाने सिंकमध्ये उडी मारली! पक्षी म्हणाला, \"अरेरे!\" तो पूर्ण ओला झाला!",
-            "story_phonetic": "li-o paa-ṇyaa-nay toṇḍ dhoo-to. tit-kyaat ba-da-kaa-nay sink-ma-dhyay oo-ḍee maar-lee! pak-shee mha-ṇaa-laa, \"a-re-re!\" to poor-ṇa o-laa jhaa-laa!",
+            "story_phonetic": "Leo paa-nyaa-nay tond dhoo-to. tit-kyaat ba-da-kaa-nay sink-ma-dhyay oo-dee maar-lee! pak-shee mha-naa-laa, \"a-re-re!\" to poor-na o-laa jhaa-laa!",
             "story_en": "Leo washes his face with water. Just then Duck jumped into the sink! Calling Bird said, \"Oh no!\" He got completely soaked!",
             "story_audio_slug": "story_l2_03"
           },
           "3": {
             "story_mr": "लिओने थंडगार पाण्याने तोंड धुतले आणि तो खदखदून हसला. पण बदकाने थेट सिंकमध्येच धबकन उडी मारली, आणि बिचारा पक्षी पार ओला झाला!",
-            "story_phonetic": "li-o-nay thaṇḍ-gaar paa-ṇyaa-nay toṇḍ dhoot-lay aa-ṇi to khad-kha-doon has-laa. paṇ ba-da-kaa-nay theṭ sink-ma-dhyech dha-ba-kan oo-ḍee maar-lee, aa-ṇi bi-chaa-raa pak-shee paar o-laa jhaa-laa!",
+            "story_phonetic": "Leo-nay thand-gaar paa-nyaa-nay tond dhoot-lay aa-ni to khad-kha-doon has-laa. pan ba-da-kaa-nay thet sink-ma-dhyech dha-ba-kan oo-dee maar-lee, aa-ni bi-chaa-raa pak-shee paar o-laa jhaa-laa!",
             "story_en": "Leo splashed cool water on his face and giggled. Then Duck leaped straight into the sink—splash!—and poor Calling Bird got soaked from head to toe!",
             "story_audio_slug": "story_03"
           }
@@ -633,26 +633,26 @@
       "sentence_quiz": {
         "prompt_en": "The bird got wet!",
         "target_mr": "पक्षी ओला झाला!",
-        "target_phonetic": "Pak-shī o-lā jhā-lā!",
+        "target_phonetic": "Pak-shee o-laa jhaa-laa!",
         "audio_slug": "ans_03_comedy",
         "spotlight_type": "comedy",
         "sov_hint_en": "Put who (पक्षी), then how (ओला), and the action (झाला) last!",
         "tokens": [
           {
             "mr": "पक्षी",
-            "phonetic": "pak-shī",
+            "phonetic": "pak-shee",
             "en": "Bird",
             "audio_slug": "sq_pakshi"
           },
           {
             "mr": "ओला",
-            "phonetic": "o-lā",
+            "phonetic": "o-laa",
             "en": "wet",
             "audio_slug": "mr_03_ola"
           },
           {
             "mr": "झाला!",
-            "phonetic": "jhā-lā",
+            "phonetic": "jhaa-laa",
             "en": "got / became",
             "audio_slug": "sq_jhala"
           }
@@ -660,13 +660,13 @@
         "distractors": [
           {
             "mr": "लिओ",
-            "phonetic": "li-o",
+            "phonetic": "Leo",
             "en": "Leo",
             "audio_slug": "sq_leo"
           },
           {
             "mr": "पाणी",
-            "phonetic": "pā-ṇī",
+            "phonetic": "paa-nee",
             "en": "water",
             "audio_slug": "mr_03_paani"
           }
@@ -702,14 +702,14 @@
       "interactive_quiz": {
         "question_en": "Time to get ready for the day! What should Maya and Leo put on?",
         "question_mr": "आता तयार व्हायचे! माया आणि लिओ काय घालतात?",
-        "question_phonetic": "aa-taa ta-yaar vhaay-chay! maa-yaa aa-ṇi li-o kaay ghaal-taat?",
+        "question_phonetic": "aa-taa ta-yaar vhaay-chay! Maya aa-ni Leo kaay ghaal-taat?",
         "question_audio_slug": "q_04_clothes",
         "correct_sentence_mr": "माया आणि लिओ कपडे घालतात.",
-        "correct_sentence_phonetic": "maa-yaa aa-ṇi li-o kap-day ghaal-taat.",
+        "correct_sentence_phonetic": "Maya aa-ni Leo kap-day ghaal-taat.",
         "correct_sentence_en": "Maya and Leo put on clothes.",
         "correct_audio_slug": "ans_04_correct",
         "comedy_sentence_mr": "बदकाने लिओचा मोजा घातला!",
-        "comedy_sentence_phonetic": "ba-da-kaa-nay li-o-chaa mo-jaa ghaat-laa!",
+        "comedy_sentence_phonetic": "ba-da-kaa-nay Leo-chaa mo-jaa ghaat-laa!",
         "comedy_sentence_en": "The duck put on Leo's sock!",
         "comedy_audio_slug": "ans_04_comedy"
       },
@@ -718,19 +718,19 @@
         "levels": {
           "1": {
             "story_mr": "माया कपडे घालतेय. लिओ विचारतोय, \"माझा मोजा कुठे आहे?\" बदकाने लिओचा मोजा घातलाय!",
-            "story_phonetic": "maa-yaa kap-ḍay ghaal-tay. li-o vi-chaar-toy, \"maa-jhaa mo-jaa koo-ṭhay aa-hay?\" ba-da-kaa-nay li-o-chaa mo-jaa ghaat-laay!",
+            "story_phonetic": "Maya kap-day ghaal-tay. Leo vi-chaar-toy, \"maa-jhaa mo-jaa koo-thay aa-hay?\" ba-da-kaa-nay Leo-chaa mo-jaa ghaat-laay!",
             "story_en": "Maya is getting dressed. Leo is asking, \"Where is my sock?\" Duck is wearing Leo's sock!",
             "story_audio_slug": "story_l1_04"
           },
           "2": {
             "story_mr": "माया आणि लिओने कपडे घातले. लिओने विचारले, \"माझा मोजा कुठे आहे?\" बघा, बदकाने तो मोजा घातला आहे!",
-            "story_phonetic": "maa-yaa aa-ṇi li-o-nay kap-day ghaat-lay. li-o-nay vi-chaar-lay, \"maa-jhaa mo-jaa koo-ṭhay aa-hay?\" ba-ghaa, ba-da-kaa-nay to mo-jaa ghaat-laa aa-hay!",
+            "story_phonetic": "Maya aa-ni Leo-nay kap-day ghaat-lay. Leo-nay vi-chaar-lay, \"maa-jhaa mo-jaa koo-thay aa-hay?\" ba-ghaa, ba-da-kaa-nay to mo-jaa ghaat-laa aa-hay!",
             "story_en": "Maya and Leo put on their clothes. Leo asked, \"Where is my sock?\" Look, Duck put on that sock!",
             "story_audio_slug": "story_l2_04"
           },
           "3": {
             "story_mr": "माया आणि लिओने आपले उबदार कपडे घातले, पण लिओचा एक मोजा काही सापडेना! अचानक त्याने पाहिले—बदक तोच मोजा स्वेटरसारखा घालून ऐटीत फिरत होते!",
-            "story_phonetic": "maa-yaa aa-ṇi li-o-nay aap-lay oob-daar kap-day ghaat-lay, paṇ li-o-chaa ek mo-jaa kaa-hee saap-ḍe-naa! a-chaa-nak tyaa-nay paa-hi-lay—ba-dak toch mo-jaa swe-ṭar-saar-khaa ghaa-loon ai-teet fi-rat ho-tay!",
+            "story_phonetic": "Maya aa-ni Leo-nay aap-lay oob-daar kap-day ghaat-lay, pan Leo-chaa ek mo-jaa kaa-hee saap-de-naa! a-chaa-nak tyaa-nay paa-hi-lay—ba-dak toch mo-jaa swe-tar-saar-khaa ghaa-loon ai-teet fi-rat ho-tay!",
             "story_en": "Maya and Leo put on their cozy clothes, but one of Leo's socks had vanished! Suddenly he spotted it—Duck was strutting around proudly wearing his sock like a sweater!",
             "story_audio_slug": "story_04"
           }
@@ -820,26 +820,26 @@
       "sentence_quiz": {
         "prompt_en": "Maya is putting on clothes.",
         "target_mr": "माया कपडे घालतेय.",
-        "target_phonetic": "Mā-yā kap-ḍe ghāl-tey.",
+        "target_phonetic": "Maya kap-de ghaal-tey.",
         "audio_slug": "story_l1_04",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (माया) + what (कपडे) + action (घालतेय) at the end!",
         "tokens": [
           {
             "mr": "माया",
-            "phonetic": "mā-yā",
+            "phonetic": "Maya",
             "en": "Maya",
             "audio_slug": "sq_maya"
           },
           {
             "mr": "कपडे",
-            "phonetic": "kap-ḍe",
+            "phonetic": "kap-de",
             "en": "clothes",
             "audio_slug": "mr_04_kapade"
           },
           {
             "mr": "घालतेय.",
-            "phonetic": "ghāl-tey",
+            "phonetic": "ghaal-tey",
             "en": "is putting on",
             "audio_slug": "sq_ghaltey"
           }
@@ -853,7 +853,7 @@
           },
           {
             "mr": "मोजा",
-            "phonetic": "mo-jā",
+            "phonetic": "mo-jaa",
             "en": "sock",
             "audio_slug": "mr_04_moja"
           }
@@ -887,13 +887,13 @@
       },
       "visual_summary": "Āī gently combs Maya's hair and ties her muted-red velvet bow while Leo grins beside them. Right next to them, Calling Bird holds a tiny comb and carefully styles the single curly feather atop Silly Duck's head.",
       "interactive_quiz": {
-        "question_en": "Āī has the comb ready! What is she combing for Maya?",
+        "question_en": "Mom has the comb ready! What is she combing for Maya?",
         "question_mr": "आईच्या हातात कंगवा आहे! आई काय विंचरते?",
         "question_phonetic": "aa-ee-chyaa haa-taat kang-vaa aa-hay! aa-ee kaay vin-char-tay?",
         "question_audio_slug": "q_05_hair",
         "correct_sentence_mr": "आई मायाचे केस विंचरते.",
-        "correct_sentence_phonetic": "aa-ee maa-yaa-chay kays vin-char-tay.",
-        "correct_sentence_en": "Āī combs Maya's hair.",
+        "correct_sentence_phonetic": "aa-ee Maya-chay kays vin-char-tay.",
+        "correct_sentence_en": "Mom combs Maya's hair.",
         "correct_audio_slug": "ans_05_correct",
         "comedy_sentence_mr": "पक्षी बदकाचे पीस विंचरतो!",
         "comedy_sentence_phonetic": "pak-shee ba-da-kaa-chay pees vin-char-to!",
@@ -905,20 +905,20 @@
         "levels": {
           "1": {
             "story_mr": "आई मायाचे केस विंचरतेय. केसावर रिबन बांधतेय. पक्षी बदकाची पीसं विंचरतोय!",
-            "story_phonetic": "aa-ee maa-yaa-chay kays vin-char-tay. kay-saa-var ri-ban baandh-tay. pak-shee ba-da-kaa-chee pee-sa vin-char-toy!",
-            "story_en": "Āī is combing Maya's hair. Tying a ribbon on her hair. Calling Bird is combing Duck's feathers!",
+            "story_phonetic": "aa-ee Maya-chay kays vin-char-tay. kay-saa-var ribbon baandh-tay. pak-shee ba-da-kaa-chee pee-sa vin-char-toy!",
+            "story_en": "Mom is combing Maya's hair. Tying a ribbon on her hair. Calling Bird is combing Duck's feathers!",
             "story_audio_slug": "story_l1_05"
           },
           "2": {
             "story_mr": "आईने मायाचे केस विंचरून लाल रिबन बांधली. आरशासमोर पक्षाने बदकाचे एक पीस छान विंचरले!",
-            "story_phonetic": "aa-ee-nay maa-yaa-chay kays vin-cha-roon laal ri-ban baandh-lee. aar-shaa-sa-mor pak-shaa-nay ba-da-kaa-chay ek pees chhaan vin-char-lay!",
-            "story_en": "Āī combed Maya's hair and tied a red bow. In front of the mirror, Calling Bird neatly combed Duck's one feather!",
+            "story_phonetic": "aa-ee-nay Maya-chay kays vin-cha-roon laal ribbon baandh-lee. aar-shaa-sa-mor pak-shaa-nay ba-da-kaa-chay ek pees chhaan vin-char-lay!",
+            "story_en": "Mom combed Maya's hair and tied a red bow. In front of the mirror, Calling Bird neatly combed Duck's one feather!",
             "story_audio_slug": "story_l2_05"
           },
           "3": {
             "story_mr": "आईने मायाचे केस विंचरून तिला सुंदर लाल रिबन बांधली. आरशासमोर बसलेल्या बदकाचे एकुलते एक कुरळे पीस मात्र पक्षाने मोठ्या थाटात विंचरले!",
-            "story_phonetic": "aa-ee-nay maa-yaa-chay kays vin-cha-roon ti-laa soon-dar laal ri-ban baandh-lee. aar-shaa-sa-mor bas-le-lyaa ba-da-kaa-chay e-kool-tay ek koo-ra-ḷay pees maa-tra pak-shaa-nay mo-ṭhyaa thaa-ṭaat vin-char-lay!",
-            "story_en": "Āī combed Maya's hair and tied her pretty red bow. Right in front of the mirror, Calling Bird solemnly styled the one curly feather on top of Duck's head!",
+            "story_phonetic": "aa-ee-nay Maya-chay kays vin-cha-roon ti-laa soon-dar laal ribbon baandh-lee. aar-shaa-sa-mor bas-le-lyaa ba-da-kaa-chay e-kool-tay ek koo-ra-lay pees maa-tra pak-shaa-nay mo-thyaa thaa-taat vin-char-lay!",
+            "story_en": "Mom combed Maya's hair and tied her pretty red bow. Right in front of the mirror, Calling Bird solemnly styled the one curly feather on top of Duck's head!",
             "story_audio_slug": "story_05"
           }
         }
@@ -942,7 +942,7 @@
         {
           "id": "ai_comb",
           "type": "routine",
-          "label_en": "Āī combs hair",
+          "label_en": "Mom combs hair",
           "region": {
             "cx": 31,
             "cy": 52,
@@ -991,20 +991,20 @@
       "sentence_quiz": {
         "prompt_en": "Mom is combing Maya's hair.",
         "target_mr": "आई मायाचे केस विंचरतेय.",
-        "target_phonetic": "Ā-ī Mā-yā-che kes vin-char-tey.",
+        "target_phonetic": "Aa-ee Maya-che kes vin-char-tey.",
         "audio_slug": "ans_05_correct",
         "spotlight_type": "routine",
         "sov_hint_en": "Start with आई (Mom), then मायाचे केस (Maya's hair), and विंचरतेय (combs) last!",
         "tokens": [
           {
             "mr": "आई",
-            "phonetic": "ā-ī",
+            "phonetic": "aa-ee",
             "en": "Mom",
             "audio_slug": "sq_aai"
           },
           {
             "mr": "मायाचे",
-            "phonetic": "mā-yā-che",
+            "phonetic": "Maya-che",
             "en": "Maya's",
             "audio_slug": "sq_mayache"
           },
@@ -1024,13 +1024,13 @@
         "distractors": [
           {
             "mr": "पक्षी",
-            "phonetic": "pak-shī",
+            "phonetic": "pak-shee",
             "en": "Bird",
             "audio_slug": "sq_pakshi"
           },
           {
             "mr": "पीस",
-            "phonetic": "pīs",
+            "phonetic": "pees",
             "en": "feather",
             "audio_slug": "mr_05_pees"
           }
@@ -1064,16 +1064,16 @@
       },
       "visual_summary": "At the sunny breakfast table, Āī serves warm yellow pohe garnished with cilantro and lemon wedges to Maya and Leo. Wearing a tiny napkin bib, Silly Duck balances a giant spoon and accidentally flings a puff of pohe over Calling Bird's head.",
       "interactive_quiz": {
-        "question_en": "Yum, breakfast time! What warm golden dish is Āī serving?",
+        "question_en": "Yum, breakfast time! What warm golden dish is Mom serving?",
         "question_mr": "नाश्त्याची वेळ झाली! आई गरम काय देते?",
-        "question_phonetic": "naash-tyaa-chee veḷ jhaa-lee! aa-ee ga-ram kaay de-tay?",
+        "question_phonetic": "naash-tyaa-chee vel jhaa-lee! aa-ee ga-ram kaay de-tay?",
         "question_audio_slug": "q_06_pohe",
         "correct_sentence_mr": "आई गरम पोहे देते.",
         "correct_sentence_phonetic": "aa-ee ga-ram po-hay de-tay.",
-        "correct_sentence_en": "Āī serves warm pohe.",
+        "correct_sentence_en": "Mom serves warm pohe.",
         "correct_audio_slug": "ans_06_correct",
         "comedy_sentence_mr": "बदकाने चमच्याने पोहे उडवले!",
-        "comedy_sentence_phonetic": "ba-da-kaa-nay cham-chyaa-nay po-hay oo-ḍav-lay!",
+        "comedy_sentence_phonetic": "ba-da-kaa-nay cham-chyaa-nay po-hay oo-dav-lay!",
         "comedy_sentence_en": "The duck launched pohe with a spoon!",
         "comedy_audio_slug": "ans_06_comedy"
       },
@@ -1082,19 +1082,19 @@
         "levels": {
           "1": {
             "story_mr": "आई गरम पोहे देतेय. माया आणि लिओ पोहे खातायत. बदकाने मोठा चमचा घेतलाय. पोहे पक्ष्यावर उडाले!",
-            "story_phonetic": "aa-ee ga-ram po-hay day-tay. maa-yaa aa-ṇi li-o po-hay khaa-taa-yat. ba-da-kaa-nay mo-ṭhaa cham-chaa ghet-laay. po-hay pak-shyaa-var oo-ḍaa-lay!",
-            "story_en": "Āī is serving warm pohe. Maya and Leo are eating pohe. Duck took a big spoon. Pohe flew onto Calling Bird!",
+            "story_phonetic": "aa-ee ga-ram po-hay day-tay. Maya aa-ni Leo po-hay khaa-taa-yat. ba-da-kaa-nay mo-thaa cham-chaa ghet-laay. po-hay pak-shyaa-var oo-daa-lay!",
+            "story_en": "Mom is serving warm pohe. Maya and Leo are eating pohe. Duck took a big spoon. Pohe flew onto Calling Bird!",
             "story_audio_slug": "story_l1_06"
           },
           "2": {
             "story_mr": "नाश्त्याला आईने गरम पोहे दिले. माया आणि लिओ छान खातात, पण बदकाने मोठ्या चमच्याने पोहे उडवले!",
-            "story_phonetic": "naash-tyaa-laa aa-ee-nay ga-ram po-hay di-lay. maa-yaa aa-ṇi li-o chhaan khaa-taat, paṇ ba-da-kaa-nay mo-ṭhyaa cham-chyaa-nay po-hay oo-ḍav-lay!",
-            "story_en": "For breakfast Āī served warm pohe. Maya and Leo eat happily, but Duck launched pohe with a big spoon!",
+            "story_phonetic": "naash-tyaa-laa aa-ee-nay ga-ram po-hay di-lay. Maya aa-ni Leo chhaan khaa-taat, pan ba-da-kaa-nay mo-thyaa cham-chyaa-nay po-hay oo-dav-lay!",
+            "story_en": "For breakfast Mom served warm pohe. Maya and Leo eat happily, but Duck launched pohe with a big spoon!",
             "story_audio_slug": "story_l2_06"
           },
           "3": {
             "story_mr": "स्वयंपाकघरातून गरमागरम पोह्यांचा मस्त सुगंध आला! माया आणि लिओ आवडीने पोहे खात होते, पण बदकाच्या मोठ्या चमच्यातून पोहे चक्क हवेत उडाले!",
-            "story_phonetic": "sva-yam-paak-gha-raa-toon ga-ram-aa-ga-ram po-hyaan-chaa mas-ta soo-gan-dha aa-laa! maa-yaa aa-ṇi li-o aa-va-ḍee-nay po-hay khaat ho-tay, paṇ ba-da-kaa-chyaa mo-ṭhyaa cham-chyaa-toon po-hay chak-ka ha-vet oo-ḍaa-lay!",
+            "story_phonetic": "sva-yam-paak-gha-raa-toon ga-ram-aa-ga-ram po-hyaan-chaa mas-ta soo-gan-dha aa-laa! Maya aa-ni Leo aa-va-dee-nay po-hay khaat ho-tay, pan ba-da-kaa-chyaa mo-thyaa cham-chyaa-toon po-hay chak-ka ha-vet oo-daa-lay!",
             "story_en": "A delicious aroma of warm pohe drifted from the kitchen! Maya and Leo happily ate their pohe, while Duck's giant spoon accidentally launched pohe flying right through the air!",
             "story_audio_slug": "story_06"
           }
@@ -1119,7 +1119,7 @@
         {
           "id": "ai_poha",
           "type": "routine",
-          "label_en": "Āī serves poha",
+          "label_en": "Mom serves poha",
           "region": {
             "cx": 39,
             "cy": 48,
@@ -1184,7 +1184,7 @@
       "sentence_quiz": {
         "prompt_en": "Pohe flew onto the bird!",
         "target_mr": "पोहे पक्ष्यावर उडाले!",
-        "target_phonetic": "Po-he pak-shyā-var u-ḍā-le!",
+        "target_phonetic": "Po-he pak-shyaa-var u-daa-le!",
         "audio_slug": "story_l1_06",
         "spotlight_type": "comedy",
         "sov_hint_en": "What (पोहे) + where (पक्ष्यावर) + action (उडाले!) at the end!",
@@ -1197,13 +1197,13 @@
           },
           {
             "mr": "पक्ष्यावर",
-            "phonetic": "pak-shyā-var",
+            "phonetic": "pak-shyaa-var",
             "en": "onto the bird",
             "audio_slug": "sq_pakshyavar"
           },
           {
             "mr": "उडाले!",
-            "phonetic": "u-ḍā-le",
+            "phonetic": "u-daa-le",
             "en": "flew",
             "audio_slug": "sq_udale"
           }
@@ -1211,13 +1211,13 @@
         "distractors": [
           {
             "mr": "आई",
-            "phonetic": "ā-ī",
+            "phonetic": "aa-ee",
             "en": "Mom",
             "audio_slug": "sq_aai"
           },
           {
             "mr": "चमचा",
-            "phonetic": "cham-chā",
+            "phonetic": "cham-chaa",
             "en": "spoon",
             "audio_slug": "mr_06_chamcha"
           }
@@ -1253,10 +1253,10 @@
       "interactive_quiz": {
         "question_en": "Time for a warm morning drink! What is inside Maya and Leo's mugs?",
         "question_mr": "माया आणि लिओ कपामधून काय पितात?",
-        "question_phonetic": "maa-yaa aa-ṇi li-o ka-paa-ma-dhoon kaay pi-taat?",
+        "question_phonetic": "Maya aa-ni Leo ka-paa-ma-dhoon kaay pi-taat?",
         "question_audio_slug": "q_07_milk",
         "correct_sentence_mr": "माया आणि लिओ दूध पितात.",
-        "correct_sentence_phonetic": "maa-yaa aa-ṇi li-o doodh pi-taat.",
+        "correct_sentence_phonetic": "Maya aa-ni Leo doodh pi-taat.",
         "correct_sentence_en": "Maya and Leo drink milk.",
         "correct_audio_slug": "ans_07_correct",
         "comedy_sentence_mr": "अरेरे! बदकाने दूध सांडले!",
@@ -1269,19 +1269,19 @@
         "levels": {
           "1": {
             "story_mr": "माया आणि लिओ दूध पितायत. बदकाचा कप पडला. अरेरे, दूध सांडले!",
-            "story_phonetic": "maa-yaa aa-ṇi li-o doodh pi-taa-yat. ba-da-kaa-chaa kap paḍ-laa. a-ray-ray, doodh saanḍ-lay!",
+            "story_phonetic": "Maya aa-ni Leo doodh pi-taa-yat. ba-da-kaa-chaa cup pad-laa. a-ray-ray, doodh saand-lay!",
             "story_en": "Maya and Leo are drinking milk. Duck's cup tipped over. Oh no, the milk spilled!",
             "story_audio_slug": "story_l1_07"
           },
           "2": {
             "story_mr": "माया आणि लिओ गरम दूध पितात. बदकाचा कप पडला आणि लिओ ओरडला, \"अरेरे, दूध सांडले!\" पक्षाच्या चोचीवर दूध लागले!",
-            "story_phonetic": "maa-yaa aa-ṇi li-o ga-ram doodh pi-taat. ba-da-kaa-chaa kap paḍ-laa aa-ṇi li-o o-raḍ-laa, \"a-re-re, doodh saand-lay!\" pak-shaa-chyaa cho-chee-var doodh laag-lay!",
+            "story_phonetic": "Maya aa-ni Leo ga-ram doodh pi-taat. ba-da-kaa-chaa cup pad-laa aa-ni Leo o-rad-laa, \"a-re-re, doodh saand-lay!\" pak-shaa-chyaa cho-chee-var doodh laag-lay!",
             "story_en": "Maya and Leo drink warm milk. Duck's mug tipped over and Leo cried, \"Oh no, the milk spilled!\" Milk splashed onto Calling Bird's beak!",
             "story_audio_slug": "story_l2_07"
           },
           "3": {
             "story_mr": "नंतर माया आणि लिओने गरम दूध प्यायले. बदकाने स्ट्रॉने दूध ओढायचा प्रयत्न केला, कप कलंडला, दूध सांडले—आणि पक्षाला पांढरी मिशी आली!",
-            "story_phonetic": "nan-tar maa-yaa aa-ṇi li-o-nay ga-ram doodh pyaay-lay. ba-da-kaa-nay straw-nay doodh o-ḍhaay-chaa pra-yat-na ke-laa, kap ka-laṇḍ-laa, doodh saand-lay—aa-ṇi pak-shaa-laa paaṇḍh-ree mi-shee aa-lee!",
+            "story_phonetic": "nan-tar Maya aa-ni Leo-nay ga-ram doodh pyaay-lay. ba-da-kaa-nay straw-nay doodh o-dhaay-chaa pra-yat-na ke-laa, cup ka-land-laa, doodh saand-lay—aa-ni pak-shaa-laa paandh-ree mi-shee aa-lee!",
             "story_en": "Next, Maya and Leo sipped their warm milk. Duck leaned in too far with a straw, tipped the mug, spilled the milk—and gave Calling Bird a frothy white mustache!",
             "story_audio_slug": "story_07"
           }
@@ -1404,7 +1404,7 @@
       "sentence_quiz": {
         "prompt_en": "Oh no, the milk spilled!",
         "target_mr": "अरेरे, दूध सांडले!",
-        "target_phonetic": "A-re-re, dūdh sāṇḍ-le!",
+        "target_phonetic": "A-re-re, doodh saand-le!",
         "audio_slug": "ans_07_comedy",
         "spotlight_type": "comedy",
         "sov_hint_en": "Start with अरेरे (Oh no), then दूध (milk), then सांडले! (spilled)!",
@@ -1417,13 +1417,13 @@
           },
           {
             "mr": "दूध",
-            "phonetic": "dūdh",
+            "phonetic": "doodh",
             "en": "milk",
             "audio_slug": "mr_07_doodh"
           },
           {
             "mr": "सांडले!",
-            "phonetic": "sāṇḍ-le",
+            "phonetic": "saand-le",
             "en": "spilled",
             "audio_slug": "mr_07_saandle"
           }
@@ -1431,7 +1431,7 @@
         "distractors": [
           {
             "mr": "लिओ",
-            "phonetic": "li-o",
+            "phonetic": "Leo",
             "en": "Leo",
             "audio_slug": "sq_leo"
           },
@@ -1473,14 +1473,14 @@
       "interactive_quiz": {
         "question_en": "By the front door! What do Maya and Leo tie onto their feet?",
         "question_mr": "दाराजवळ बसून माया आणि लिओ पायात काय घालतात?",
-        "question_phonetic": "daa-raa-ja-vaḷ ba-soon maa-yaa aa-ṇi li-o paa-yaat kaay ghaal-taat?",
+        "question_phonetic": "daa-raa-ja-val ba-soon Maya aa-ni Leo paa-yaat kaay ghaal-taat?",
         "question_audio_slug": "q_08_shoes",
         "correct_sentence_mr": "माया आणि लिओ बूट घालतात.",
-        "correct_sentence_phonetic": "maa-yaa aa-ṇi li-o boot ghaal-taat.",
+        "correct_sentence_phonetic": "Maya aa-ni Leo boot ghaal-taat.",
         "correct_sentence_en": "Maya and Leo put on shoes.",
         "correct_audio_slug": "ans_08_correct",
         "comedy_sentence_mr": "धडाप! बदक बुटात पडले!",
-        "comedy_sentence_phonetic": "dha-ḍaap! ba-dak boo-taat paḍ-lay!",
+        "comedy_sentence_phonetic": "dha-daap! ba-dak boo-taat pad-lay!",
         "comedy_sentence_en": "Plop! The duck fell down in the shoe!",
         "comedy_audio_slug": "ans_08_comedy"
       },
@@ -1489,19 +1489,19 @@
         "levels": {
           "1": {
             "story_mr": "माया बूट घालतेय. लिओ बूट घालतोय. बदकाने एक मोठा बूट घातलाय. धडाप—बदक पडलं!",
-            "story_phonetic": "maa-yaa booṭ ghaal-tay. li-o booṭ ghaal-toy. ba-da-kaa-nay ayk mo-ṭhaa booṭ ghaat-laay. dha-ḍaap—ba-dak paḍ-la!",
+            "story_phonetic": "Maya boot ghaal-tay. Leo boot ghaal-toy. ba-da-kaa-nay ayk mo-thaa boot ghaat-laay. dha-daap—ba-dak pad-la!",
             "story_en": "Maya is putting on shoes. Leo is putting on shoes. Duck put on one big shoe. Plop—Duck fell down!",
             "story_audio_slug": "story_l1_08"
           },
           "2": {
             "story_mr": "बाकावर बसून माया आणि लिओ बूट घालतात. बदकाने मोठा बूट घातला आणि ते धडाप करून खाली पडले!",
-            "story_phonetic": "baa-kaa-var ba-soon maa-yaa aa-ṇi li-o boot ghaal-taat. ba-da-kaa-nay mo-ṭhaa boot ghaat-laa aa-ṇi tay dha-ḍaap ka-roon khaa-lee paḍ-lay!",
+            "story_phonetic": "baa-kaa-var ba-soon Maya aa-ni Leo boot ghaal-taat. ba-da-kaa-nay mo-thaa boot ghaat-laa aa-ni tay dha-daap ka-roon khaa-lee pad-lay!",
             "story_en": "Sitting on the bench, Maya and Leo put on their shoes. Duck put on a giant shoe and tumbled right onto the floor!",
             "story_audio_slug": "story_l2_08"
           },
           "3": {
             "story_mr": "बाकावर बसून माया आणि लिओने पटापट आपले बूट घातले. बदकाने एका पायात मोठा बूट चढवला, दोन पावले टाकली—आणि धडाप करून जमिनीवर पडले!",
-            "story_phonetic": "baa-kaa-var ba-soon maa-yaa aa-ṇi li-o-nay pa-ṭaa-paṭ aap-lay boot ghaat-lay. ba-da-kaa-nay e-kaa paa-yaat mo-ṭhaa boot cha-ḍhav-laa, don paav-lay ṭaak-lee—aa-ṇi dha-ḍaap ka-roon ja-mi-nee-var paḍ-lay!",
+            "story_phonetic": "baa-kaa-var ba-soon Maya aa-ni Leo-nay pa-taa-pat aap-lay boot ghaat-lay. ba-da-kaa-nay e-kaa paa-yaat mo-thaa boot cha-dhav-laa, don paav-lay taak-lee—aa-ni dha-daap ka-roon ja-mi-nee-var pad-lay!",
             "story_en": "Sitting on the bench, Maya and Leo quickly tied their shoes. Duck jammed one giant sneaker onto its foot, took two wobbly steps—and tumbled flat on its back!",
             "story_audio_slug": "story_08"
           }
@@ -1591,26 +1591,26 @@
       "sentence_quiz": {
         "prompt_en": "Leo is putting on his shoes.",
         "target_mr": "लिओ बूट घालतोय.",
-        "target_phonetic": "Li-o būṭ ghāl-toy.",
+        "target_phonetic": "Leo boot ghaal-toy.",
         "audio_slug": "story_l1_08",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (लिओ) + what (बूट) + action (घालतोय) at the end!",
         "tokens": [
           {
             "mr": "लिओ",
-            "phonetic": "li-o",
+            "phonetic": "Leo",
             "en": "Leo",
             "audio_slug": "sq_leo"
           },
           {
             "mr": "बूट",
-            "phonetic": "būṭ",
+            "phonetic": "boot",
             "en": "shoes",
             "audio_slug": "mr_08_boot"
           },
           {
             "mr": "घालतोय.",
-            "phonetic": "ghāl-toy",
+            "phonetic": "ghaal-toy",
             "en": "is putting on",
             "audio_slug": "sq_ghaltoy"
           }
@@ -1624,7 +1624,7 @@
           },
           {
             "mr": "पडलं!",
-            "phonetic": "paḍ-la",
+            "phonetic": "pad-la",
             "en": "fell",
             "audio_slug": "sq_padla"
           }
@@ -1660,14 +1660,14 @@
       "interactive_quiz": {
         "question_en": "Almost ready for school! What does Maya put on her back?",
         "question_mr": "शाळेत जायला माया पाठीवर काय घेते?",
-        "question_phonetic": "shaa-ḷet jaay-laa maa-yaa paa-ṭhee-var kaay ghe-tay?",
+        "question_phonetic": "shaa-let jaay-laa Maya paa-thee-var kaay ghe-tay?",
         "question_audio_slug": "q_09_daptar",
         "correct_sentence_mr": "माया आपले दप्तर घेते.",
-        "correct_sentence_phonetic": "maa-yaa aap-lay dap-tar ghe-tay.",
+        "correct_sentence_phonetic": "Maya aap-lay dap-tar ghe-tay.",
         "correct_sentence_en": "Maya picks up her school bag.",
         "correct_audio_slug": "ans_09_correct",
         "comedy_sentence_mr": "बदक लिओच्या दप्तरात लपले!",
-        "comedy_sentence_phonetic": "ba-dak li-o-chyaa dap-ta-raat lap-lay!",
+        "comedy_sentence_phonetic": "ba-dak Leo-chyaa dap-ta-raat lap-lay!",
         "comedy_sentence_en": "The duck hid inside Leo's school bag!",
         "comedy_audio_slug": "ans_09_comedy"
       },
@@ -1676,19 +1676,19 @@
         "levels": {
           "1": {
             "story_mr": "मायाने दप्तर घेतलं. लिओ दप्तर उघडतोय. आत बदक लपलंय!",
-            "story_phonetic": "maa-yaa-nay dap-tar ghet-la. li-o dap-tar oo-ghaḍ-toy. aat ba-dak lap-lay!",
+            "story_phonetic": "Maya-nay dap-tar ghet-la. Leo dap-tar oo-ghad-toy. aat ba-dak lap-lay!",
             "story_en": "Maya took her school bag. Leo is opening his school bag. Inside, Duck is hiding!",
             "story_audio_slug": "story_l1_09"
           },
           "2": {
             "story_mr": "मायाने आपले दप्तर घेतले, पण लिओचे दप्तर हलू लागले! पक्षाने पाहिले—बदक दप्तरात लपले आहे!",
-            "story_phonetic": "maa-yaa-nay aap-lay dap-tar ghet-lay, paṇ li-o-chay dap-tar ha-loo laag-lay! pak-shaa-nay paa-hi-lay—ba-dak dap-ta-raat lap-lay aa-hay!",
+            "story_phonetic": "Maya-nay aap-lay dap-tar ghet-lay, pan Leo-chay dap-tar ha-loo laag-lay! pak-shaa-nay paa-hi-lay—ba-dak dap-ta-raat lap-lay aa-hay!",
             "story_en": "Maya picked up her school bag, when Leo's bag began to wiggle! Calling Bird looked—Duck is hiding inside the school bag!",
             "story_audio_slug": "story_l2_09"
           },
           "3": {
             "story_mr": "मायाने आपले दप्तर पाठीवर घेतले, पण लिओचे दप्तर अचानक हलू लागले! पक्षाने डोकावून पाहिले—शाळेत जायला बदक चक्क दप्तरात लपले होते!",
-            "story_phonetic": "maa-yaa-nay aap-lay dap-tar paa-ṭhee-var ghet-lay, paṇ li-o-chay dap-tar a-chaa-nak ha-loo laag-lay! pak-shaa-nay ḍo-kaa-voon paa-hi-lay—shaa-ḷet jaay-laa ba-dak chak-ka dap-ta-raat lap-lay ho-tay!",
+            "story_phonetic": "Maya-nay aap-lay dap-tar paa-thee-var ghet-lay, pan Leo-chay dap-tar a-chaa-nak ha-loo laag-lay! pak-shaa-nay do-kaa-voon paa-hi-lay—shaa-let jaay-laa ba-dak chak-ka dap-ta-raat lap-lay ho-tay!",
             "story_en": "Maya slipped her school bag onto her shoulders, when suddenly Leo's backpack began to wiggle! Calling Bird peeked closer—Duck had hidden right inside to sneak along to school!",
             "story_audio_slug": "story_09"
           }
@@ -1777,14 +1777,14 @@
       "sentence_quiz": {
         "prompt_en": "Inside, the duck is hiding!",
         "target_mr": "आत बदक लपलंय!",
-        "target_phonetic": "Āt ba-dak lap-lay!",
+        "target_phonetic": "Aat ba-dak lap-lay!",
         "audio_slug": "ans_09_comedy",
         "spotlight_type": "comedy",
         "sov_hint_en": "Where (आत) + who (बदक) + action (लपलंय!) at the end!",
         "tokens": [
           {
             "mr": "आत",
-            "phonetic": "āt",
+            "phonetic": "aat",
             "en": "Inside",
             "audio_slug": "sq_aat"
           },
@@ -1804,7 +1804,7 @@
         "distractors": [
           {
             "mr": "माया",
-            "phonetic": "mā-yā",
+            "phonetic": "Maya",
             "en": "Maya",
             "audio_slug": "sq_maya"
           },
@@ -1846,14 +1846,14 @@
       "interactive_quiz": {
         "question_en": "The front door is open for school! What do Maya and Leo shout?",
         "question_mr": "दार उघडले! माया आणि लिओ आनंदाने काय म्हणतात?",
-        "question_phonetic": "daar oo-ghaḍ-lay! maa-yaa aa-ṇi li-o aa-nan-daa-nay kaay mhaṇ-taat?",
+        "question_phonetic": "daar oo-ghad-lay! Maya aa-ni Leo aa-nan-daa-nay kaay mhan-taat?",
         "question_audio_slug": "q_10_go",
         "correct_sentence_mr": "माया आणि लिओ म्हणाले, \"चला!\"",
-        "correct_sentence_phonetic": "maa-yaa aa-ṇi li-o mha-ṇaa-lay, \"cha-laa!\"",
+        "correct_sentence_phonetic": "Maya aa-ni Leo mha-naa-lay, \"cha-laa!\"",
         "correct_sentence_en": "Maya and Leo said, \"Let's go!\"",
         "correct_audio_slug": "ans_10_correct",
         "comedy_sentence_mr": "बदक ओरडले, \"थांबा!\"",
-        "comedy_sentence_phonetic": "ba-dak o-raḍ-lay, \"thaam-baa!\"",
+        "comedy_sentence_phonetic": "ba-dak o-rad-lay, \"thaam-baa!\"",
         "comedy_sentence_en": "The duck shouted, \"Wait!\"",
         "comedy_audio_slug": "ans_10_comedy"
       },
@@ -1862,20 +1862,20 @@
         "levels": {
           "1": {
             "story_mr": "माया आणि लिओ म्हणतात, \"चला!\" आई टाटा करतेय. बदक उलटं धावतंय—\"थांबा!\"",
-            "story_phonetic": "maa-yaa aa-ṇi li-o mhaṇ-taat, \"cha-laa!\" aa-ee taa-taa kar-tay. ba-dak oo-la-ṭa dhaav-tay—\"thaam-baa!\"",
-            "story_en": "Maya and Leo say, \"Let's go!\" Āī is waving bye-bye. Duck runs the wrong way—\"Wait!\"",
+            "story_phonetic": "Maya aa-ni Leo mhan-taat, \"cha-laa!\" aa-ee ta-ta kar-tay. ba-dak oo-la-ta dhaav-tay—\"thaam-baa!\"",
+            "story_en": "Maya and Leo say, \"Let's go!\" Mom is waving bye-bye. Duck runs the wrong way—\"Wait!\"",
             "story_audio_slug": "story_l1_10"
           },
           "2": {
             "story_mr": "आईने टाटा केले आणि माया-लिओ म्हणाले, \"चला!\" मागून एक बूट घालून धावत बदक ओरडले, \"थांबा!\"",
-            "story_phonetic": "aa-ee-nay ṭaa-ṭaa ke-lay aa-ṇi maa-yaa-li-o mha-ṇaa-lay, \"cha-laa!\" maa-goon ek boot ghaa-loon dhaa-vat ba-dak o-raḍ-lay, \"thaam-baa!\"",
-            "story_en": "Āī waved bye-bye and Maya and Leo said, \"Let's go!\" Running behind in one giant shoe, Duck shouted, \"Wait!\"",
+            "story_phonetic": "aa-ee-nay ta-ta ke-lay aa-ni Maya-Leo mha-naa-lay, \"cha-laa!\" maa-goon ek boot ghaa-loon dhaa-vat ba-dak o-rad-lay, \"thaam-baa!\"",
+            "story_en": "Mom waved bye-bye and Maya and Leo said, \"Let's go!\" Running behind in one giant shoe, Duck shouted, \"Wait!\"",
             "story_audio_slug": "story_l2_10"
           },
           "3": {
             "story_mr": "आईने हसून निरोप दिला आणि माया-लिओ म्हणाले, \"चला!\" दाराबाहेर पाऊल टाकताच मागून एकच बूट घालून धावत बदक ओरडले, \"अरे, माझ्यासाठी थांबा!\"",
-            "story_phonetic": "aa-ee-nay ha-soon ni-rop di-laa aa-ṇi maa-yaa-li-o mha-ṇaa-lay, \"cha-laa!\" daa-raa-baa-her paa-ool ṭaak-taach maa-goon e-kach boot ghaa-loon dhaa-vat ba-dak o-raḍ-lay, \"a-ray, maa-jhyaa-saa-ṭhee thaam-baa!\"",
-            "story_en": "Āī waved goodbye with a smile as Maya and Leo called out, \"Let's go!\" The moment they stepped outside, Duck came racing behind in one giant shoe shouting, \"Hey, wait for me!\"",
+            "story_phonetic": "aa-ee-nay ha-soon ni-rop di-laa aa-ni Maya-Leo mha-naa-lay, \"cha-laa!\" daa-raa-baa-her paa-ool taak-taach maa-goon e-kach boot ghaa-loon dhaa-vat ba-dak o-rad-lay, \"a-ray, maa-jhyaa-saa-thee thaam-baa!\"",
+            "story_en": "Mom waved goodbye with a smile as Maya and Leo called out, \"Let's go!\" The moment they stepped outside, Duck came racing behind in one giant shoe shouting, \"Hey, wait for me!\"",
             "story_audio_slug": "story_10"
           }
         }
@@ -1940,7 +1940,7 @@
         {
           "id": "ai_waves",
           "type": "routine",
-          "label_en": "Āī waves goodbye",
+          "label_en": "Mom waves goodbye",
           "region": {
             "cx": 49,
             "cy": 56,
@@ -1979,20 +1979,20 @@
       "sentence_quiz": {
         "prompt_en": "Mom is waving bye-bye.",
         "target_mr": "आई टाटा करतेय.",
-        "target_phonetic": "Ā-ī ṭā-ṭā kar-tey.",
+        "target_phonetic": "Aa-ee ta-ta kar-tey.",
         "audio_slug": "story_l1_10",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (आई) + what (टाटा) + action (करतेय) at the end!",
         "tokens": [
           {
             "mr": "आई",
-            "phonetic": "ā-ī",
+            "phonetic": "aa-ee",
             "en": "Mom",
             "audio_slug": "sq_aai"
           },
           {
             "mr": "टाटा",
-            "phonetic": "ṭā-ṭā",
+            "phonetic": "ta-ta",
             "en": "bye-bye",
             "audio_slug": "sq_taataa"
           },
@@ -2012,7 +2012,7 @@
           },
           {
             "mr": "थांबा!",
-            "phonetic": "thām-bā",
+            "phonetic": "thaam-baa",
             "en": "wait!",
             "audio_slug": "mr_10_thamba"
           }
