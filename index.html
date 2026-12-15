@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=2.0.0" />
+  <link rel="stylesheet" href="styles.css?v=2.1.0" />
 </head>
 <body>
   <div class="paper-shell">
@@ -48,12 +48,12 @@
       </div>
     </header>
 
-    <!-- 1-Tap In-Book 4-Mode Switcher (Hidden on Home & Standalone Script) -->
+    <!-- 1-Tap In-Book 4-Mode Switcher (Words | Story | Quiz | Script) -->
     <nav id="book-mode-bar" class="book-mode-bar hidden" role="tablist" aria-label="Switch learning mode">
       <button class="mode-tab-btn" data-mode="vocab" type="button" role="tab" aria-selected="false">Words</button>
-      <button class="mode-tab-btn" data-mode="script" type="button" role="tab" aria-selected="false">Letters</button>
-      <button class="mode-tab-btn" data-mode="story" type="button" role="tab" aria-selected="false">Quiz</button>
       <button class="mode-tab-btn" data-mode="readaloud" type="button" role="tab" aria-selected="false">Story</button>
+      <button class="mode-tab-btn" data-mode="story" type="button" role="tab" aria-selected="false">Quiz</button>
+      <button class="mode-tab-btn" data-mode="script" type="button" role="tab" aria-selected="false">Script</button>
     </nav>
 
     <main class="app-main">
@@ -98,6 +98,43 @@
         </div>
       </section>
 
+      <!-- ==================== VIEW 1B: BOOK OPTIONS HUB ==================== -->
+      <section id="view-book-hub" class="view hidden" aria-label="Book options">
+        <div class="hub-stage">
+          <article class="hub-card">
+            <div class="hub-cover-wrap">
+              <img id="hub-cover-img" class="hub-cover-img" src="" alt="" />
+              <span id="hub-book-badge" class="book-badge-pill">Book 1</span>
+            </div>
+            <div class="hub-body">
+              <div class="hub-titles">
+                <h2 id="hub-title-mr" class="hub-title-mr"></h2>
+                <p id="hub-title-en" class="hub-title-en"></p>
+              </div>
+              <p id="hub-meta" class="book-meta-quiet"></p>
+              <div class="hub-options-grid" role="group" aria-label="Choose an activity for this book">
+                <button id="hub-btn-words" class="hub-opt-btn hub-opt-words" type="button">
+                  <span class="hub-opt-title">Words</span>
+                  <span class="hub-opt-sub">Meet 20 Marathi words</span>
+                </button>
+                <button id="hub-btn-story" class="hub-opt-btn hub-opt-story" type="button">
+                  <span class="hub-opt-title">Story</span>
+                  <span class="hub-opt-sub">Listen &amp; read along</span>
+                </button>
+                <button id="hub-btn-quiz" class="hub-opt-btn hub-opt-quiz" type="button">
+                  <span class="hub-opt-title">Quiz</span>
+                  <span class="hub-opt-sub">Words, Sentence &amp; Script</span>
+                </button>
+                <button id="hub-btn-script" class="hub-opt-btn hub-opt-script" type="button">
+                  <span class="hub-opt-title">Script</span>
+                  <span id="hub-script-sub" class="hub-opt-sub">Letters, Mixer &amp; Words</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- ==================== VIEW 2: MEET THE WORDS ==================== -->
       <section id="view-vocab" class="view hidden" aria-label="Meet the Marathi words">
         <div class="vocab-stage">
@@ -136,8 +173,10 @@
                 </button>
               </div>
 
-              <!-- Speaking Practice Feedback Drawer (Appears Calmly Only When Used) -->
+              <!-- Calm, Clutter-Free Speaking Practice Drawer -->
               <div class="practice-drawer hidden" id="vocab-practice-bar" aria-live="polite">
+                <button id="btn-vocab-practice-close" class="practice-close-btn" type="button" aria-label="Close practice feedback">&times;</button>
+                <div id="vocab-practice-feedback" class="practice-feedback hidden"></div>
                 <div class="practice-btns">
                   <button id="btn-vocab-compare" class="practice-btn compare-btn hidden" type="button">
                     <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
@@ -146,7 +185,6 @@
                     <span aria-hidden="true">&#9654;</span> Hear Me
                   </button>
                 </div>
-                <div id="vocab-practice-feedback" class="practice-feedback hidden"></div>
               </div>
             </div>
           </article>
@@ -457,8 +495,10 @@
                   <p id="readaloud-en" class="readaloud-en"></p>
                 </div>
 
-                <!-- Speaking Practice Feedback Drawer (Appears Calmly Only When Used) -->
+                <!-- Calm, Clutter-Free Speaking Practice Drawer -->
                 <div class="practice-drawer compact hidden" id="ra-practice-bar" aria-live="polite">
+                  <button id="btn-ra-practice-close" class="practice-close-btn" type="button" aria-label="Close practice feedback">&times;</button>
+                  <div id="ra-practice-feedback" class="practice-feedback hidden"></div>
                   <div class="practice-btns">
                     <button id="btn-ra-compare" class="practice-btn compare-btn hidden" type="button">
                       <span aria-hidden="true">&#9654;</span> Hear Me &rarr; Narrator
@@ -467,7 +507,6 @@
                       <span aria-hidden="true">&#9654;</span> Hear Me
                     </button>
                   </div>
-                  <div id="ra-practice-feedback" class="practice-feedback hidden"></div>
                 </div>
               </article>
             </div>
@@ -491,9 +530,10 @@
           <div id="complete-word-wall" class="word-wall"></div>
 
           <div class="complete-actions">
-            <button id="btn-replay-readaloud" class="primary-btn" type="button">Read Story</button>
-            <button id="btn-replay-story" class="secondary-btn" type="button">Play Quiz</button>
-            <button id="btn-replay-vocab" class="nav-btn" type="button">Review Words</button>
+            <button id="btn-replay-vocab" class="nav-btn" type="button">Words</button>
+            <button id="btn-replay-readaloud" class="primary-btn" type="button">Story</button>
+            <button id="btn-replay-story" class="secondary-btn" type="button">Quiz</button>
+            <button id="btn-replay-script" class="nav-btn" type="button">Script</button>
             <button id="btn-complete-library" class="back-btn" type="button">All Books</button>
           </div>
         </div>
@@ -505,6 +545,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=2.0.0"></script>
+  <script src="app.js?v=2.1.0"></script>
 </body>
 </html>

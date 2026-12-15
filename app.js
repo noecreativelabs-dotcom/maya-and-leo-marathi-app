@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.0.0";
+  const APP_ASSET_VER = "2.1.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -474,7 +474,7 @@
     stopPractice("all");
     stopAudio();
     state.view = viewName;
-    ["library", "vocab", "script", "story", "readaloud", "complete"].forEach((v) => {
+    ["library", "book-hub", "vocab", "script", "story", "readaloud", "complete"].forEach((v) => {
       const el = document.getElementById(`view-${v}`);
       if (!el) return;
       el.classList.toggle("hidden", v !== viewName);
@@ -482,6 +482,37 @@
     });
     syncModeBar(viewName);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function openBookHub(lesson) {
+    await loadLesson(lesson);
+    const seenCount = Object.keys(state.progress.seenWords[lesson.id] || {}).length;
+    const donePages = Object.keys(state.progress.completedPages[lesson.id] || {}).length;
+    const metaText =
+      seenCount > 0 || donePages > 0
+        ? `${seenCount}/${lesson.word_count} words · ${donePages}/${lesson.spread_count} pages`
+        : `${lesson.word_count} words · ${lesson.spread_count} pages`;
+
+    const imgEl = document.getElementById("hub-cover-img");
+    if (imgEl) {
+      imgEl.src = resolveCover(lesson);
+      imgEl.alt = lesson.title_en;
+    }
+    const badgeEl = document.getElementById("hub-book-badge");
+    if (badgeEl) badgeEl.textContent = `Book ${lesson.book_number}`;
+    const mrEl = document.getElementById("hub-title-mr");
+    if (mrEl) mrEl.textContent = lesson.title_mr;
+    const enEl = document.getElementById("hub-title-en");
+    if (enEl) enEl.textContent = lesson.title_en;
+    const metaEl = document.getElementById("hub-meta");
+    if (metaEl) metaEl.textContent = metaText;
+    const scriptSubEl = document.getElementById("hub-script-sub");
+    if (scriptSubEl) {
+      const pairedId = pickPairedScriptForBook(lesson.id);
+      const sl = getAvailableScriptLessons().find((x) => x.id === pairedId);
+      scriptSubEl.textContent = sl ? `Lesson ${sl.lesson_number} · ${(sl.summary_letters || []).join(" ")}` : "Letters, Mixer & Words";
+    }
+    setView("book-hub");
   }
 
   // ---------- Load Data ----------
@@ -608,23 +639,28 @@
       const card = document.createElement("article");
       card.className = "book-card";
       card.innerHTML = `
-        <div class="book-cover-wrap">
-          <img class="book-cover" src="${resolveCover(lesson)}" alt="${lesson.title_en}" />
+        <button class="book-cover-wrap book-cover-trigger" data-action="open-hub" type="button" aria-label="Open ${escapeHtml(lesson.title_en)} options">
+          <img class="book-cover" src="${resolveCover(lesson)}" alt="${escapeHtml(lesson.title_en)}" />
           <span class="book-badge-pill">Book ${lesson.book_number}</span>
-        </div>
+        </button>
         <div class="book-body">
-          <div class="book-titles">
+          <button class="book-titles book-titles-trigger" data-action="open-hub" type="button" aria-label="Open ${escapeHtml(lesson.title_en)} options">
             <h2 class="book-title-mr">${lesson.title_mr}</h2>
             <span class="book-title-en">${lesson.title_en}</span>
-          </div>
+          </button>
           <p class="book-meta-quiet">${metaText}</p>
           <div class="book-actions-row">
             <button class="card-mode-btn btn-words" data-action="start-vocab" type="button">Words</button>
-            <button class="card-mode-btn btn-quiz" data-action="start-story" type="button">Quiz</button>
             <button class="card-mode-btn btn-story" data-action="start-readaloud" type="button">Story</button>
+            <button class="card-mode-btn btn-quiz" data-action="start-story" type="button">Quiz</button>
+            <button class="card-mode-btn btn-script" data-action="start-script" type="button">Script</button>
           </div>
         </div>
       `;
+
+      card.querySelectorAll('[data-action="open-hub"]').forEach((el) => {
+        el.addEventListener("click", () => openBookHub(lesson));
+      });
 
       card.querySelector('[data-action="start-vocab"]').addEventListener("click", async () => {
         await loadLesson(lesson);
@@ -636,6 +672,15 @@
         renderVocabCard(true);
       });
 
+      card.querySelector('[data-action="start-readaloud"]').addEventListener("click", async () => {
+        await loadLesson(lesson);
+        state.readaloudIndex = 0;
+        state.readaloudAuto = true;
+        setView("readaloud");
+        state.readaloudAuto = true;
+        renderReadaloudPage(true);
+      });
+
       card.querySelector('[data-action="start-story"]').addEventListener("click", async () => {
         await loadLesson(lesson);
         state.storyIndex = 0;
@@ -645,13 +690,9 @@
         renderStoryPage();
       });
 
-      card.querySelector('[data-action="start-readaloud"]').addEventListener("click", async () => {
+      card.querySelector('[data-action="start-script"]').addEventListener("click", async () => {
         await loadLesson(lesson);
-        state.readaloudIndex = 0;
-        state.readaloudAuto = true;
-        setView("readaloud");
-        state.readaloudAuto = true;
-        renderReadaloudPage(true);
+        openScriptLesson(pickPairedScriptForBook(lesson.id), "book", "letters");
       });
 
       featuredSlot.appendChild(card);
@@ -1608,9 +1649,11 @@
               <ellipse cx="${region.cx}" cy="${region.cy}" rx="${region.rx}" ry="${region.ry}" fill="black" filter="url(#${blurId})" />
             </mask>
           </defs>
-          <rect x="0" y="0" width="100" height="100" fill="rgba(42, 33, 25, 0.34)" mask="url(#${maskId})" />
+          <rect x="0" y="0" width="100" height="100" fill="rgba(42, 33, 25, 0.11)" mask="url(#${maskId})" />
           <ellipse cx="${region.cx}" cy="${region.cy}" rx="${region.rx}" ry="${region.ry}"
-            fill="none" stroke="${strokeColor}" stroke-width="0.65" stroke-dasharray="2.1 1.4" opacity="0.78" />
+            fill="none" stroke="rgba(255, 251, 240, 0.88)" stroke-width="1.35" />
+          <ellipse cx="${region.cx}" cy="${region.cy}" rx="${region.rx}" ry="${region.ry}"
+            fill="none" stroke="${strokeColor}" stroke-width="0.78" stroke-dasharray="2.2 1.3" opacity="0.92" />
         </svg>
       `;
       spotEl.classList.add("active");
@@ -2195,8 +2238,9 @@
     const playBtn = document.getElementById(`btn-${ctx}-play-me`);
     const cmpBtn = document.getElementById(`btn-${ctx}-compare`);
     const hasRec = Boolean(state.recordings[ctx] && state.recordings[ctx].url);
-    if (playBtn) playBtn.classList.toggle("hidden", !hasRec);
-    if (cmpBtn) cmpBtn.classList.toggle("hidden", !hasRec);
+    const hasNarrator = Boolean(target && target.audio_slug);
+    if (cmpBtn) cmpBtn.classList.toggle("hidden", !(hasRec && hasNarrator));
+    if (playBtn) playBtn.classList.toggle("hidden", !(hasRec && !hasNarrator));
 
     state.activePracticeCtx = null;
 
@@ -2206,73 +2250,45 @@
     if (alts.length > 0) {
       const matchedText = alts.find((a) => checkMarathiMatch(a, target.mr).matched);
       if (matchedText) {
-        const heardPh = devanagariToPhonetic(matchedText);
         setPracticeBarVisual(
           ctx,
           "good",
-          `
-            <div class="pf-headline good">&#10003; शाब्बास! Wonderful Marathi!</div>
-            <div class="pf-note">
-              You said <strong>&ldquo;${escapeHtml(matchedText)}&rdquo;</strong> (${escapeHtml(heardPh)}).
-              ${hasRec ? "Tap <strong>Hear Me &rarr; Narrator</strong> to celebrate your voice!" : ""}
-            </div>
-          `
+          `<div class="pf-headline good">&#10003; शाब्बास!</div>`
         );
         return;
       }
 
-      // Heard speech, but didn't match target -> Warm Honey-Gold phonetic breakdown!
+      // Heard speech, but didn't match target -> Clean inline phonetic breakdown only
       const heard = alts[0];
       const heardPh = devanagariToPhonetic(heard) || heard;
       setPracticeBarVisual(
         ctx,
         "retry",
         `
-          <div class="pf-headline retry">Almost! Let&rsquo;s hear the difference:</div>
-          <div class="pf-compare-grid">
-            <div class="pf-col">
-              <span class="pf-col-lbl">Sounded like</span>
-              <span class="pf-col-mr">${escapeHtml(heard)}</span>
-              <span class="pf-col-ph">${escapeHtml(heardPh)}</span>
-            </div>
-            <div class="pf-col target-col">
-              <span class="pf-col-lbl">Should sound like</span>
-              <span class="pf-col-mr">${escapeHtml(target.mr)}</span>
-              <span class="pf-col-ph">${escapeHtml(targetPh)}</span>
-            </div>
-          </div>
-          <div class="pf-note">
-            ${hasRec ? "Tap <strong>Hear Me &rarr; Narrator</strong> above to hear your voice followed by the narrator, then try once more!" : "Tap Listen above to hear the narrator, then try once more!"}
+          <div class="pf-headline retry">Almost!</div>
+          <div class="pf-diff-line">
+            <span class="pf-chip heard"><span class="pf-chip-lbl">Heard</span> ${escapeHtml(heardPh)}</span>
+            <span class="pf-arrow" aria-hidden="true">&rarr;</span>
+            <span class="pf-chip target"><span class="pf-chip-lbl">Try</span> ${escapeHtml(targetPh)}</span>
           </div>
         `
       );
       return;
     }
 
-    // No transcript arrived (either silence/nomatch, or phone OS doesn't run mr-IN dictation with recording)
-    const noSpeechReason =
-      !SpeechRecCtor || session.recError === "audio-capture" || session.recError === "service-not-allowed"
-        ? "Great speaking! Compare your voice with the narrator:"
-        : "I didn&rsquo;t quite catch that &mdash; try speaking a little closer!";
+    // No transcript arrived (silence/nomatch or iOS dictation unavailable during recording)
+    const quietTitle =
+      hasRec && (!SpeechRecCtor || session.recError === "audio-capture" || session.recError === "service-not-allowed")
+        ? "Listen &amp; compare"
+        : "Try speaking a little closer";
 
     setPracticeBarVisual(
       ctx,
       "retry",
       `
-        <div class="pf-headline retry">${noSpeechReason}</div>
-        <div class="pf-compare-grid">
-          <div class="pf-col">
-            <span class="pf-col-lbl">What happened</span>
-            <span class="pf-col-ph">${hasRec ? "Your voice was recorded cleanly!" : "No clear voice was picked up."}</span>
-          </div>
-          <div class="pf-col target-col">
-            <span class="pf-col-lbl">Should sound like</span>
-            <span class="pf-col-mr">${escapeHtml(target.mr)}</span>
-            <span class="pf-col-ph">${escapeHtml(targetPh)}</span>
-          </div>
-        </div>
-        <div class="pf-note">
-          ${hasRec ? "Tap <strong>Hear Me &rarr; Narrator</strong> to hear your recording followed right away by the correct Marathi pronunciation." : "Make sure microphone permission is allowed, tap Listen once, and try again!"}
+        <div class="pf-headline retry">${quietTitle}</div>
+        <div class="pf-diff-line">
+          <span class="pf-chip target"><span class="pf-chip-lbl">Try</span> ${escapeHtml(targetPh)}</span>
         </div>
       `
     );
@@ -2320,7 +2336,6 @@
     if (playBtn) playBtn.classList.add("hidden");
     if (cmpBtn) cmpBtn.classList.add("hidden");
 
-    const targetPh = target.phonetic || devanagariToPhonetic(target.mr);
     if (btn) {
       btn.classList.add("is-recording");
       btn.innerHTML = '<span aria-hidden="true">&#9632;</span> Done';
@@ -2328,7 +2343,7 @@
     setPracticeBarVisual(
       ctx,
       "listening",
-      `<div class="pf-note">Listening&hellip; say <strong>&ldquo;${escapeHtml(target.mr)}&rdquo;</strong> (<em>${escapeHtml(targetPh)}</em>), then tap Done.</div>`
+      `<div class="pf-status">Listening&hellip; tap <strong>Done</strong></div>`
     );
 
     const maybeFinish = () => {
@@ -3129,6 +3144,8 @@
     });
     document.getElementById("btn-vocab-compare").addEventListener("click", () => playCompareMeThenNarrator("vocab"));
     document.getElementById("btn-vocab-play-me").addEventListener("click", () => playOwnRecording("vocab"));
+    const vocabClose = document.getElementById("btn-vocab-practice-close");
+    if (vocabClose) vocabClose.addEventListener("click", () => stopPractice("vocab"));
 
     document.getElementById("btn-ra-practice").addEventListener("click", () => {
       state.readaloudAuto = false;
@@ -3144,6 +3161,51 @@
     });
     document.getElementById("btn-ra-compare").addEventListener("click", () => playCompareMeThenNarrator("ra"));
     document.getElementById("btn-ra-play-me").addEventListener("click", () => playOwnRecording("ra"));
+    const raClose = document.getElementById("btn-ra-practice-close");
+    if (raClose) raClose.addEventListener("click", () => stopPractice("ra"));
+
+    // Book Options Hub buttons (Words | Story | Quiz | Script)
+    const hubWords = document.getElementById("hub-btn-words");
+    if (hubWords) {
+      hubWords.addEventListener("click", () => {
+        if (!state.bookData) return;
+        state.vocabFilter = "all";
+        state.vocabIndex = 0;
+        buildVocabDeck();
+        syncFilterButtons();
+        setView("vocab");
+        renderVocabCard(true);
+      });
+    }
+    const hubStory = document.getElementById("hub-btn-story");
+    if (hubStory) {
+      hubStory.addEventListener("click", () => {
+        if (!state.bookData) return;
+        state.readaloudIndex = 0;
+        state.readaloudBeat = null;
+        setView("readaloud");
+        state.readaloudAuto = true;
+        renderReadaloudPage(true);
+      });
+    }
+    const hubQuiz = document.getElementById("hub-btn-quiz");
+    if (hubQuiz) {
+      hubQuiz.addEventListener("click", () => {
+        if (!state.bookData) return;
+        state.storyIndex = 0;
+        state.storyPickedType = null;
+        state.sqState = null;
+        setView("story");
+        renderStoryPage();
+      });
+    }
+    const hubScript = document.getElementById("hub-btn-script");
+    if (hubScript) {
+      hubScript.addEventListener("click", () => {
+        if (!state.activeLessonMeta) return;
+        openScriptLesson(pickPairedScriptForBook(state.activeLessonMeta.id), "book", "letters");
+      });
+    }
 
     // Completion controls
     document.getElementById("btn-replay-readaloud").addEventListener("click", () => {
@@ -3160,6 +3222,14 @@
       setView("story");
       renderStoryPage();
     });
+
+    const replayScript = document.getElementById("btn-replay-script");
+    if (replayScript) {
+      replayScript.addEventListener("click", () => {
+        if (!state.activeLessonMeta) return;
+        openScriptLesson(pickPairedScriptForBook(state.activeLessonMeta.id), "book", "letters");
+      });
+    }
 
     document.getElementById("btn-replay-vocab").addEventListener("click", () => {
       state.vocabIndex = 0;
