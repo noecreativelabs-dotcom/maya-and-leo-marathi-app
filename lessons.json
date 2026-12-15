@@ -1,5 +1,5 @@
 {
-  "app_version": "1.9.4",
+  "app_version": "2.0.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ शिकतात मराठी",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -64,13 +64,16 @@
     {
       "id": "marathi-05-night-routine",
       "book_number": 5,
-      "status": "coming_soon",
+      "status": "available",
       "title_mr": "शुभरात्री!",
       "title_translit": "Shubharātrī!",
       "title_en": "Night Routine",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Dinner, pajamas, bedtime stories, stars, and sweet dreams."
+      "data_path": "books/marathi-05-night-routine/book_data.json",
+      "asset_base": "books/marathi-05-night-routine/",
+      "cover_image": "books/marathi-05-night-routine/assets/scenes/cover.jpg",
+      "description": "Warm chapati dinner, starry pajamas, bedtime stories, moonlit windows, blanket rolls, and sweet dreams!"
     },
     {
       "id": "marathi-06-christmas",

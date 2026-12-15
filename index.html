@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maya and Leo Learn Marathi</title>
-  <meta name="description" content="Maya and Leo Learn Marathi — calm interactive Marathi picture books with voice narration." />
+  <meta name="description" content="Maya and Leo Learn Marathi — calm interactive Marathi picture books and Marathi script lessons with voice narration." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Serif+Devanagari:wght@600;700&family=Nunito:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
@@ -14,15 +14,15 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=1.9.4" />
+  <link rel="stylesheet" href="styles.css?v=2.0.0" />
 </head>
 <body>
   <div class="paper-shell">
     <!-- Clean Single-Line Top Bar -->
     <header class="app-header" id="app-header">
       <div class="header-left">
-        <button id="btn-back-library" class="back-btn hidden" type="button" aria-label="Back to Library">
-          <span aria-hidden="true">&larr;</span> Books
+        <button id="btn-back-library" class="back-btn hidden" type="button" aria-label="Back to Home">
+          <span aria-hidden="true">&larr;</span> Home
         </button>
         <div class="brand-lockup" id="brand-lockup">
           <span class="brand-mr">माया आणि लिओ</span>
@@ -48,35 +48,53 @@
       </div>
     </header>
 
-    <!-- 1-Tap In-Book Mode Switcher (Hidden on Library) -->
+    <!-- 1-Tap In-Book 4-Mode Switcher (Hidden on Home & Standalone Script) -->
     <nav id="book-mode-bar" class="book-mode-bar hidden" role="tablist" aria-label="Switch learning mode">
       <button class="mode-tab-btn" data-mode="vocab" type="button" role="tab" aria-selected="false">Words</button>
+      <button class="mode-tab-btn" data-mode="script" type="button" role="tab" aria-selected="false">Letters</button>
       <button class="mode-tab-btn" data-mode="story" type="button" role="tab" aria-selected="false">Quiz</button>
       <button class="mode-tab-btn" data-mode="readaloud" type="button" role="tab" aria-selected="false">Story</button>
     </nav>
 
     <main class="app-main">
-      <!-- ==================== VIEW 1: LIBRARY ==================== -->
+      <!-- ==================== VIEW 1: HOME (STORY BOOKS | LEARN SCRIPT) ==================== -->
       <section id="view-library" class="view active" aria-labelledby="library-heading">
         <div class="library-hero">
           <h1 id="library-heading" class="hero-title">
             <span class="mr-serif">माया आणि लिओ शिकतात मराठी</span>
           </h1>
           <p class="hero-sub">Maya &amp; Leo Learn Marathi</p>
-        </div>
 
-        <div id="featured-lesson-slot" class="books-grid">
-          <div class="book-card preview-notice">
-            <p class="notice-title">Interactive App Preview</p>
-            <p class="notice-body">
-              Google Drive&rsquo;s built-in previewer blocks interactive scripts. Download and open this file in Safari or Chrome to play with Marathi voice audio.
-            </p>
+          <div id="home-tab-bar" class="home-tab-bar" role="tablist" aria-label="Choose section">
+            <button class="home-tab-btn active" data-home-tab="books" type="button" role="tab" aria-selected="true">Story Books</button>
+            <button class="home-tab-btn" data-home-tab="script" type="button" role="tab" aria-selected="false">Learn Script</button>
           </div>
         </div>
 
-        <div class="shelf-section" id="upcoming-section">
-          <h2 class="shelf-heading">Coming Soon</h2>
-          <div id="upcoming-shelf" class="upcoming-grid"></div>
+        <!-- Home Tab A: Story Books -->
+        <div id="home-panel-books">
+          <div id="featured-lesson-slot" class="books-grid">
+            <div class="book-card preview-notice">
+              <p class="notice-title">Interactive App Preview</p>
+              <p class="notice-body">
+                Google Drive&rsquo;s built-in previewer blocks interactive scripts. Download and open this file in Safari or Chrome to play with Marathi voice audio.
+              </p>
+            </div>
+          </div>
+
+          <div class="shelf-section" id="upcoming-section">
+            <h2 class="shelf-heading">Coming Soon</h2>
+            <div id="upcoming-shelf" class="upcoming-grid"></div>
+          </div>
+        </div>
+
+        <!-- Home Tab B: Dedicated Marathi Script Lessons -->
+        <div id="home-panel-script" class="hidden">
+          <div id="script-lessons-grid" class="script-grid"></div>
+          <div class="shelf-section" id="script-upcoming-section">
+            <h2 class="shelf-heading">Next Script Groups</h2>
+            <div id="script-upcoming-shelf" class="upcoming-grid"></div>
+          </div>
         </div>
       </section>
 
@@ -140,13 +158,130 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: QUIZZES ==================== -->
+      <!-- ==================== VIEW 2B: LEARN MARATHI SCRIPT (AKSHARGAT) ==================== -->
+      <section id="view-script" class="view hidden" aria-label="Learn Marathi Script">
+        <div class="script-stage">
+          <div class="script-header-row">
+            <div class="script-title-wrap">
+              <span id="script-lesson-title" class="script-lesson-title">अक्षरगट १ · आई आणि माया</span>
+            </div>
+            <div id="script-lesson-pills" class="script-lesson-pills" role="group" aria-label="Switch script lesson"></div>
+          </div>
+
+          <div class="sub-control-bar script-step-bar">
+            <div class="segmented-bar" role="tablist" aria-label="Script activity">
+              <button class="script-step-btn active" data-script-step="letters" type="button" role="tab" aria-selected="true">1. Letters</button>
+              <button class="script-step-btn" data-script-step="mixer" type="button" role="tab" aria-selected="false">2. Sound Mixer</button>
+              <button class="script-step-btn" data-script-step="build" type="button" role="tab" aria-selected="false">3. Build Words</button>
+            </div>
+            <span id="script-step-counter" class="quiet-counter">1 / 6</span>
+          </div>
+
+          <!-- Step 1: Meet the Letters -->
+          <div id="script-pane-letters">
+            <article class="script-card" aria-live="polite">
+              <div class="vocab-card-meta">
+                <span id="script-letter-kind" class="word-badge badge-routine">Vowel</span>
+              </div>
+
+              <div class="letter-showcase">
+                <button id="btn-script-letter-big" class="big-letter-tile" type="button" aria-label="Tap letter to hear Marathi sound">
+                  <span id="script-letter-char" class="big-letter-char">आ</span>
+                </button>
+                <div id="script-letter-pic-wrap" class="letter-pic-wrap">
+                  <img id="script-letter-img" class="letter-pic-img" src="" alt="" />
+                  <span id="script-letter-sample-mr" class="letter-sample-mr">आई</span>
+                  <span id="script-letter-sample-en" class="letter-sample-en">Mom</span>
+                </div>
+              </div>
+
+              <div class="letter-meta-line">
+                <span id="script-letter-ph" class="vocab-phonetic">aa</span>
+                <span id="script-letter-sep" class="meta-dot">&middot;</span>
+                <span id="script-letter-hint" class="vocab-en">long 'aa' as in father</span>
+              </div>
+
+              <div class="card-action-row">
+                <button id="btn-script-letter-speak" class="speak-btn" type="button">
+                  <span aria-hidden="true">&#128266;</span> Listen
+                </button>
+              </div>
+            </article>
+
+            <nav class="stage-nav" aria-label="Letter navigation">
+              <button id="btn-script-let-prev" class="nav-btn" type="button">&larr; Prev</button>
+              <button id="btn-script-let-next" class="primary-btn" type="button">Next &rarr;</button>
+            </nav>
+          </div>
+
+          <!-- Step 2: Growing Barakhadi Sound Mixer -->
+          <div id="script-pane-mixer" class="hidden">
+            <article class="script-card mixer-card" aria-live="polite">
+              <p id="mixer-matra-note" class="mixer-note">Tap a letter and add a vowel mark:</p>
+
+              <button id="btn-mixer-result" class="mixer-equation" type="button" aria-label="Tap to hear combined syllable">
+                <span id="mixer-eq-base" class="eq-part">म</span>
+                <span class="eq-op">+</span>
+                <span id="mixer-eq-sign" class="eq-part eq-matra">ा</span>
+                <span class="eq-op">=</span>
+                <span id="mixer-eq-out" class="eq-out">मा</span>
+                <span id="mixer-eq-ph" class="eq-ph">maa</span>
+              </button>
+
+              <div class="mixer-section">
+                <span class="mixer-row-label">Letters</span>
+                <div id="mixer-consonants" class="mixer-tiles"></div>
+              </div>
+
+              <div class="mixer-section">
+                <span class="mixer-row-label">Vowel Marks</span>
+                <div id="mixer-matras" class="mixer-tiles"></div>
+              </div>
+            </article>
+
+            <nav class="stage-nav" aria-label="Mixer navigation">
+              <button id="btn-mixer-back" class="nav-btn" type="button">&larr; Letters</button>
+              <button id="btn-mixer-next" class="primary-btn" type="button">Build Words &rarr;</button>
+            </nav>
+          </div>
+
+          <!-- Step 3: Snap & Read Real Words -->
+          <div id="script-pane-build" class="hidden">
+            <article class="script-card build-card" aria-live="polite">
+              <div class="build-target-row">
+                <img id="build-word-img" class="build-word-img hidden" src="" alt="" />
+                <div class="build-target-info">
+                  <p id="build-word-en" class="build-word-en">Mom</p>
+                  <p id="build-word-ph" class="build-word-ph">aa-ee</p>
+                </div>
+                <button id="btn-build-hear" class="round-speak-btn" type="button" aria-label="Hear target Marathi word" title="Hear word">
+                  <span aria-hidden="true">&#128266;</span>
+                </button>
+              </div>
+
+              <div id="build-slots" class="sentence-slots build-slots" aria-label="Word slots"></div>
+              <div id="build-tray" class="sentence-tray build-tray" role="group" aria-label="Letter tiles"></div>
+
+              <div id="build-feedback" class="sentence-feedback hidden" aria-live="polite"></div>
+            </article>
+
+            <nav class="stage-nav" aria-label="Build word navigation">
+              <button id="btn-build-prev" class="nav-btn" type="button">&larr; Prev</button>
+              <button id="btn-build-to-quiz" class="secondary-btn" type="button">Script Quiz</button>
+              <button id="btn-build-next" class="primary-btn" type="button">Next &rarr;</button>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: QUIZZES (WORDS | SENTENCE | SCRIPT) ==================== -->
       <section id="view-story" class="view hidden" aria-label="Marathi quizzes">
         <div class="book-stage">
           <div class="sub-control-bar">
-            <div class="segmented-bar" role="tablist" aria-label="Quiz level">
-              <button class="quiz-level-btn active" data-quiz-level="1" type="button" role="tab" aria-selected="true">Word Quiz</button>
-              <button class="quiz-level-btn" data-quiz-level="2" type="button" role="tab" aria-selected="false">Build Sentence</button>
+            <div class="segmented-bar" role="tablist" aria-label="Quiz type">
+              <button class="quiz-level-btn active" data-quiz-level="1" type="button" role="tab" aria-selected="true">Words</button>
+              <button class="quiz-level-btn" data-quiz-level="2" type="button" role="tab" aria-selected="false">Sentence</button>
+              <button class="quiz-level-btn" data-quiz-level="3" type="button" role="tab" aria-selected="false">Script</button>
             </div>
             <span id="story-page-num" class="quiet-counter">1 / 10</span>
           </div>
@@ -206,6 +341,28 @@
               </div>
 
               <div id="sentence-feedback" class="sentence-feedback hidden" aria-live="polite"></div>
+            </div>
+
+            <!-- LEVEL 3: Marathi Script Reading Quiz -->
+            <div id="quiz-level3-body" class="hidden">
+              <div class="script-quiz-top">
+                <span id="scrq-lesson-badge" class="word-badge badge-routine">Lesson 1</span>
+                <div id="scrq-lesson-pills" class="script-lesson-pills compact-pills"></div>
+              </div>
+
+              <div class="script-quiz-prompt-row">
+                <img id="scrq-img" class="scrq-img hidden" src="" alt="" />
+                <div class="scrq-texts">
+                  <p id="scrq-prompt-en" class="question-en"></p>
+                </div>
+                <button id="btn-scrq-speak" class="round-speak-btn" type="button" aria-label="Hear word in Marathi" title="Hear word">
+                  <span aria-hidden="true">&#128266;</span>
+                </button>
+              </div>
+
+              <div id="scrq-options" class="scrq-options" role="group" aria-label="Pick the matching Marathi word"></div>
+
+              <div id="scrq-feedback" class="sentence-feedback hidden" aria-live="polite"></div>
             </div>
           </div>
 
@@ -348,6 +505,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=1.9.4"></script>
+  <script src="app.js?v=2.0.0"></script>
 </body>
 </html>
