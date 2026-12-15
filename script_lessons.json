@@ -245,8 +245,8 @@
       "paired_book_id": "marathi-02-journey-to-school",
       "paired_book_label": "Book 2 · Journey to School",
       "status": "available",
-      "title_mr": "अक्षरगट २ · बदक आणि कमल",
-      "title_en": "Duck & Lotus",
+      "title_mr": "अक्षरगट २ · बदक आणि बाबा",
+      "title_en": "Duck & Dad",
       "summary_letters": ["ब", "द", "क"],
       "new_matra": {
         "sign": "ा",
@@ -278,12 +278,12 @@
         {
           "char": "क",
           "phonetic": "ka",
-          "hint_en": "'k' as in kamal (lotus)",
+          "hint_en": "'k' as in kaakaa or badak",
           "audio_slug": "let_ka",
           "kind": "consonant",
-          "sample_word_mr": "कमल",
-          "sample_word_en": "Lotus",
-          "image": "script_assets/images/w_kamal.jpg"
+          "sample_word_mr": "बदक",
+          "sample_word_en": "Duck (ends in क)",
+          "image": "script_assets/images/w_badak.jpg"
         }
       ],
       "mixer": {
@@ -326,22 +326,6 @@
           "distractors": [
             { "mr": "म", "phonetic": "ma", "audio_slug": "let_ma" },
             { "mr": "ल", "phonetic": "la", "audio_slug": "let_la" }
-          ]
-        },
-        {
-          "mr": "कमल",
-          "phonetic": "ka-mal",
-          "en": "Lotus",
-          "audio_slug": "w_kamal",
-          "image": "script_assets/images/w_kamal.jpg",
-          "parts": [
-            { "mr": "क", "phonetic": "ka", "audio_slug": "let_ka" },
-            { "mr": "म", "phonetic": "ma", "audio_slug": "let_ma" },
-            { "mr": "ल", "phonetic": "la", "audio_slug": "let_la" }
-          ],
-          "distractors": [
-            { "mr": "ब", "phonetic": "ba", "audio_slug": "let_ba" },
-            { "mr": "द", "phonetic": "da", "audio_slug": "let_da" }
           ]
         },
         {
@@ -399,20 +383,8 @@
           "image": "script_assets/images/w_badak.jpg",
           "options": [
             { "mr": "बदक", "phonetic": "ba-dak",  "en": "Duck",  "audio_slug": "w_badak" },
-            { "mr": "कमल", "phonetic": "ka-mal",  "en": "Lotus", "audio_slug": "w_kamal" },
+            { "mr": "बाबा", "phonetic": "baa-baa", "en": "Dad",   "audio_slug": "w_baba" },
             { "mr": "काका", "phonetic": "kaa-kaa", "en": "Uncle", "audio_slug": "w_kaka" }
-          ]
-        },
-        {
-          "prompt_en": "Which word says Lotus?",
-          "target_mr": "कमल",
-          "target_phonetic": "ka-mal",
-          "target_audio_slug": "w_kamal",
-          "image": "script_assets/images/w_kamal.jpg",
-          "options": [
-            { "mr": "बदक", "phonetic": "ba-dak", "en": "Duck",  "audio_slug": "w_badak" },
-            { "mr": "कमल", "phonetic": "ka-mal", "en": "Lotus", "audio_slug": "w_kamal" },
-            { "mr": "लाल", "phonetic": "laal",   "en": "Red",   "audio_slug": "w_laal" }
           ]
         },
         {
@@ -446,9 +418,9 @@
           "target_audio_slug": "w_kaka",
           "image": "",
           "options": [
-            { "mr": "काका", "phonetic": "kaa-kaa", "en": "Uncle", "audio_slug": "w_kaka" },
-            { "mr": "कमल", "phonetic": "ka-mal",  "en": "Lotus", "audio_slug": "w_kamal" },
-            { "mr": "बदक", "phonetic": "ba-dak",  "en": "Duck",  "audio_slug": "w_badak" }
+            { "mr": "काका", "phonetic": "kaa-kaa", "en": "Uncle",       "audio_slug": "w_kaka" },
+            { "mr": "दादा", "phonetic": "daa-daa", "en": "Big brother", "audio_slug": "w_dada" },
+            { "mr": "बदक", "phonetic": "ba-dak",  "en": "Duck",        "audio_slug": "w_badak" }
           ]
         }
       ]

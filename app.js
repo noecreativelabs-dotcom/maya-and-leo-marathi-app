@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.1.0";
+  const APP_ASSET_VER = "2.2.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -515,6 +515,117 @@
     setView("book-hub");
   }
 
+  // ---------- Calm Progressive-Disclosure Level Picker (Story & Quiz) ----------
+  function closeLevelPicker() {
+    const modal = document.getElementById("level-picker-modal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  function startStoryAtLevel(levelStr) {
+    state.storyLevel = String(levelStr || "1");
+    saveProgress();
+    syncLevelButtons();
+    state.readaloudIndex = 0;
+    state.readaloudBeat = null;
+    setView("readaloud");
+    state.readaloudAuto = true;
+    renderReadaloudPage(true);
+  }
+
+  function startQuizAtLevel(levelStr) {
+    state.quizLevel = String(levelStr || "1");
+    saveProgress();
+    state.scriptOrigin = "book";
+    if (state.activeLessonMeta) {
+      state.activeScriptId = pickPairedScriptForBook(state.activeLessonMeta.id);
+    }
+    state.storyIndex = 0;
+    state.storyPickedType = null;
+    state.sqState = null;
+    state.scriptQuizIndex = 0;
+    state.scriptQuizPicked = null;
+    setView("story");
+    renderStoryPage();
+  }
+
+  function openLevelPicker(kind) {
+    const modal = document.getElementById("level-picker-modal");
+    const kickerEl = document.getElementById("lp-kicker");
+    const titleEl = document.getElementById("lp-title");
+    const optsEl = document.getElementById("lp-options");
+    const remEl = document.getElementById("lp-reminder");
+    if (!modal || !optsEl) return;
+
+    const meta = state.activeLessonMeta;
+    const bookLabel = meta ? `Book ${meta.book_number} · ${meta.title_en}` : "Maya & Leo Learn Marathi";
+    if (kickerEl) kickerEl.textContent = bookLabel;
+
+    optsEl.innerHTML = "";
+
+    if (kind === "story") {
+      if (titleEl) titleEl.textContent = "Choose Story Level";
+      if (remEl) remEl.textContent = "You can switch levels anytime while reading.";
+      const cur = String(state.storyLevel || "1");
+      const items = [
+        { id: "1", name: "Level 1 · Beginner", desc: "Short, simple sentences for new Marathi learners" },
+        { id: "2", name: "Level 2 · Everyday", desc: "Natural daily Marathi with describing words" },
+        { id: "3", name: "Level 3 · Rich Story", desc: "Expressive picture-book Marathi narration" },
+      ];
+      items.forEach((it) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `lp-opt-card${it.id === cur ? " is-current" : ""}`;
+        btn.dataset.pickLevel = it.id;
+        btn.innerHTML = `
+          <span class="lp-opt-main">
+            <span class="lp-opt-name">${it.name}</span>
+            <span class="lp-opt-desc">${it.desc}</span>
+          </span>
+          ${it.id === cur ? '<span class="lp-opt-tag">Current</span>' : '<span class="lp-opt-arrow" aria-hidden="true">&rarr;</span>'}
+        `;
+        btn.addEventListener("click", () => {
+          closeLevelPicker();
+          startStoryAtLevel(it.id);
+        });
+        optsEl.appendChild(btn);
+      });
+    } else {
+      if (titleEl) titleEl.textContent = "Choose Quiz Level";
+      if (remEl) remEl.textContent = "Focused on this book — switch levels anytime.";
+      const cur = String(state.quizLevel || "1");
+      const pairedId = meta ? pickPairedScriptForBook(meta.id) : "script-01";
+      const pairedSl = getAvailableScriptLessons().find((s) => s.id === pairedId);
+      const scriptDesc = pairedSl
+        ? `Read words from Lesson ${pairedSl.lesson_number} (${(pairedSl.summary_letters || []).join(" ")})`
+        : "Read Marathi words from this book's script lesson";
+      const items = [
+        { id: "1", name: "Level 1 · Word Quiz", desc: "Pick the right Marathi word from this story" },
+        { id: "2", name: "Level 2 · Build a Sentence", desc: "Arrange Marathi words into story sentences" },
+        { id: "3", name: "Level 3 · Script Quiz", desc: scriptDesc },
+      ];
+      items.forEach((it) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `lp-opt-card${it.id === cur ? " is-current" : ""}`;
+        btn.dataset.pickLevel = it.id;
+        btn.innerHTML = `
+          <span class="lp-opt-main">
+            <span class="lp-opt-name">${it.name}</span>
+            <span class="lp-opt-desc">${it.desc}</span>
+          </span>
+          ${it.id === cur ? '<span class="lp-opt-tag">Current</span>' : '<span class="lp-opt-arrow" aria-hidden="true">&rarr;</span>'}
+        `;
+        btn.addEventListener("click", () => {
+          closeLevelPicker();
+          startQuizAtLevel(it.id);
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+
+    modal.classList.remove("hidden");
+  }
+
   // ---------- Load Data ----------
   async function init() {
     bindGlobalControls();
@@ -674,20 +785,12 @@
 
       card.querySelector('[data-action="start-readaloud"]').addEventListener("click", async () => {
         await loadLesson(lesson);
-        state.readaloudIndex = 0;
-        state.readaloudAuto = true;
-        setView("readaloud");
-        state.readaloudAuto = true;
-        renderReadaloudPage(true);
+        openLevelPicker("story");
       });
 
       card.querySelector('[data-action="start-story"]').addEventListener("click", async () => {
         await loadLesson(lesson);
-        state.storyIndex = 0;
-        state.storyPickedType = null;
-        state.sqState = null;
-        setView("story");
-        renderStoryPage();
+        openLevelPicker("quiz");
       });
 
       card.querySelector('[data-action="start-script"]').addEventListener("click", async () => {
@@ -790,7 +893,7 @@
     document.getElementById("btn-vocab-prev").disabled = state.vocabIndex === 0;
     const isLast = state.vocabIndex === state.vocabCards.length - 1;
     const nextBtn = document.getElementById("btn-vocab-next");
-    nextBtn.textContent = isLast ? "Play Quiz →" : "Next →";
+    nextBtn.textContent = isLast ? "Finish Words →" : "Next →";
 
     if (autoSpeak) {
       playMarathiAudio(card.audio_slug, card.mr, document.getElementById("btn-vocab-speak"));
@@ -1107,19 +1210,24 @@
     const titleEl = document.getElementById("script-lesson-title");
     if (titleEl) titleEl.textContent = sl.title_mr;
 
-    renderScriptLessonPills("script-lesson-pills", (newId) => {
-      state.activeScriptId = newId;
-      state.scriptLetterIndex = 0;
-      state.scriptBuildIndex = 0;
-      state.scriptBuildState = null;
-      const nextSl = getActiveScriptLesson();
-      if (nextSl && nextSl.mixer && nextSl.mixer.consonants.length) {
-        state.mixerConsonant = nextSl.mixer.consonants[0].base;
-        state.mixerMatra = nextSl.mixer.matras[nextSl.mixer.matras.length - 1].id;
-      }
-      syncModeBar("script");
-      renderScriptView(true);
-    });
+    const pillsEl = document.getElementById("script-lesson-pills");
+    const isBookScoped = state.scriptOrigin === "book";
+    if (pillsEl) pillsEl.classList.toggle("hidden", isBookScoped);
+    if (!isBookScoped) {
+      renderScriptLessonPills("script-lesson-pills", (newId) => {
+        state.activeScriptId = newId;
+        state.scriptLetterIndex = 0;
+        state.scriptBuildIndex = 0;
+        state.scriptBuildState = null;
+        const nextSl = getActiveScriptLesson();
+        if (nextSl && nextSl.mixer && nextSl.mixer.consonants.length) {
+          state.mixerConsonant = nextSl.mixer.consonants[0].base;
+          state.mixerMatra = nextSl.mixer.matras[nextSl.mixer.matras.length - 1].id;
+        }
+        syncModeBar("script");
+        renderScriptView(true);
+      });
+    }
 
     document.querySelectorAll(".script-step-btn").forEach((btn) => {
       const active = btn.dataset.scriptStep === state.scriptStep;
@@ -1364,7 +1472,7 @@
 
     document.getElementById("btn-build-prev").disabled = state.scriptBuildIndex === 0;
     const isLast = state.scriptBuildIndex === words.length - 1;
-    document.getElementById("btn-build-next").textContent = isLast ? "Script Quiz →" : "Next →";
+    document.getElementById("btn-build-next").textContent = isLast ? "Finish Script →" : "Next →";
 
     if (autoSpeak) {
       playScriptAudio(w.audio_slug, w.mr, document.getElementById("btn-build-hear"));
@@ -1383,13 +1491,18 @@
     const badge = document.getElementById("scrq-lesson-badge");
     if (badge) badge.textContent = `Lesson ${sl.lesson_number} · ${sl.title_en}`;
 
-    renderScriptLessonPills("scrq-lesson-pills", (newId) => {
-      state.activeScriptId = newId;
-      state.scriptQuizIndex = 0;
-      state.scriptQuizPicked = null;
-      syncModeBar("story");
-      renderScriptQuiz();
-    });
+    const scrqPills = document.getElementById("scrq-lesson-pills");
+    const isBookScoped = state.scriptOrigin === "book";
+    if (scrqPills) scrqPills.classList.toggle("hidden", isBookScoped);
+    if (!isBookScoped) {
+      renderScriptLessonPills("scrq-lesson-pills", (newId) => {
+        state.activeScriptId = newId;
+        state.scriptQuizIndex = 0;
+        state.scriptQuizPicked = null;
+        syncModeBar("story");
+        renderScriptQuiz();
+      });
+    }
 
     const imgEl = document.getElementById("scrq-img");
     if (q.image) {
@@ -1446,7 +1559,7 @@
 
     document.getElementById("btn-story-prev").disabled = state.scriptQuizIndex === 0;
     const isLast = state.scriptQuizIndex === sl.quiz.length - 1;
-    document.getElementById("btn-story-next").textContent = isLast ? "Next Lesson →" : "Next →";
+    document.getElementById("btn-story-next").textContent = isLast ? "Finish Quiz →" : "Next →";
 
     const dotsWrap = document.getElementById("story-dots");
     dotsWrap.innerHTML = "";
@@ -1944,7 +2057,7 @@
               state.readaloudAuto = false;
               syncAutoplayBtn();
               setView("complete");
-              renderComplete();
+              renderComplete({ mode: "readaloud" });
             }
           }, 1400);
         }
@@ -2541,50 +2654,191 @@
     });
   }
 
-  // ---------- View 4: Completion ----------
-  function renderComplete() {
-    const spreads = state.bookData.spreads;
-    const lastSpread = spreads[spreads.length - 1];
-    document.getElementById("complete-img").src = resolveAsset(lastSpread.image);
-
-    const bookNum = (state.bookData.series && state.bookData.series.book_number) || 1;
-    const bookTitleEn = (state.bookData.book && state.bookData.book.title_en) || "this Marathi book";
+  // ---------- View 4: Context-Aware Completion (Bounded + Optional "Do More") ----------
+  function renderComplete(summary) {
+    state.lastCompleteSummary = summary || { mode: "story" };
+    const mode = (summary && summary.mode) || "story";
+    const isScriptOnly = mode === "script-build" || (mode === "quiz-3" && state.scriptOrigin === "home");
+    const artWrap = document.getElementById("complete-art-wrap");
+    const imgEl = document.getElementById("complete-img");
     const kickerEl = document.getElementById("complete-kicker");
     const subEl = document.getElementById("complete-sub");
-    if (kickerEl) kickerEl.textContent = `BOOK ${bookNum} COMPLETE`;
-    if (subEl) {
-      subEl.textContent = `You finished ${bookTitleEn}! Tap any Marathi word below to hear it again calmly:`;
+    const wall = document.getElementById("complete-word-wall");
+    const actionsEl = document.getElementById("complete-actions");
+
+    const meta = state.activeLessonMeta;
+    const bookNum = (state.bookData && state.bookData.series && state.bookData.series.book_number) || (meta && meta.book_number) || 1;
+    const bookTitleEn = (state.bookData && state.bookData.book && state.bookData.book.title_en) || (meta && meta.title_en) || "this Marathi book";
+    const sl = getActiveScriptLesson();
+
+    if (artWrap) artWrap.classList.toggle("hidden", isScriptOnly || !state.bookData);
+    if (!isScriptOnly && state.bookData && state.bookData.spreads && state.bookData.spreads.length) {
+      const lastSpread = state.bookData.spreads[state.bookData.spreads.length - 1];
+      if (imgEl) imgEl.src = resolveAsset(lastSpread.image);
     }
 
-    const wall = document.getElementById("complete-word-wall");
-    wall.innerHTML = "";
-    spreads.forEach((sp) => {
-      [
-        { type: "routine", w: sp.routine_word },
-        { type: "comedy", w: sp.comedy_word },
-      ].forEach(({ type, w }) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `wall-chip ${type}`;
-        btn.innerHTML = `
-          <span class="wall-mr">${w.mr}</span>
-          <span class="wall-en">${state.showEnglish ? w.en : w.phonetic}</span>
-        `;
-        btn.addEventListener("click", () => playMarathiAudio(w.audio_slug, w.mr, btn));
-        wall.appendChild(btn);
-      });
-    });
+    const storyLvlNames = { "1": "Level 1 · Beginner", "2": "Level 2 · Everyday", "3": "Level 3 · Rich" };
+    if (mode === "vocab") {
+      if (kickerEl) kickerEl.textContent = `BOOK ${bookNum} · WORDS COMPLETE`;
+      if (subEl) subEl.textContent = `You explored all words in ${bookTitleEn}! Tap any word below to hear it again:`;
+    } else if (mode === "readaloud") {
+      const lvlName = storyLvlNames[String(state.storyLevel)] || "Level 1 · Beginner";
+      if (kickerEl) kickerEl.textContent = `BOOK ${bookNum} · ${lvlName.toUpperCase()} COMPLETE`;
+      if (subEl) subEl.textContent = `You finished ${bookTitleEn} (${lvlName})! Tap any word below to hear it again:`;
+    } else if (mode === "quiz-1") {
+      if (kickerEl) kickerEl.textContent = `BOOK ${bookNum} · WORD QUIZ COMPLETE`;
+      if (subEl) subEl.textContent = `Great work on the ${bookTitleEn} Word Quiz! Tap any word below to hear it again:`;
+    } else if (mode === "quiz-2") {
+      if (kickerEl) kickerEl.textContent = `BOOK ${bookNum} · SENTENCE QUIZ COMPLETE`;
+      if (subEl) subEl.textContent = `Wonderful sentences for ${bookTitleEn}! Tap any word below to hear it again:`;
+    } else if (mode === "quiz-3") {
+      const prefix = state.scriptOrigin === "book" ? `BOOK ${bookNum} · ` : "";
+      if (kickerEl) kickerEl.textContent = `${prefix}LESSON ${sl ? sl.lesson_number : 1} SCRIPT QUIZ COMPLETE`;
+      if (subEl) subEl.textContent = `You read the Marathi words from ${sl ? sl.title_mr : "this lesson"}! Tap any word below to hear it:`;
+    } else if (mode === "script-build") {
+      const prefix = state.scriptOrigin === "book" ? `BOOK ${bookNum} · ` : "";
+      if (kickerEl) kickerEl.textContent = `${prefix}LESSON ${sl ? sl.lesson_number : 1} SCRIPT COMPLETE`;
+      if (subEl) subEl.textContent = `You built all the Marathi words in ${sl ? sl.title_mr : "this lesson"}! Tap any word to hear it:`;
+    }
 
-    playMarathiAudio("ui_shabbas", "शाब्बास!", null);
+    // Word Wall: script words for Script completions, book words for Book completions
+    if (wall) {
+      wall.innerHTML = "";
+      if ((mode === "quiz-3" || mode === "script-build") && sl && sl.words) {
+        sl.words.forEach((w) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "wall-chip routine";
+          btn.innerHTML = `
+            <span class="wall-mr">${escapeHtml(w.mr)}</span>
+            <span class="wall-en">${escapeHtml(state.showEnglish ? w.en : w.phonetic)}</span>
+          `;
+          btn.addEventListener("click", () => playScriptAudio(w.audio_slug, w.mr, btn));
+          wall.appendChild(btn);
+        });
+      } else if (state.bookData && state.bookData.spreads) {
+        state.bookData.spreads.forEach((sp) => {
+          [
+            { type: "routine", w: sp.routine_word },
+            { type: "comedy", w: sp.comedy_word },
+          ].forEach(({ type, w }) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `wall-chip ${type}`;
+            btn.innerHTML = `
+              <span class="wall-mr">${w.mr}</span>
+              <span class="wall-en">${state.showEnglish ? w.en : w.phonetic}</span>
+            `;
+            btn.addEventListener("click", () => playMarathiAudio(w.audio_slug, w.mr, btn));
+            wall.appendChild(btn);
+          });
+        });
+      }
+    }
+
+    // Dynamic, Optional "Want to keep going?" buttons (zero forced looping!)
+    if (actionsEl) {
+      actionsEl.innerHTML = "";
+      const addAction = (label, cls, handler) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = cls;
+        b.textContent = label;
+        b.addEventListener("click", handler);
+        actionsEl.appendChild(b);
+      };
+
+      const availScripts = getAvailableScriptLessons();
+      const curScriptIdx = sl ? availScripts.findIndex((x) => x.id === sl.id) : -1;
+      const nextScript = curScriptIdx >= 0 && curScriptIdx + 1 < availScripts.length ? availScripts[curScriptIdx + 1] : null;
+
+      if (mode === "vocab") {
+        addAction("Read Story", "primary-btn", () => openLevelPicker("story"));
+        addAction("Play Quiz", "secondary-btn", () => openLevelPicker("quiz"));
+        if (meta) addAction("Back to Book", "nav-btn", () => openBookHub(meta));
+      } else if (mode === "readaloud") {
+        if (String(state.storyLevel) === "1") {
+          addAction("Try Level 2 · Everyday", "primary-btn", () => startStoryAtLevel("2"));
+        } else if (String(state.storyLevel) === "2") {
+          addAction("Try Level 3 · Rich", "primary-btn", () => startStoryAtLevel("3"));
+        }
+        addAction("Play Quiz", "secondary-btn", () => openLevelPicker("quiz"));
+        if (meta) addAction("Back to Book", "nav-btn", () => openBookHub(meta));
+      } else if (mode === "quiz-1") {
+        addAction("Try Level 2 · Sentence Quiz", "primary-btn", () => startQuizAtLevel("2"));
+        addAction("Read Story", "secondary-btn", () => openLevelPicker("story"));
+        if (meta) addAction("Back to Book", "nav-btn", () => openBookHub(meta));
+      } else if (mode === "quiz-2") {
+        addAction("Try Level 3 · Script Quiz", "primary-btn", () => startQuizAtLevel("3"));
+        addAction("Read Story", "secondary-btn", () => openLevelPicker("story"));
+        if (meta) addAction("Back to Book", "nav-btn", () => openBookHub(meta));
+      } else if (mode === "script-build") {
+        addAction("Take Script Quiz", "primary-btn", () => {
+          state.quizLevel = "3";
+          state.scriptQuizIndex = 0;
+          state.scriptQuizPicked = null;
+          setView("story");
+          renderStoryPage();
+        });
+        if (nextScript) {
+          addAction(`Try Next Script (Lesson ${nextScript.lesson_number})`, "secondary-btn", () => {
+            openScriptLesson(nextScript.id, state.scriptOrigin, "letters");
+          });
+        }
+        if (state.scriptOrigin === "book" && meta) {
+          addAction("Back to Book", "nav-btn", () => openBookHub(meta));
+        }
+      } else if (mode === "quiz-3") {
+        if (nextScript) {
+          addAction(`Try Next Script (Lesson ${nextScript.lesson_number})`, "primary-btn", () => {
+            if (state.scriptOrigin === "home") {
+              openScriptQuizStandalone(nextScript.id);
+            } else {
+              state.activeScriptId = nextScript.id;
+              state.scriptQuizIndex = 0;
+              state.scriptQuizPicked = null;
+              setView("story");
+              renderStoryPage();
+            }
+          });
+        }
+        if (state.scriptOrigin === "book") {
+          addAction("Try Another Quiz Level", "secondary-btn", () => openLevelPicker("quiz"));
+          if (meta) addAction("Back to Book", "nav-btn", () => openBookHub(meta));
+        } else if (sl) {
+          addAction("Review Letters", "secondary-btn", () => openScriptLesson(sl.id, "home", "letters"));
+        }
+      }
+
+      addAction(state.scriptOrigin === "home" && isScriptOnly ? "All Script Lessons" : "All Books", "back-btn", () => {
+        setHomeTab(state.scriptOrigin === "home" && isScriptOnly ? "script" : "books");
+        renderLibrary();
+        renderScriptHome();
+        setView("library");
+      });
+    }
+
+    if (mode === "quiz-3" || mode === "script-build") {
+      playScriptAudio("ui_shabbas", "शाब्बास!", null);
+    } else {
+      playMarathiAudio("ui_shabbas", "शाब्बास!", null);
+    }
   }
 
   // ---------- Bindings ----------
   function bindGlobalControls() {
     document.getElementById("btn-back-library").addEventListener("click", () => {
+      closeLevelPicker();
       renderLibrary();
       renderScriptHome();
       setView("library");
     });
+
+    // Calm Level Picker modal close triggers
+    const lpClose = document.getElementById("lp-close");
+    const lpBackdrop = document.getElementById("lp-backdrop");
+    if (lpClose) lpClose.addEventListener("click", closeLevelPicker);
+    if (lpBackdrop) lpBackdrop.addEventListener("click", closeLevelPicker);
 
     // Home tabs: Story Books | Learn Script
     document.querySelectorAll("#home-tab-bar .home-tab-btn").forEach((btn) => {
@@ -2593,7 +2847,7 @@
       });
     });
 
-    // 1-tap in-book 4-mode switcher (Words | Letters | Quiz | Story)
+    // 1-tap in-book 4-mode switcher (Words | Story | Quiz | Script)
     document.querySelectorAll("#book-mode-bar .mode-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!state.bookData) return;
@@ -2603,19 +2857,12 @@
         if (target === "vocab") {
           setView("vocab");
           renderVocabCard(false);
+        } else if (target === "readaloud") {
+          openLevelPicker("story");
+        } else if (target === "story") {
+          openLevelPicker("quiz");
         } else if (target === "script") {
           openScriptLesson(pickPairedScriptForBook(state.activeLessonMeta.id), "book", "letters");
-        } else if (target === "story") {
-          state.storyPickedType = null;
-          state.sqState = null;
-          state.scriptQuizIndex = 0;
-          state.scriptQuizPicked = null;
-          setView("story");
-          renderStoryPage();
-        } else if (target === "readaloud") {
-          state.readaloudBeat = null;
-          setView("readaloud");
-          renderReadaloudPage(false);
         }
       });
     });
@@ -2716,11 +2963,8 @@
           state.scriptBuildState = null;
           renderScriptView(true);
         } else {
-          state.quizLevel = "3";
-          state.scriptQuizIndex = 0;
-          state.scriptQuizPicked = null;
-          setView("story");
-          renderStoryPage();
+          setView("complete");
+          renderComplete({ mode: "script-build" });
         }
       });
     }
@@ -2795,10 +3039,8 @@
         state.vocabIndex += 1;
         renderVocabCard(true);
       } else {
-        state.storyIndex = 0;
-        state.storyPickedType = null;
-        setView("story");
-        renderStoryPage();
+        setView("complete");
+        renderComplete({ mode: "vocab" });
       }
     });
 
@@ -2911,16 +3153,8 @@
           state.scriptQuizPicked = null;
           renderScriptQuiz();
         } else {
-          const avail = getAvailableScriptLessons();
-          const curIdx = avail.findIndex((l) => l.id === sl.id);
-          const nextSl = avail[(curIdx + 1) % avail.length];
-          if (nextSl) {
-            state.activeScriptId = nextSl.id;
-            state.scriptQuizIndex = 0;
-            state.scriptQuizPicked = null;
-            syncModeBar("story");
-            renderScriptQuiz();
-          }
+          setView("complete");
+          renderComplete({ mode: "quiz-3" });
         }
         return;
       }
@@ -2931,7 +3165,7 @@
         renderStoryPage();
       } else {
         setView("complete");
-        renderComplete();
+        renderComplete({ mode: `quiz-${state.quizLevel || "1"}` });
       }
     });
 
@@ -3097,7 +3331,7 @@
       } else {
         state.readaloudAuto = false;
         setView("complete");
-        renderComplete();
+        renderComplete({ mode: "readaloud" });
       }
     };
 
@@ -3181,22 +3415,14 @@
     if (hubStory) {
       hubStory.addEventListener("click", () => {
         if (!state.bookData) return;
-        state.readaloudIndex = 0;
-        state.readaloudBeat = null;
-        setView("readaloud");
-        state.readaloudAuto = true;
-        renderReadaloudPage(true);
+        openLevelPicker("story");
       });
     }
     const hubQuiz = document.getElementById("hub-btn-quiz");
     if (hubQuiz) {
       hubQuiz.addEventListener("click", () => {
         if (!state.bookData) return;
-        state.storyIndex = 0;
-        state.storyPickedType = null;
-        state.sqState = null;
-        setView("story");
-        renderStoryPage();
+        openLevelPicker("quiz");
       });
     }
     const hubScript = document.getElementById("hub-btn-script");
@@ -3207,43 +3433,13 @@
       });
     }
 
-    // Completion controls
-    document.getElementById("btn-replay-readaloud").addEventListener("click", () => {
-      state.readaloudIndex = 0;
-      state.readaloudBeat = null;
-      setView("readaloud");
-      state.readaloudAuto = true;
-      renderReadaloudPage(true);
-    });
-
-    document.getElementById("btn-replay-story").addEventListener("click", () => {
-      state.storyIndex = 0;
-      state.storyPickedType = null;
-      setView("story");
-      renderStoryPage();
-    });
-
-    const replayScript = document.getElementById("btn-replay-script");
-    if (replayScript) {
-      replayScript.addEventListener("click", () => {
-        if (!state.activeLessonMeta) return;
-        openScriptLesson(pickPairedScriptForBook(state.activeLessonMeta.id), "book", "letters");
-      });
-    }
-
-    document.getElementById("btn-replay-vocab").addEventListener("click", () => {
-      state.vocabIndex = 0;
-      setView("vocab");
-      renderVocabCard(true);
-    });
-
-    document.getElementById("btn-complete-library").addEventListener("click", () => {
-      renderLibrary();
-      setView("library");
-    });
-
     // Calm keyboard navigation
     document.addEventListener("keydown", (ev) => {
+      const lpModal = document.getElementById("level-picker-modal");
+      if (ev.key === "Escape" && lpModal && !lpModal.classList.contains("hidden")) {
+        closeLevelPicker();
+        return;
+      }
       if (ev.key === "Escape" && state.readaloudFullscreen) {
         exitReadaloudFullscreen();
         return;
@@ -3266,7 +3462,7 @@
     else if (state.view === "script") renderScriptView(false);
     else if (state.view === "story") renderStoryPage();
     else if (state.view === "readaloud") renderReadaloudPage(false);
-    else if (state.view === "complete") renderComplete();
+    else if (state.view === "complete") renderComplete(state.lastCompleteSummary);
   }
 
   init();
