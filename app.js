@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.2.0";
+  const APP_ASSET_VER = "2.2.1";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -231,6 +231,82 @@
     });
   }
 
+  // ---------- Screen Wake Lock (Keep Phone Awake During Story Playback) ----------
+  const WAKE_FALLBACK_MP4 =
+    "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMwbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAA+gAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlt0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAA+gAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAPoAAAAAAABAAAAAAHTbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAQABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABfm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAT5zdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFExhdmM2My4xLjEwMiBsaWJ4MjY0AAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADABA8SJZYAQAGaOvgZSyL/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAABYAAAAAAAAAABhzdHRzAAAAAAAAAAEAAAACAAAgAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAACtAAAAAwAAAAUc3RjbwAAAAAAAAABAAADYAAAAGF1ZHRhAAAAWW1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALGlsc3QAAAAkqXRvbwAAABxkYXRhAAAAAQAAAABMYXZmNjMuMS4xMDIAAAAIZnJlZQAAAshtZGF0AAACnwYF//+b3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjUgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMTMgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0yIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj01MS4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAADWWIhAAU//0HnMsEpeEAAAAIQZohbEEvyoA=";
+
+  let wakeLockSentinel = null;
+  let wakeVideoEl = null;
+
+  function ensureWakeVideo() {
+    if (wakeVideoEl) return wakeVideoEl;
+    const v = document.createElement("video");
+    v.src = WAKE_FALLBACK_MP4;
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    v.setAttribute("aria-hidden", "true");
+    v.tabIndex = -1;
+    v.style.cssText =
+      "position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;bottom:0;right:0;z-index:-1;";
+    document.body.appendChild(v);
+    wakeVideoEl = v;
+    return v;
+  }
+
+  async function acquireWakeLock() {
+    if (navigator.wakeLock && typeof navigator.wakeLock.request === "function") {
+      if (wakeLockSentinel && !wakeLockSentinel.released) return;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockSentinel.addEventListener("release", () => {
+          wakeLockSentinel = null;
+        });
+        return;
+      } catch (_) {
+        // Fall through to tiny silent inline video fallback (e.g. older iOS / in-app webviews)
+      }
+    }
+    try {
+      const v = ensureWakeVideo();
+      if (v.paused) {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function releaseWakeLock() {
+    if (wakeLockSentinel) {
+      const s = wakeLockSentinel;
+      wakeLockSentinel = null;
+      try {
+        s.release().catch(() => {});
+      } catch (_) {}
+    }
+    if (wakeVideoEl && !wakeVideoEl.paused) {
+      try {
+        wakeVideoEl.pause();
+      } catch (_) {}
+    }
+  }
+
+  function syncWakeLock() {
+    const keepAwake =
+      state.view === "readaloud" &&
+      (state.readaloudAuto || state.readaloudFullscreen || Boolean(state.activeAudio));
+    if (keepAwake) acquireWakeLock();
+    else releaseWakeLock();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      syncWakeLock();
+    }
+  });
+
   function stopAudio() {
     clearReadaloudTimer();
     if (state.activeAudio) {
@@ -242,6 +318,7 @@
       } catch (_) {}
     }
     document.querySelectorAll(".speaking").forEach((el) => el.classList.remove("speaking"));
+    syncWakeLock();
   }
 
   function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, onProgressCallback) {
@@ -256,11 +333,13 @@
     const audio = new Audio(src);
     audio._cancelled = false;
     state.activeAudio = audio;
+    syncWakeLock();
 
     if (triggerEl) triggerEl.classList.add("speaking");
     const clearRing = () => {
       if (triggerEl) triggerEl.classList.remove("speaking");
       if (state.activeAudio === audio) state.activeAudio = null;
+      syncWakeLock();
     };
 
     if (onProgressCallback) {
@@ -436,6 +515,7 @@
     if (fsBar) fsBar.classList.remove("hidden");
     syncAutoplayBtn();
     syncStoryTextToggle();
+    syncWakeLock();
     const el = document.documentElement;
     if (el && el.requestFullscreen && !document.fullscreenElement) {
       el.requestFullscreen().catch(() => {
@@ -464,6 +544,7 @@
     if (!skipNativeExit && document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
+    syncWakeLock();
   }
 
   function setView(viewName) {
@@ -481,6 +562,7 @@
       el.classList.toggle("active", v === viewName);
     });
     syncModeBar(viewName);
+    syncWakeLock();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -2002,6 +2084,7 @@
     if (fsBtn) fsBtn.innerHTML = label;
     const frame = document.getElementById("readaloud-frame");
     if (frame) frame.classList.toggle("is-playing", state.readaloudAuto);
+    syncWakeLock();
   }
 
   function setReadaloudBeat(sp, beatOrKey) {
