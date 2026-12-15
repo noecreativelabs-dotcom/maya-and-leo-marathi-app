@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=2.2.3" />
+  <link rel="stylesheet" href="styles.css?v=2.2.4" />
 </head>
 <body>
   <div class="paper-shell">
@@ -340,7 +340,6 @@
                 <div class="question-texts">
                   <p id="question-en" class="question-en"></p>
                   <p id="question-mr" class="question-mr"></p>
-                  <p id="question-phonetic" class="question-phonetic"></p>
                 </div>
                 <button id="btn-question-speak" class="round-speak-btn" type="button" aria-label="Hear question in Marathi" title="Hear question in Marathi">
                   <span aria-hidden="true">&#128266;</span>
@@ -349,18 +348,15 @@
 
               <div id="choices-grid" class="choices-grid" role="group" aria-label="Choose the Marathi word"></div>
 
-              <!-- Calm Outcome Banner -->
+              <!-- Calm Flat Outcome Strip -->
               <div id="outcome-box" class="outcome-box hidden" aria-live="polite">
-                <div class="outcome-head">
-                  <span id="outcome-tag" class="outcome-tag"></span>
-                  <button id="btn-outcome-replay" class="mini-speak-btn" type="button">
-                    <span aria-hidden="true">&#128266;</span> Hear again
-                  </button>
+                <div class="outcome-texts">
+                  <p id="outcome-mr" class="outcome-mr"></p>
+                  <p id="outcome-en" class="outcome-en"></p>
                 </div>
-                <p id="outcome-mr" class="outcome-mr"></p>
-                <p id="outcome-phonetic" class="outcome-phonetic"></p>
-                <p id="outcome-en" class="outcome-en"></p>
-                <p id="outcome-nudge" class="outcome-nudge"></p>
+                <button id="btn-outcome-replay" class="round-speak-btn outcome-replay-btn" type="button" aria-label="Hear sentence again" title="Hear again">
+                  <span aria-hidden="true">&#128266;</span>
+                </button>
               </div>
             </div>
 
@@ -377,8 +373,8 @@
               <div id="sentence-slots" class="sentence-slots" aria-label="Your Marathi sentence"></div>
               <div id="sentence-tray" class="sentence-tray" role="group" aria-label="Word options"></div>
 
-              <div class="sentence-actions">
-                <button id="btn-sq-check" class="primary-btn" type="button" disabled>Check Sentence</button>
+              <div id="sentence-actions" class="sentence-actions">
+                <button id="btn-sq-check" class="primary-btn" type="button" disabled>Check</button>
               </div>
 
               <div id="sentence-feedback" class="sentence-feedback hidden" aria-live="polite"></div>
@@ -386,7 +382,7 @@
 
             <!-- LEVEL 3: Marathi Script Reading Quiz -->
             <div id="quiz-level3-body" class="hidden">
-              <div class="script-quiz-top">
+              <div id="scrq-top-bar" class="script-quiz-top">
                 <span id="scrq-lesson-badge" class="word-badge badge-routine">Lesson 1</span>
                 <div id="scrq-lesson-pills" class="script-lesson-pills compact-pills"></div>
               </div>
@@ -558,6 +554,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=2.2.3"></script>
+  <script src="app.js?v=2.2.4"></script>
 </body>
 </html>

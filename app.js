@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.2.3";
+  const APP_ASSET_VER = "2.2.4";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -1085,44 +1085,53 @@
       slotsEl.appendChild(slotBtn);
     }
 
-    const trayEl = document.getElementById("sentence-tray");
-    trayEl.innerHTML = "";
-    sqSt.pool.forEach((item) => {
-      const used = sqSt.pickedIds.includes(item.id);
-      const tile = document.createElement("button");
-      tile.type = "button";
-      tile.className = `word-tile${used ? " is-used" : ""}`;
-      tile.disabled = used || sqSt.pickedIds.length >= targetLen;
-      const metaParts = [];
-      if (state.showPhonetic) metaParts.push(`<span class="tile-ph">${escapeHtml(item.phonetic)}</span>`);
-      if (state.showEnglish) metaParts.push(`<span>${escapeHtml(item.en)}</span>`);
-      tile.innerHTML = `
-        <span class="tile-mr">${escapeHtml(item.mr)}</span>
-        ${metaParts.length ? `<span class="tile-meta">${metaParts.join(" · ")}</span>` : ""}
-      `;
-      tile.addEventListener("click", () => {
-        if (sqSt.pickedIds.includes(item.id) || sqSt.pickedIds.length >= targetLen) return;
-        sqSt.pickedIds.push(item.id);
-        sqSt.status = null;
-        sqSt.slotHints = [];
-        renderSentenceQuiz(sp);
-        if (state.voiceOn) {
-          if (item.audio_slug) {
-            playMarathiAudio(item.audio_slug, item.mr, null);
-          } else if ("speechSynthesis" in window && item.mr) {
-            try {
-              window.speechSynthesis.cancel();
-              const u = new SpeechSynthesisUtterance(item.mr);
-              u.lang = "mr-IN";
-              u.rate = 0.88;
-              window.speechSynthesis.speak(u);
-            } catch (_) {}
-          }
-        }
-      });
-      trayEl.appendChild(tile);
-    });
+    const isSolved = sqSt.status === "good";
+    const hintBtn = document.getElementById("btn-sq-hint");
+    if (hintBtn) hintBtn.classList.toggle("hidden", isSolved);
 
+    const trayEl = document.getElementById("sentence-tray");
+    trayEl.classList.toggle("hidden", isSolved);
+    trayEl.innerHTML = "";
+    if (!isSolved) {
+      sqSt.pool.forEach((item) => {
+        const used = sqSt.pickedIds.includes(item.id);
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = `word-tile${used ? " is-used" : ""}`;
+        tile.disabled = used || sqSt.pickedIds.length >= targetLen;
+        const metaParts = [];
+        if (state.showPhonetic) metaParts.push(`<span class="tile-ph">${escapeHtml(item.phonetic)}</span>`);
+        if (state.showEnglish) metaParts.push(`<span>${escapeHtml(item.en)}</span>`);
+        tile.innerHTML = `
+          <span class="tile-mr">${escapeHtml(item.mr)}</span>
+          ${metaParts.length ? `<span class="tile-meta">${metaParts.join(" · ")}</span>` : ""}
+        `;
+        tile.addEventListener("click", () => {
+          if (sqSt.pickedIds.includes(item.id) || sqSt.pickedIds.length >= targetLen) return;
+          sqSt.pickedIds.push(item.id);
+          sqSt.status = null;
+          sqSt.slotHints = [];
+          renderSentenceQuiz(sp);
+          if (state.voiceOn) {
+            if (item.audio_slug) {
+              playMarathiAudio(item.audio_slug, item.mr, null);
+            } else if ("speechSynthesis" in window && item.mr) {
+              try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(item.mr);
+                u.lang = "mr-IN";
+                u.rate = 0.88;
+                window.speechSynthesis.speak(u);
+              } catch (_) {}
+            }
+          }
+        });
+        trayEl.appendChild(tile);
+      });
+    }
+
+    const actionsEl = document.getElementById("sentence-actions");
+    if (actionsEl) actionsEl.classList.toggle("hidden", isSolved);
     const checkBtn = document.getElementById("btn-sq-check");
     checkBtn.disabled = sqSt.pickedIds.length < targetLen;
 
@@ -1134,12 +1143,9 @@
       fbEl.className = "sentence-feedback state-good";
       fbEl.innerHTML = `
         <div class="sq-fb-head">
-          <span class="sq-fb-tag">&#10003; शाब्बास! Real Marathi Sentence!</span>
-          <button id="btn-sq-hear" class="mini-speak-btn" type="button">&#128266; Hear Story Line</button>
+          <span class="sq-fb-tag">&#10003; शाब्बास!</span>
+          <button id="btn-sq-hear" class="mini-speak-btn" type="button">&#128266; Hear</button>
         </div>
-        <p class="sq-fb-mr">${escapeHtml(sq.target_mr)}</p>
-        ${state.showPhonetic ? `<p class="outcome-phonetic">${escapeHtml(sq.target_phonetic)}</p>` : ""}
-        ${state.showEnglish ? `<p class="outcome-en">${escapeHtml(sq.prompt_en)}</p>` : ""}
       `;
       const hearBtn = document.getElementById("btn-sq-hear");
       if (hearBtn) {
@@ -1149,20 +1155,10 @@
       }
     } else if (sqSt.status === "duck") {
       fbEl.className = "sentence-feedback state-duck";
-      fbEl.innerHTML = `
-        <div class="sq-fb-head">
-          <span class="sq-fb-tag">&#129414; Silly Duck snuck into your sentence!</span>
-        </div>
-        <p class="sq-fb-msg">One of those words belongs to a different part of the page. Tap any highlighted word above to take it back and try another word tile!</p>
-      `;
+      fbEl.innerHTML = `<p class="sq-fb-msg">&#129414; One word doesn&rsquo;t fit &mdash; tap a yellow tile to swap it.</p>`;
     } else if (sqSt.status === "order") {
       fbEl.className = "sentence-feedback state-order";
-      fbEl.innerHTML = `
-        <div class="sq-fb-head">
-          <span class="sq-fb-tag">Almost there! Great word choices!</span>
-        </div>
-        <p class="sq-fb-msg">${escapeHtml(sq.sov_hint_en || "Try rearranging the highlighted words into Marathi order (action word last!).")}</p>
-      `;
+      fbEl.innerHTML = `<p class="sq-fb-msg">${escapeHtml(sq.sov_hint_en || "Almost! Try putting the action word at the end.")}</p>`;
     }
   }
 
@@ -1572,11 +1568,14 @@
     const pageNumEl = document.getElementById("story-page-num");
     if (pageNumEl) pageNumEl.textContent = `${state.scriptQuizIndex + 1} / ${sl.quiz.length}`;
 
+    const isBookScoped = state.scriptOrigin === "book";
+    const topBar = document.getElementById("scrq-top-bar");
+    if (topBar) topBar.classList.toggle("hidden", isBookScoped);
+
     const badge = document.getElementById("scrq-lesson-badge");
     if (badge) badge.textContent = `Lesson ${sl.lesson_number} · ${sl.title_en}`;
 
     const scrqPills = document.getElementById("scrq-lesson-pills");
-    const isBookScoped = state.scriptOrigin === "book";
     if (scrqPills) scrqPills.classList.toggle("hidden", isBookScoped);
     if (!isBookScoped) {
       renderScriptLessonPills("scrq-lesson-pills", (newId) => {
@@ -1629,16 +1628,14 @@
       fbEl.className = "sentence-feedback state-good";
       fbEl.innerHTML = `
         <div class="sq-fb-head">
-          <span class="sq-fb-tag">&#10003; शाब्बास! You read it!</span>
+          <span class="sq-fb-tag">&#10003; शाब्बास!</span>
+          <span class="sq-fb-mr">${escapeHtml(q.target_mr)}${state.showPhonetic ? ` &middot; ${escapeHtml(q.target_phonetic)}` : ""}</span>
         </div>
-        <p class="sq-fb-mr">${escapeHtml(q.target_mr)}${state.showPhonetic ? ` (${escapeHtml(q.target_phonetic)})` : ""}</p>
       `;
     } else {
       const pickedOpt = q.options.find((o) => o.mr === state.scriptQuizPicked);
       fbEl.className = "sentence-feedback state-order";
-      fbEl.innerHTML = `
-        <p class="sq-fb-msg">That word says <strong>${escapeHtml(pickedOpt ? pickedOpt.mr : "")}</strong> (${escapeHtml(pickedOpt ? pickedOpt.en : "")}). Listen again and look closely at the letters!</p>
-      `;
+      fbEl.innerHTML = `<p class="sq-fb-msg">That says <strong>${escapeHtml(pickedOpt ? pickedOpt.mr : "")}</strong> (${escapeHtml(pickedOpt ? pickedOpt.en : "")}) &mdash; try another!</p>`;
     }
 
     document.getElementById("btn-story-prev").disabled = state.scriptQuizIndex === 0;
@@ -1714,12 +1711,9 @@
     } else {
       const qEn = document.getElementById("question-en");
       const qMr = document.getElementById("question-mr");
-      const qPh = document.getElementById("question-phonetic");
       qEn.textContent = qz.question_en;
       qMr.textContent = qz.question_mr;
-      qPh.textContent = qz.question_phonetic;
       qEn.classList.toggle("hidden", !state.showEnglish);
-      qPh.classList.toggle("hidden", !state.showPhonetic);
 
       // Deterministic balanced ordering so Routine isn't always on the left
       const swapOrder = sp.page_number % 2 === 0;
@@ -1752,7 +1746,7 @@
           state.storyPickedType === choice.type
             ? choice.type === "routine"
               ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास!</span>'
-              : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck!</span>'
+              : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck</span>'
             : "";
         if (state.storyPickedType && state.storyPickedType !== choice.type) {
           card.classList.add("not-picked");
@@ -1909,8 +1903,8 @@
         if (slot) {
           slot.innerHTML =
             choiceType === "routine"
-              ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास! Correct</span>'
-              : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck!</span>';
+              ? '<span class="choice-status-pill status-routine">&#10003; शाब्बास!</span>'
+              : '<span class="choice-status-pill status-comedy">&#129414; Silly Duck</span>';
         }
       } else {
         el.classList.add("not-picked");
@@ -1920,11 +1914,6 @@
 
     renderVisualOverlays("story", sp, choiceType);
     renderOutcomeBox();
-
-    const box = document.getElementById("outcome-box");
-    if (box && box.scrollIntoView) {
-      setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
-    }
 
     const replayBtn = document.getElementById("btn-outcome-replay");
     if (choiceType === "routine") {
@@ -1950,24 +1939,13 @@
     box.classList.remove("hidden", "outcome-routine", "outcome-comedy");
     box.classList.add(isRoutine ? "outcome-routine" : "outcome-comedy");
 
-    document.getElementById("outcome-tag").textContent = isRoutine
-      ? `शाब्बास! · ${sp.routine_word.mr} (${sp.routine_word.en})`
-      : `Silly Duck Comedy! · ${sp.comedy_word.mr} (${sp.comedy_word.en})`;
-
     document.getElementById("outcome-mr").textContent = isRoutine
       ? qz.correct_sentence_mr
       : qz.comedy_sentence_mr;
 
-    const phEl = document.getElementById("outcome-phonetic");
     const enEl = document.getElementById("outcome-en");
-    phEl.textContent = isRoutine ? qz.correct_sentence_phonetic : qz.comedy_sentence_phonetic;
     enEl.textContent = isRoutine ? qz.correct_sentence_en : qz.comedy_sentence_en;
-    phEl.classList.toggle("hidden", !state.showPhonetic);
     enEl.classList.toggle("hidden", !state.showEnglish);
-
-    document.getElementById("outcome-nudge").textContent = isRoutine
-      ? "Curious what Silly Duck did? Tap the other word too, or head to the next page!"
-      : "Silly Duck made a mess — and you just learned a new Marathi word! Try the other word too whenever you're ready.";
   }
 
   // ---------- View 3B: Full Story Read-Aloud (3 Levels + Multi-Beat Spotlights + Speech Bubbles) ----------
