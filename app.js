@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.2.2";
+  const APP_ASSET_VER = "2.2.3";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -87,6 +87,7 @@
     recordings: { vocab: null, ra: null }, // { url, audio }
     recognition: null,
     activePracticeCtx: null, // 'vocab' | 'ra' | null
+    activePracticeSession: null,
     progress: loadProgress(),
   };
 
@@ -199,6 +200,7 @@
       state.recognition = null;
     }
     state.activePracticeCtx = null;
+    state.activePracticeSession = null;
 
     ["vocab", "ra"].forEach((ctx) => {
       const btn = document.getElementById(`btn-${ctx}-practice`);
@@ -2421,6 +2423,10 @@
     if (session.finalized || session.id !== state.practiceSessionId) return;
     session.finalized = true;
 
+    if (state.recordStopTimer) {
+      clearTimeout(state.recordStopTimer);
+      state.recordStopTimer = null;
+    }
     if (state.practiceFinalizeTimer) {
       clearTimeout(state.practiceFinalizeTimer);
       state.practiceFinalizeTimer = null;
@@ -2439,9 +2445,23 @@
     if (playBtn) playBtn.classList.toggle("hidden", !(hasRec && !hasNarrator));
 
     state.activePracticeCtx = null;
+    state.activePracticeSession = null;
 
     const targetPh = target.phonetic || devanagariToPhonetic(target.mr);
-    const alts = session.heardAlts || [];
+    const alts = [];
+    const pushAlt = (txt) => {
+      const clean = (txt || "").trim();
+      if (clean && !alts.includes(clean)) alts.push(clean);
+    };
+    const topFinal = (session.heardAlts && session.heardAlts[0]) || "";
+    const topInterim = (session.interimAlts && session.interimAlts[0]) || "";
+    if (topInterim.length > topFinal.length) {
+      (session.interimAlts || []).forEach(pushAlt);
+      (session.heardAlts || []).forEach(pushAlt);
+    } else {
+      (session.heardAlts || []).forEach(pushAlt);
+      (session.interimAlts || []).forEach(pushAlt);
+    }
 
     if (alts.length > 0) {
       const matchedText = alts.find((a) => checkMarathiMatch(a, target.mr).matched);
@@ -2491,8 +2511,12 @@
   }
 
   async function toggleUnifiedPractice(ctx, target) {
-    // If already listening in this context, finish calmly so feedback renders!
+    // If already listening in this context, user explicitly tapped Done -> finish calmly!
     if (state.activePracticeCtx === ctx) {
+      if (state.activePracticeSession && typeof state.activePracticeSession.finishByUser === "function") {
+        state.activePracticeSession.finishByUser();
+        return;
+      }
       if (state.recordStopTimer) {
         clearTimeout(state.recordStopTimer);
         state.recordStopTimer = null;
@@ -2520,11 +2544,15 @@
     const session = {
       id: sessionId,
       heardAlts: [],
+      interimAlts: [],
       recError: null,
       recorderDone: false,
       recDone: !SpeechRecCtor,
+      userStopped: false,
       finalized: false,
+      finishByUser: null,
     };
+    state.activePracticeSession = session;
 
     const btn = document.getElementById(`btn-${ctx}-practice`);
     const playBtn = document.getElementById(`btn-${ctx}-play-me`);
@@ -2543,11 +2571,12 @@
     );
 
     const maybeFinish = () => {
-      if (session.id !== state.practiceSessionId || session.finalized) return;
+      // Strictly wait until the user taps Done (or generous safety cap fires)
+      if (session.id !== state.practiceSessionId || session.finalized || !session.userStopped) return;
       if (session.recorderDone && session.recDone) {
         finalizeUnifiedPractice(ctx, session, target);
       } else if (session.recorderDone && !session.recDone) {
-        // Safety cap so UI never stalls waiting for speech engine
+        // Safety cap so UI never stalls waiting for speech engine after Done is tapped
         if (!state.practiceFinalizeTimer) {
           state.practiceFinalizeTimer = setTimeout(() => {
             session.recDone = true;
@@ -2557,6 +2586,45 @@
       }
     };
 
+    const finishByUser = () => {
+      if (session.id !== state.practiceSessionId || session.userStopped || session.finalized) return;
+      session.userStopped = true;
+
+      if (state.recordStopTimer) {
+        clearTimeout(state.recordStopTimer);
+        state.recordStopTimer = null;
+      }
+
+      setPracticeBarVisual(
+        ctx,
+        "listening",
+        `<div class="pf-status">Checking&hellip;</div>`
+      );
+
+      if (state.recognition) {
+        try {
+          state.recognition.stop();
+        } catch (_) {
+          session.recDone = true;
+        }
+      } else {
+        session.recDone = true;
+      }
+
+      if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+        try {
+          state.mediaRecorder.stop();
+        } catch (_) {
+          session.recorderDone = true;
+        }
+      } else {
+        session.recorderDone = true;
+      }
+
+      maybeFinish();
+    };
+    session.finishByUser = finishByUser;
+
     // 1) Start MediaRecorder so the child can always hear themselves + compare with narrator
     const canRecord =
       Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined");
@@ -2564,8 +2632,10 @@
     if (canRecord) {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (session.id !== state.practiceSessionId) {
+        if (session.id !== state.practiceSessionId || session.userStopped) {
           stream.getTracks().forEach((t) => t.stop());
+          session.recorderDone = true;
+          maybeFinish();
           return;
         }
         state.mediaStream = stream;
@@ -2605,92 +2675,103 @@
         };
 
         recorder.start();
-        const maxMs = ctx === "vocab" ? 4800 : 8500;
-        state.recordStopTimer = setTimeout(() => {
-          if (session.id !== state.practiceSessionId) return;
-          if (state.recognition) {
-            try {
-              state.recognition.stop();
-            } catch (_) {}
-          }
-          if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-            try {
-              state.mediaRecorder.stop();
-            } catch (_) {}
-          }
-        }, maxMs);
       } catch (_) {
         session.recorderDone = true;
         if (!SpeechRecCtor) {
+          session.userStopped = true;
           finalizeUnifiedPractice(ctx, session, target);
           return;
         }
       }
     } else {
       session.recorderDone = true;
+      if (!SpeechRecCtor) {
+        session.userStopped = true;
+        finalizeUnifiedPractice(ctx, session, target);
+        return;
+      }
     }
 
-    // 2) Start live Marathi SpeechRecognition (mr-IN) alongside recording when supported
+    // Generous safety ceiling only so an accidentally forgotten open mic won't run forever
+    const maxMs = ctx === "vocab" ? 25000 : 45000;
+    state.recordStopTimer = setTimeout(() => {
+      if (session.id !== state.practiceSessionId) return;
+      finishByUser();
+    }, maxMs);
+
+    // 2) Start continuous Marathi SpeechRecognition (mr-IN) alongside recording; never auto-stops recording!
     if (SpeechRecCtor) {
       try {
         const rec = new SpeechRecCtor();
         rec.lang = "mr-IN";
-        rec.interimResults = false;
+        rec.continuous = true;
+        rec.interimResults = true;
         rec.maxAlternatives = 4;
         state.recognition = rec;
 
         rec.onresult = (ev) => {
           if (session.id !== state.practiceSessionId) return;
-          const alts = [];
-          for (let i = 0; i < ev.results[0].length; i += 1) {
-            const tr = ev.results[0][i].transcript;
-            if (tr && !alts.includes(tr)) alts.push(tr);
+          const finalSegs = [];
+          const allSegs = [];
+          for (let rIdx = 0; rIdx < ev.results.length; rIdx += 1) {
+            const res = ev.results[rIdx];
+            if (!res || res.length === 0) continue;
+            const segAlts = [];
+            for (let aIdx = 0; aIdx < res.length; aIdx += 1) {
+              const tr = (res[aIdx].transcript || "").trim();
+              if (tr && !segAlts.includes(tr)) segAlts.push(tr);
+            }
+            if (segAlts.length === 0) continue;
+            allSegs.push(segAlts);
+            if (res.isFinal) finalSegs.push(segAlts);
           }
-          session.heardAlts = alts;
-          session.recDone = true;
-          // Stop recording shortly after recognition finishes so child doesn't have to tap Stop
-          if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-            setTimeout(() => {
-              if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-                try {
-                  state.mediaRecorder.stop();
-                } catch (_) {}
-              }
-            }, 300);
-          } else {
-            maybeFinish();
-          }
+
+          const buildAlts = (segs) => {
+            if (segs.length === 0) return [];
+            const out = [];
+            const add = (txt) => {
+              const clean = (txt || "").trim();
+              if (clean && !out.includes(clean)) out.push(clean);
+            };
+            // Primary: full joined spoken phrase across all segments
+            add(segs.map((s) => s[0]).join(" "));
+            // Preserve all alternatives on the last segment (and single-segment utterances)
+            const prefix = segs.length > 1 ? segs.slice(0, -1).map((s) => s[0]).join(" ") + " " : "";
+            segs[segs.length - 1].forEach((alt) => add(prefix + alt));
+            // Also include individual segment alternatives in case a child retried a single word before tapping Done
+            if (segs.length > 1) {
+              segs.forEach((s) => s.forEach((alt) => add(alt)));
+            }
+            return out;
+          };
+
+          const finalAlts = buildAlts(finalSegs);
+          const interimAlts = buildAlts(allSegs);
+          if (finalAlts.length > 0) session.heardAlts = finalAlts;
+          if (interimAlts.length > 0) session.interimAlts = interimAlts;
+          // Do NOT stop MediaRecorder or finalize here — wait calmly for the user to tap Done!
         };
 
         rec.onnomatch = () => {
           if (session.id !== state.practiceSessionId) return;
           session.recError = "no-match";
-          session.recDone = true;
-          maybeFinish();
         };
 
         rec.onerror = (ev) => {
           if (session.id !== state.practiceSessionId) return;
           session.recError = (ev && ev.error) || "error";
-          session.recDone = true;
-          maybeFinish();
+          if (["not-allowed", "service-not-allowed", "audio-capture"].includes(session.recError)) {
+            session.recDone = true;
+            maybeFinish();
+          }
         };
 
         rec.onend = () => {
           state.recognition = null;
           if (session.id !== state.practiceSessionId) return;
           session.recDone = true;
-          if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-            setTimeout(() => {
-              if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-                try {
-                  state.mediaRecorder.stop();
-                } catch (_) {}
-              }
-            }, 250);
-          } else {
-            maybeFinish();
-          }
+          // Never auto-stop MediaRecorder here; only finalize once the user has tapped Done!
+          maybeFinish();
         };
 
         rec.start();
@@ -2699,8 +2780,6 @@
         session.recDone = true;
         maybeFinish();
       }
-    } else if (session.recorderDone) {
-      maybeFinish();
     }
   }
 
