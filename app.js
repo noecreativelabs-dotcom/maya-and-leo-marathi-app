@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.3.1";
+  const APP_ASSET_VER = "2.3.2";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -1724,14 +1724,16 @@
 
       // Deterministic balanced ordering so Routine isn't always on the left
       const swapOrder = sp.page_number % 2 === 0;
+      const routineChoice = qz.routine_choice || sp.routine_word;
+      const comedyChoice = qz.comedy_choice || sp.comedy_word;
       const choices = swapOrder
         ? [
-            { type: "comedy", word: sp.comedy_word },
-            { type: "routine", word: sp.routine_word },
+            { type: "comedy", word: comedyChoice },
+            { type: "routine", word: routineChoice },
           ]
         : [
-            { type: "routine", word: sp.routine_word },
-            { type: "comedy", word: sp.comedy_word },
+            { type: "routine", word: routineChoice },
+            { type: "comedy", word: comedyChoice },
           ];
 
       const grid = document.getElementById("choices-grid");
