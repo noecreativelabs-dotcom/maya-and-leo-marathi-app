@@ -1,5 +1,5 @@
 {
-  "app_version": "2.2.6",
+  "app_version": "2.3.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -76,26 +76,51 @@
       "description": "Warm chapati dinner, starry pajamas, bedtime stories, moonlit windows, blanket rolls, and sweet dreams!"
     },
     {
-      "id": "marathi-06-christmas",
+      "id": "marathi-06-visiting-cousins",
       "book_number": 6,
       "status": "coming_soon",
-      "title_mr": "ख्रिसमस",
-      "title_translit": "Christmas",
-      "title_en": "Christmas",
+      "title_mr": "मामाच्या घरी!",
+      "title_translit": "Maamaachyaa Gharee!",
+      "title_en": "At Mama's House",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Christmas tree decorations, glowing stars, ribbons, cookies, and exchanging gifts with Silly Duck!"
+      "description": "Visiting Mama, Mami, Meera-tai, and Rohan-dada—watering plants, piano, braiding hair, baking, board games, and night drives!"
     },
     {
-      "id": "marathi-07-disney-world",
+      "id": "marathi-07-christmas",
       "book_number": 7,
       "status": "coming_soon",
-      "title_mr": "डिस्नी वर्ल्डची सहल",
-      "title_translit": "Disney World-chee Sahal",
+      "title_mr": "ख्रिसमसची मजा!",
+      "title_translit": "Christmas-chee Majaa!",
+      "title_en": "Christmas with Cousins",
+      "word_count": 20,
+      "spread_count": 10,
+      "description": "Christmas tree decorations, hand-knitted scarves, wrapped presents, cookies & milk, and Silly Duck getting wrapped in ribbon!"
+    },
+    {
+      "id": "marathi-08-disney-world",
+      "book_number": 8,
+      "status": "coming_soon",
+      "title_mr": "डिस्नी वर्ल्डची सहल!",
+      "title_translit": "Disney World-chee Sahal!",
       "title_en": "Trip to Disney World",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Fairytale castle, mouse-ear hats, carousel, spinning teacups, parade, balloons, and fireworks!"
+      "description": "Magic castle, teacups, carousel, parade, balloons, and fireworks with older cousins!"
+    },
+    {
+      "id": "marathi-09-chandrachi-sobat",
+      "book_number": 9,
+      "status": "available",
+      "title_mr": "चंद्राची सोबत!",
+      "title_translit": "Chandraa-chee Sobat!",
+      "title_en": "The Moon's Company",
+      "word_count": 20,
+      "spread_count": 10,
+      "data_path": "books/marathi-09-chandrachi-sobat/book_data.json",
+      "asset_base": "books/marathi-09-chandrachi-sobat/",
+      "cover_image": "books/marathi-09-chandrachi-sobat/assets/scenes/cover.jpg",
+      "description": "Walk across the moonlit backyard with Maya, Leo, and Mom to discover why the distant moon keeps coming along everywhere!"
     }
   ]
 }

@@ -1,0 +1,1779 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "book_number": 9,
+    "next_book_slug": null,
+    "next_book_title_en": null,
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-09-chandrachi-sobat",
+    "title_mr": "चंद्राची सोबत!",
+    "title_translit": "Chandrāchī Sobat!",
+    "title_phonetic": "chan-draa-chee so-bat!",
+    "title_en": "The Moon's Company",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Read the story right from the pictures! Walk through the moonlit backyard with Maya, Leo, Āī, Calling Bird, and Silly Duck to discover why the distant moon seems to follow everywhere you go—two Marathi words on every page."
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_moon_backyard",
+      "setting": "backyard",
+      "visual_summary": "Mom, Maya, Leo, Silly Duck, and Calling Bird step into the moonlit backyard garden under a bright full moon glowing above the tall tree, while Silly Duck flaps both wings toward the moon.",
+      "calling_bird_accessory": "Tiny silver ribbon bow",
+      "image": "assets/scenes/scene_01.jpg",
+      "routine_word": {
+        "mr": "अंगण",
+        "translit": "Aṅgaṇ",
+        "phonetic": "an-gan",
+        "en": "Backyard",
+        "audio_slug": "mr_01_angan",
+        "vocab_card_image": "assets/vocab_cards/card_01_angan.jpg",
+        "vocab_card_visual": "Cozy moonlit green backyard lawn with curved stepping stones, low stone garden wall with marigold pots, and a tall leafy backyard tree under starry indigo evening sky"
+      },
+      "comedy_word": {
+        "mr": "चंद्र!",
+        "translit": "Chandra!",
+        "phonetic": "chan-dra!",
+        "en": "Moon!",
+        "audio_slug": "mr_01_chandra",
+        "vocab_card_image": "assets/vocab_cards/card_01_chandra.jpg",
+        "vocab_card_visual": "A glowing round cream-silver full moon with gentle soft craters shining peacefully in a deep starry indigo sky framed by tiny twinkling stars"
+      },
+      "interactive_quiz": {
+        "question_en": "Where did everyone step outside at night?",
+        "question_mr": "रात्री सगळे कुठे आले?",
+        "question_phonetic": "raa-tree sag-lay koo-thay aa-lay?",
+        "question_audio_slug": "q_01_backyard",
+        "correct_sentence_mr": "सगळे अंगणात आले.",
+        "correct_sentence_phonetic": "sag-lay an-ga-naat aa-lay.",
+        "correct_sentence_en": "Everyone came to the backyard.",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "वर मोठा चंद्र चमकतोय—बदकाने पंख फडफडवले!",
+        "comedy_sentence_phonetic": "var mo-thaa chan-dra cha-mak-toy—ba-da-kaa-nay pankh fad-fa-dav-lay!",
+        "comedy_sentence_en": "A big moon is shining up high—and Duck flapped both wings!",
+        "comedy_audio_slug": "ans_01_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya is looking at the moon.",
+        "target_mr": "माया चंद्र बघतेय.",
+        "target_phonetic": "Maya chan-dra bagh-tey.",
+        "audio_slug": "story_l1_01",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (चंद्र) + action (बघतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          },
+          {
+            "mr": "बघतेय.",
+            "phonetic": "bagh-tey",
+            "en": "is looking",
+            "audio_slug": "sq_baghtey"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "अंगण",
+            "phonetic": "an-gan",
+            "en": "backyard",
+            "audio_slug": "mr_01_angan"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "रात्री सगळे अंगणात आले. आकाशात मोठा चंद्र चमकतोय! बदकाने चंद्राला पाहून पंख फडफडवले!",
+            "story_phonetic": "raa-tree sag-lay an-ga-naat aa-lay. aa-kaa-shaat mo-thaa chan-dra cha-mak-toy! ba-da-kaa-nay chan-draa-laa paa-hoon pankh fad-fa-dav-lay!",
+            "story_en": "At night everyone came into the backyard. A big moon is shining in the sky! Seeing the moon, Duck flapped its wings!",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "रात्री आई, माया आणि लिओ अंगणात आले. आकाशात गोल चंद्र छान चमकतोय—बदकाने त्याला पाहून दोन्ही पंख हलवले!",
+            "story_phonetic": "raa-tree aa-ee, Maya aa-ni Leo an-ga-naat aa-lay. aa-kaa-shaat gol chan-dra chhaan cha-mak-toy—ba-da-kaa-nay tyaa-laa paa-hoon don-hee pankh ha-lav-lay!",
+            "story_en": "At night Mom, Maya, and Leo came into the backyard. The round moon shines brightly in the sky—seeing it, Duck wiggled both wings!",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "थंडगार रात्री आई, माया आणि लिओ घरामागील अंगणात आले. वर निळ्या आकाशात मोठा चंद्र चमकत होता, आणि बदकाने खूश होऊन दोन्ही पंख फडफडवले!",
+            "story_phonetic": "than-da-gaar raa-tree aa-ee, Maya aa-ni Leo gha-raa-maa-geel an-ga-naat aa-lay. var ni-lyaa aa-kaa-shaat mo-thaa chan-dra cha-ma-kat ho-taa, aa-ni ba-da-kaa-nay khoosh ho-oon don-hee pankh fad-fa-dav-lay!",
+            "story_en": "On a cool evening Mom, Maya, and Leo stepped into the backyard. Up in the indigo sky a bright moon gleamed, and joyful Duck flapped both wings!",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 31,
+          "cy": 56,
+          "rx": 14,
+          "ry": 28
+        },
+        "comedy": {
+          "cx": 65,
+          "cy": 71,
+          "rx": 8,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Everyone steps into backyard",
+          "region": {
+            "cx": 31,
+            "cy": 56,
+            "rx": 14,
+            "ry": 28
+          },
+          "match": {
+            "1": "रात्री सगळे अंगणात आले.",
+            "2": "रात्री आई, माया आणि लिओ अंगणात आले.",
+            "3": "थंडगार रात्री आई, माया आणि लिओ घरामागील अंगणात आले."
+          }
+        },
+        {
+          "id": "b2",
+          "type": "routine",
+          "label_en": "Bright full moon above",
+          "region": {
+            "cx": 91,
+            "cy": 13,
+            "rx": 6,
+            "ry": 9
+          },
+          "match": {
+            "1": "आकाशात मोठा चंद्र चमकतोय!",
+            "2": "आकाशात गोल चंद्र छान चमकतोय",
+            "3": "वर निळ्या आकाशात मोठा चंद्र चमकत होता,"
+          }
+        },
+        {
+          "id": "b3",
+          "type": "comedy",
+          "label_en": "Duck flaps wings at moon",
+          "region": {
+            "cx": 65,
+            "cy": 71,
+            "rx": 8,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदकाने चंद्राला पाहून पंख फडफडवले!",
+            "2": "बदकाने त्याला पाहून दोन्ही पंख हलवले!",
+            "3": "आणि बदकाने खूश होऊन दोन्ही पंख फडफडवले!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_moon_follows",
+      "setting": "backyard_split",
+      "visual_summary": "Two-panel split screen: left shows Maya walking past the porch under the moon; right shows Maya stopped further past the tree while the moon stays right above her and Duck tiptoes behind.",
+      "calling_bird_accessory": "Tiny yellow crescent pin",
+      "image": "assets/scenes/scene_02.jpg",
+      "routine_word": {
+        "mr": "चालणे",
+        "translit": "Chālaṇe",
+        "phonetic": "chaal-nay",
+        "en": "Walking",
+        "audio_slug": "mr_02_chalane",
+        "vocab_card_image": "assets/vocab_cards/card_02_chalane.jpg",
+        "vocab_card_visual": "Nine-year-old Indian-American Maya wearing pine-green knit sweater, camel corduroy pants, and low ponytail with muted-red velvet bow walking cheerfully along moonlit garden stepping stones, side-step walking pose"
+      },
+      "comedy_word": {
+        "mr": "थांबला!",
+        "translit": "Thāmbalā!",
+        "phonetic": "thaamb-laa!",
+        "en": "Stopped!",
+        "audio_slug": "mr_02_thambla",
+        "vocab_card_image": "assets/vocab_cards/card_02_thambla.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck freezing mid-tiptoe with one orange foot lifted in surprise staring straight up toward a tiny glowing moon above"
+      },
+      "interactive_quiz": {
+        "question_en": "What happened when Maya walked across the yard?",
+        "question_mr": "माया पुढे चालली तेव्हा काय झालं?",
+        "question_phonetic": "Maya poo-dhay chaal-lee tayv-haa kaay jhaa-la?",
+        "question_audio_slug": "q_02_walking",
+        "correct_sentence_mr": "ती चालली तसा चंद्र पुढे आला.",
+        "correct_sentence_phonetic": "tee chaal-lee ta-saa chan-dra poo-dhay aa-laa.",
+        "correct_sentence_en": "As she walked, the moon came along forward.",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "ती थांबली, तर चंद्र पण थांबला—बदक लपून बघतंय!",
+        "comedy_sentence_phonetic": "tee thaamb-lee, tar chan-dra pan thaamb-laa—ba-dak la-poon bagh-tay!",
+        "comedy_sentence_en": "She stopped, so the moon stopped too—Duck is peeking behind!",
+        "comedy_audio_slug": "ans_02_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "The moon also stopped!",
+        "target_mr": "चंद्र पण थांबला!",
+        "target_phonetic": "chan-dra pan thaamb-laa!",
+        "audio_slug": "story_l1_02",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "What (चंद्र) + also (पण) + action (थांबला!) at the end!",
+        "tokens": [
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          },
+          {
+            "mr": "पण",
+            "phonetic": "pan",
+            "en": "also",
+            "audio_slug": "sq_pan"
+          },
+          {
+            "mr": "थांबला!",
+            "phonetic": "thaamb-laa",
+            "en": "stopped",
+            "audio_slug": "mr_02_thambla"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "जवळ",
+            "phonetic": "ja-val",
+            "en": "near",
+            "audio_slug": "mr_06_javal"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया पुढे चालली, चंद्र पण पुढे आला! ती थांबली—अरे, चंद्र पण थांबला! बदक लपून बघतंय.",
+            "story_phonetic": "Maya poo-dhay chaal-lee, chan-dra pan poo-dhay aa-laa! tee thaamb-lee—a-ray, chan-dra pan thaamb-laa! ba-dak la-poon bagh-tay.",
+            "story_en": "Maya walked forward, and the moon came forward too! She stopped—oh, the moon stopped too! Duck peeks from behind.",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "माया अंगणातून पुढे चालली, तसा चंद्र पण तिच्यासोबत वर आला! ती थांबताच चंद्रही थांबला—बदक हळूच पाठीमागे येतंय!",
+            "story_phonetic": "Maya an-ga-naa-toon poo-dhay chaal-lee, ta-saa chan-dra pan ti-chyaa-so-bat var aa-laa! tee thaamb-taach chan-dra-hee thaamb-laa—ba-dak ha-looch paa-thee-maa-gay yay-tay!",
+            "story_en": "Maya walked ahead across the yard, and the moon drifted above with her! As soon as she stopped, the moon stopped too—Duck tiptoes quietly behind!",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "माया झाडापुढे चालत गेली तेव्हा चंद्रही तिच्या डोक्यावर आला! ती एकदम थांबली तर चंद्रसुद्धा तिथेच थांबला, आणि बदक तिच्या मागे चालायचा प्रयत्न करत होते!",
+            "story_phonetic": "Maya jhaa-daa-poo-dhay chaa-lat gay-lee tayv-haa chan-dra-hee ti-chyaa do-kyaa-var aa-laa! tee ayk-dam thaamb-lee tar chan-dra-sood-dhaa ti-thaych thaamb-laa, aa-ni ba-dak ti-chyaa maa-gay chaa-laay-chaa pra-yat-na ka-rat ho-tay!",
+            "story_en": "As Maya walked past the tree, the moon glided right over her head! When she stopped still, the moon paused right there too, while Duck tried copying every tiptoe step behind her!",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 30,
+          "cy": 52,
+          "rx": 12,
+          "ry": 32
+        },
+        "comedy": {
+          "cx": 68,
+          "cy": 62,
+          "rx": 14,
+          "ry": 26
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "comedy",
+          "mr": "अरे, हा वर कसा आला?",
+          "en": "Hey, how did it move up here?",
+          "x": 83,
+          "y": 28,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Maya walks & moon glides",
+          "region": {
+            "cx": 30,
+            "cy": 50,
+            "rx": 12,
+            "ry": 36
+          },
+          "match": {
+            "1": "माया पुढे चालली, चंद्र पण पुढे आला!",
+            "2": "माया अंगणातून पुढे चालली, तसा चंद्र पण तिच्यासोबत वर आला!",
+            "3": "माया झाडापुढे चालत गेली तेव्हा चंद्रही तिच्या डोक्यावर आला!"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "comedy",
+          "label_en": "Maya stops & moon stops above",
+          "region": {
+            "cx": 74,
+            "cy": 50,
+            "rx": 14,
+            "ry": 36
+          },
+          "match": {
+            "1": "ती थांबली—अरे, चंद्र पण थांबला!",
+            "2": "ती थांबताच चंद्रही थांबला",
+            "3": "ती एकदम थांबली तर चंद्रसुद्धा तिथेच थांबला,"
+          }
+        },
+        {
+          "id": "b3",
+          "type": "comedy",
+          "label_en": "Duck tiptoes behind Maya",
+          "region": {
+            "cx": 62,
+            "cy": 72,
+            "rx": 8,
+            "ry": 16
+          },
+          "match": {
+            "1": "बदक लपून बघतंय.",
+            "2": "बदक हळूच पाठीमागे येतंय!",
+            "3": "आणि बदक तिच्या मागे चालायचा प्रयत्न करत होते!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_behind_tree",
+      "setting": "backyard_tree",
+      "visual_summary": "Maya steps near the leafy backyard tree peering upward and finds the moon still there, while Silly Duck clumsily hides sideways behind a terracotta marigold pot.",
+      "calling_bird_accessory": "Sitting perched cleanly on the flowerpot rim",
+      "image": "assets/scenes/scene_03.jpg",
+      "routine_word": {
+        "mr": "लपणे",
+        "translit": "Lapaṇe",
+        "phonetic": "lap-nay",
+        "en": "Hiding",
+        "audio_slug": "mr_03_lapane",
+        "vocab_card_image": "assets/vocab_cards/card_03_lapane.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck peeking shyly out from behind a leafy green bush with bright marigold flowers"
+      },
+      "comedy_word": {
+        "mr": "अजूनही!",
+        "translit": "Ajūnahī!",
+        "phonetic": "a-joon-hee!",
+        "en": "Still there!",
+        "audio_slug": "mr_03_ajoonhee",
+        "vocab_card_image": "assets/vocab_cards/card_03_ajoonhee.jpg",
+        "vocab_card_visual": "A glowing round silver moon peeking steadily over the leafy dark-green top branch of a tall backyard tree"
+      },
+      "interactive_quiz": {
+        "question_en": "What did Maya notice behind the big tree?",
+        "question_mr": "झाडाजवळ मायाला काय दिसलं?",
+        "question_phonetic": "jhaa-daa-ja-val Maya-laa kaay dis-la?",
+        "question_audio_slug": "q_03_hiding",
+        "correct_sentence_mr": "चंद्र अजूनही वरच चमकतोय!",
+        "correct_sentence_phonetic": "chan-dra a-joon-hee va-rach cha-mak-toy!",
+        "correct_sentence_en": "The moon is still shining up high!",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "बदक छोट्या कुंडीमागे लपायला बघतंय!",
+        "comedy_sentence_phonetic": "ba-dak cho-tyaa koon-dee-maa-gay la-paay-laa bagh-tay!",
+        "comedy_sentence_en": "Duck is trying to hide behind a tiny flower pot!",
+        "comedy_audio_slug": "ans_03_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is hiding behind a pot.",
+        "target_mr": "बदक कुंडीमागे लपतंय.",
+        "target_phonetic": "ba-dak koon-dee-maa-gay lap-tay.",
+        "audio_slug": "story_l1_03",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (कुंडीमागे) + action (लपतंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "कुंडीमागे",
+            "phonetic": "koon-dee-maa-gay",
+            "en": "behind pot",
+            "audio_slug": "sq_kundimage"
+          },
+          {
+            "mr": "लपतंय.",
+            "phonetic": "lap-tay",
+            "en": "is hiding",
+            "audio_slug": "sq_laptay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "झाड!",
+            "phonetic": "jhaad",
+            "en": "tree",
+            "audio_slug": "mr_06_jhaad"
+          },
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया झाडामागे गेली. पण चंद्र अजूनही वरच आहे! बदक कुंडीमागे लपायला बघतंय.",
+            "story_phonetic": "Maya jhaa-daa-maa-gay gay-lee. pan chan-dra a-joon-hee va-rach aa-hay! ba-dak koon-dee-maa-gay la-paay-laa bagh-tay.",
+            "story_en": "Maya went behind the tree. But the moon is still right up there! Duck tries hiding behind a flower pot.",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "माया मोठ्या झाडाजवळ गेली, तरी चंद्र अजूनही वरच दिसतोय! तिकडे बदक छोट्या कुंडीमागे लपायचा प्रयत्न करतंय!",
+            "story_phonetic": "Maya mo-thyaa jhaa-daa-ja-val gay-lee, ta-ree chan-dra a-joon-hee va-rach dis-toy! tik-day ba-dak cho-tyaa koon-dee-maa-gay la-paay-chaa pra-yat-na kar-tay!",
+            "story_en": "Maya stepped near the big tree, yet the moon is still visible above! Over there, Duck tries squeezing behind a tiny pot to hide!",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "माया मोठ्या झाडाच्या सावलीत उभी राहिली, पण चंद्र अजूनही तिच्याबरोबर वरच होता! तिकडे बदक फुलझाडाच्या छोट्या कुंडीमागे स्वतःला लपवायचा केविलवाणा प्रयत्न करत होते!",
+            "story_phonetic": "Maya mo-thyaa jhaa-daa-chyaa saav-leet oo-bhee raa-hee-lee, pan chan-dra a-joon-hee ti-chyaa-ba-ro-bar va-rach ho-taa! tik-day ba-dak fool-jhaa-daa-chyaa cho-tyaa koon-dee-maa-gay sva-tah-laa la-pa-vaay-chaa kay-vil-vaa-naa pra-yat-na ka-rat ho-tay!",
+            "story_en": "Maya stood in the tall tree's shade, yet the moon was still floating up there with her! Meanwhile Duck made a comical attempt to hide itself behind the narrow marigold pot!",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 39,
+          "cy": 54,
+          "rx": 8,
+          "ry": 20
+        },
+        "comedy": {
+          "cx": 75,
+          "cy": 74,
+          "rx": 16,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "मी लपलोय का?",
+          "en": "Am I hiding?",
+          "x": 57,
+          "y": 40,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Maya checks behind tree",
+          "region": {
+            "cx": 39,
+            "cy": 54,
+            "rx": 8,
+            "ry": 20
+          },
+          "match": {
+            "1": "माया झाडामागे गेली.",
+            "2": "माया मोठ्या झाडाजवळ गेली,",
+            "3": "माया मोठ्या झाडाच्या सावलीत उभी राहिली,"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "routine",
+          "label_en": "Moon still shining above",
+          "region": {
+            "cx": 74,
+            "cy": 15,
+            "rx": 7,
+            "ry": 9
+          },
+          "match": {
+            "1": "पण चंद्र अजूनही वरच आहे!",
+            "2": "तरी चंद्र अजूनही वरच दिसतोय!",
+            "3": "पण चंद्र अजूनही तिच्याबरोबर वरच होता!"
+          }
+        },
+        {
+          "id": "b3",
+          "type": "comedy",
+          "label_en": "Duck hides behind pot",
+          "region": {
+            "cx": 75,
+            "cy": 74,
+            "rx": 16,
+            "ry": 20
+          },
+          "match": {
+            "1": "बदक कुंडीमागे लपायला बघतंय.",
+            "2": "तिकडे बदक छोट्या कुंडीमागे लपायचा प्रयत्न करतंय!",
+            "3": "तिकडे बदक फुलझाडाच्या छोट्या कुंडीमागे स्वतःला लपवायचा केविलवाणा प्रयत्न करत होते!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_parallel_pointing",
+      "setting": "backyard_wide_offscreen_moon",
+      "visual_summary": "Wide moonlit backyard facing across lawn toward tall tree on right with no moon visible in sky; parallel silver moonbeams slant from off-frame upper-right as Leo, Silly Duck, and Calling Bird all point strictly parallel toward off-frame moon while puzzled Maya imagines the moon over the tree.",
+      "calling_bird_accessory": "Tiny star-shaped lapel pin while pointing wing strictly parallel",
+      "image": "assets/scenes/scene_04.jpg",
+      "routine_word": {
+        "mr": "बोट",
+        "translit": "Boṭ",
+        "phonetic": "bot",
+        "en": "Finger",
+        "audio_slug": "mr_04_bot",
+        "vocab_card_image": "assets/vocab_cards/card_04_bot.jpg",
+        "vocab_card_visual": "Cute six-year-old Leo wearing cranberry-red sweater with cream chest stripe and charcoal pants pointing one tiny index finger neatly up toward the starry dark indigo night sky"
+      },
+      "comedy_word": {
+        "mr": "सरळ!",
+        "translit": "Saraḷ!",
+        "phonetic": "sa-ral!",
+        "en": "Straight!",
+        "audio_slug": "mr_04_saral",
+        "vocab_card_image": "assets/vocab_cards/card_04_saral.jpg",
+        "vocab_card_visual": "Three playful silver paper airplanes gliding side-by-side in perfectly straight parallel lines across a starry twilight blue sky"
+      },
+      "interactive_quiz": {
+        "question_en": "How are Leo, Duck, and Calling Bird pointing at the moon?",
+        "question_mr": "लिओ, बदक आणि चिमणी कसे बोट दाखवतायत?",
+        "question_phonetic": "Leo, ba-dak aa-ni chim-nee ka-say bot daa-khav-taayt?",
+        "question_audio_slug": "q_04_pointing",
+        "correct_sentence_mr": "सगळे बोटांनी चंद्राकडे दाखवतायत.",
+        "correct_sentence_phonetic": "sag-lay bo-taan-nee chan-draa-ka-day daa-khav-taayt.",
+        "correct_sentence_en": "Everyone is pointing with their fingers toward the moon.",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "तिघांचे हात एकदम सरळ, एकाच रेषेत गेलेत!",
+        "comedy_sentence_phonetic": "ti-ghaan-chay haat ayk-dam sa-ral, ay-kaach ray-shayt gay-layt!",
+        "comedy_sentence_en": "All three of their arms went straight along the exact same parallel line!",
+        "comedy_audio_slug": "ans_04_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Everyone's hands are straight.",
+        "target_mr": "सगळ्यांचे हात सरळ आहेत.",
+        "target_phonetic": "sag-lyaan-chay haat sa-ral aa-hayt.",
+        "audio_slug": "story_l1_04",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Whose (सगळ्यांचे) + what (हात) + how (सरळ) + verb (आहेत.)!",
+        "tokens": [
+          {
+            "mr": "सगळ्यांचे",
+            "phonetic": "sag-lyaan-chay",
+            "en": "everyone's",
+            "audio_slug": "sq_saglyanche"
+          },
+          {
+            "mr": "हात",
+            "phonetic": "haat",
+            "en": "hands",
+            "audio_slug": "sq_haat"
+          },
+          {
+            "mr": "सरळ",
+            "phonetic": "sa-ral",
+            "en": "straight",
+            "audio_slug": "mr_04_saral"
+          },
+          {
+            "mr": "आहेत.",
+            "phonetic": "aa-hayt",
+            "en": "are",
+            "audio_slug": "sq_aahet"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बोट",
+            "phonetic": "bot",
+            "en": "finger",
+            "audio_slug": "mr_04_bot"
+          },
+          {
+            "mr": "झाड!",
+            "phonetic": "jhaad",
+            "en": "tree",
+            "audio_slug": "mr_06_jhaad"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "लिओ, बदक आणि चिमणी चंद्राकडे बोट दाखवतायत. सगळ्यांचे हात एकदम सरळ एकाच दिशेला आहेत!",
+            "story_phonetic": "Leo, ba-dak aa-ni chim-nee chan-draa-ka-day bot daa-khav-taayt. sag-lyaan-chay haat ayk-dam sa-ral ay-kaach di-shay-laa aa-hayt!",
+            "story_en": "Leo, Duck, and Bird point toward the moon. Everyone's arms are straight in the exact same direction!",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "लिओ, बदक आणि चिमणी लांबून चंद्राकडे बोट दाखवतायत. मायाला आश्चर्य वाटतंय—तिघांचे हात अगदी सरळ, एकाच रेषेत कसे जातायत?",
+            "story_phonetic": "Leo, ba-dak aa-ni chim-nee laam-boon chan-draa-ka-day bot daa-khav-taayt. Maya-laa aash-char-ya vaat-tay—ti-ghaan-chay haat ag-dee sa-ral, ay-kaach ray-shayt ka-say jaa-taayt?",
+            "story_en": "Leo, Duck, and Bird point toward the moon from separate spots. Maya marvels—how are all three arms pointing straight along parallel lines?",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "लिओ, बदक आणि चिमणी अंगणात वेगवेगळ्या जागी उभे राहून चंद्राकडे बोट दाखवत होते. माया थक्क होऊन पाहत होती—सगळ्यांचे हात तर एकदम सरळ एकाच दिशेला चालले होते!",
+            "story_phonetic": "Leo, ba-dak aa-ni chim-nee an-ga-naat vayg-vayg-lyaa jaa-gee oo-bhay raa-hoon chan-draa-ka-day bot daa-kha-vat ho-tay. Maya thak-ka ho-oon paa-hat ho-tee—sag-lyaan-chay haat tar ayk-dam sa-ral ay-kaach di-shay-laa chaal-lay ho-tay!",
+            "story_en": "Standing far apart across the yard, Leo, Duck, and Bird pointed up toward the moon. Maya watched in wonder—why were all their arms pointing strictly parallel in one direction?",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.5
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 63,
+          "cy": 64,
+          "rx": 28,
+          "ry": 24
+        },
+        "comedy": {
+          "cx": 25,
+          "cy": 48,
+          "rx": 15,
+          "ry": 38
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "comedy",
+          "mr": "ते एकाच रेषेत कसे?",
+          "en": "How are they all in one line?",
+          "x": 12,
+          "y": 28,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Leo, Duck & Bird point",
+          "region": {
+            "cx": 65,
+            "cy": 64,
+            "rx": 30,
+            "ry": 25
+          },
+          "match": {
+            "1": "लिओ, बदक आणि चिमणी चंद्राकडे बोट दाखवतायत.",
+            "2": "लिओ, बदक आणि चिमणी लांबून चंद्राकडे बोट दाखवतायत.",
+            "3": "लिओ, बदक आणि चिमणी अंगणात वेगवेगळ्या जागी उभे राहून चंद्राकडे बोट दाखवत होते."
+          }
+        },
+        {
+          "id": "b2",
+          "type": "comedy",
+          "label_en": "Maya amazed by straight parallel line",
+          "region": {
+            "cx": 25,
+            "cy": 48,
+            "rx": 15,
+            "ry": 38
+          },
+          "match": {
+            "1": "सगळ्यांचे हात एकदम सरळ एकाच दिशेला आहेत!",
+            "2": "मायाला आश्चर्य वाटतंय—तिघांचे हात अगदी सरळ, एकाच रेषेत कसे जातायत?",
+            "3": "माया थक्क होऊन पाहत होती—सगळ्यांचे हात तर एकदम सरळ एकाच दिशेला चालले होते!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_asks_mom",
+      "setting": "porch_lantern",
+      "visual_summary": "Warm porch-light close-up as Maya tugs Mom's sleeve asking with wide curious eyes, while Leo and Silly Duck tilt their heads deeply in wonder alongside.",
+      "calling_bird_accessory": "Tiny cozy knitted wool cap perched gently on the porch rail",
+      "image": "assets/scenes/scene_05.jpg",
+      "routine_word": {
+        "mr": "प्रश्न",
+        "translit": "Praśna",
+        "phonetic": "prash-na",
+        "en": "Question",
+        "audio_slug": "mr_05_prashna",
+        "vocab_card_image": "assets/vocab_cards/card_05_prashna.jpg",
+        "vocab_card_visual": "Nine-year-old Indian-American Maya wearing pine-green knit sweater and low ponytail with muted-red velvet bow raising both open hands slightly with wide curious eyes under warm porch lantern light"
+      },
+      "comedy_word": {
+        "mr": "का?",
+        "translit": "Kā?",
+        "phonetic": "kaa?",
+        "en": "Why?",
+        "audio_slug": "mr_05_kaa",
+        "vocab_card_image": "assets/vocab_cards/card_05_kaa.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck tilting its head sideways with one stubby wing resting thoughtfully on its lower beak looking intensely puzzled"
+      },
+      "interactive_quiz": {
+        "question_en": "What did Maya ask Mom on the porch?",
+        "question_mr": "मायाने आईला काय विचारलं?",
+        "question_phonetic": "Maya-nay aa-ee-laa kaay vi-chaar-la?",
+        "question_audio_slug": "q_05_question",
+        "correct_sentence_mr": "मायाने आईला एक प्रश्न विचारला.",
+        "correct_sentence_phonetic": "Maya-nay aa-ee-laa ayk prash-na vi-chaar-laa.",
+        "correct_sentence_en": "Maya asked Mom a question.",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "चंद्र माझ्या मागे का येतो? बदकही मान वाकडी करून विचारतंय!",
+        "comedy_sentence_phonetic": "chan-dra maa-jhyaa maa-gay kaa yay-to? ba-dak-hee maan vaak-dee ka-roon vi-chaar-tay!",
+        "comedy_sentence_en": "Why does the moon follow me? Duck also tilts its neck asking!",
+        "comedy_audio_slug": "ans_05_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya asked Mom a question.",
+        "target_mr": "मायाने आईला प्रश्न विचारला.",
+        "target_phonetic": "Maya-nay aa-ee-laa prash-na vi-chaar-laa.",
+        "audio_slug": "story_l1_05",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (मायाने) + to whom (आईला) + what (प्रश्न) + action (विचारला.)!",
+        "tokens": [
+          {
+            "mr": "मायाने",
+            "phonetic": "Maya-nay",
+            "en": "Maya",
+            "audio_slug": "sq_mayane"
+          },
+          {
+            "mr": "आईला",
+            "phonetic": "aa-ee-laa",
+            "en": "Mom",
+            "audio_slug": "sq_aaelaa"
+          },
+          {
+            "mr": "प्रश्न",
+            "phonetic": "prash-na",
+            "en": "question",
+            "audio_slug": "mr_05_prashna"
+          },
+          {
+            "mr": "विचारला.",
+            "phonetic": "vi-chaar-laa",
+            "en": "asked",
+            "audio_slug": "sq_vicharla"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          },
+          {
+            "mr": "मागे",
+            "phonetic": "maa-gay",
+            "en": "behind",
+            "audio_slug": "mr_08_maage"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मायाने आईला प्रश्न विचारला—चंद्र माझ्या मागे का येतो? सगळे एकाच दिशेला का दाखवतायत?",
+            "story_phonetic": "Maya-nay aa-ee-laa prash-na vi-chaar-laa—chan-dra maa-jhyaa maa-gay kaa yay-to? sag-lay ay-kaach di-shay-laa kaa daa-khav-taayt?",
+            "story_en": "Maya asked Mom a question—why does the moon follow me? Why is everyone pointing in one direction?",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "मायाने आईजवळ जाऊन प्रश्न विचारला, \"आई, हा चंद्र माझ्या मागे का येतोय? आणि सगळ्यांचे हात एकाच दिशेला का आहेत?\"",
+            "story_phonetic": "Maya-nay aa-ee-ja-val jaa-oon prash-na vi-chaar-laa, \"aa-ee, haa chan-dra maa-jhyaa maa-gay kaa yay-toy? aa-ni sag-lyaan-chay haat ay-kaach di-shay-laa kaa aa-hayt?\"",
+            "story_en": "Maya walked up to Mom with a question, \"Mom, why is this moon following me? And why are everyone's arms in one direction?\"",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "माया उत्सुकतेने आईकडे धावली आणि तिने प्रश्न विचारला, \"आई, आपण चाललो की चंद्र पण का चालतो, आणि सगळ्यांची बोटे एकाच दिशेने का जातात?\"",
+            "story_phonetic": "Maya oot-sook-tay-nay aa-ee-ka-day dhaav-lee aa-ni ti-nay prash-na vi-chaar-laa, \"aa-ee, aa-pan chaal-lo kee chan-dra pan kaa chaal-to, aa-ni sag-lyaan-chee bo-tay ay-kaach di-shay-nay kaa jaa-taat?\"",
+            "story_en": "Maya hurried curiously over to Mom and asked, \"Mom, why does the moon move whenever we walk, and why do everyone's fingers point in one straight direction?\"",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 35,
+          "cy": 55,
+          "rx": 18,
+          "ry": 37
+        },
+        "comedy": {
+          "cx": 74,
+          "cy": 71,
+          "rx": 14,
+          "ry": 24
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "आई, असं का होतं?",
+          "en": "Mom, why does this happen?",
+          "x": 49,
+          "y": 18,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Maya asks Mom earnestly",
+          "region": {
+            "cx": 35,
+            "cy": 55,
+            "rx": 18,
+            "ry": 37
+          },
+          "match": {
+            "1": "मायाने आईला प्रश्न विचारला—चंद्र माझ्या मागे का येतो?",
+            "2": "मायाने आईजवळ जाऊन प्रश्न विचारला, \"आई, हा चंद्र माझ्या मागे का येतोय?",
+            "3": "माया उत्सुकतेने आईकडे धावली आणि तिने प्रश्न विचारला, \"आई, आपण चाललो की चंद्र पण का चालतो,"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "comedy",
+          "label_en": "Everyone asks why together",
+          "region": {
+            "cx": 74,
+            "cy": 71,
+            "rx": 14,
+            "ry": 24
+          },
+          "match": {
+            "1": "सगळे एकाच दिशेला का दाखवतायत?",
+            "2": "आणि सगळ्यांचे हात एकाच दिशेला का आहेत?\"",
+            "3": "आणि सगळ्यांची बोटे एकाच दिशेने का जातात?\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_near_tree_test",
+      "setting": "backyard_tree_near",
+      "visual_summary": "Standing around the near backyard tree, Mom guides Maya while Leo (left), Silly Duck (center-right), and Calling Bird (right wall) point inward along visibly converging lines toward the leafy tree crown.",
+      "calling_bird_accessory": "Tiny wooden explorer magnifying ring hung on shoulder",
+      "image": "assets/scenes/scene_06.jpg",
+      "routine_word": {
+        "mr": "जवळ",
+        "translit": "Javaḷ",
+        "phonetic": "ja-val",
+        "en": "Near",
+        "audio_slug": "mr_06_javal",
+        "vocab_card_image": "assets/vocab_cards/card_06_javal.jpg",
+        "vocab_card_visual": "Cozy close-up view of bright orange marigold flowers right next to Maya's hands on the stone garden wall"
+      },
+      "comedy_word": {
+        "mr": "झाड!",
+        "translit": "Jhāḍ!",
+        "phonetic": "jhaad!",
+        "en": "Tree!",
+        "audio_slug": "mr_06_jhaad",
+        "vocab_card_image": "assets/vocab_cards/card_06_jhaad.jpg",
+        "vocab_card_visual": "A sturdy tall storybook backyard oak tree with full rounded green leafy canopy bathed in gentle twilight moonbeams"
+      },
+      "interactive_quiz": {
+        "question_en": "Where did everyone's hands meet when pointing at the near tree?",
+        "question_mr": "जवळच्या झाडाकडे दाखवताना हात कुठे मिळाले?",
+        "question_phonetic": "ja-val-chyaa jhaa-daa-ka-day daa-kha-va-taa-naa haat koo-thay mi-laa-lay?",
+        "question_audio_slug": "q_06_tree",
+        "correct_sentence_mr": "त्यांचे हात जवळच्या झाडावर येऊन मिळाले.",
+        "correct_sentence_phonetic": "tyaan-chay haat ja-val-chyaa jhaa-daa-var yay-oon mi-laa-lay.",
+        "correct_sentence_en": "Their arms met right at the nearby tree.",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "आता लिओ, बदक आणि चिमणीचे हात सरळ नाहीत—तिरपे झालेत!",
+        "comedy_sentence_phonetic": "aa-taa Leo, ba-dak aa-ni chim-nee-chay haat sa-ral naa-heet—tir-pay jhaa-layt!",
+        "comedy_sentence_en": "Now Leo, Duck, and Bird's arms aren't parallel—they angled inward!",
+        "comedy_audio_slug": "ans_06_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Look at the nearby tree!",
+        "target_mr": "जवळचं झाड बघा!",
+        "target_phonetic": "ja-val-cha jhaad ba-ghaa!",
+        "audio_slug": "story_l1_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Which (जवळचं) + what (झाड) + action (बघा!) at the end!",
+        "tokens": [
+          {
+            "mr": "जवळचं",
+            "phonetic": "ja-val-cha",
+            "en": "nearby",
+            "audio_slug": "sq_javalcha"
+          },
+          {
+            "mr": "झाड",
+            "phonetic": "jhaad",
+            "en": "tree",
+            "audio_slug": "mr_06_jhaad"
+          },
+          {
+            "mr": "बघा!",
+            "phonetic": "ba-ghaa",
+            "en": "look",
+            "audio_slug": "sq_bagha"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "दूर",
+            "phonetic": "door",
+            "en": "far",
+            "audio_slug": "mr_07_door"
+          },
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "जवळचं झाड बघा! आता लिओ, बदक आणि चिमणीचे हात झाडावर येऊन मिळाले!",
+            "story_phonetic": "ja-val-cha jhaad ba-ghaa! aa-taa Leo, ba-dak aa-ni chim-nee-chay haat jhaa-daa-var yay-oon mi-laa-lay!",
+            "story_en": "Look at the nearby tree! Now Leo, Duck, and Bird's pointing arms met at the tree!",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "आई म्हणाली, \"हे जवळचं झाड बघा!\" आता लिओ, बदक आणि चिमणी झाडाकडे दाखवतायत—त्यांचे हात आता एका जागी मिळतात!",
+            "story_phonetic": "aa-ee mha-naa-lee, \"hay ja-val-cha jhaad ba-ghaa!\" aa-taa Leo, ba-dak aa-ni chim-nee jhaa-daa-ka-day daa-khav-taayt—tyaan-chay haat aa-taa ay-kaa jaa-gee mil-taat!",
+            "story_en": "Mom said, \"Look at this nearby tree!\" Now Leo, Duck, and Bird point at the tree—their lines angle together to meet in one spot!",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "आईने जवळचे मोठे झाड दाखवायला सांगितले. लगेच लिओ, बदक आणि चिमणीने झाडाकडे बोट दाखवले—झाड जवळ असल्यामुळे त्यांचे हात तिरपे होऊन झाडापाशी मिळाले!",
+            "story_phonetic": "aa-ee-nay ja-val-chay mo-thay jhaad daa-kha-vaay-laa saan-git-lay. la-gaych Leo, ba-dak aa-ni chim-nee-nay jhaa-daa-ka-day bot daa-khav-lay—jhaad ja-val as-lyaa-moo-lay tyaan-chay haat tir-pay ho-oon jhaa-daa-paa-shee mi-laa-lay!",
+            "story_en": "Mom asked them to point at the tall nearby tree. Right away Leo, Duck, and Bird pointed at the tree—because it is so near, all three arms angled inward to meet at the canopy!",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.54
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 53,
+          "cy": 36,
+          "rx": 19,
+          "ry": 28
+        },
+        "comedy": {
+          "cx": 65,
+          "cy": 64,
+          "rx": 28,
+          "ry": 27
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "ai",
+          "beat": "routine",
+          "mr": "जवळच्या झाडाकडे बघा!",
+          "en": "Look at the nearby tree!",
+          "x": 24,
+          "y": 24,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Look at the nearby tree",
+          "region": {
+            "cx": 53,
+            "cy": 36,
+            "rx": 19,
+            "ry": 28
+          },
+          "match": {
+            "1": "जवळचं झाड बघा!",
+            "2": "आई म्हणाली, \"हे जवळचं झाड बघा!\"",
+            "3": "आईने जवळचे मोठे झाड दाखवायला सांगितले."
+          }
+        },
+        {
+          "id": "b2",
+          "type": "comedy",
+          "label_en": "Converging arms meet at tree",
+          "region": {
+            "cx": 65,
+            "cy": 64,
+            "rx": 28,
+            "ry": 27
+          },
+          "match": {
+            "1": "आता लिओ, बदक आणि चिमणीचे हात झाडावर येऊन मिळाले!",
+            "2": "आता लिओ, बदक आणि चिमणी झाडाकडे दाखवतायत—त्यांचे हात आता एका जागी मिळतात!",
+            "3": "लगेच लिओ, बदक आणि चिमणीने झाडाकडे बोट दाखवले—झाड जवळ असल्यामुळे त्यांचे हात तिरपे होऊन झाडापाशी मिळाले!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_far_away_confused",
+      "setting": "backyard",
+      "visual_summary": "Mom gently explains with an open arm toward the distant high moon in the night sky, while Maya furrows her brow staying honestly confused and Silly Duck scratches its curly top feather looking baffled.",
+      "calling_bird_accessory": "Sitting calmly on garden stone tipping its tiny head sympathetically",
+      "image": "assets/scenes/scene_07.jpg",
+      "routine_word": {
+        "mr": "दूर",
+        "translit": "Dūr",
+        "phonetic": "door",
+        "en": "Far away",
+        "audio_slug": "mr_07_door",
+        "vocab_card_image": "assets/vocab_cards/card_07_door.jpg",
+        "vocab_card_visual": "Wide peaceful evening horizon showing a tiny luminous silvery full moon very far away high above distant quiet dark hills and tiny stars"
+      },
+      "comedy_word": {
+        "mr": "विचार!",
+        "translit": "Vichār!",
+        "phonetic": "vi-chaar!",
+        "en": "Thinking!",
+        "audio_slug": "mr_07_vichaar",
+        "vocab_card_image": "assets/vocab_cards/card_07_vichaar.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck squinting deeply in concentration scratching its single curly top head feather with one stubby wing tip"
+      },
+      "interactive_quiz": {
+        "question_en": "Why does Mom say everyone's arms point the same way?",
+        "question_mr": "आई चंद्राबद्दल काय सांगते?",
+        "question_phonetic": "aa-ee chan-draa-bad-dal kaay saang-tay?",
+        "question_audio_slug": "q_07_distance",
+        "correct_sentence_mr": "चंद्र आपल्यापासून खूप दूर आहे!",
+        "correct_sentence_phonetic": "chan-dra aap-lyaa-paa-soon khoop door aa-hay!",
+        "correct_sentence_en": "The moon is very far away from us!",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "माया विचारात पडलीय—तिला नाही समजलं, आणि बदक डोकं खाजवतंय!",
+        "comedy_sentence_phonetic": "Maya vi-chaa-raat pad-leey—ti-laa naa-hee sa-maj-la, aa-ni ba-dak do-ka khaaj-va-tay!",
+        "comedy_sentence_en": "Maya is deep in thought—she still didn't get it, and Duck is scratching its head!",
+        "comedy_audio_slug": "ans_07_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "The moon is very far away.",
+        "target_mr": "चंद्र खूप दूर आहे.",
+        "target_phonetic": "chan-dra khoop door aa-hay.",
+        "audio_slug": "story_l1_07",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (चंद्र) + how much (खूप) + how (दूर) + verb (आहे.)!",
+        "tokens": [
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          },
+          {
+            "mr": "खूप",
+            "phonetic": "khoop",
+            "en": "very",
+            "audio_slug": "sq_khoop"
+          },
+          {
+            "mr": "दूर",
+            "phonetic": "door",
+            "en": "far away",
+            "audio_slug": "mr_07_door"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "जवळ",
+            "phonetic": "ja-val",
+            "en": "near",
+            "audio_slug": "mr_06_javal"
+          },
+          {
+            "mr": "झाड!",
+            "phonetic": "jhaad",
+            "en": "tree",
+            "audio_slug": "mr_06_jhaad"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आई म्हणते, \"चंद्र खूप दूर आहे, म्हणून सगळ्यांचे हात एकाच दिशेला जातात.\" माया विचारात पडलीय—\"हं... मला अजून नीट समजलं नाही!\" बदक पण डोकं खाजवतंय!",
+            "story_phonetic": "aa-ee mhan-tay, \"chan-dra khoop door aa-hay, mha-noon sag-lyaan-chay haat ay-kaach di-shay-laa jaa-taat.\" Maya vi-chaa-raat pad-leey—\"ham... ma-laa a-joon neet sa-maj-la naa-hee!\" ba-dak pan do-ka khaaj-va-tay!",
+            "story_en": "Mom says, \"The moon is very far away, so everyone's arms point the same way.\" Maya looks puzzled—\"Hmm... I still don't quite get it!\" Duck scratches its head too!",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "आई समजावून सांगते, \"चंद्र आपल्यापासून खूप खूप दूर आहे ना, म्हणून सगळ्यांचे हात सारखेच दिसतात.\" पण माया विचारात पडलीय—\"हं... तरी मला नाही समजलं!\" बदकही डोकं खाजवतंय!",
+            "story_phonetic": "aa-ee sam-jaa-oon saang-tay, \"chan-dra aap-lyaa-paa-soon khoop khoop door aa-hay naa, mha-noon sag-lyaan-chay haat saar-khaych dis-taat.\" pan Maya vi-chaa-raat pad-leey—\"ham... ta-ree ma-laa naa-hee sa-maj-la!\" ba-dak-hee do-ka khaaj-va-tay!",
+            "story_en": "Mom gently explains, \"Since the moon is so far away, everyone's arms look parallel.\" Still Maya stays honestly puzzled—\"Hmm... I still don't understand!\" Duck scratches its head too!",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "आई प्रेमाने समजावून सांगते, \"झाड जवळ आहे, पण चंद्र तर आभाळात खूप खूप दूर आहे—म्हणूनच सगळ्यांचे हात समांतर वाटतात.\" माया मात्र अजूनही गोंधळलेली आहे—तिला हे अजिबात सोपे वाटत नाही, आणि बदक तर विचार करून डोकं खाजवतंय!",
+            "story_phonetic": "aa-ee pray-maa-nay sam-jaa-oon saang-tay, \"jhaad ja-val aa-hay, pan chan-dra tar aa-bhaa-laat khoop khoop door aa-hay—mha-noo-nach sag-lyaan-chay haat sa-maan-tar vaat-taat.\" Maya maa-tra a-joon-hee gon-dhal-lay-lee aa-hay—ti-laa hay a-ji-baat so-pay vaa-tat naa-hee, aa-ni ba-dak tar vi-chaar ka-roon do-ka khaaj-va-tay!",
+            "story_en": "Mom lovingly explains, \"The tree is close, whereas the distant moon is far up in space—that is why all the lines look parallel.\" Yet Maya remains truly confused—this is hard to picture—while Duck scratches its curly feather!",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.48
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 34,
+          "cy": 52,
+          "rx": 16,
+          "ry": 38
+        },
+        "comedy": {
+          "cx": 60,
+          "cy": 66,
+          "rx": 23,
+          "ry": 25
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "comedy",
+          "mr": "हं... मला नाही समजलं!",
+          "en": "Hmm... I still don't get it!",
+          "x": 56,
+          "y": 34,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Mom explains faraway moon",
+          "region": {
+            "cx": 34,
+            "cy": 52,
+            "rx": 16,
+            "ry": 38
+          },
+          "match": {
+            "1": "आई म्हणते, \"चंद्र खूप दूर आहे, म्हणून सगळ्यांचे हात एकाच दिशेला जातात.\"",
+            "2": "आई समजावून सांगते, \"चंद्र आपल्यापासून खूप खूप दूर आहे ना, म्हणून सगळ्यांचे हात सारखेच दिसतात.\"",
+            "3": "आई प्रेमाने समजावून सांगते, \"झाड जवळ आहे, पण चंद्र तर आभाळात खूप खूप दूर आहे—म्हणूनच सगळ्यांचे हात समांतर वाटतात.\""
+          }
+        },
+        {
+          "id": "b2",
+          "type": "comedy",
+          "label_en": "Maya stays baffled & Duck scratches head",
+          "region": {
+            "cx": 60,
+            "cy": 66,
+            "rx": 23,
+            "ry": 25
+          },
+          "match": {
+            "1": "माया विचारात पडलीय—\"हं... मला अजून नीट समजलं नाही!\" बदक पण डोकं खाजवतंय!",
+            "2": "पण माया विचारात पडलीय—\"हं... तरी मला नाही समजलं!\" बदकही डोकं खाजवतंय!",
+            "3": "माया मात्र अजूनही गोंधळलेली आहे—तिला हे अजिबात सोपे वाटत नाही, आणि बदक तर विचार करून डोकं खाजवतंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_walking_together",
+      "setting": "backyard_split",
+      "visual_summary": "Two-panel split screen: left shows Mom walking hand-in-hand with Maya and Leo near the porch under the moon; right shows all three across near the far garden wall with the moon still floating above them and Duck jogging right behind.",
+      "calling_bird_accessory": "Fluttering happily over stone wall",
+      "image": "assets/scenes/scene_08.jpg",
+      "routine_word": {
+        "mr": "मागे",
+        "translit": "Māge",
+        "phonetic": "maa-gay",
+        "en": "Behind",
+        "audio_slug": "mr_08_maage",
+        "vocab_card_image": "assets/vocab_cards/card_08_maage.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck toddling cheerfully behind a row of cozy garden stepping stones in soft moonlight"
+      },
+      "comedy_word": {
+        "mr": "बरोबर!",
+        "translit": "Barobar!",
+        "phonetic": "ba-ro-bar!",
+        "en": "Along with!",
+        "audio_slug": "mr_08_barobar",
+        "vocab_card_image": "assets/vocab_cards/card_08_barobar.jpg",
+        "vocab_card_visual": "Mom holding Maya and Leo's hands warmly from behind walking together on a quiet garden path under silvery stars"
+      },
+      "interactive_quiz": {
+        "question_en": "How did the moon move while everyone walked together?",
+        "question_mr": "सगळे एकत्र चालले तेव्हा चंद्र कसा आला?",
+        "question_phonetic": "sag-lay ay-ka-tra chaal-lay tayv-haa chan-dra ka-saa aa-laa?",
+        "question_audio_slug": "q_08_together",
+        "correct_sentence_mr": "चंद्र सगळ्यांच्या बरोबर चालतोय!",
+        "correct_sentence_phonetic": "chan-dra sag-lyaan-chyaa ba-ro-bar chaal-toy!",
+        "correct_sentence_en": "The moon walks right along with everyone!",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "आणि बदक त्यांच्या मागे पळतंय!",
+        "comedy_sentence_phonetic": "aa-ni ba-dak tyaan-chyaa maa-gay pal-tay!",
+        "comedy_sentence_en": "And Duck is jogging right behind them!",
+        "comedy_audio_slug": "ans_08_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "The moon comes right with us!",
+        "target_mr": "चंद्र आपल्या बरोबर येतो!",
+        "target_phonetic": "chan-dra aap-lyaa ba-ro-bar yay-to!",
+        "audio_slug": "story_l1_08",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (चंद्र) + whose (आपल्या) + along (बरोबर) + verb (येतो!)!",
+        "tokens": [
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          },
+          {
+            "mr": "आपल्या",
+            "phonetic": "aap-lyaa",
+            "en": "our / us",
+            "audio_slug": "sq_aaplya"
+          },
+          {
+            "mr": "बरोबर",
+            "phonetic": "ba-ro-bar",
+            "en": "with",
+            "audio_slug": "mr_08_barobar"
+          },
+          {
+            "mr": "येतो!",
+            "phonetic": "yay-to",
+            "en": "comes",
+            "audio_slug": "sq_yeto"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "मागे",
+            "phonetic": "maa-gay",
+            "en": "behind",
+            "audio_slug": "mr_08_maage"
+          },
+          {
+            "mr": "लपणे",
+            "phonetic": "lap-nay",
+            "en": "hiding",
+            "audio_slug": "mr_03_lapane"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आता सगळे चालतायत. बघा, चंद्र आई, लिओ आणि मायाच्या बरोबर चालतोय! बदकही मागे पळतंय.",
+            "story_phonetic": "aa-taa sag-lay chaal-taayt. ba-ghaa, chan-dra aa-ee, Leo aa-ni Maya-chyaa ba-ro-bar chaal-toy! ba-dak-hee maa-gay pal-tay.",
+            "story_en": "Now everyone is walking. Look, the moon walks right along with Mom, Leo, and Maya! Duck jogs behind too.",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "आता आई, माया आणि लिओ हातात हात घालून चालतायत—आणि दूर असलेला चंद्र त्यांच्या बरोबर येत आहे! बदकही मागे थुई थुई नाचतंय!",
+            "story_phonetic": "aa-taa aa-ee, Maya aa-ni Leo haa-taat haat ghaa-loon chaal-taayt—aa-ni door as-lay-laa chan-dra tyaan-chyaa ba-ro-bar yayt aa-hay! ba-dak-hee maa-gay thoo-ee thoo-ee naach-tay!",
+            "story_en": "Now Mom, Maya, and Leo walk hand-in-hand—and the faraway moon drifts right along with them! Duck hops along happily behind!",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "आता सगळे जण हसत-खेळत अंगणातून चालायला लागले. खूप दूर असलेला चंद्र त्यांच्याबरोबरच आकाशात शांतपणे चालत होता, आणि बदक पळत पळत त्यांची सोबत करत होते!",
+            "story_phonetic": "aa-taa sag-lay jan ha-sat khay-lat an-ga-naa-toon chaa-laay-laa laag-lay. khoop door as-lay-laa chan-dra tyaan-chyaa-ba-ro-ba-rach aa-kaa-shaat shaant-pa-nay chaa-lat ho-taa, aa-ni ba-dak pa-lat pa-lat tyaan-chee so-bat ka-rat ho-tay!",
+            "story_en": "Together everyone strolled cheerfully across the yard. Even from far away in the starry sky, the moon glided peacefully alongside them, while Duck trotted right at their heels!",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 28,
+          "cy": 50,
+          "rx": 18,
+          "ry": 40
+        },
+        "comedy": {
+          "cx": 74,
+          "cy": 58,
+          "rx": 20,
+          "ry": 32
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "बघ आई, आपल्या बरोबर आला!",
+          "en": "Look Mom, it came along with us!",
+          "x": 56,
+          "y": 35,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Family strolls left panel",
+          "region": {
+            "cx": 28,
+            "cy": 50,
+            "rx": 18,
+            "ry": 40
+          },
+          "match": {
+            "1": "आता सगळे चालतायत.",
+            "2": "आता आई, माया आणि लिओ हातात हात घालून चालतायत",
+            "3": "आता सगळे जण हसत-खेळत अंगणातून चालायला लागले."
+          }
+        },
+        {
+          "id": "b2",
+          "type": "routine",
+          "label_en": "Moon follows right side too",
+          "region": {
+            "cx": 69,
+            "cy": 50,
+            "rx": 14,
+            "ry": 40
+          },
+          "match": {
+            "1": "बघा, चंद्र आई, लिओ आणि मायाच्या बरोबर चालतोय!",
+            "2": "आणि दूर असलेला चंद्र त्यांच्या बरोबर येत आहे!",
+            "3": "खूप दूर असलेला चंद्र त्यांच्याबरोबरच आकाशात शांतपणे चालत होता,"
+          }
+        },
+        {
+          "id": "b3",
+          "type": "comedy",
+          "label_en": "Duck trots behind family",
+          "region": {
+            "cx": 92,
+            "cy": 78,
+            "rx": 7,
+            "ry": 12
+          },
+          "match": {
+            "1": "बदकही मागे पळतंय.",
+            "2": "बदकही मागे थुई थुई नाचतंय!",
+            "3": "आणि बदक पळत पळत त्यांची सोबत करत होते!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_everyone_waves",
+      "setting": "backyard",
+      "visual_summary": "Mom, Maya, Leo, Silly Duck standing proudly on an overturned wooden bucket, and Calling Bird all smile and wave warmly up at the bright full moon in the night sky.",
+      "calling_bird_accessory": "Tiny celebratory golden ribbon",
+      "image": "assets/scenes/scene_09.jpg",
+      "routine_word": {
+        "mr": "सगळे",
+        "translit": "Sagaḷe",
+        "phonetic": "sag-lay",
+        "en": "Everyone",
+        "audio_slug": "mr_09_sagale",
+        "vocab_card_image": "assets/vocab_cards/card_09_sagale.jpg",
+        "vocab_card_visual": "Cute little forest bunny, squirrel, and little songbird sitting cheerfully together in a moonlit circle on a stepping stone"
+      },
+      "comedy_word": {
+        "mr": "मित्र!",
+        "translit": "Mitra!",
+        "phonetic": "mi-tra!",
+        "en": "Friend!",
+        "audio_slug": "mr_09_mitra",
+        "vocab_card_image": "assets/vocab_cards/card_09_mitra.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck waving cheerfully with one orange wing while Calling Bird rests affectionately beside it"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya, Leo, and Mom doing together?",
+        "question_mr": "आता सगळे काय करतायत?",
+        "question_phonetic": "aa-taa sag-lay kaay kar-taayt?",
+        "question_audio_slug": "q_09_friends",
+        "correct_sentence_mr": "सगळे चंद्राला हसून टाटा करतायत!",
+        "correct_sentence_phonetic": "sag-lay chan-draa-laa ha-soon ta-ta kar-taayt!",
+        "correct_sentence_en": "Everyone is smiling and waving bye-bye to the moon!",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "बदक म्हणतं—चंद्र माझा लाडका मित्र आहे!",
+        "comedy_sentence_phonetic": "ba-dak mhan-ta—chan-dra maa-jhaa laad-kaa mi-tra aa-hay!",
+        "comedy_sentence_en": "Duck declares—the moon is my dear friend!",
+        "comedy_audio_slug": "ans_09_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Moon is Duck's friend.",
+        "target_mr": "चंद्र बदकाचा मित्र आहे.",
+        "target_phonetic": "chan-dra ba-da-kaa-chaa mi-tra aa-hay.",
+        "audio_slug": "story_l1_09",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (चंद्र) + whose (बदकाचा) + what (मित्र) + verb (आहे.)!",
+        "tokens": [
+          {
+            "mr": "चंद्र",
+            "phonetic": "chan-dra",
+            "en": "moon",
+            "audio_slug": "mr_01_chandra"
+          },
+          {
+            "mr": "बदकाचा",
+            "phonetic": "ba-da-kaa-chaa",
+            "en": "Duck's",
+            "audio_slug": "sq_badakacha"
+          },
+          {
+            "mr": "मित्र",
+            "phonetic": "mi-tra",
+            "en": "friend",
+            "audio_slug": "mr_09_mitra"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "सगळे",
+            "phonetic": "sag-lay",
+            "en": "everyone",
+            "audio_slug": "mr_09_sagale"
+          },
+          {
+            "mr": "दूर",
+            "phonetic": "door",
+            "en": "far",
+            "audio_slug": "mr_07_door"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आता माया हसली. सगळे चंद्राला टाटा करतायत! बदक म्हणतं—चंद्र माझा मित्र आहे!",
+            "story_phonetic": "aa-taa Maya has-lee. sag-lay chan-draa-laa ta-ta kar-taayt! ba-dak mhan-ta—chan-dra maa-jhaa mi-tra aa-hay!",
+            "story_en": "Now Maya smiled. Everyone is waving bye-bye to the moon! Duck says—the moon is my friend!",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "आता माया खूश झाली. सगळे आकाशातल्या चंद्राला प्रेमाने टाटा करतायत! बदक मोठ्याने ओरडतं—\"हा चंद्र माझा लाडका मित्र आहे!\"",
+            "story_phonetic": "aa-taa Maya khoosh jhaa-lee. sag-lay aa-kaa-shaat-lyaa chan-draa-laa pray-maa-nay ta-ta kar-taayt! ba-dak mo-thyaa-nay o-rad-ta—\"haa chan-dra maa-jhaa laad-kaa mi-tra aa-hay!\"",
+            "story_en": "Now Maya feels cheerful. Everyone waves lovingly up at the moon! Duck calls out proudly—\"This moon is my dear friend!\"",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "शेवटी माया छान हसली—न समजले तरी चंद्राची जादू तिला खूप आवडली! सगळ्यांनी चंद्राला टाटा केला, आणि बदकाने छाती फुगवून सांगितले की हा चंद्र त्याचा जिवाभावाचा मित्र आहे!",
+            "story_phonetic": "shayv-tee Maya chhaan has-lee—na sa-maj-lay ta-ree chan-draa-chee jaa-doo ti-laa khoop aa-vad-lee! sag-lyaan-nee chan-draa-laa ta-ta kay-laa, aa-ni ba-da-kaa-nay chhaa-tee foo-ga-voon saan-git-lay kee haa chan-dra tyaa-chaa ji-vaa-bhaa-vaa-chaa mi-tra aa-hay!",
+            "story_en": "At last Maya beamed—even if it remained a mystery, she loved the moon's gentle magic! Everyone waved up to the sky, while Duck puffed its chest proudly declaring the moon its dearest friend!",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 38,
+          "cy": 60,
+          "rx": 15,
+          "ry": 31
+        },
+        "comedy": {
+          "cx": 67,
+          "cy": 58,
+          "rx": 12,
+          "ry": 32
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "माझा चंद्र मित्र!",
+          "en": "My moon friend!",
+          "x": 54,
+          "y": 34,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Everyone waves happily",
+          "region": {
+            "cx": 38,
+            "cy": 60,
+            "rx": 15,
+            "ry": 31
+          },
+          "match": {
+            "1": "आता माया हसली. सगळे चंद्राला टाटा करतायत!",
+            "2": "आता माया खूश झाली. सगळे आकाशातल्या चंद्राला प्रेमाने टाटा करतायत!",
+            "3": "शेवटी माया छान हसली—न समजले तरी चंद्राची जादू तिला खूप आवडली! सगळ्यांनी चंद्राला टाटा केला,"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "comedy",
+          "label_en": "Duck beams about moon friend",
+          "region": {
+            "cx": 67,
+            "cy": 58,
+            "rx": 12,
+            "ry": 32
+          },
+          "match": {
+            "1": "बदक म्हणतं—चंद्र माझा मित्र आहे!",
+            "2": "बदक मोठ्याने ओरडतं—\"हा चंद्र माझा लाडका मित्र आहे!\"",
+            "3": "आणि बदकाने छाती फुगवून सांगितले की हा चंद्र त्याचा जिवाभावाचा मित्र आहे!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_moonlight_bedtime",
+      "setting": "bedroom_window",
+      "visual_summary": "Calm warm bedtime inside the bedroom as soft silvery moonlight streams through the window over sleeping Maya and Leo, with Silly Duck snoozing gently on a cushioned stool right by the moonlit windowsill.",
+      "calling_bird_accessory": "Tiny cozy yellow nightcap asleep on the outer windowsill",
+      "image": "assets/scenes/scene_10.jpg",
+      "routine_word": {
+        "mr": "चांदणे",
+        "translit": "Chāndaṇe",
+        "phonetic": "chaand-nay",
+        "en": "Moonlight",
+        "audio_slug": "mr_10_chaandane",
+        "vocab_card_image": "assets/vocab_cards/card_10_chaandane.jpg",
+        "vocab_card_visual": "A soft wooden bedroom window open to a starry indigo night sky casting serene silvery-blue moonlight beams onto a folded pastel quilt"
+      },
+      "comedy_word": {
+        "mr": "सोबत!",
+        "translit": "Sobat!",
+        "phonetic": "so-bat!",
+        "en": "With us!",
+        "audio_slug": "mr_10_sobat",
+        "vocab_card_image": "assets/vocab_cards/card_10_sobat.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck sleeping peacefully curled under a tiny soft yellow star-patterned blanket beside a moonlit bedroom window"
+      },
+      "interactive_quiz": {
+        "question_en": "What is shining softly through the bedroom window?",
+        "question_mr": "खिडकीतून खोलीत काय आलंय?",
+        "question_phonetic": "khid-kee-toon kho-leet kaay aa-lay?",
+        "question_audio_slug": "q_10_moonlight",
+        "correct_sentence_mr": "खिडकीतून मऊ चांदणे आलंय.",
+        "correct_sentence_phonetic": "khid-kee-toon ma-oo chaand-nay aa-lay.",
+        "correct_sentence_en": "Soft moonlight came through the window.",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "बदक पण झोपलंय—चंद्र आपल्या सोबत आहे!",
+        "comedy_sentence_phonetic": "ba-dak pan jhop-lay—chan-dra aap-lyaa so-bat aa-hay!",
+        "comedy_sentence_en": "Duck is fast asleep too—the moon stays right with us!",
+        "comedy_audio_slug": "ans_10_comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Moonlight came into the room.",
+        "target_mr": "खोलीत चांदणे आलंय.",
+        "target_phonetic": "kho-leet chaand-nay aa-lay.",
+        "audio_slug": "story_l1_10",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Where (खोलीत) + what (चांदणे) + action (आलंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "खोलीत",
+            "phonetic": "kho-leet",
+            "en": "in the room",
+            "audio_slug": "sq_kholit"
+          },
+          {
+            "mr": "चांदणे",
+            "phonetic": "chaand-nay",
+            "en": "moonlight",
+            "audio_slug": "mr_10_chaandane"
+          },
+          {
+            "mr": "आलंय.",
+            "phonetic": "aa-lay",
+            "en": "has come",
+            "audio_slug": "sq_aalay_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "अंगण",
+            "phonetic": "an-gan",
+            "en": "backyard",
+            "audio_slug": "mr_01_angan"
+          },
+          {
+            "mr": "बरोबर!",
+            "phonetic": "ba-ro-bar",
+            "en": "with us",
+            "audio_slug": "mr_08_barobar"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आता झोपायची वेळ झाली. खिडकीतून छान चांदणे येतंय. बदकही झोपलंय—चंद्र आपल्या सोबत आहे!",
+            "story_phonetic": "aa-taa jho-paay-chee vayl jhaa-lee. khid-kee-toon chhaan chaand-nay yay-tay. ba-dak-hee jhop-lay—chan-dra aap-lyaa so-bat aa-hay!",
+            "story_en": "Now it is time to sleep. Gentle moonlight streams through the window. Duck is asleep too—the moon is right with us!",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "रात्री खिडकीतून मऊ चांदणे घरात आलंय. माया आणि लिओ मस्त अंथरुणात झोपतायत—आणि लांबून चंद्र नेहमी आपल्या सोबत असतो!",
+            "story_phonetic": "raa-tree khid-kee-toon ma-oo chaand-nay gha-raat aa-lay. Maya aa-ni Leo mas-ta an-th-roo-naat jhop-taayt—aa-ni laam-boon chan-dra nay-ha-mee aap-lyaa so-bat as-to!",
+            "story_en": "At night soft moonlight drifts through the window. Maya and Leo sleep cozily in bed—and from afar, the moon always keeps us company!",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "गोड झोपेची वेळ झाली. खिडकीतून शांत चांदणे खोलीत पसरले होते. अंथरुणात पहुडलेली माया चंद्राच्या शांत चांदण्यात गोड हसली—तो खूप दूर असला तरी नेहमीच आपल्या सोबत असतो!",
+            "story_phonetic": "god jho-pay-chee vayl jhaa-lee. khid-kee-toon shaant chaand-nay kho-leet pa-sar-lay ho-tay. an-th-roo-naat pa-hood-lay-lee Maya chan-draa-chyaa shaant chaand-nyaat god has-lee—to khoop door as-laa ta-ree nay-ha-meech aap-lyaa so-bat as-to!",
+            "story_en": "Sweet bedtime arrived. Serene moonlight spread softly across the bedroom. Tucked peacefully in bed, Maya smiled softly in the moon's gentle glow—even far away, it always keeps us company!",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.54
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 48,
+          "cy": 48,
+          "rx": 24,
+          "ry": 24
+        },
+        "comedy": {
+          "cx": 27,
+          "cy": 72,
+          "rx": 9,
+          "ry": 12
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1",
+          "type": "routine",
+          "label_en": "Moonlight streams in window",
+          "region": {
+            "cx": 48,
+            "cy": 48,
+            "rx": 24,
+            "ry": 24
+          },
+          "match": {
+            "1": "आता झोपायची वेळ झाली. खिडकीतून छान चांदणे येतंय.",
+            "2": "रात्री खिडकीतून मऊ चांदणे घरात आलंय.",
+            "3": "गोड झोपेची वेळ झाली. खिडकीतून शांत चांदणे खोलीत पसरले होते."
+          }
+        },
+        {
+          "id": "b2",
+          "type": "comedy",
+          "label_en": "Duck sleeps with moon company",
+          "region": {
+            "cx": 27,
+            "cy": 72,
+            "rx": 9,
+            "ry": 12
+          },
+          "match": {
+            "1": "बदकही झोपलंय—चंद्र आपल्या सोबत आहे!",
+            "2": "माया आणि लिओ मस्त अंथरुणात झोपतायत—आणि लांबून चंद्र नेहमी आपल्या सोबत असतो!",
+            "3": "अंथरुणात पहुडलेली माया चंद्राच्या शांत चांदण्यात गोड हसली—तो खूप दूर असला तरी नेहमीच आपल्या सोबत असतो!"
+          }
+        }
+      ]
+    }
+  ]
+}

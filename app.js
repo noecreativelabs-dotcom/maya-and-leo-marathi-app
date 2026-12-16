@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.2.6";
+  const APP_ASSET_VER = "2.3.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -33,6 +33,13 @@
     playground: "Playground · मैदान",
     living_room: "Living Room · दिवाणखाना",
     backyard_garden: "Garden · बाग",
+    backyard: "Backyard · अंगण",
+    backyard_split: "Moonlit Walk · चंद्राची सोबत",
+    backyard_tree: "Near the Tree · झाडाजवळ",
+    backyard_wide_offscreen_moon: "Parallel Pointing · एकच रेषा",
+    porch_lantern: "Porch Steps · पायरीवर",
+    backyard_tree_near: "Near Tree Test · जवळचे झाड",
+    bedroom_window: "Moonlit Window · चांदण्याची खिडकी",
     christmas_tree: "Christmas Tree · ख्रिसमस झाड",
     castle_plaza: "Magic Park · जादूची बाग",
   };
