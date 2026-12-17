@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.3.3";
+  const APP_ASSET_VER = "2.3.4";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -59,6 +59,7 @@
     showPhonetic: true,
     showEnglish: true,
     showStoryText: true,
+    highlightPrefs: { "1": true, "2": false, "3": false },
     voiceOn: true,
     vocabFilter: "all", // all | routine | comedy
     vocabCards: [],
@@ -107,7 +108,14 @@
     } catch (_) {
       /* ignore storage errors in sandboxed iframes */
     }
-    return { seenWords: {}, completedPages: {}, storyLevel: "1", quizLevel: "1", showStoryText: true };
+    return {
+      seenWords: {},
+      completedPages: {},
+      storyLevel: "1",
+      quizLevel: "1",
+      showStoryText: true,
+      highlightPrefs: { "1": true, "2": false, "3": false },
+    };
   }
 
   function saveProgress() {
@@ -115,13 +123,14 @@
       state.progress.storyLevel = state.storyLevel;
       state.progress.quizLevel = state.quizLevel;
       state.progress.showStoryText = state.showStoryText;
+      state.progress.highlightPrefs = { ...state.highlightPrefs };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (_) {
       /* ignore storage errors */
     }
   }
 
-  // Restore saved reading, quiz levels, and story text preference cleanly
+  // Restore saved reading, quiz levels, story text, and highlight preferences cleanly
   if (state.progress && ["1", "2", "3"].includes(String(state.progress.storyLevel))) {
     state.storyLevel = String(state.progress.storyLevel);
   }
@@ -130,6 +139,17 @@
   }
   if (state.progress && typeof state.progress.showStoryText === "boolean") {
     state.showStoryText = state.progress.showStoryText;
+  }
+  if (state.progress && state.progress.highlightPrefs && typeof state.progress.highlightPrefs === "object") {
+    ["1", "2", "3"].forEach((lvl) => {
+      if (typeof state.progress.highlightPrefs[lvl] === "boolean") {
+        state.highlightPrefs[lvl] = state.progress.highlightPrefs[lvl];
+      }
+    });
+  }
+
+  function isHighlightsOn() {
+    return Boolean(state.highlightPrefs[String(state.storyLevel || "1")]);
   }
 
   // ---------- Asset & Audio Resolution (Supports Standalone Bundle OR Relative Files) ----------
@@ -323,6 +343,10 @@
     if (state.activeAudio) {
       const prev = state.activeAudio;
       prev._cancelled = true;
+      if (prev._progressTimer) {
+        clearInterval(prev._progressTimer);
+        prev._progressTimer = null;
+      }
       state.activeAudio = null;
       try {
         prev.pause();
@@ -343,23 +367,30 @@
     const src = resolveAsset(relPath);
     const audio = new Audio(src);
     audio._cancelled = false;
+    audio._progressTimer = null;
     state.activeAudio = audio;
     syncWakeLock();
 
     if (triggerEl) triggerEl.classList.add("speaking");
     const clearRing = () => {
+      if (audio._progressTimer) {
+        clearInterval(audio._progressTimer);
+        audio._progressTimer = null;
+      }
       if (triggerEl) triggerEl.classList.remove("speaking");
       if (state.activeAudio === audio) state.activeAudio = null;
       syncWakeLock();
     };
 
     if (onProgressCallback) {
-      audio.addEventListener("timeupdate", () => {
+      const emitProgress = () => {
         if (audio._cancelled || state.activeAudio !== audio || audio.ended || audio.paused) return;
         if (audio.duration && isFinite(audio.duration) && audio.duration > 0) {
           onProgressCallback(audio.currentTime / audio.duration);
         }
-      });
+      };
+      audio.addEventListener("timeupdate", emitProgress);
+      audio._progressTimer = setInterval(emitProgress, 65);
     }
 
     audio.addEventListener("ended", () => {
@@ -518,6 +549,31 @@
     });
   }
 
+  function syncHighlightsToggle() {
+    const on = isHighlightsOn();
+    document.body.classList.toggle("highlights-off", !on);
+    ["btn-ra-highlights", "btn-ra-fs-highlights"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("active", on);
+      el.setAttribute("aria-pressed", String(on));
+      el.textContent = on ? "Highlights On" : "Highlights Off";
+    });
+    if (state.view === "readaloud" && state.bookData && state.bookData.spreads) {
+      const sp = state.bookData.spreads[state.readaloudIndex];
+      if (sp) {
+        const activeId =
+          on && state.readaloudBeat && typeof state.readaloudBeat === "object"
+            ? state.readaloudBeat.id
+            : null;
+        document.querySelectorAll("#readaloud-mr .beat-phrase").forEach((el) => {
+          el.classList.toggle("active-phrase", Boolean(activeId && el.dataset.beatId === activeId));
+        });
+        renderVisualOverlays("readaloud", sp, on ? state.readaloudBeat : null);
+      }
+    }
+  }
+
   function enterReadaloudFullscreen() {
     if (state.view !== "readaloud") return;
     state.readaloudFullscreen = true;
@@ -526,6 +582,7 @@
     if (fsBar) fsBar.classList.remove("hidden");
     syncAutoplayBtn();
     syncStoryTextToggle();
+    syncHighlightsToggle();
     syncWakeLock();
     const el = document.documentElement;
     if (el && el.requestFullscreen && !document.fullscreenElement) {
@@ -620,6 +677,7 @@
     state.storyLevel = String(levelStr || "1");
     saveProgress();
     syncLevelButtons();
+    syncHighlightsToggle();
     state.readaloudIndex = 0;
     state.readaloudBeat = null;
     setView("readaloud");
@@ -1831,6 +1889,13 @@
     const bubbleEl = document.getElementById(`${prefix}-bubbles`);
     if (!spotEl || !bubbleEl || !sp) return;
 
+    if (prefix === "readaloud" && !isHighlightsOn()) {
+      spotEl.classList.remove("active");
+      spotEl.innerHTML = "";
+      bubbleEl.innerHTML = "";
+      return;
+    }
+
     const isObj = beatOrKey && typeof beatOrKey === "object";
     const beatType = isObj ? beatOrKey.type : beatOrKey;
     const regions = sp.image_regions || {};
@@ -1865,6 +1930,7 @@
       spotEl.classList.add("active");
     } else {
       spotEl.classList.remove("active");
+      spotEl.innerHTML = "";
     }
 
     bubbleEl.innerHTML = "";
@@ -2000,20 +2066,46 @@
     return fs;
   }
 
+  function computeSpokenTimeline(storyMr) {
+    const text = storyMr || "";
+    const cum = [0];
+    let total = 0;
+    for (let i = 0; i < text.length; i += 1) {
+      const ch = text[i];
+      let w = 1.0;
+      if (/["'“”]/.test(ch)) {
+        w = 0;
+      } else if (/[.।!?—]/.test(ch)) {
+        w = 4.5;
+      } else if (/[,;:]/.test(ch)) {
+        w = 2.2;
+      } else if (/\s/.test(ch)) {
+        w = 0.6;
+      } else if (/[\u0901-\u0903\u093C\u093E-\u094D\u0951-\u0954]/.test(ch)) {
+        w = 0.35;
+      }
+      total += w;
+      cum.push(total);
+    }
+    return { cum, totalWeight: Math.max(total, 1) };
+  }
+
   function getResolvedBeats(sp) {
     const lvl = getLevelStory(sp);
     const storyMr = (lvl && lvl.story_mr) || "";
-    const rawBeats = sp.story_beats || [];
-    if (!rawBeats.length) {
+    if (!Array.isArray(sp.story_beats)) {
       const splitAt = typeof sp.full_story.comedy_split === "number" ? sp.full_story.comedy_split : 0.5;
       const regions = sp.image_regions || {};
       return [
-        { id: "routine", type: "routine", region: regions.routine, startFrac: 0, startIdx: -1, endIdx: -1 },
-        { id: "comedy", type: "comedy", region: regions.comedy, startFrac: splitAt, startIdx: -1, endIdx: -1 },
+        { id: "routine", type: "routine", region: regions.routine, startFrac: 0, endFrac: splitAt, startIdx: -1, endIdx: -1 },
+        { id: "comedy", type: "comedy", region: regions.comedy, startFrac: splitAt, endFrac: 1.0, startIdx: -1, endIdx: -1 },
       ];
     }
+    const rawBeats = sp.story_beats;
+    if (!rawBeats.length) return [];
 
     const totalLen = Math.max(storyMr.length, 1);
+    const timeline = computeSpokenTimeline(storyMr);
     const resolved = [];
     rawBeats.forEach((b) => {
       const m = b.match && b.match[state.storyLevel];
@@ -2025,13 +2117,26 @@
         matchText: m,
         startIdx: idx,
         endIdx: idx + m.length,
-        startFrac: idx / totalLen,
+        rawStartFrac: idx / totalLen,
       });
     });
 
     resolved.sort((a, b) => a.startIdx - b.startIdx);
     resolved.forEach((b, i) => {
-      b.startFrac = i === 0 ? 0 : Math.max(0.02, b.startFrac - 0.018);
+      if (b.scoped === true) {
+        const wStart = timeline.cum[b.startIdx] / timeline.totalWeight;
+        const wEnd = timeline.cum[b.endIdx] / timeline.totalWeight;
+        b.startFrac = Math.max(0, wStart - 0.03);
+        b.endFrac = Math.min(1.0, Math.max(wEnd + 0.06, b.startFrac + 0.18));
+      } else {
+        b.startFrac = i === 0 ? 0 : Math.max(0.02, b.rawStartFrac - 0.018);
+        b.endFrac = 1.0;
+      }
+    });
+    resolved.forEach((b, i) => {
+      if (i + 1 < resolved.length) {
+        b.endFrac = Math.max(b.startFrac, Math.min(b.endFrac, resolved[i + 1].startFrac));
+      }
     });
     return resolved;
   }
@@ -2087,14 +2192,15 @@
     const isObj = beatOrKey && typeof beatOrKey === "object";
     const beatType = isObj ? beatOrKey.type : beatOrKey;
     const beatId = isObj ? beatOrKey.id : null;
+    const showHl = isHighlightsOn();
 
     const rPill = document.getElementById("ra-pill-routine");
     const cPill = document.getElementById("ra-pill-comedy");
-    if (rPill) rPill.classList.toggle("active-beat", beatType === "routine");
-    if (cPill) cPill.classList.toggle("active-beat", beatType === "comedy");
+    if (rPill) rPill.classList.toggle("active-beat", showHl && beatType === "routine");
+    if (cPill) cPill.classList.toggle("active-beat", showHl && beatType === "comedy");
 
     document.querySelectorAll("#readaloud-mr .beat-phrase").forEach((el) => {
-      el.classList.toggle("active-phrase", Boolean(beatId && el.dataset.beatId === beatId));
+      el.classList.toggle("active-phrase", Boolean(showHl && beatId && el.dataset.beatId === beatId));
     });
 
     renderVisualOverlays("readaloud", sp, beatOrKey);
@@ -2106,16 +2212,19 @@
     if (!sp || !sp.full_story) return;
     const lvl = getLevelStory(sp);
     const beats = getResolvedBeats(sp);
+    const hasScoped = beats.some((b) => b.scoped);
     const hearBtn =
       state.readaloudFullscreen && !state.showStoryText
         ? document.getElementById("btn-ra-fs-listen")
         : document.getElementById("btn-readaloud-hear-page");
     let maxBeatIdx = 0;
 
-    if (beats.length) {
-      setReadaloudBeat(sp, beats[0]);
+    if (!beats.length) {
+      setReadaloudBeat(sp, null);
+    } else if (hasScoped) {
+      setReadaloudBeat(sp, beats[0].startFrac <= 0.01 ? beats[0] : null);
     } else {
-      setReadaloudBeat(sp, "routine");
+      setReadaloudBeat(sp, beats[0]);
     }
 
     playMarathiAudio(
@@ -2123,25 +2232,43 @@
       lvl.story_mr,
       hearBtn,
       () => {
-        if (state.view === "readaloud" && advanceAfter && state.readaloudAuto) {
-          clearReadaloudTimer();
-          state.readaloudTimer = setTimeout(() => {
-            if (state.view !== "readaloud" || !state.readaloudAuto) return;
-            if (state.readaloudIndex < spreads.length - 1) {
-              state.readaloudIndex += 1;
-              state.readaloudBeat = null;
-              renderReadaloudPage(true);
-            } else {
-              state.readaloudAuto = false;
-              syncAutoplayBtn();
-              setView("complete");
-              renderComplete({ mode: "readaloud" });
-            }
-          }, 1400);
+        if (state.view === "readaloud") {
+          if (hasScoped || !beats.length) {
+            setReadaloudBeat(sp, null);
+          }
+          if (advanceAfter && state.readaloudAuto) {
+            clearReadaloudTimer();
+            state.readaloudTimer = setTimeout(() => {
+              if (state.view !== "readaloud" || !state.readaloudAuto) return;
+              if (state.readaloudIndex < spreads.length - 1) {
+                state.readaloudIndex += 1;
+                state.readaloudBeat = null;
+                renderReadaloudPage(true);
+              } else {
+                state.readaloudAuto = false;
+                syncAutoplayBtn();
+                setView("complete");
+                renderComplete({ mode: "readaloud" });
+              }
+            }, 1400);
+          }
         }
       },
       (progress) => {
         if (state.view !== "readaloud" || !beats.length) return;
+        if (hasScoped) {
+          let activeBeat = null;
+          for (let i = 0; i < beats.length; i += 1) {
+            if (progress >= beats[i].startFrac && progress < beats[i].endFrac) {
+              activeBeat = beats[i];
+              break;
+            }
+          }
+          if (activeBeat !== state.readaloudBeat) {
+            setReadaloudBeat(sp, activeBeat);
+          }
+          return;
+        }
         let targetIdx = 0;
         for (let i = 0; i < beats.length; i += 1) {
           if (progress >= beats[i].startFrac) targetIdx = i;
@@ -2165,6 +2292,7 @@
     const seq = (state.readaloudRenderSeq = (state.readaloudRenderSeq || 0) + 1);
 
     syncLevelButtons();
+    syncHighlightsToggle();
     const lvl = getLevelStory(sp);
     const beats = getResolvedBeats(sp);
     const roomEl = document.getElementById("readaloud-room-title");
@@ -2197,8 +2325,18 @@
     mrEl.innerHTML = buildReadaloudTextHtml(sp, beats);
     mrEl.querySelectorAll(".beat-phrase").forEach((el) => {
       const focusBeat = () => {
+        if (!isHighlightsOn()) return;
         const found = beats.find((b) => b.id === el.dataset.beatId);
-        if (found) setReadaloudBeat(sp, found);
+        if (found) {
+          state.readaloudAuto = false;
+          syncAutoplayBtn();
+          stopAudio();
+          const isSame =
+            state.readaloudBeat &&
+            typeof state.readaloudBeat === "object" &&
+            state.readaloudBeat.id === found.id;
+          setReadaloudBeat(sp, isSame ? null : found);
+        }
       };
       el.addEventListener("click", focusBeat);
       el.addEventListener("keydown", (ev) => {
@@ -2241,7 +2379,7 @@
           stopAudio();
           state.readaloudIndex = idx;
           state.readaloudBeat = null;
-          renderReadaloudPage(true);
+          renderReadaloudPage(state.readaloudAuto);
         });
         dotsWrap.appendChild(dot);
       });
@@ -2249,18 +2387,24 @@
 
     syncAutoplayBtn();
     syncStoryTextToggle();
+    syncHighlightsToggle();
 
     const startBeat = () => {
       if (state.readaloudRenderSeq !== seq || state.view !== "readaloud") return;
       img.dataset.loadedSrc = nextSrc;
-      if (autoSpeak) {
+      if (autoSpeak && state.readaloudAuto) {
         playCurrentReadaloudPage(true);
       } else {
-        const initialBeat =
-          state.readaloudBeat && typeof state.readaloudBeat === "object"
-            ? beats.find((b) => b.id === state.readaloudBeat.id) || beats[0]
-            : beats[0] || "routine";
-        setReadaloudBeat(sp, initialBeat);
+        const hasScoped = beats.some((b) => b.scoped);
+        if (!beats.length || hasScoped) {
+          setReadaloudBeat(sp, null);
+        } else {
+          const initialBeat =
+            state.readaloudBeat && typeof state.readaloudBeat === "object"
+              ? beats.find((b) => b.id === state.readaloudBeat.id) || beats[0]
+              : beats[0];
+          setReadaloudBeat(sp, initialBeat);
+        }
       }
     };
 
@@ -3330,19 +3474,25 @@
         state.storyLevel = btn.dataset.level;
         saveProgress();
         syncLevelButtons();
+        syncHighlightsToggle();
         state.readaloudBeat = null;
-        renderReadaloudPage(true);
+        renderReadaloudPage(state.readaloudAuto);
       });
     });
 
     document.getElementById("readaloud-frame").addEventListener("click", () => {
+      if (!isHighlightsOn()) return;
       const sp = state.bookData && state.bookData.spreads[state.readaloudIndex];
       if (!sp) return;
+      const beats = getResolvedBeats(sp);
+      if (!beats.length) {
+        setReadaloudBeat(sp, null);
+        return;
+      }
       if (state.readaloudBeat) {
         setReadaloudBeat(sp, null);
       } else {
-        const beats = getResolvedBeats(sp);
-        setReadaloudBeat(sp, beats[0] || "routine");
+        setReadaloudBeat(sp, beats[0]);
       }
     });
 
@@ -3382,6 +3532,18 @@
     document.getElementById("btn-readaloud-hear-page").addEventListener("click", hearCurrentPage);
     const fsListenBtn = document.getElementById("btn-ra-fs-listen");
     if (fsListenBtn) fsListenBtn.addEventListener("click", hearCurrentPage);
+
+    const toggleHighlights = (ev) => {
+      if (ev) ev.stopPropagation();
+      const lvl = String(state.storyLevel || "1");
+      state.highlightPrefs[lvl] = !isHighlightsOn();
+      saveProgress();
+      syncHighlightsToggle();
+    };
+    const raHlBtn = document.getElementById("btn-ra-highlights");
+    const raFsHlBtn = document.getElementById("btn-ra-fs-highlights");
+    if (raHlBtn) raHlBtn.addEventListener("click", toggleHighlights);
+    if (raFsHlBtn) raFsHlBtn.addEventListener("click", toggleHighlights);
 
     const toggleStoryText = (ev) => {
       if (ev) ev.stopPropagation();
@@ -3474,7 +3636,7 @@
         stopAudio();
         state.readaloudIndex -= 1;
         state.readaloudBeat = null;
-        renderReadaloudPage(true);
+        renderReadaloudPage(state.readaloudAuto);
       }
     };
     const goRaNext = () => {
@@ -3482,7 +3644,7 @@
       if (state.readaloudIndex < state.bookData.spreads.length - 1) {
         state.readaloudIndex += 1;
         state.readaloudBeat = null;
-        renderReadaloudPage(true);
+        renderReadaloudPage(state.readaloudAuto);
       } else {
         state.readaloudAuto = false;
         setView("complete");

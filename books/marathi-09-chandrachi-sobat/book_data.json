@@ -117,7 +117,7 @@
         "target_mr": "माया चंद्र बघतेय.",
         "target_phonetic": "Maya chan-dra bagh-tey.",
         "audio_slug": "sq_sent_01",
-        "spotlight_type": "routine",
+        "spotlight_type": "comedy",
         "sov_hint_en": "Who (माया) + what (चंद्र) + action (बघतेय.) at the end!",
         "tokens": [
           {
@@ -178,12 +178,7 @@
         "comedy_split": 0.56
       },
       "image_regions": {
-        "routine": {
-          "cx": 36,
-          "cy": 58,
-          "rx": 18,
-          "ry": 29
-        },
+        "routine": null,
         "comedy": {
           "cx": 87.5,
           "cy": 16,
@@ -194,25 +189,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Everyone steps into backyard",
-          "region": {
-            "cx": 36,
-            "cy": 57,
-            "rx": 15,
-            "ry": 28
-          },
-          "match": {
-            "1": "रात्री सगळे अंगणात आले.",
-            "2": "रात्री आई, माया आणि लिओ अंगणात आले.",
-            "3": "थंडगार रात्री आई, माया आणि लिओ अंगणात आले."
-          }
-        },
-        {
-          "id": "b2",
+          "id": "b1_chandra",
           "type": "comedy",
-          "label_en": "Bright full moon high in upper sky",
+          "scoped": true,
+          "label_en": "Moon (चंद्र)",
           "region": {
             "cx": 87.5,
             "cy": 16,
@@ -220,9 +200,9 @@
             "ry": 9.5
           },
           "match": {
-            "1": "वर मोठा चंद्र चमकतोय!",
-            "2": "आकाशात गोल चंद्र चमकतोय!",
-            "3": "वर निळ्या आकाशात गोल चंद्र चमकत होता!"
+            "1": "चंद्र",
+            "2": "चंद्र",
+            "3": "चंद्र"
           }
         }
       ]
@@ -345,69 +325,20 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 29,
-          "cy": 46,
-          "rx": 12,
-          "ry": 39
+          "cx": 24.5,
+          "cy": 60,
+          "rx": 8,
+          "ry": 23
         },
         "comedy": {
-          "cx": 79,
-          "cy": 47,
-          "rx": 19,
-          "ry": 43
+          "cx": 69.5,
+          "cy": 63,
+          "rx": 7.5,
+          "ry": 24
         }
       },
-      "speech_bubbles": [
-        {
-          "speaker": "maya",
-          "beat": "comedy",
-          "mr": "अरे, हा पुढे कसा आला?",
-          "en": "Hey, how did it move ahead?",
-          "x": 74,
-          "y": 29,
-          "tail": "bottom-left"
-        }
-      ],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Maya walks & moon moves ahead",
-          "region": {
-            "cx": 29,
-            "cy": 46,
-            "rx": 12,
-            "ry": 39
-          },
-          "match": {
-            "1": "माया पुढे चालली, चंद्र पुढे आला!",
-            "2": "माया पुढे चालली, तसा चंद्रही पुढे आला!",
-            "3": "माया अंगणातून पुढे चालत गेली, तसा चंद्रही तिच्यासोबत पुढे आला!"
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Maya stops & moon stops above",
-          "region": {
-            "cx": 79,
-            "cy": 47,
-            "rx": 19,
-            "ry": 43
-          },
-          "match": {
-            "1": "ती थांबली—चंद्र पण थांबला!",
-            "2": "ती थांबताच चंद्रही थांबला!",
-            "3": "ती थांबली तर चंद्रसुद्धा थांबला!"
-          },
-          "bubble": {
-            "mr": "अरे, हा पुढे कसा आला?",
-            "en": "Hey, how did it move ahead?",
-            "x": 74,
-            "y": 29
-          }
-        }
-      ]
+      "speech_bubbles": [],
+      "story_beats": []
     },
     {
       "page_number": 3,
@@ -532,70 +463,11 @@
         "comedy_split": 0.56
       },
       "image_regions": {
-        "routine": {
-          "cx": 30,
-          "cy": 55,
-          "rx": 17,
-          "ry": 38
-        },
-        "comedy": {
-          "cx": 62,
-          "cy": 71,
-          "rx": 14,
-          "ry": 26
-        }
+        "routine": null,
+        "comedy": null
       },
-      "speech_bubbles": [
-        {
-          "speaker": "maya",
-          "beat": "comedy",
-          "mr": "चंद्र माझ्या मागे का येतो?",
-          "en": "Why does the moon follow me?",
-          "x": 41,
-          "y": 14,
-          "tail": "bottom-left"
-        }
-      ],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Maya goes to Mom with a question",
-          "region": {
-            "cx": 30,
-            "cy": 55,
-            "rx": 17,
-            "ry": 38
-          },
-          "match": {
-            "1": "मायाने आईला प्रश्न विचारला",
-            "2": "मायाने आईला विचारलं,",
-            "3": "माया आईकडे गेली आणि तिने प्रश्न विचारला,"
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Why does the moon follow me?",
-          "region": {
-            "cx": 58,
-            "cy": 34,
-            "rx": 36,
-            "ry": 28
-          },
-          "bubble": {
-            "mr": "चंद्र माझ्या मागे का येतो?",
-            "en": "Why does the moon follow me?",
-            "x": 41,
-            "y": 14
-          },
-          "match": {
-            "1": "\"चंद्र माझ्या मागे का येतो?\"",
-            "2": "\"आई, मी चालले की चंद्र माझ्या मागे का येतो?\"",
-            "3": "\"आई, मी चालले की चंद्र माझ्या मागे का येतो? मी थांबले तर तो का थांबतो?\""
-          }
-        }
-      ]
+      "speech_bubbles": [],
+      "story_beats": []
     },
     {
       "page_number": 4,
@@ -721,81 +593,30 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 44,
-          "cy": 64,
-          "rx": 12,
-          "ry": 28
+          "cx": 48.5,
+          "cy": 46.5,
+          "rx": 4.0,
+          "ry": 5.5
         },
-        "comedy": {
-          "cx": 65,
-          "cy": 60,
-          "rx": 33,
-          "ry": 31
-        }
+        "comedy": null
       },
-      "speech_bubbles": [
-        {
-          "speaker": "ai",
-          "beat": "routine",
-          "mr": "सगळे चंद्राकडे बोट दाखवा!",
-          "en": "Everyone, point at the moon!",
-          "x": 16,
-          "y": 7,
-          "tail": "bottom-left"
-        },
-        {
-          "speaker": "maya",
-          "beat": "comedy",
-          "mr": "ते एकाच दिशेला कसे?",
-          "en": "How in the same direction?",
-          "x": 52,
-          "y": 20,
-          "tail": "bottom-left"
-        }
-      ],
+      "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "b1_bot",
           "type": "routine",
-          "label_en": "Mom tells everyone to point at the moon",
+          "scoped": true,
+          "label_en": "Pointing finger (बोट)",
           "region": {
-            "cx": 21,
-            "cy": 58,
-            "rx": 13,
-            "ry": 37
-          },
-          "bubble": {
-            "mr": "सगळे चंद्राकडे बोट दाखवा!",
-            "en": "Everyone, point at the moon!",
-            "x": 16,
-            "y": 7
+            "cx": 48.5,
+            "cy": 46.5,
+            "rx": 4.0,
+            "ry": 5.5
           },
           "match": {
-            "1": "आई म्हणाली, \"सगळे चंद्राकडे बोट दाखवा!\"",
-            "2": "आई म्हणाली, \"सगळे चंद्राकडे बोट दाखवा!\"",
-            "3": "आईने एक खेळ सांगितला—\"सगळे चंद्राकडे बोट दाखवा!\""
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "All three arms point in one parallel direction",
-          "region": {
-            "cx": 65,
-            "cy": 60,
-            "rx": 33,
-            "ry": 31
-          },
-          "bubble": {
-            "mr": "ते एकाच दिशेला कसे?",
-            "en": "How in the same direction?",
-            "x": 52,
-            "y": 20
-          },
-          "match": {
-            "1": "बघा, सगळ्यांचे हात एकाच दिशेला आहेत!",
-            "2": "माया थक्क झाली—तिघांचे हात एकाच दिशेला कसे?",
-            "3": "माया थक्क झाली—तिघांचे हात तर एकाच दिशेला होते!"
+            "1": "बोट",
+            "2": "बोट",
+            "3": "बोट"
           }
         }
       ]
@@ -924,66 +745,35 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 63,
-          "cy": 34,
-          "rx": 18,
-          "ry": 27
+          "cx": 64,
+          "cy": 31,
+          "rx": 17,
+          "ry": 24
         },
         "comedy": {
-          "cx": 63,
-          "cy": 53,
-          "rx": 32,
-          "ry": 41
+          "cx": 85,
+          "cy": 72,
+          "rx": 12,
+          "ry": 15
         }
       },
-      "speech_bubbles": [
-        {
-          "speaker": "ai",
-          "beat": "routine",
-          "mr": "आता सगळे झाडाकडे बोट दाखवा!",
-          "en": "Now everyone, point at the tree!",
-          "x": 28,
-          "y": 20,
-          "tail": "bottom-left"
-        }
-      ],
+      "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "b1_jhaad",
           "type": "routine",
-          "label_en": "Mom tells everyone to point at the tree",
+          "scoped": true,
+          "label_en": "Oak tree (झाड)",
           "region": {
-            "cx": 22,
-            "cy": 64,
-            "rx": 14,
-            "ry": 29
-          },
-          "bubble": {
-            "mr": "आता सगळे झाडाकडे बोट दाखवा!",
-            "en": "Now everyone, point at the tree!",
-            "x": 28,
-            "y": 20
+            "cx": 64,
+            "cy": 31,
+            "rx": 17,
+            "ry": 24
           },
           "match": {
-            "1": "\"आता सगळे झाडाकडे बोट दाखवा!\"",
-            "2": "मग आईने सांगितलं, \"आता सगळे झाडाकडे बोट दाखवा!\"",
-            "3": "मग आईने सांगितलं, \"आता सगळे झाडाकडे बोट दाखवा!\""
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Converging arms meet on near tree",
-          "region": {
-            "cx": 63,
-            "cy": 53,
-            "rx": 32,
-            "ry": 41
-          },
-          "match": {
-            "1": "बघा, त्यांचे हात झाडावर मिळाले!",
-            "2": "झाड जवळ आहे—म्हणून लिओ, बदक आणि चिमणीचे हात एका जागी मिळाले!",
-            "3": "लगेच लिओ, बदक आणि चिमणीने बोट दाखवलं—झाड जवळ असल्यामुळे त्यांचे हात तिरपे होऊन झाडावर मिळाले!"
+            "1": "झाडाकडे",
+            "2": "झाडाकडे",
+            "3": "झाडाकडे"
           }
         }
       ]
@@ -1111,54 +901,11 @@
         "comedy_split": 0.48
       },
       "image_regions": {
-        "routine": {
-          "cx": 57,
-          "cy": 38,
-          "rx": 36,
-          "ry": 29
-        },
-        "comedy": {
-          "cx": 42,
-          "cy": 65,
-          "rx": 12,
-          "ry": 27
-        }
+        "routine": null,
+        "comedy": null
       },
       "speech_bubbles": [],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Mom compares nearby tree vs faraway moon",
-          "region": {
-            "cx": 57,
-            "cy": 38,
-            "rx": 36,
-            "ry": 29
-          },
-          "match": {
-            "1": "आईने सांगितलं, \"झाड आपल्या जवळ आहे. चंद्र खूप दूर आहे.",
-            "2": "आई समजावून सांगते, \"झाड आपल्या जवळ आहे, पण चंद्र खूप खूप दूर आहे.",
-            "3": "आई प्रेमाने समजावून सांगते, \"बघ माया, झाड आपल्या जवळ आहे, पण चंद्र तर खूप खूप दूर आहे."
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Maya thinks deeply about moon walking along",
-          "region": {
-            "cx": 42,
-            "cy": 65,
-            "rx": 12,
-            "ry": 27
-          },
-          "match": {
-            "1": "म्हणून चंद्र आपल्या बरोबर येतो असं वाटतं, पण झाड नाही.\"",
-            "2": "म्हणून आपण चाललो की चंद्र आपल्या बरोबर येतो असं वाटतं, पण झाड नाही.\"",
-            "3": "म्हणून आपण चाललो की चंद्र आपल्या बरोबर येतो असं वाटतं, पण जवळचं झाड मागे राहतं.\""
-          }
-        }
-      ]
+      "story_beats": []
     },
     {
       "page_number": 7,
@@ -1277,101 +1024,11 @@
         "comedy_split": 0.55
       },
       "image_regions": {
-        "routine": {
-          "cx": 42,
-          "cy": 60,
-          "rx": 18,
-          "ry": 36
-        },
-        "comedy": {
-          "cx": 59,
-          "cy": 64,
-          "rx": 11,
-          "ry": 31
-        }
+        "routine": null,
+        "comedy": null
       },
-      "speech_bubbles": [
-        {
-          "speaker": "maya",
-          "beat": "comedy",
-          "mr": "पण का? मला समजलं नाही.",
-          "en": "But why? I didn't understand.",
-          "x": 58,
-          "y": 21,
-          "tail": "bottom-left"
-        },
-        {
-          "speaker": "ai",
-          "beat": "routine",
-          "mr": "काही हरकत नाही!",
-          "en": "That's okay!",
-          "x": 20,
-          "y": 11,
-          "tail": "bottom-left"
-        }
-      ],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Mom explains pointing at moon vs tree",
-          "region": {
-            "cx": 62,
-            "cy": 42,
-            "rx": 34,
-            "ry": 34
-          },
-          "match": {
-            "1": "\"चंद्राकडे बोट दाखवताना सगळ्यांचे हात एकाच दिशेला जातात. पण झाडाकडे दाखवताना ते झाडावर मिळतात.\"",
-            "2": "\"तसेच चंद्राकडे बोट दाखवताना सगळ्यांचे हात एकाच दिशेला जातात. पण झाडाकडे दाखवताना ते झाडावर मिळतात.\"",
-            "3": "\"तसेच चंद्राकडे बोट दाखवताना सगळ्यांचे हात एकाच दिशेला जातात, पण जवळच्या झाडाकडे दाखवताना ते झाडावर मिळतात.\""
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Maya honestly puzzles: But why? I didn't understand.",
-          "region": {
-            "cx": 59,
-            "cy": 64,
-            "rx": 11,
-            "ry": 31
-          },
-          "bubble": {
-            "mr": "पण का? मला समजलं नाही.",
-            "en": "But why? I didn't understand.",
-            "x": 58,
-            "y": 21
-          },
-          "match": {
-            "1": "माया म्हणाली, \"पण का? मला समजलं नाही.\"",
-            "2": "माया गोंधळली—\"पण का? मला समजलं नाही.\"",
-            "3": "माया अजूनही गोंधळलीय—\"पण का? मला समजलं नाही.\""
-          }
-        },
-        {
-          "id": "b3",
-          "type": "routine",
-          "label_en": "Mom smiles warmly: That's okay!",
-          "region": {
-            "cx": 42,
-            "cy": 60,
-            "rx": 18,
-            "ry": 36
-          },
-          "bubble": {
-            "mr": "काही हरकत नाही!",
-            "en": "That's okay!",
-            "x": 20,
-            "y": 11
-          },
-          "match": {
-            "1": "आई हसली—\"काही हरकत नाही!\"",
-            "2": "आई हसली—\"काही हरकत नाही!\"",
-            "3": "आई हसून जवळ घेत म्हणाली, \"काही हरकत नाही, हळूहळू समजेल!\""
-          }
-        }
-      ]
+      "speech_bubbles": [],
+      "story_beats": []
     },
     {
       "page_number": 8,
@@ -1491,66 +1148,52 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 34,
-          "cy": 36,
-          "rx": 11,
-          "ry": 15
+          "cx": 33.0,
+          "cy": 35.5,
+          "rx": 7.5,
+          "ry": 12.5
         },
         "comedy": {
-          "cx": 79,
-          "cy": 78,
-          "rx": 13,
-          "ry": 16
+          "cx": 79.0,
+          "cy": 79.0,
+          "rx": 11.5,
+          "ry": 15.0
         }
       },
-      "speech_bubbles": [
-        {
-          "speaker": "duck",
-          "beat": "comedy",
-          "mr": "खूप दूर आहे!",
-          "en": "It's so far!",
-          "x": 80,
-          "y": 38,
-          "tail": "bottom-left"
-        }
-      ],
+      "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "b1_oodane",
           "type": "routine",
-          "label_en": "Duck flies easily onto the nearby oak branch",
+          "scoped": true,
+          "label_en": "Duck flying onto branch (उडणे)",
           "region": {
-            "cx": 34,
-            "cy": 36,
-            "rx": 11,
-            "ry": 15
+            "cx": 33.0,
+            "cy": 35.5,
+            "rx": 7.5,
+            "ry": 12.5
           },
           "match": {
-            "1": "बदक उडून पटकन झाडावर बसलं.",
-            "2": "बदक उडून लगेच जवळच्या झाडावर गेलं!",
-            "3": "ते उडून पटकन जवळच्या झाडावर बसलं,"
+            "1": "उडून",
+            "2": "उडून",
+            "3": "उडून"
           }
         },
         {
-          "id": "b2",
+          "id": "b2_damla",
           "type": "comedy",
-          "label_en": "Duck flops down tired trying to fly to the distant moon",
+          "scoped": true,
+          "label_en": "Duck flopped tired (दमलं!)",
           "region": {
-            "cx": 79,
-            "cy": 78,
-            "rx": 13,
-            "ry": 16
-          },
-          "bubble": {
-            "mr": "खूप दूर आहे!",
-            "en": "It's so far!",
-            "x": 80,
-            "y": 38
+            "cx": 79.0,
+            "cy": 79.0,
+            "rx": 11.5,
+            "ry": 15.0
           },
           "match": {
-            "1": "मग ते चंद्राकडे उडायला गेलं—पण दमलं!",
-            "2": "मग ते चंद्राकडे उडायला लागलं—पण चंद्र खूप दूर होता, बदक दमलं!",
-            "3": "पण चंद्राकडे उडताना मात्र खूप दमून खाली बसलं!"
+            "1": "दमलं!",
+            "2": "दमलं!",
+            "3": "दमून"
           }
         }
       ]
@@ -1678,86 +1321,11 @@
         "comedy_split": 0.62
       },
       "image_regions": {
-        "routine": {
-          "cx": 82,
-          "cy": 48,
-          "rx": 17,
-          "ry": 44
-        },
-        "comedy": {
-          "cx": 58,
-          "cy": 39,
-          "rx": 9,
-          "ry": 33
-        }
+        "routine": null,
+        "comedy": null
       },
-      "speech_bubbles": [
-        {
-          "speaker": "maya",
-          "beat": "routine",
-          "mr": "बघ आई, बरोबर आला!",
-          "en": "Look Mom, it came along!",
-          "x": 67,
-          "y": 26,
-          "tail": "bottom-right"
-        }
-      ],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Family walks together (left panel)",
-          "region": {
-            "cx": 27,
-            "cy": 48,
-            "rx": 20,
-            "ry": 43
-          },
-          "match": {
-            "1": "आता सगळे एकत्र चालतायत.",
-            "2": "आता आई, माया आणि लिओ एकत्र चालतायत.",
-            "3": "आता सगळे हसत-खेळत अंगणातून चालायला लागले."
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Nearby tree stays behind on left edge",
-          "region": {
-            "cx": 58,
-            "cy": 39,
-            "rx": 9,
-            "ry": 33
-          },
-          "match": {
-            "1": "झाड मागे राहिलं,",
-            "2": "जवळचं झाड मागे राहिलं,",
-            "3": "जवळचं झाड मागे राहिलं,"
-          }
-        },
-        {
-          "id": "b3",
-          "type": "routine",
-          "label_en": "Moon glides along with them (right panel)",
-          "region": {
-            "cx": 82,
-            "cy": 48,
-            "rx": 17,
-            "ry": 44
-          },
-          "match": {
-            "1": "पण चंद्र बरोबर येतोय!",
-            "2": "पण दूरचा चंद्र त्यांच्या बरोबर येतोय!",
-            "3": "पण दूरचा चंद्र मात्र शांतपणे त्यांच्या बरोबर येत होता!"
-          },
-          "bubble": {
-            "mr": "बघ आई, बरोबर आला!",
-            "en": "Look Mom, it came along!",
-            "x": 67,
-            "y": 26
-          }
-        }
-      ]
+      "speech_bubbles": [],
+      "story_beats": []
     },
     {
       "page_number": 10,
@@ -1882,54 +1450,11 @@
         "comedy_split": 0.56
       },
       "image_regions": {
-        "routine": {
-          "cx": 37,
-          "cy": 61,
-          "rx": 16,
-          "ry": 33
-        },
-        "comedy": {
-          "cx": 47,
-          "cy": 70,
-          "rx": 7.5,
-          "ry": 22
-        }
+        "routine": null,
+        "comedy": null
       },
       "speech_bubbles": [],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Everyone waves happily at moon",
-          "region": {
-            "cx": 37,
-            "cy": 61,
-            "rx": 16,
-            "ry": 33
-          },
-          "match": {
-            "1": "आता माया हसली. सगळे चंद्राला टाटा करतायत!",
-            "2": "आता माया खूश झाली. सगळे चंद्राला प्रेमाने टाटा करतायत",
-            "3": "शेवटी माया छान हसली—न समजलं तरी चंद्राची जादू तिला आवडली! सगळ्यांनी चंद्राला टाटा केला"
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Bright full moon friend shines calmly above",
-          "region": {
-            "cx": 87.5,
-            "cy": 17,
-            "rx": 7,
-            "ry": 11
-          },
-          "match": {
-            "1": "चंद्र आपला मित्र आहे!",
-            "2": "चंद्र आपला गोड मित्र आहे!",
-            "3": "चंद्र आपला खास मित्र आहे!"
-          }
-        }
-      ]
+      "story_beats": []
     },
     {
       "page_number": 11,
@@ -2049,50 +1574,30 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 42,
-          "cy": 38,
-          "rx": 18,
-          "ry": 21
+          "cx": 47,
+          "cy": 39,
+          "rx": 19,
+          "ry": 18
         },
-        "comedy": {
-          "cx": 65,
-          "cy": 66,
-          "rx": 24,
-          "ry": 19
-        }
+        "comedy": null
       },
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "b1_chaandane",
           "type": "routine",
-          "label_en": "Moonlight streams through open window",
+          "scoped": true,
+          "label_en": "Moonlight beams (चांदणे)",
           "region": {
-            "cx": 42,
-            "cy": 38,
-            "rx": 18,
-            "ry": 21
+            "cx": 47,
+            "cy": 39,
+            "rx": 19,
+            "ry": 18
           },
           "match": {
-            "1": "आता झोपायची वेळ झाली. खिडकीतून छान चांदणे येतंय.",
-            "2": "रात्री खिडकीतून मऊ चांदणे खोलीत आलंय.",
-            "3": "गोड झोपेची वेळ झाली. खिडकीतून शांत चांदणे खोलीत पसरलं होतं."
-          }
-        },
-        {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Maya & Leo sleep peacefully with the moon's company",
-          "region": {
-            "cx": 65,
-            "cy": 66,
-            "rx": 24,
-            "ry": 19
-          },
-          "match": {
-            "1": "चंद्र आपल्या सोबत आहे!",
-            "2": "माया आणि लिओ मस्त झोपलेत—चंद्र नेहमी आपल्या सोबत असतो!",
-            "3": "माया गोड हसून झोपली—चंद्र दूर असला तरी नेहमी आपल्या सोबत असतो!"
+            "1": "चांदणे",
+            "2": "चांदणे",
+            "3": "चांदणे"
           }
         }
       ]

@@ -2619,9 +2619,25 @@ body.story-fullscreen.story-text-hidden .ra-text-col {
   border-color: rgba(255, 253, 248, 0.6);
 }
 
-.overlay-pill.overlay-text.active {
+.overlay-pill.overlay-text.active,
+.overlay-pill.overlay-highlights.active {
   background: rgba(47, 99, 71, 0.82);
   border-color: rgba(206, 236, 214, 0.56);
+}
+
+body.highlights-off #view-readaloud .hl-routine,
+body.highlights-off #view-readaloud .hl-comedy {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+body.highlights-off #view-readaloud .beat-phrase,
+body.highlights-off #view-readaloud .beat-phrase:hover,
+body.highlights-off #view-readaloud .beat-phrase.active-phrase {
+  cursor: default;
+  background: transparent;
+  box-shadow: none;
 }
 
 .overlay-pill.overlay-icon-only {
@@ -2641,8 +2657,8 @@ body.story-fullscreen #btn-ra-fullscreen {
     padding: 16px 8px 7px;
   }
   .overlay-pill {
-    font-size: 0.74rem;
-    padding: 4px 10px;
+    font-size: 0.72rem;
+    padding: 4px 8px;
   }
   .overlay-pill.overlay-icon-only {
     padding: 5px 7px;
