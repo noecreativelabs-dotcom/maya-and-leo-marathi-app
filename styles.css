@@ -2065,11 +2065,11 @@ body {
     gap: 9px;
   }
   .choice-card {
-    padding: 10px 11px;
+    padding: 8px 10px;
     gap: 6px;
   }
   .choice-mr {
-    font-size: 1.32rem;
+    font-size: 1.24rem;
   }
   .choice-sub {
     font-size: 0.78rem;
@@ -2078,6 +2078,10 @@ body {
     width: 30px;
     height: 30px;
     font-size: 0.8rem;
+  }
+  .outcome-box {
+    margin-top: 8px;
+    padding: 8px 11px;
   }
   .question-en {
     font-size: 1.02rem;
@@ -2089,9 +2093,11 @@ body {
     font-size: 1.16rem;
     line-height: 1.62;
   }
-  .readaloud-panel,
-  .quiz-panel {
+  .readaloud-panel {
     padding: 13px 14px;
+  }
+  .quiz-panel {
+    padding: 11px 13px;
   }
   .quiz-level-btn,
   .level-btn {

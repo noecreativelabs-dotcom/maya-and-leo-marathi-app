@@ -1299,8 +1299,8 @@
     {
       "id": "script-06",
       "lesson_number": 6,
-      "paired_book_id": "marathi-06-christmas",
-      "paired_book_label": "Book 6 · Christmas",
+      "paired_book_id": "marathi-06-visiting-cousins",
+      "paired_book_label": "Book 6 · At Mama's House",
       "status": "coming_soon",
       "title_mr": "अक्षरगट ६ · एक मात्रा (े)",
       "title_en": "'ay' Sound (केस, केक, वारा, पोहे)",
@@ -1314,8 +1314,8 @@
     {
       "id": "script-07",
       "lesson_number": 7,
-      "paired_book_id": "marathi-07-disney-world",
-      "paired_book_label": "Book 7 · Trip to Disney World",
+      "paired_book_id": "marathi-07-christmas",
+      "paired_book_label": "Book 7 · Christmas with Cousins",
       "status": "coming_soon",
       "title_mr": "अक्षरगट ७ · काना-मात्रा (ो / ौ)",
       "title_en": "'o' Sound (लिओ, झोप, मोजा, पोहे)",

@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.3.4";
+  const APP_ASSET_VER = "2.4.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -42,6 +42,12 @@
     backyard_closeup: "Honest Questions · काही हरकत नाही",
     backyard_duck_flight: "Duck Tries Flying · उडणे आणि दमणे",
     bedroom_window: "Moonlit Window · चांदण्याची खिडकी",
+    airplane_cabin: "Airplane · विमान",
+    mama_front_porch: "Mama's Porch · मामाचे घर",
+    window_seat: "Window Seat · खिडकीजवळ",
+    piano_corner: "Piano Corner · पियानो",
+    favorite_store: "Favorite Store · आवडते दुकान",
+    night_drive: "Night Drive · रात्रीची सफर",
     christmas_tree: "Christmas Tree · ख्रिसमस झाड",
     castle_plaza: "Magic Park · जादूची बाग",
   };

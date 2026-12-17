@@ -1,0 +1,1691 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "book_number": 6,
+    "next_book_slug": "marathi-07-christmas",
+    "next_book_title_en": "Christmas with Cousins",
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-06-visiting-cousins",
+    "title_mr": "मामाच्या घरी!",
+    "title_translit": "Māmāchyā Gharī!",
+    "title_phonetic": "maa-maa-chyaa gha-ree!",
+    "title_en": "At Mama's House",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Read the story right from the pictures! Fly with Maya, Leo, Āī, Calling Bird, and Silly Duck to visit Mama, Mami, Meera-tai, and Rohan-dada—watering plants, braiding hair, playing piano, dancing, baking cake, shopping at their favorite store, and heading out for a starry night drive!"
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_airplane_flight",
+      "setting": "airplane_cabin",
+      "visual_summary": "Mom, Maya, and Leo sit safely buckled in plush airplane seats looking out two cabin windows at bright morning sky and fluffy white clouds while Silly Duck peeks from Maya's tote bag in aviator goggles gazing at a duck-shaped cloud.",
+      "calling_bird_accessory": "Tiny navy captain's cap",
+      "image": "assets/scenes/scene_01.jpg",
+      "routine_word": {
+        "mr": "विमान",
+        "translit": "Vimān",
+        "phonetic": "vi-maan",
+        "en": "Airplane",
+        "audio_slug": "mr_01_vimaan",
+        "vocab_card_image": "assets/vocab_cards/card_01_vimaan.jpg",
+        "vocab_card_visual": "Clean friendly warm cream-and-sky-blue passenger airplane in cheerful watercolor side-three-quarter profile flying serenely on warm cream paper, zero text or airline logos"
+      },
+      "comedy_word": {
+        "mr": "ढग!",
+        "translit": "Ḍhag!",
+        "phonetic": "dhag!",
+        "en": "Cloud!",
+        "audio_slug": "mr_01_dhag",
+        "vocab_card_image": "assets/vocab_cards/card_01_dhag.jpg",
+        "vocab_card_visual": "Fluffy cottony white-and-pale-blue watercolor cloud subtly shaped like a happy duckling floating gently in clear morning blue sky on cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Mom, Maya, and Leo sitting in?",
+        "question_mr": "आई, माया आणि लिओ कशात बसलेत?",
+        "question_phonetic": "aa-ee, Maya aa-ni Leo ka-shaat bas-layt?",
+        "question_audio_slug": "q_01_airplane",
+        "correct_sentence_mr": "आई, माया आणि लिओ विमानात बसून मामाच्या घरी चाललेत!",
+        "correct_sentence_phonetic": "aa-ee, Maya aa-ni Leo vi-maa-naat ba-soon maa-maa-chyaa gha-ree chaal-layt!",
+        "correct_sentence_en": "Mom, Maya, and Leo are sitting in an airplane on their way to Mama's house!",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "अरेच्चा, ढगात नाही—ते विमानात बसलेत आणि खिडकीबाहेर पांढरे ढग आहेत!",
+        "comedy_sentence_phonetic": "a-ray-chaa, dha-gaat naa-hee—tay vi-maa-naat bas-layt aa-ni khid-kee-baa-hayr paandh-ray dhag aa-hayt!",
+        "comedy_sentence_en": "Oh my, not in a cloud—they are sitting in an airplane and white clouds float outside the window!",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "विमानात",
+          "phonetic": "vi-maa-naat",
+          "en": "In an airplane",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "ढगात!",
+          "phonetic": "dha-gaat!",
+          "en": "In a cloud!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "White clouds are outside.",
+        "target_mr": "बाहेर पांढरे ढग आहेत.",
+        "target_phonetic": "baa-hayr paandh-ray dhag aa-hayt.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Where (बाहेर) + describing word (पांढरे) + what (ढग) + verb (आहेत.) at the end!",
+        "tokens": [
+          {
+            "mr": "बाहेर",
+            "phonetic": "baa-hayr",
+            "en": "outside",
+            "audio_slug": "sq_baher"
+          },
+          {
+            "mr": "पांढरे",
+            "phonetic": "paandh-ray",
+            "en": "white",
+            "audio_slug": "sq_paandhare"
+          },
+          {
+            "mr": "ढग",
+            "phonetic": "dhag",
+            "en": "clouds",
+            "audio_slug": "mr_01_dhag"
+          },
+          {
+            "mr": "आहेत.",
+            "phonetic": "aa-hayt",
+            "en": "are",
+            "audio_slug": "sq_aahet"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "विमान",
+            "phonetic": "vi-maan",
+            "en": "airplane",
+            "audio_slug": "mr_01_vimaan"
+          },
+          {
+            "mr": "घर",
+            "phonetic": "ghar",
+            "en": "house",
+            "audio_slug": "sq_ghar"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आई, माया आणि लिओ विमानात बसलेत. खिडकीबाहेर पांढरे ढग आहेत!",
+            "story_phonetic": "aa-ee, Maya aa-ni Leo vi-maa-naat bas-layt. khid-kee-baa-hayr paandh-ray dhag aa-hayt!",
+            "story_en": "Mom, Maya, and Leo are sitting in an airplane. White clouds are outside the window!",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "आई, माया आणि लिओ मामाच्या घरी जायला विमानात बसलेत. खिडकीबाहेर मऊ पांढरे ढग दिसतायत आणि बदक बाहेर बघतंय!",
+            "story_phonetic": "aa-ee, Maya aa-ni Leo maa-maa-chyaa gha-ree jaay-laa vi-maa-naat bas-layt. khid-kee-baa-hayr ma-oo paandh-ray dhag dis-taayt aa-ni ba-dak baa-hayr bagh-tay!",
+            "story_en": "Mom, Maya, and Leo are sitting in an airplane to go to Mama's house. Soft white clouds appear outside the window and Duck is looking outside!",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "सकाळी आई, माया आणि लिओ मामाच्या घरी जाण्यासाठी विमानात बसलेत. खिडकीबाहेर निळ्या आकाशात कापसासारखे पांढरे ढग तरंगतायत, आणि बदक छोट्या पिशवीतून बाहेर वाकून ढगांकडे बघतंय!",
+            "story_phonetic": "sa-kaa-lee aa-ee, Maya aa-ni Leo maa-maa-chyaa gha-ree jaa-nyaa-saa-thee vi-maa-naat bas-layt. khid-kee-baa-hayr ni-lyaa aa-kaa-shaat kaap-saa-saar-khay paandh-ray dhag ta-rang-taayt, aa-ni ba-dak cho-tyaa pish-vee-toon baa-hayr vaa-koon dha-gaan-ka-day bagh-tay!",
+            "story_en": "In the morning Mom, Maya, and Leo are seated in an airplane to visit Mama's house. Outside the window, cottony white clouds float in the blue sky, and Duck leans out from the little tote bag gazing at the clouds!",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.52
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 44.0,
+          "cy": 55.0,
+          "rx": 36.0,
+          "ry": 36.0
+        },
+        "comedy": {
+          "cx": 86.5,
+          "cy": 28.0,
+          "rx": 9.0,
+          "ry": 17.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_dhag",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "White clouds (पांढरे ढग)",
+          "region": {
+            "cx": 86.5,
+            "cy": 28.0,
+            "rx": 9.0,
+            "ry": 17.5
+          },
+          "match": {
+            "1": "पांढरे ढग",
+            "2": "पांढरे ढग",
+            "3": "पांढरे ढग"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_family_welcome",
+      "setting": "mama_front_porch",
+      "visual_summary": "Sunny front porch arrival: Mama and Mami stand smiling warmly at the open front doorway with Meera-tai (~13yo) and Rohan-dada (~11yo) waving happily beside them as Mom, Maya, and Leo walk up the brick path, while Silly Duck pulls a tiny rolling polka-dot bag.",
+      "calling_bird_accessory": "Tiny marigold flower bow",
+      "image": "assets/scenes/scene_02.jpg",
+      "routine_word": {
+        "mr": "मामा",
+        "translit": "Māmā",
+        "phonetic": "maa-maa",
+        "en": "Maternal Uncle",
+        "audio_slug": "mr_02_mama",
+        "vocab_card_image": "assets/vocab_cards/card_02_mama.jpg",
+        "vocab_card_visual": "Friendly warm smiling portrait of Mama (late-30s Indian-American uncle wearing heather-slate crewneck sweater over crisp white shirt collar and dark-blue jeans, short neat dark hair) waving happily on cream paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "मामी",
+        "translit": "Māmī",
+        "phonetic": "maa-mee",
+        "en": "Maternal Aunt",
+        "audio_slug": "mr_02_mami",
+        "vocab_card_image": "assets/vocab_cards/card_02_mami.jpg",
+        "vocab_card_visual": "Friendly warm smiling portrait of Mami (mid-30s Indian-American aunt with smooth neatly brushed shoulder-length dark-brown hair tucked cleanly behind both ears, wearing a neat tailored knee-length soft dusty-plum short-sleeve modern A-line dress and dark ballet flats) on cream paper, zero saris or bindis, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "Who is standing smiling at the door to welcome them?",
+        "question_mr": "दारात हसून स्वागताला कोण उभे आहेत?",
+        "question_phonetic": "daa-raat ha-soon svaa-ga-taa-laa kon oo-bhay aa-hayt?",
+        "question_audio_slug": "q_02_welcome",
+        "correct_sentence_mr": "दारात मामा आणि मामी स्वागताला उभे आहेत, आणि मीरा-ताई आणि रोहन-दादा हात हलवतायत!",
+        "correct_sentence_phonetic": "daa-raat maa-maa aa-ni maa-mee svaa-ga-taa-laa oo-bhay aa-hayt, aa-ni Meera-taa-ee aa-ni Rohan-daa-daa haat ha-lav-taayt!",
+        "correct_sentence_en": "Mama and Mami stand smiling at the door to welcome them, while Meera-tai and Rohan-dada wave!",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "बदक तर छोटी बॅग ओढत येतंय—दारात स्वागताला मामा आणि मामी उभे आहेत!",
+        "comedy_sentence_phonetic": "ba-dak tar cho-tee bag odh-at yay-tay—daa-raat svaa-ga-taa-laa maa-maa aa-ni maa-mee oo-bhay aa-hayt!",
+        "comedy_sentence_en": "Duck is marching right in pulling its tiny rolling bag—Mama and Mami stand waiting at the door!",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "मामा आणि मामी",
+          "phonetic": "maa-maa aa-ni maa-mee",
+          "en": "Mama and Mami",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "बदक आणि पक्षी!",
+          "phonetic": "ba-dak aa-ni pak-shee!",
+          "en": "Duck and Bird!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Mama and Mami are smiling.",
+        "target_mr": "मामा आणि मामी हसतायत.",
+        "target_phonetic": "maa-maa aa-ni maa-mee ha-sa-taayt.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (मामा आणि मामी) + action (हसतायत.) at the end!",
+        "tokens": [
+          {
+            "mr": "मामा",
+            "phonetic": "maa-maa",
+            "en": "Mama",
+            "audio_slug": "mr_02_mama"
+          },
+          {
+            "mr": "आणि",
+            "phonetic": "aa-ni",
+            "en": "and",
+            "audio_slug": "sq_aani"
+          },
+          {
+            "mr": "मामी",
+            "phonetic": "maa-mee",
+            "en": "Mami",
+            "audio_slug": "mr_02_mami"
+          },
+          {
+            "mr": "हसतायत.",
+            "phonetic": "ha-sa-taayt",
+            "en": "are smiling",
+            "audio_slug": "sq_hastaayt"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "ढग",
+            "phonetic": "dhag",
+            "en": "cloud",
+            "audio_slug": "mr_01_dhag"
+          },
+          {
+            "mr": "विमान",
+            "phonetic": "vi-maan",
+            "en": "airplane",
+            "audio_slug": "mr_01_vimaan"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मामाचं घर आलं! दारात मामा आणि मामी आहेत. मीरा-ताई आणि रोहन-दादा हात हलवतायत!",
+            "story_phonetic": "maa-maa-cha ghar aa-la! daa-raat maa-maa aa-ni maa-mee aa-hayt. Meera-taa-ee aa-ni Rohan-daa-daa haat ha-lav-taayt!",
+            "story_en": "Mama's house is here! Mama and Mami are at the door. Meera-tai and Rohan-dada are waving!",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "माया आणि लिओ मामाच्या घरी पोहोचले! दारात त्यांचा मामा आणि मामी हसून उभे आहेत. शेजारी मीरा-ताई आणि रोहन-दादा आनंदाने हात हलवतायत!",
+            "story_phonetic": "Maya aa-ni Leo maa-maa-chyaa gha-ree po-hoch-lay! daa-raat tyaan-chaa maa-maa aa-ni maa-mee ha-soon oo-bhay aa-hayt. shay-jaa-ree Meera-taa-ee aa-ni Rohan-daa-daa aa-nan-daa-nay haat ha-lav-taayt!",
+            "story_en": "Maya and Leo arrived at Mama's house! Their Mama and Mami stand smiling at the door. Beside them, Meera-tai and Rohan-dada wave happily!",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "मामाचं सुंदर घर आलं! पुढचं दार उघडून माया आणि लिओचा मामा आणि मामी प्रेमाने स्वागताला उभे आहेत. त्यांच्या शेजारी मीरा-ताई आणि रोहन-दादा आनंदाने हात हलवतायत, आणि बदक आपली छोटी बॅग ओढत सगळ्यांच्या पुढे चाललंय!",
+            "story_phonetic": "maa-maa-cha soon-dar ghar aa-la! poodh-cha daar oog-dhoon Maya aa-ni Leo-chaa maa-maa aa-ni maa-mee pray-maa-nay svaa-ga-taa-laa oo-bhay aa-hayt. tyaan-chyaa shay-jaa-ree Meera-taa-ee aa-ni Rohan-daa-daa aa-nan-daa-nay haat ha-lav-taayt, aa-ni ba-dak aap-lee cho-tee bag odh-at sag-lyaan-chyaa poo-dhay chaal-lay!",
+            "story_en": "Mama's lovely house is here! Opening the front door, Maya and Leo's Mama and Mami stand warmly to welcome them. Beside them, Meera-tai and Rohan-dada wave cheerfully, while Duck marches right ahead pulling its tiny rolling bag!",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.48
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 64.0,
+          "cy": 45.0,
+          "rx": 11.0,
+          "ry": 26.0
+        },
+        "comedy": {
+          "cx": 46.5,
+          "cy": 58.0,
+          "rx": 11.5,
+          "ry": 31.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_mama",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Mama (मामा)",
+          "region": {
+            "cx": 59.5,
+            "cy": 42.5,
+            "rx": 6.5,
+            "ry": 25.0
+          },
+          "match": {
+            "1": "दारात मामा",
+            "2": "त्यांचा मामा",
+            "3": "लिओचा मामा"
+          }
+        },
+        {
+          "id": "b2_mami",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Mami (मामी)",
+          "region": {
+            "cx": 68.5,
+            "cy": 48.0,
+            "rx": 6.5,
+            "ry": 24.0
+          },
+          "match": {
+            "1": "मामी",
+            "2": "मामी",
+            "3": "मामी"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_watering_plants",
+      "setting": "backyard_garden",
+      "visual_summary": "Sunny backyard patio: Mama gently points to a leafy green potted plant while Rohan-dada watches warmly and Leo waters the plant with a green watering can; Silly Duck tips a tiny yellow watering can right onto its own orange webbed feet.",
+      "calling_bird_accessory": "Tiny straw sunhat",
+      "image": "assets/scenes/scene_03.jpg",
+      "routine_word": {
+        "mr": "रोप",
+        "translit": "Rop",
+        "phonetic": "rop",
+        "en": "Plant",
+        "audio_slug": "mr_03_rop",
+        "vocab_card_image": "assets/vocab_cards/card_03_rop.jpg",
+        "vocab_card_visual": "Cute healthy young green leafy plant with soft leaves growing in a warm terracotta clay pot centered cleanly on textured cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "झारी!",
+        "translit": "Jhārī!",
+        "phonetic": "jhaa-ree!",
+        "en": "Watering Can!",
+        "audio_slug": "mr_03_jhari",
+        "vocab_card_image": "assets/vocab_cards/card_03_jhari.jpg",
+        "vocab_card_visual": "Cheerful sage-green watercolor garden watering can with curved handle and brass sprinkler spout gently sparkling with tiny water droplets on cream paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is Leo watering with the watering can?",
+        "question_mr": "लिओ झारीने कशाला पाणी घालतोय?",
+        "question_phonetic": "Leo jhaa-ree-nay ka-shaa-laa paa-nee ghaal-toy?",
+        "question_audio_slug": "q_03_water",
+        "correct_sentence_mr": "लिओ हिरव्या झारीने छोट्या रोपाला पाणी घालतोय!",
+        "correct_sentence_phonetic": "Leo hir-vyaa jhaa-ree-nay cho-tyaa ro-paa-laa paa-nee ghaal-toy!",
+        "correct_sentence_en": "Leo is watering the little plant with a green watering can!",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "छे छे, लिओ नाही—बदक छोट्या झारीने आपल्याच पायावर पाणी घालतंय!",
+        "comedy_sentence_phonetic": "chay chay, Leo naa-hee—ba-dak cho-tyaa jhaa-ree-nay aap-lyaach paa-yaa-var paa-nee ghaal-tay!",
+        "comedy_sentence_en": "Oh no, not Leo—Duck is pouring water from a tiny watering can right onto its own feet!",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "रोपाला",
+          "phonetic": "ro-paa-laa",
+          "en": "The plant",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "पायाला!",
+          "phonetic": "paa-yaa-laa!",
+          "en": "His foot!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo is watering the plant.",
+        "target_mr": "लिओ रोपाला पाणी घालतोय.",
+        "target_phonetic": "Leo ro-paa-laa paa-nee ghaal-toy.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओ) + what receives water (रोपाला) + water (पाणी) + action (घालतोय.)!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "रोपाला",
+            "phonetic": "ro-paa-laa",
+            "en": "to the plant",
+            "audio_slug": "sq_ropaalaa"
+          },
+          {
+            "mr": "पाणी",
+            "phonetic": "paa-nee",
+            "en": "water",
+            "audio_slug": "sq_paani"
+          },
+          {
+            "mr": "घालतोय.",
+            "phonetic": "ghaal-toy",
+            "en": "is pouring",
+            "audio_slug": "sq_ghaaltoy"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "वेणी",
+            "phonetic": "vay-nee",
+            "en": "braid",
+            "audio_slug": "mr_04_veni"
+          },
+          {
+            "mr": "ढग",
+            "phonetic": "dhag",
+            "en": "cloud",
+            "audio_slug": "mr_01_dhag"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "ते सर्वात पहिले बाग बघायला जातात. लिओ झारीने रोपाला पाणी घालतोय. बदक आपल्याच पायावर पाणी घालतंय!",
+            "story_phonetic": "tay sar-vaat pa-hi-lay baag ba-ghaay-laa jaa-taat. Leo jhaa-ree-nay ro-paa-laa paa-nee ghaal-toy. ba-dak aap-lyaach paa-yaa-var paa-nee ghaal-tay!",
+            "story_en": "First of all, they go to see the garden. Leo is watering the plant with a watering can. Duck pours water right onto its own feet!",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "ते सर्वात पहिले बाग बघायला जातात. तिथे मामा छोटं हिरवं रोप दाखवतोय आणि लिओ झारीने रोपाला पाणी घालतोय. बदक मात्र आपल्याच पायावर पाणी घालतंय!",
+            "story_phonetic": "tay sar-vaat pa-hi-lay baag ba-ghaay-laa jaa-taat. ti-thay maa-maa cho-ta hir-va rop daa-khav-toy aa-ni Leo jhaa-ree-nay ro-paa-laa paa-nee ghaal-toy. ba-dak maa-tra aap-lyaach paa-yaa-var paa-nee ghaal-tay!",
+            "story_en": "First of all, they go to see the garden. There Mama shows a small green plant and Leo waters the plant with a watering can. Duck, however, pours water right onto its own feet!",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "घरी आल्यावर ते सर्वात पहिले बाग बघायला जातात! उन्हात मामा कुंडीतलं छोटं हिरवं रोप दाखवतोय आणि लिओ हिरव्या झारीने रोपाला हळूच पाणी घालतोय. शेजारी बदक छोट्या पिवळ्या झारीने स्वतःच्याच पायावर पाणी घालून थंडगार झालंय!",
+            "story_phonetic": "gha-ree aa-lyaa-var tay sar-vaat pa-hi-lay baag ba-ghaay-laa jaa-taat! oon-haat maa-maa koon-deet-la cho-ta hir-va rop daa-khav-toy aa-ni Leo hir-vyaa jhaa-ree-nay ro-paa-laa ha-looch paa-nee ghaal-toy. shay-jaa-ree ba-dak cho-tyaa piv-lyaa jhaa-ree-nay sva-taah-chyaach paa-yaa-var paa-nee ghaa-loon than-da-gaar jhaa-lay!",
+            "story_en": "After arriving home, first of all they go to see the garden! In the sunshine Mama shows a small potted green plant and Leo gently waters it with a green watering can. Beside them, Duck pours water from a tiny yellow can onto its own feet and cools right off!",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.54
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 34.5,
+          "cy": 74.5,
+          "rx": 6.5,
+          "ry": 15.0
+        },
+        "comedy": {
+          "cx": 64.5,
+          "cy": 65.5,
+          "rx": 11.0,
+          "ry": 18.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_rop",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Potted plant (रोप)",
+          "region": {
+            "cx": 34.5,
+            "cy": 74.5,
+            "rx": 6.5,
+            "ry": 15.0
+          },
+          "match": {
+            "1": "रोपाला",
+            "2": "हिरवं रोप",
+            "3": "हिरवं रोप"
+          }
+        },
+        {
+          "id": "b2_jhari",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Watering can (झारी)",
+          "region": {
+            "cx": 40.5,
+            "cy": 67.5,
+            "rx": 6.5,
+            "ry": 8.5
+          },
+          "match": {
+            "1": "झारीने",
+            "2": "झारीने",
+            "3": "हिरव्या झारीने"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_braiding_hair",
+      "setting": "window_seat",
+      "visual_summary": "Sunlit living-room window seat: Meera-tai gently braids Maya's hair into a neat single braid tied with her muted-red velvet bow, while down on the rug Silly Duck holds a round wooden hand mirror trying earnestly to braid its single curly top head feather.",
+      "calling_bird_accessory": "Tiny lavender hair clip",
+      "image": "assets/scenes/scene_04.jpg",
+      "routine_word": {
+        "mr": "वेणी",
+        "translit": "Veṇī",
+        "phonetic": "vay-nee",
+        "en": "Braid",
+        "audio_slug": "mr_04_veni",
+        "vocab_card_image": "assets/vocab_cards/card_04_veni.jpg",
+        "vocab_card_visual": "Warm neat single dark-brown braided plait tied gently near the bottom with a muted-red velvet bow floating softly against warm cream watercolor paper, zero face clutter, zero text"
+      },
+      "comedy_word": {
+        "mr": "आरसा!",
+        "translit": "Ārsā!",
+        "phonetic": "aar-saa!",
+        "en": "Mirror!",
+        "audio_slug": "mr_04_aarsa",
+        "vocab_card_image": "assets/vocab_cards/card_04_aarsa.jpg",
+        "vocab_card_visual": "Charming warm honey-oak round hand mirror with pale silvery glass reflection highlight centered cleanly on textured cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "Sitting by the window, what is Meera-tai making?",
+        "question_mr": "खिडकीजवळ बसून मीरा-ताई काय बनवतेय?",
+        "question_phonetic": "khid-kee-ja-val ba-soon Meera-taa-ee kaay ba-nav-tey?",
+        "question_audio_slug": "q_04_braid",
+        "correct_sentence_mr": "मीरा-ताई मायाच्या केसांची सुंदर वेणी घालतेय!",
+        "correct_sentence_phonetic": "Meera-taa-ee Maya-chyaa kay-saan-chee soon-dar vay-nee ghaal-tey!",
+        "correct_sentence_en": "Meera-tai is braiding a lovely braid in Maya's hair!",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "आरसा तर खाली बसलेल्या बदकाच्या हातात आहे! मीरा-ताई मायाची वेणी घालतेय.",
+        "comedy_sentence_phonetic": "aar-saa tar khaa-lee bas-lay-lyaa bad-kaa-chyaa haa-taat aa-hay! Meera-taa-ee Maya-chee vay-nee ghaal-tey.",
+        "comedy_sentence_en": "The mirror is in Silly Duck's hands down on the rug! Meera-tai is braiding Maya's hair.",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "वेणी",
+          "phonetic": "vay-nee",
+          "en": "Braid",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "आरसा!",
+          "phonetic": "aar-saa!",
+          "en": "Mirror!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Meera-tai is braiding Maya's hair.",
+        "target_mr": "मीरा-ताई मायाची वेणी घालतेय.",
+        "target_phonetic": "Meera-taa-ee Maya-chee vay-nee ghaal-tey.",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (मीरा-ताई) + whose (मायाची) + what (वेणी) + action (घालतेय.)!",
+        "tokens": [
+          {
+            "mr": "मीरा-ताई",
+            "phonetic": "Meera-taa-ee",
+            "en": "Meera-tai",
+            "audio_slug": "sq_meeratai"
+          },
+          {
+            "mr": "मायाची",
+            "phonetic": "Maya-chee",
+            "en": "Maya's",
+            "audio_slug": "sq_mayachi"
+          },
+          {
+            "mr": "वेणी",
+            "phonetic": "vay-nee",
+            "en": "braid",
+            "audio_slug": "mr_04_veni"
+          },
+          {
+            "mr": "घालतेय.",
+            "phonetic": "ghaal-tey",
+            "en": "is braiding",
+            "audio_slug": "sq_ghaaltey"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "आरसा",
+            "phonetic": "aar-saa",
+            "en": "mirror",
+            "audio_slug": "mr_04_aarsa"
+          },
+          {
+            "mr": "झारी",
+            "phonetic": "jhaa-ree",
+            "en": "watering can",
+            "audio_slug": "mr_03_jhari"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "दुपारी घरात मीरा-ताई मायाची वेणी घालतेय. बदक आरशात बघतंय. ते आपल्या छोट्या पिसाची वेणी घालतंय!",
+            "story_phonetic": "doo-paa-ree gha-raat Meera-taa-ee Maya-chee vay-nee ghaal-tey. ba-dak aar-shaat bagh-tay. tay aap-lyaa cho-tyaa pi-saa-chee vay-nee ghaal-tay!",
+            "story_en": "In the afternoon inside the house, Meera-tai is braiding Maya's hair. Duck looks in the mirror. It tries to braid its tiny feather!",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "दुपारी खिडकीजवळ बसून मीरा-ताई मायाच्या केसांची सुंदर वेणी घालतेय. खाली बदक हातात आरसा धरून बघतंय. ते आपल्या डोक्यावरच्या एका पिसाची वेणी घालतंय!",
+            "story_phonetic": "doo-paa-ree khid-kee-ja-val ba-soon Meera-taa-ee Maya-chyaa kay-saan-chee soon-dar vay-nee ghaal-tey. khaa-lee ba-dak haa-taat aar-saa dha-roon bagh-tay. tay aap-lyaa do-kyaa-var-chyaa ay-kaa pi-saa-chee vay-nee ghaal-tay!",
+            "story_en": "In the afternoon sitting by the window, Meera-tai makes a pretty braid in Maya's hair. Down below Duck holds a mirror looking closely. It tries to braid the single feather atop its head!",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "दुपारी दिवाणखान्यात खिडकीच्या मऊ बाकावर बसून मीरा-ताई मायाच्या केसांची नीट वेणी घालतेय आणि लाल रिबीन बांधतेय. खाली गालिचावर बदक गोल आरशात स्वतःकडे बघतंय—आणि आपल्या डोक्यावरच्या एकाच छोट्या पिसाची वेणी घालायची धडपड करतंय!",
+            "story_phonetic": "doo-paa-ree di-vaan-khaa-nyaat khid-kee-chyaa ma-oo baa-kaa-var ba-soon Meera-taa-ee Maya-chyaa kay-saan-chee neet vay-nee ghaal-tey aa-ni laal ribbon baandh-tey. khaa-lee gaa-li-chaa-var ba-dak gol aar-shaat sva-taah-ka-day bagh-tay—aa-ni aap-lyaa do-kyaa-var-chyaa ay-kaach cho-tyaa pi-saa-chee vay-nee ghaa-laay-chee dha-da-pad kar-tay!",
+            "story_en": "In the afternoon on the cozy living-room window bench, Meera-tai neatly braids Maya's hair and ties her red velvet bow. Down on the rug, Duck gazes into a round hand mirror—trying hard to braid the one tiny curl feather atop its head!",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 44.5,
+          "cy": 40.0,
+          "rx": 7.5,
+          "ry": 11.0
+        },
+        "comedy": {
+          "cx": 74.5,
+          "cy": 68.5,
+          "rx": 11.5,
+          "ry": 20.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_veni",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Maya's braid (वेणी)",
+          "region": {
+            "cx": 44.5,
+            "cy": 40.0,
+            "rx": 7.5,
+            "ry": 11.0
+          },
+          "match": {
+            "1": "मायाची वेणी",
+            "2": "सुंदर वेणी",
+            "3": "नीट वेणी"
+          }
+        },
+        {
+          "id": "b2_aarsa",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Hand mirror (आरसा)",
+          "region": {
+            "cx": 74.5,
+            "cy": 68.5,
+            "rx": 11.5,
+            "ry": 20.0
+          },
+          "match": {
+            "1": "आरशात",
+            "2": "आरसा",
+            "3": "गोल आरशात"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_piano_music",
+      "setting": "piano_corner",
+      "visual_summary": "Living-room honey-oak piano corner: Meera-tai and Maya (with her newly braided hair tied with red velvet bow) play piano side-by-side while Leo stands singing happily beside them; on a low wooden footstool Silly Duck presses one key gently with its beak.",
+      "calling_bird_accessory": "Tiny black maestro bow tie",
+      "image": "assets/scenes/scene_05.jpg",
+      "routine_word": {
+        "mr": "पियानो",
+        "translit": "Piano",
+        "phonetic": "piano",
+        "en": "Piano",
+        "audio_slug": "mr_05_piano",
+        "vocab_card_image": "assets/vocab_cards/card_05_piano.jpg",
+        "vocab_card_visual": "Warm honey-oak upright wooden piano cleanly isolated alone on textured cream watercolor paper with black-and-white keys and padded wooden bench, zero people and zero text"
+      },
+      "comedy_word": {
+        "mr": "वाजवणे",
+        "translit": "Vājavaṇe",
+        "phonetic": "vaaj-va-nay",
+        "en": "Playing Music",
+        "audio_slug": "mr_05_vajavane",
+        "vocab_card_image": "assets/vocab_cards/card_05_vajavane.jpg",
+        "vocab_card_visual": "Warm watercolor close-up of child hands happily pressing ivory piano keys with joyful colorful musical notes floating upward into warm cream air, zero text or letters"
+      },
+      "interactive_quiz": {
+        "question_en": "Sitting on the bench, what are Meera-tai and Maya playing?",
+        "question_mr": "मीरा-ताई आणि माया बाकावर बसून काय वाजवतायत?",
+        "question_phonetic": "Meera-taa-ee aa-ni Maya baa-kaa-var ba-soon kaay vaaj-va-taayt?",
+        "question_audio_slug": "q_05_piano",
+        "correct_sentence_mr": "मीरा-ताई आणि माया बाकावर बसून छान पियानो वाजवतायत!",
+        "correct_sentence_phonetic": "Meera-taa-ee aa-ni Maya baa-kaa-var ba-soon chaan piano vaaj-va-taayt!",
+        "correct_sentence_en": "Meera-tai and Maya are sitting on the bench playing a lovely piano!",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "स्टूलावर तर बदक उभं आहे—आणि चोचीने पियानोचं बटण दाबतंय!",
+        "comedy_sentence_phonetic": "stool-aa-var tar ba-dak oo-bha aa-hay—aa-ni cho-chee-nay piano-cha ba-tan daab-tay!",
+        "comedy_sentence_en": "Duck is standing on the footstool—tapping a piano key right with its beak!",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "पियानो",
+          "phonetic": "piano",
+          "en": "Piano",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "स्टूल!",
+          "phonetic": "stool!",
+          "en": "Footstool!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya is playing the piano.",
+        "target_mr": "माया पियानो वाजवतेय.",
+        "target_phonetic": "Maya piano vaaj-va-tey.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + instrument (पियानो) + action (वाजवतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "पियानो",
+            "phonetic": "piano",
+            "en": "piano",
+            "audio_slug": "mr_05_piano"
+          },
+          {
+            "mr": "वाजवतेय.",
+            "phonetic": "vaaj-va-tey",
+            "en": "is playing",
+            "audio_slug": "sq_vaajvatey"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "वेणी",
+            "phonetic": "vay-nee",
+            "en": "braid",
+            "audio_slug": "mr_04_veni"
+          },
+          {
+            "mr": "रोप",
+            "phonetic": "rop",
+            "en": "plant",
+            "audio_slug": "mr_03_rop"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "त्यानंतर मीरा-ताई आणि माया पियानो वाजवतायत. लिओ गाणे गातोय. बदक चोचीने पियानो वाजवतंय!",
+            "story_phonetic": "tyaa-nan-tar Meera-taa-ee aa-ni Maya piano vaaj-va-taayt. Leo gaa-nay gaa-toy. ba-dak cho-chee-nay piano vaaj-va-tay!",
+            "story_en": "After that, Meera-tai and Maya are playing the piano. Leo is singing a song. Duck is playing the piano with its beak!",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "त्यानंतर दिवाणखान्यात मीरा-ताई आणि माया एकत्र पियानो वाजवतायत. शेजारी उभा राहून लिओ छान गाणे गातोय. बदक स्टूलावर उभं राहून चोचीने पियानो वाजवतंय!",
+            "story_phonetic": "tyaa-nan-tar di-vaan-khaa-nyaat Meera-taa-ee aa-ni Maya ay-ka-tra piano vaaj-va-taayt. shay-jaa-ree oo-bhaa raa-hoon Leo chaan gaa-nay gaa-toy. ba-dak stool-aa-var oo-bha raa-hoon cho-chee-nay piano vaaj-va-tay!",
+            "story_en": "After that, in the living room Meera-tai and Maya play the piano together. Standing beside them, Leo sings a cheerful song. Duck stands on a footstool playing the piano with its beak!",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "त्यानंतर दिवाणखान्यात संगीताची मैफल रंगलीय! मीरा-ताई आणि माया बाकावर बसून सुरेख पियानो वाजवतायत, आणि लिओ तालावर गाणे गातोय. कोपऱ्यात बदक छोट्या स्टूलावर चढलंय आणि मोठ्या अभिमानाने आपल्या चोचीने पियानोचं एक बटण वाजवतंय!",
+            "story_phonetic": "tyaa-nan-tar di-vaan-khaa-nyaat san-gee-taa-chee mai-phal rang-leey! Meera-taa-ee aa-ni Maya baa-kaa-var ba-soon soo-raykh piano vaaj-va-taayt, aa-ni Leo taa-laa-var gaa-nay gaa-toy. ko-pa-ryaat ba-dak cho-tyaa stool-aa-var chadh-lay aa-ni mo-thyaa a-bhi-maa-naa-nay aap-lyaa cho-chee-nay piano-cha ayk ba-tan vaaj-va-tay!",
+            "story_en": "After that, music fills the living room! Meera-tai and Maya sit on the bench playing a sweet melody on the piano while Leo sings to the beat. At the corner, Duck climbs onto a small wooden stool and proudly taps one key with its beak!",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.54
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 73.5,
+          "cy": 52.0,
+          "rx": 20.0,
+          "ry": 23.0
+        },
+        "comedy": {
+          "cx": 82.5,
+          "cy": 71.5,
+          "rx": 9.0,
+          "ry": 26.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_piano",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Piano (पियानो)",
+          "region": {
+            "cx": 73.5,
+            "cy": 52.0,
+            "rx": 20.0,
+            "ry": 23.0
+          },
+          "match": {
+            "1": "पियानो वाजवतायत",
+            "2": "पियानो वाजवतायत",
+            "3": "पियानो वाजवतायत"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_dancing_together",
+      "setting": "living_room",
+      "visual_summary": "Wide open-concept living room: Rohan-dada, braided Maya, and Leo dance happily across the center rug while Mama and Mami (in her neat dusty-plum dress and brushed hair) stand by the oatmeal sofa clapping cheerfully; Silly Duck twirls on one foot with wings wide.",
+      "calling_bird_accessory": "Tiny festive ribbon headband",
+      "image": "assets/scenes/scene_06.jpg",
+      "routine_word": {
+        "mr": "नाचणे",
+        "translit": "Nāchaṇe",
+        "phonetic": "naach-nay",
+        "en": "Dancing",
+        "audio_slug": "mr_06_naachane",
+        "vocab_card_image": "assets/vocab_cards/card_06_naachane.jpg",
+        "vocab_card_visual": "Joyful little six-year-old Leo in cranberry sweater with cream stripe dancing happily mid-twirl with arms raised joyfully on cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "टाळ्या!",
+        "translit": "Ṭāḷyā!",
+        "phonetic": "taa-lyaa!",
+        "en": "Clapping!",
+        "audio_slug": "mr_06_talya",
+        "vocab_card_image": "assets/vocab_cards/card_06_talya.jpg",
+        "vocab_card_visual": "Two warm hands clapping happily together with subtle watercolor motion arcs and cheerful golden sparkles on cream paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Rohan-dada, Maya, and Leo doing to the music?",
+        "question_mr": "गाण्यावर रोहन-दादा, माया आणि लिओ काय करतायत?",
+        "question_phonetic": "gaa-nyaa-var Rohan-daa-daa, Maya aa-ni Leo kaay kar-taayt?",
+        "question_audio_slug": "q_06_dance",
+        "correct_sentence_mr": "रोहन-दादा, माया आणि लिओ गालिचावर आनंदात नाचतायत!",
+        "correct_sentence_phonetic": "Rohan-daa-daa, Maya aa-ni Leo gaa-li-chaa-var aa-nan-daat naach-taayt!",
+        "correct_sentence_en": "Rohan-dada, Maya, and Leo are dancing joyfully on the rug!",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "छे छे, कुणीच झोपत नाहीये—मामा-मामी टाळ्या वाजवतायत आणि सगळे मजेत नाचतायत!",
+        "comedy_sentence_phonetic": "chay chay, koo-neech jho-pat naa-heeyay—maa-maa-maa-mee taa-lyaa vaaj-va-taayt aa-ni sag-lay ma-jayt naach-taayt!",
+        "comedy_sentence_en": "Oh no, nobody is sleeping—Mama and Mami are clapping and everyone is dancing happily!",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "नाचतायत",
+          "phonetic": "naach-taayt",
+          "en": "Dancing",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "झोपतायत!",
+          "phonetic": "jhop-taayt!",
+          "en": "Sleeping!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Mami is clapping.",
+        "target_mr": "मामी टाळ्या वाजवतेय.",
+        "target_phonetic": "maa-mee taa-lyaa vaaj-va-tey.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (मामी) + what (टाळ्या) + action (वाजवतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "मामी",
+            "phonetic": "maa-mee",
+            "en": "Mami",
+            "audio_slug": "mr_02_mami"
+          },
+          {
+            "mr": "टाळ्या",
+            "phonetic": "taa-lyaa",
+            "en": "hands clapping",
+            "audio_slug": "mr_06_talya"
+          },
+          {
+            "mr": "वाजवतेय.",
+            "phonetic": "vaaj-va-tey",
+            "en": "is clapping",
+            "audio_slug": "sq_vaajvatey"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "पियानो",
+            "phonetic": "piano",
+            "en": "piano",
+            "audio_slug": "mr_05_piano"
+          },
+          {
+            "mr": "आरसा",
+            "phonetic": "aar-saa",
+            "en": "mirror",
+            "audio_slug": "mr_04_aarsa"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "गाण्यावर रोहन-दादा, माया आणि लिओ नाचतायत. मामा आणि मामी टाळ्या वाजवतायत. बदकही गोल गोल नाचतंय!",
+            "story_phonetic": "gaa-nyaa-var Rohan-daa-daa, Maya aa-ni Leo naach-taayt. maa-maa aa-ni maa-mee taa-lyaa vaaj-va-taayt. ba-dak-hee gol gol naach-tay!",
+            "story_en": "To the song, Rohan-dada, Maya, and Leo are dancing. Mama and Mami are clapping. Duck is spinning round and round dancing too!",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "छान गाण्यावर रोहन-दादा, माया आणि लिओ आनंदात नाचतायत. सोफ्याजवळ मामा आणि मामी हसून टाळ्या वाजवतायत. बदक पंख पसरून गोल गोल नाचतंय!",
+            "story_phonetic": "chaan gaa-nyaa-var Rohan-daa-daa, Maya aa-ni Leo aa-nan-daat naach-taayt. sofa-yaa-ja-val maa-maa aa-ni maa-mee ha-soon taa-lyaa vaaj-va-taayt. ba-dak pankh pa-sa-roon gol gol naach-tay!",
+            "story_en": "To the cheerful song, Rohan-dada, Maya, and Leo are dancing happily. Near the sofa Mama and Mami smile and clap along. Duck spreads its wings wide and spins round and round!",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "पियानोच्या सुरांवर रोहन-दादा, माया आणि लिओ गालिचावर मजेत नाचतायत. सोफ्याजवळ उभे राहून मामा आणि मामी आनंदाने टाळ्या वाजवतायत. त्यांच्या पुढे बदक दोन्ही पंख पसरून एका पायावर गोल गोल नाचतंय!",
+            "story_phonetic": "piano-chyaa soo-raan-var Rohan-daa-daa, Maya aa-ni Leo gaa-li-chaa-var ma-jayt naach-taayt. sofa-yaa-ja-val oo-bhay raa-hoon maa-maa aa-ni maa-mee aa-nan-daa-nay taa-lyaa vaaj-va-taayt. tyaan-chyaa poo-dhay ba-dak do-nhee pankh pa-sa-roon ay-kaa paa-yaa-var gol gol naach-tay!",
+            "story_en": "To the piano notes, Rohan-dada, Maya, and Leo dance happily across the rug. Standing by the sofa, Mama and Mami clap joyfully along. Right in front of them, Duck spreads both wings and twirls round and round on one orange foot!",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.48
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 34.0,
+          "cy": 57.0,
+          "rx": 18.5,
+          "ry": 25.0
+        },
+        "comedy": {
+          "cx": 62.5,
+          "cy": 48.0,
+          "rx": 10.5,
+          "ry": 24.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_talya",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Clapping (टाळ्या)",
+          "region": {
+            "cx": 62.5,
+            "cy": 48.0,
+            "rx": 10.5,
+            "ry": 24.5
+          },
+          "match": {
+            "1": "टाळ्या",
+            "2": "टाळ्या",
+            "3": "टाळ्या"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_board_games",
+      "setting": "living_room",
+      "visual_summary": "Golden-hour living-room rug: four cousins (Meera-tai, Rohan-dada, braided Maya, and Leo) sit in a cozy circle around a colorful board game as Rohan-dada rolls two wooden dice while Silly Duck in a tiny green paper visor nudges a yellow token forward.",
+      "calling_bird_accessory": "Matching tiny green paper visor",
+      "image": "assets/scenes/scene_07.jpg",
+      "routine_word": {
+        "mr": "खेळ",
+        "translit": "Kheḷ",
+        "phonetic": "khayl",
+        "en": "Game",
+        "audio_slug": "mr_07_khel",
+        "vocab_card_image": "assets/vocab_cards/card_07_khel.jpg",
+        "vocab_card_visual": "Colorful winding-path family cardboard board game with wooden star-shaped pieces and tiny cozy illustrations (ZERO readable text or numbers) flat overhead-three-quarter on cream paper"
+      },
+      "comedy_word": {
+        "mr": "फासे!",
+        "translit": "Phāse!",
+        "phonetic": "faa-say!",
+        "en": "Dice!",
+        "audio_slug": "mr_07_fase",
+        "vocab_card_image": "assets/vocab_cards/card_07_fase.jpg",
+        "vocab_card_visual": "Two warm carved cream-and-terracotta wooden board-game dice tumbling playfully with soft dotted pips on textured cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "While playing the game, what is Rohan-dada rolling onto the board?",
+        "question_mr": "खेळ खेळताना रोहन-दादा पटावर काय टाकतोय?",
+        "question_phonetic": "khayl khayl-taa-naa Rohan-daa-daa pa-taa-var kaay taak-toy?",
+        "question_audio_slug": "q_07_game",
+        "correct_sentence_mr": "सगळे एकत्र खेळ खेळतायत आणि रोहन-दादा पटावर फासे टाकतोय!",
+        "correct_sentence_phonetic": "sag-lay ay-ka-tra khayl khayl-taayt aa-ni Rohan-daa-daa pa-taa-var faa-say taak-toy!",
+        "correct_sentence_en": "Everyone is playing a game together and Rohan-dada is rolling dice onto the board!",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "हिरवी टोपी तर बदकाने डोक्यावर घातलीय—आणि ते चोचीने सोंगटी ढकलतंय!",
+        "comedy_sentence_phonetic": "hir-vee to-pee tar bad-kaa-nay do-kyaa-var ghaat-leey—aa-ni tay cho-chee-nay song-tee dha-kal-tay!",
+        "comedy_sentence_en": "Duck is the one wearing the green paper visor on its head—and nudging a game piece with its beak!",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "फासे",
+          "phonetic": "faa-say",
+          "en": "Dice",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "टोपी!",
+          "phonetic": "to-pee!",
+          "en": "Visor / Cap!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Rohan-dada is rolling the dice.",
+        "target_mr": "रोहन-दादा फासे टाकतोय.",
+        "target_phonetic": "Rohan-daa-daa faa-say taak-toy.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (रोहन-दादा) + what (फासे) + action (टाकतोय.) at the end!",
+        "tokens": [
+          {
+            "mr": "रोहन-दादा",
+            "phonetic": "Rohan-daa-daa",
+            "en": "Rohan-dada",
+            "audio_slug": "sq_rohandada"
+          },
+          {
+            "mr": "फासे",
+            "phonetic": "faa-say",
+            "en": "dice",
+            "audio_slug": "mr_07_fase"
+          },
+          {
+            "mr": "टाकतोय.",
+            "phonetic": "taak-toy",
+            "en": "is rolling",
+            "audio_slug": "sq_taaktoy"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "केक",
+            "phonetic": "cake",
+            "en": "cake",
+            "audio_slug": "mr_08_cake"
+          },
+          {
+            "mr": "नाचतायत.",
+            "phonetic": "naach-taayt",
+            "en": "are dancing",
+            "audio_slug": "sq_naachtayt"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "काही वेळाने सगळे खाली बसून खेळ खेळतायत. \"चला, एकत्र खेळूया!\" रोहन-दादा फासे टाकतोय!",
+            "story_phonetic": "kaa-hee vay-laa-nay sag-lay khaa-lee ba-soon khayl khayl-taayt. \"cha-laa, ay-ka-tra khay-loo-yaa!\" Rohan-daa-daa faa-say taak-toy!",
+            "story_en": "A little while later, everyone sits down playing a game. \"Come on, let's play together!\" Rohan-dada rolls the dice!",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "काही वेळाने रोहन-दादा म्हणाला, \"चला, एकत्र खेळूया!\" चारही भावंडं गालिचावर बसून खेळ खेळतायत. रोहन-दादा फासे टाकतोय आणि बदक चोचीने सोंगटी पुढे ढकलतंय!",
+            "story_phonetic": "kaa-hee vay-laa-nay Rohan-daa-daa mha-naa-laa, \"cha-laa, ay-ka-tra khay-loo-yaa!\" chaa-ra-hee bhaa-van-da gaa-li-chaa-var ba-soon khayl khayl-taayt. Rohan-daa-daa faa-say taak-toy aa-ni ba-dak cho-chee-nay song-tee poo-dhay dha-kal-tay!",
+            "story_en": "A little while later, Rohan-dada said, \"Come on, let's play together!\" All four cousins sit on the rug playing a game. Rohan-dada rolls the dice and Duck pushes a game piece forward with its beak!",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "काही वेळाने सगळे गालिचावर गोलात बसले—\"चला, आता एकत्र खेळूया!\" मीरा-ताई, रोहन-दादा, माया आणि लिओ पटावरचा खेळ खेळतायत. रोहन-दादा हसून फासे टाकतोय, आणि बदक अगदी लक्ष देऊन आपल्या चोचीने पिवळी सोंगटी पुढे ढकलतंय!",
+            "story_phonetic": "kaa-hee vay-laa-nay sag-lay gaa-li-chaa-var go-laat bas-lay—\"cha-laa, aa-taa ay-ka-tra khay-loo-yaa!\" Meera-taa-ee, Rohan-daa-daa, Maya aa-ni Leo pa-taa-var-chaa khayl khayl-taayt. Rohan-daa-daa ha-soon faa-say taak-toy, aa-ni ba-dak ag-dee lak-sha day-oon aap-lyaa cho-chee-nay piv-lee song-tee poo-dhay dha-kal-tay!",
+            "story_en": "A little while later, everyone sat in a circle on the rug—\"Come on, let's play together now!\" Meera-tai, Rohan-dada, Maya, and Leo play a board game. Rohan-dada laughs as he rolls the dice, while Duck concentrates hard and nudges a yellow game piece forward with its beak!",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50.0,
+          "cy": 65.5,
+          "rx": 5.5,
+          "ry": 6.0
+        },
+        "comedy": {
+          "cx": 73.5,
+          "cy": 79.5,
+          "rx": 12.0,
+          "ry": 13.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_khel",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Board game (खेळ)",
+          "region": {
+            "cx": 49.0,
+            "cy": 81.5,
+            "rx": 16.5,
+            "ry": 10.5
+          },
+          "match": {
+            "1": "खेळ खेळतायत",
+            "2": "खेळ खेळतायत",
+            "3": "खेळ खेळतायत"
+          }
+        },
+        {
+          "id": "b2_fase",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Rolling dice (फासे)",
+          "region": {
+            "cx": 50.0,
+            "cy": 65.5,
+            "rx": 5.5,
+            "ry": 6.0
+          },
+          "match": {
+            "1": "फासे",
+            "2": "फासे",
+            "3": "फासे"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_baking_cake",
+      "setting": "kitchen",
+      "visual_summary": "Warm pendant-lit open kitchen with closed oven behind: Mami (in her dusty-plum dress under a cozy kitchen apron) and the four cousins prepare a golden sponge cake on the island while Silly Duck in a miniature white chef's toque peers into a flour bowl with white flour dusting its beak.",
+      "calling_bird_accessory": "Tiny chef's neckerchief",
+      "image": "assets/scenes/scene_08.jpg",
+      "routine_word": {
+        "mr": "केक",
+        "translit": "Cake",
+        "phonetic": "cake",
+        "en": "Cake",
+        "audio_slug": "mr_08_cake",
+        "vocab_card_image": "assets/vocab_cards/card_08_cake.jpg",
+        "vocab_card_visual": "Cozy golden homemade vanilla sponge cake with swirls of creamy vanilla frosting and bright berries sitting on a wooden cake stand on cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "पीठ!",
+        "translit": "Pīṭh!",
+        "phonetic": "peeth!",
+        "en": "Flour!",
+        "audio_slug": "mr_08_peeth",
+        "vocab_card_image": "assets/vocab_cards/card_08_peeth.jpg",
+        "vocab_card_visual": "Warm stoneware mixing bowl brimming with soft white baking flour, tiny wooden scoop, and gentle fluffy cloud puff of flour dust on cream paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "In the kitchen, what are Mami and the kids making together?",
+        "question_mr": "स्वयंपाकघरात मामी आणि मुलं एकत्र काय बनवतायत?",
+        "question_phonetic": "sva-yam-paak-gha-raat maa-mee aa-ni moo-la ay-ka-tra kaay ba-nav-taayt?",
+        "question_audio_slug": "q_08_cake",
+        "correct_sentence_mr": "स्वयंपाकघरात मामी आणि सगळी मुलं एकत्र गोड केक बनवतायत!",
+        "correct_sentence_phonetic": "sva-yam-paak-gha-raat maa-mee aa-ni sag-lee moo-la ay-ka-tra god cake ba-nav-taayt!",
+        "correct_sentence_en": "In the kitchen, Mami and all the kids are making a sweet cake together!",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "ते गोड केक बनवतायत—पण वाटीत बघताना बदकाच्या चोचीला पांढरं पीठ लागलंय!",
+        "comedy_sentence_phonetic": "tay god cake ba-nav-taayt—pan vaa-teet bagh-taa-naa bad-kaa-chyaa cho-chee-laa paandh-ra peeth laag-lay!",
+        "comedy_sentence_en": "They are making a sweet cake—but while peeking into a bowl, Duck got white flour onto its beak!",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "केक",
+          "phonetic": "cake",
+          "en": "Cake",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "पीठ!",
+          "phonetic": "peeth!",
+          "en": "Flour!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Everyone is making a cake.",
+        "target_mr": "सगळे केक बनवतायत.",
+        "target_phonetic": "sag-lay cake ba-nav-taayt.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (सगळे) + what (केक) + action (बनवतायत.) at the end!",
+        "tokens": [
+          {
+            "mr": "सगळे",
+            "phonetic": "sag-lay",
+            "en": "everyone",
+            "audio_slug": "sq_sagale"
+          },
+          {
+            "mr": "केक",
+            "phonetic": "cake",
+            "en": "cake",
+            "audio_slug": "mr_08_cake"
+          },
+          {
+            "mr": "बनवतायत.",
+            "phonetic": "ba-nav-taayt",
+            "en": "are making",
+            "audio_slug": "sq_banavtayt"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "फासे",
+            "phonetic": "faa-say",
+            "en": "dice",
+            "audio_slug": "mr_07_fase"
+          },
+          {
+            "mr": "गाडी",
+            "phonetic": "gaa-dee",
+            "en": "car",
+            "audio_slug": "mr_10_gaadi"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मग स्वयंपाकघरात मामी आणि मुलं केक बनवतायत. बघ, बदकाच्या चोचीला पांढरं पीठ लागलंय!",
+            "story_phonetic": "mag sva-yam-paak-gha-raat maa-mee aa-ni moo-la cake ba-nav-taayt. bagh, bad-kaa-chyaa cho-chee-laa paandh-ra peeth laag-lay!",
+            "story_en": "Then in the kitchen, Mami and the kids are making a cake. Look, white flour got onto Duck's beak!",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "थोड्या वेळाने स्वयंपाकघरात मामी आणि सगळी मुलं गोड केक बनवतायत. बदकाने वाटीत वाकून बघितलं—आणि त्याच्या चोचीला पांढरं पीठ लागलंय!",
+            "story_phonetic": "tho-dyaa vay-laa-nay sva-yam-paak-gha-raat maa-mee aa-ni sag-lee moo-la god cake ba-nav-taayt. bad-kaa-nay vaa-teet vaa-koon ba-ghit-la—aa-ni tyaa-chyaa cho-chee-laa paandh-ra peeth laag-lay!",
+            "story_en": "Soon after, in the kitchen Mami and all the kids are making a sweet cake. Duck leaned down to peek into a bowl—and white flour got right onto its beak!",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "थोड्या वेळाने स्वयंपाकघरात गोड केकचा सुंदर वास सुटलाय! मामी, मीरा-ताई, रोहन-दादा, माया आणि लिओ एकत्र केक बनवतायत. छोट्या टोपीतलं बदक पिठाच्या वाटीत वाकून बघत होतं—आणि बघता बघता त्याच्या चोचीला पांढरं पीठ लागलंय!",
+            "story_phonetic": "tho-dyaa vay-laa-nay sva-yam-paak-gha-raat god cake-chaa soon-dar vaas soot-laay! maa-mee, Meera-taa-ee, Rohan-daa-daa, Maya aa-ni Leo ay-ka-tra cake ba-nav-taayt. cho-tyaa to-peet-la ba-dak pi-thaa-chyaa vaa-teet vaa-koon ba-ghat ho-ta—aa-ni bagh-taa bagh-taa tyaa-chyaa cho-chee-laa paandh-ra peeth laag-lay!",
+            "story_en": "Soon after, the lovely smell of sweet cake fills the kitchen! Mami, Meera-tai, Rohan-dada, Maya, and Leo make a cake together. Little-chef-hat Duck was peeking right down into the flour bowl—and sure enough, white flour dusted its beak!",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.5
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 51.5,
+          "cy": 49.0,
+          "rx": 9.5,
+          "ry": 11.0
+        },
+        "comedy": {
+          "cx": 80.0,
+          "cy": 50.0,
+          "rx": 10.5,
+          "ry": 12.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_cake",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Cake (केक)",
+          "region": {
+            "cx": 51.5,
+            "cy": 49.0,
+            "rx": 9.5,
+            "ry": 11.0
+          },
+          "match": {
+            "1": "केक बनवतायत",
+            "2": "केक बनवतायत",
+            "3": "केक बनवतायत"
+          }
+        },
+        {
+          "id": "b2_peeth",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "White flour on beak (पीठ)",
+          "region": {
+            "cx": 80.0,
+            "cy": 50.0,
+            "rx": 10.5,
+            "ry": 12.5
+          },
+          "match": {
+            "1": "पांढरं पीठ",
+            "2": "पांढरं पीठ",
+            "3": "पांढरं पीठ"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_favorite_store",
+      "setting": "favorite_store",
+      "visual_summary": "Bright warm favorite store interior: Mami (in her dusty-plum dress and brushed hair), braided Maya, and Meera-tai inspect soft cozy sweaters on the left, Rohan-dada and Leo hold up a colorful wooden toy train set in center, and Silly Duck sits happily on the right wearing bright polka-dot funny socks on both orange feet.",
+      "calling_bird_accessory": "Tiny striped knit winter beanie",
+      "image": "assets/scenes/scene_09.jpg",
+      "routine_word": {
+        "mr": "दुकान",
+        "translit": "Dukān",
+        "phonetic": "doo-kaan",
+        "en": "Store",
+        "audio_slug": "mr_09_dukaan",
+        "vocab_card_image": "assets/vocab_cards/card_09_dukaan.jpg",
+        "vocab_card_visual": "Cozy warm storybook toy and sweater shopfront vignette with honey-wood shelves holding folded cozy sweaters, colorful toys, and a striped cloth awning on cream watercolor paper, zero text or store signs"
+      },
+      "comedy_word": {
+        "mr": "आगगाडी!",
+        "translit": "Āggāḍī!",
+        "phonetic": "aag-gaa-dee!",
+        "en": "Train!",
+        "audio_slug": "mr_09_aaggaadi",
+        "vocab_card_image": "assets/vocab_cards/card_09_aaggaadi.jpg",
+        "vocab_card_visual": "Cheerful colorful wooden painted toy locomotive engine and two cozy train cars on a small curved wooden track centered on cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "In the evening, where did everyone go shopping?",
+        "question_mr": "संध्याकाळी सगळे खरेदीला कुठे गेले?",
+        "question_phonetic": "san-dhyaa-kaa-lee sag-lay kha-ray-dee-laa koo-thay gay-lay?",
+        "question_audio_slug": "q_09_store",
+        "correct_sentence_mr": "सगळे आवडत्या दुकानात गेले—आणि तिथे आगगाडी, गरम कपडे आणि मजेशीर मोजे घेतले!",
+        "correct_sentence_phonetic": "sag-lay aav-da-tyaa doo-kaa-naat gay-lay—aa-ni ti-thay aag-gaa-dee, ga-ram kap-day aa-ni ma-jay-sheer mo-jay ghayt-lay!",
+        "correct_sentence_en": "Everyone went to their favorite store—and picked a train set, warm clothes, and funny socks!",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "अरेच्चा, विमानात नाही—संध्याकाळी सगळे आवडत्या दुकानात खरेदीला गेले!",
+        "comedy_sentence_phonetic": "a-ray-chaa, vi-maa-naat naa-hee—san-dhyaa-kaa-lee sag-lay aav-da-tyaa doo-kaa-naat kha-ray-dee-laa gay-lay!",
+        "comedy_sentence_en": "Oh my, not in an airplane—in the evening everyone went shopping at their favorite store!",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "आवडत्या दुकानात",
+          "phonetic": "aav-da-tyaa doo-kaa-naat",
+          "en": "To their favorite store",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "विमानात!",
+          "phonetic": "vi-maa-naat!",
+          "en": "In an airplane!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo picked a train set.",
+        "target_mr": "लिओने आगगाडी घेतली.",
+        "target_phonetic": "Leo-nay aag-gaa-dee ghayt-lee.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओने) + what (आगगाडी) + action (घेतली.) matching feminine आगगाडी!",
+        "tokens": [
+          {
+            "mr": "लिओने",
+            "phonetic": "Leo-nay",
+            "en": "Leo",
+            "audio_slug": "sq_leone"
+          },
+          {
+            "mr": "आगगाडी",
+            "phonetic": "aag-gaa-dee",
+            "en": "train set",
+            "audio_slug": "mr_09_aaggaadi"
+          },
+          {
+            "mr": "घेतली.",
+            "phonetic": "ghayt-lee",
+            "en": "picked",
+            "audio_slug": "sq_ghetli"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "फासे",
+            "phonetic": "faa-say",
+            "en": "dice",
+            "audio_slug": "mr_07_fase"
+          },
+          {
+            "mr": "ढग",
+            "phonetic": "dhag",
+            "en": "cloud",
+            "audio_slug": "mr_01_dhag"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "संध्याकाळी सगळे आवडत्या दुकानात गेले. मुलांनी आगगाडी आणि गरम कपडे घेतले. बदकाने मजेशीर मोजे घातलेत!",
+            "story_phonetic": "san-dhyaa-kaa-lee sag-lay aav-da-tyaa doo-kaa-naat gay-lay. moo-laan-nee aag-gaa-dee aa-ni ga-ram kap-day ghayt-lay. bad-kaa-nay ma-jay-sheer mo-jay ghaat-layt!",
+            "story_en": "In the evening, everyone went to their favorite store. The kids picked a train set and warm clothes. Duck put on funny socks!",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "संध्याकाळी सगळे बाहेर आपल्या आवडत्या दुकानात खरेदीला गेले. लिओने खेळण्यातली आगगाडी घेतली आणि मायाने मऊ गरम कपडे घेतले. बदकाने तर पायात मजेशीर मोजे घातलेत!",
+            "story_phonetic": "san-dhyaa-kaa-lee sag-lay baa-hayr aap-lyaa aav-da-tyaa doo-kaa-naat kha-ray-dee-laa gay-lay. Leo-nay khayl-nyaat-lee aag-gaa-dee ghayt-lee aa-ni Maya-nay ma-oo ga-ram kap-day ghayt-lay. bad-kaa-nay tar paa-yaat ma-jay-sheer mo-jay ghaat-layt!",
+            "story_en": "In the evening everyone went out shopping at their favorite store. Leo picked a toy train set and Maya picked soft warm clothes. And Duck put funny socks on its feet!",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "संध्याकाळी सगळे मिळून आपल्या आवडत्या दुकानात खरेदीला गेले! लिओ आणि रोहन-दादाने छान आगगाडी घेतली, तर माया आणि मीरा-ताईने मऊ गरम कपडे निवडले. आणि बदक काय करतंय? त्याने दोन्ही पायात रंगीबेरंगी मजेशीर मोजे घालून सगळ्यांना हसवलं!",
+            "story_phonetic": "san-dhyaa-kaa-lee sag-lay mi-loon aap-lyaa aav-da-tyaa doo-kaa-naat kha-ray-dee-laa gay-lay! Leo aa-ni Rohan-daa-daa-nay chaan aag-gaa-dee ghayt-lee, tar Maya aa-ni Meera-taa-ee-nay ma-oo ga-ram kap-day ni-vad-lay. aa-ni ba-dak kaay kar-tay? tyaa-nay do-nhee paa-yaat ran-gee-bay-ran-gee ma-jay-sheer mo-jay ghaa-loon sag-lyaan-naa ha-sav-la!",
+            "story_en": "In the evening everyone went shopping together at their favorite store! Leo and Rohan-dada picked out a wonderful train set, while Maya and Meera-tai chose soft warm clothes. And what is Duck up to? It pulled colorful funny socks onto both feet and made everyone laugh!",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 60.5,
+          "cy": 62.0,
+          "rx": 16.5,
+          "ry": 20.5
+        },
+        "comedy": null
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_aaggadi",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Toy train set (आगगाडी)",
+          "region": {
+            "cx": 58.0,
+            "cy": 69.0,
+            "rx": 13.5,
+            "ry": 10.5
+          },
+          "match": {
+            "1": "आगगाडी",
+            "2": "आगगाडी",
+            "3": "आगगाडी"
+          }
+        },
+        {
+          "id": "b2_moje",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Funny socks (मजेशीर मोजे)",
+          "region": {
+            "cx": 83.0,
+            "cy": 69.0,
+            "rx": 10.0,
+            "ry": 16.5
+          },
+          "match": {
+            "1": "मजेशीर मोजे",
+            "2": "मजेशीर मोजे",
+            "3": "मजेशीर मोजे"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_night_drive",
+      "setting": "night_drive",
+      "visual_summary": "Starry family night drive inside Mama's 3-row SUV with seatbelts safely buckled and closed windows: Mama drives calmly, Mami (dusty-plum dress, neat hair) smiles beside him, Mom and all 4 cousins gaze out at warm glowing golden streetlights and bridge lights while Silly Duck rests peacefully in braided Maya's lap still wearing bright polka-dot funny socks.",
+      "calling_bird_accessory": "Tiny starry nightcap",
+      "image": "assets/scenes/scene_10.jpg",
+      "routine_word": {
+        "mr": "गाडी",
+        "translit": "Gāḍī",
+        "phonetic": "gaa-dee",
+        "en": "Car",
+        "audio_slug": "mr_10_gaadi",
+        "vocab_card_image": "assets/vocab_cards/card_10_gaadi.jpg",
+        "vocab_card_visual": "Cozy warm sage-slate modern family SUV car seen from soft side three-quarter angle with warm glowing headlights on textured cream watercolor paper, zero text or license plates"
+      },
+      "comedy_word": {
+        "mr": "दिवे!",
+        "translit": "Dive!",
+        "phonetic": "di-vay!",
+        "en": "Lights!",
+        "audio_slug": "mr_10_dive",
+        "vocab_card_image": "assets/vocab_cards/card_10_dive.jpg",
+        "vocab_card_visual": "Peaceful starry indigo night bridge and warm glowing amber-gold city streetlights shimmering like tiny warm watercolor stars, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "At night, what are shining outside the car window?",
+        "question_mr": "रात्री गाडीच्या खिडकीबाहेर काय चमकतायत?",
+        "question_phonetic": "raa-tree gaa-dee-chyaa khid-kee-baa-hayr kaay cha-mak-taayt?",
+        "question_audio_slug": "q_10_drive",
+        "correct_sentence_mr": "मामा गाडी चालवतोय आणि खिडकीबाहेर रात्रीचे सुंदर दिवे चमकतायत!",
+        "correct_sentence_phonetic": "maa-maa gaa-dee chaal-va-toy aa-ni khid-kee-baa-hayr raa-tree-chay soon-dar di-vay cha-mak-taayt!",
+        "correct_sentence_en": "Mama is driving the car and pretty night lights are shining outside the window!",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "पांढरे ढग तर सकाळी विमानातून दिसले होते—आता रात्री बाहेर सुंदर दिवे चमकतायत!",
+        "comedy_sentence_phonetic": "paandh-ray dhag tar sa-kaa-lee vi-maa-naa-toon dis-lay ho-tay—aa-taa raa-tree baa-hayr soon-dar di-vay cha-mak-taayt!",
+        "comedy_sentence_en": "White clouds were spotted from the airplane this morning—now at night, pretty lights shine outside!",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "सुंदर दिवे",
+          "phonetic": "soon-dar di-vay",
+          "en": "Pretty lights",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "पांढरे ढग!",
+          "phonetic": "paandh-ray dhag!",
+          "en": "White clouds!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Mama is driving the car.",
+        "target_mr": "मामा गाडी चालवतोय.",
+        "target_phonetic": "maa-maa gaa-dee chaal-va-toy.",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "none",
+        "sov_hint_en": "Who (मामा) + what (गाडी) + action (चालवतोय.) at the end!",
+        "tokens": [
+          {
+            "mr": "मामा",
+            "phonetic": "maa-maa",
+            "en": "Mama",
+            "audio_slug": "mr_02_mama"
+          },
+          {
+            "mr": "गाडी",
+            "phonetic": "gaa-dee",
+            "en": "car",
+            "audio_slug": "mr_10_gaadi"
+          },
+          {
+            "mr": "चालवतोय.",
+            "phonetic": "chaal-va-toy",
+            "en": "is driving",
+            "audio_slug": "sq_chaalvatoy"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "केक",
+            "phonetic": "cake",
+            "en": "cake",
+            "audio_slug": "mr_08_cake"
+          },
+          {
+            "mr": "वेणी",
+            "phonetic": "vay-nee",
+            "en": "braid",
+            "audio_slug": "mr_04_veni"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "रात्री सगळे गाडीतून फिरायला निघतात. मामा गाडी चालवतोय. बाहेर सुंदर दिवे चमकतायत!",
+            "story_phonetic": "raa-tree sag-lay gaa-dee-toon phi-raay-laa nigh-taat. maa-maa gaa-dee chaal-va-toy. baa-hayr soon-dar di-vay cha-mak-taayt!",
+            "story_en": "At night everyone heads out for a drive. Mama is driving the car. Pretty lights shine outside!",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "रात्री सगळे मजेत गाडीतून फिरायला निघतात. मामा हळू हळू गाडी चालवतोय आणि खिडकीबाहेर रस्त्यावरचे पिवळे दिवे छान चमकतायत!",
+            "story_phonetic": "raa-tree sag-lay ma-jayt gaa-dee-toon phi-raay-laa nigh-taat. maa-maa ha-loo ha-loo gaa-dee chaal-va-toy aa-ni khid-kee-baa-hayr ras-tyaa-var-chay piv-lay di-vay chaan cha-mak-taayt!",
+            "story_en": "At night everyone happily heads out for a drive. Mama drives the car gently and golden streetlights shine brightly outside the window!",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "रात्री सगळे मिळून गाडीतून फिरायला निघाले! मामा शांतपणे गाडी चालवतोय आणि सगळी मुलं खिडकीतून बाहेर बघतायत. रस्त्यावरचे आणि पुलावरचे रंगीबेरंगी दिवे ताऱ्यांसारखे चमकत होते—मामाच्या घरी आज किती मजा आली!",
+            "story_phonetic": "raa-tree sag-lay mi-loon gaa-dee-toon phi-raa-ya-laa ni-ghaa-lay! maa-maa shaan-ta-pa-nay gaa-dee chaal-va-toy aa-ni sag-lee moo-la khid-kee-toon baa-hayr bagh-taayt. ras-tyaa-var-chay aa-ni poo-laa-var-chay ran-gee-bay-ran-gee di-vay taa-ryaan-saar-khay cha-ma-kat ho-tay—maa-maa-chyaa gha-ree aaj ki-tee ma-jaa aa-lee!",
+            "story_en": "At night everyone set out together for a drive! Mama drives calmly while all the kids gaze out the windows. Streetlights and bridge lights sparkled like stars—what a wonderful day at Mama's house!",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 10.5,
+          "cy": 28.0,
+          "rx": 9.5,
+          "ry": 13.0
+        },
+        "comedy": null
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "b1_dive",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Glowing night lights (दिवे)",
+          "region": {
+            "cx": 10.5,
+            "cy": 28.0,
+            "rx": 9.5,
+            "ry": 13.0
+          },
+          "match": {
+            "1": "सुंदर दिवे",
+            "2": "पिवळे दिवे",
+            "3": "रंगीबेरंगी दिवे"
+          }
+        }
+      ]
+    }
+  ]
+}
