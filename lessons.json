@@ -1,5 +1,5 @@
 {
-  "app_version": "2.3.2",
+  "app_version": "2.3.3",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -115,8 +115,8 @@
       "title_mr": "चंद्राची सोबत!",
       "title_translit": "Chandraa-chee Sobat!",
       "title_en": "The Moon's Company",
-      "word_count": 20,
-      "spread_count": 10,
+      "word_count": 22,
+      "spread_count": 11,
       "data_path": "books/marathi-09-chandrachi-sobat/book_data.json",
       "asset_base": "books/marathi-09-chandrachi-sobat/",
       "cover_image": "books/marathi-09-chandrachi-sobat/assets/scenes/cover.jpg",

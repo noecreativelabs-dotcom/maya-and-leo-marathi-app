@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.3.2";
+  const APP_ASSET_VER = "2.3.3";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -36,9 +36,11 @@
     backyard: "Backyard · अंगण",
     backyard_split: "Moonlit Walk · चंद्राची सोबत",
     backyard_tree: "Near the Tree · झाडाजवळ",
-    backyard_wide_offscreen_moon: "Parallel Pointing · एकच रेषा",
+    backyard_wide_offscreen_moon: "Same Direction · एकच दिशा",
     porch_lantern: "Porch Steps · पायरीवर",
     backyard_tree_near: "Near Tree Test · जवळचे झाड",
+    backyard_closeup: "Honest Questions · काही हरकत नाही",
+    backyard_duck_flight: "Duck Tries Flying · उडणे आणि दमणे",
     bedroom_window: "Moonlit Window · चांदण्याची खिडकी",
     christmas_tree: "Christmas Tree · ख्रिसमस झाड",
     castle_plaza: "Magic Park · जादूची बाग",
@@ -597,6 +599,8 @@
     if (enEl) enEl.textContent = lesson.title_en;
     const metaEl = document.getElementById("hub-meta");
     if (metaEl) metaEl.textContent = metaText;
+    const wordsSubEl = document.querySelector("#hub-btn-words .hub-opt-sub");
+    if (wordsSubEl) wordsSubEl.textContent = `Meet ${lesson.word_count || 20} Marathi words`;
     const scriptSubEl = document.getElementById("hub-script-sub");
     if (scriptSubEl) {
       const pairedId = pickPairedScriptForBook(lesson.id);
@@ -941,7 +945,9 @@
   }
 
   function syncFilterButtons() {
+    const totalWords = state.bookData && state.bookData.spreads ? state.bookData.spreads.length * 2 : 20;
     document.querySelectorAll(".filter-btn").forEach((btn) => {
+      if (btn.dataset.filter === "all") btn.textContent = `All ${totalWords}`;
       const active = btn.dataset.filter === state.vocabFilter;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", String(active));
