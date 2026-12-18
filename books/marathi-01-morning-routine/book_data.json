@@ -203,13 +203,13 @@
         {
           "id": "ai_wake",
           "type": "routine",
-          "scoped": true,
+          "scoped": "handoff",
           "label_en": "Mom: Wake up!",
           "region": {
             "cx": 20,
-            "cy": 53,
-            "rx": 11,
-            "ry": 26
+            "cy": 54,
+            "rx": 9,
+            "ry": 27
           },
           "bubble": {
             "mr": "उठा!",
@@ -226,35 +226,50 @@
         {
           "id": "maya_wake",
           "type": "routine",
-          "scoped": true,
+          "scoped": "handoff",
           "label_en": "Maya gets up",
           "region": {
-            "cx": 53,
-            "cy": 48,
-            "rx": 12,
-            "ry": 17
+            "cx": 52,
+            "cy": 50,
+            "rx": 11,
+            "ry": 16
           },
           "match": {
             "1": "माया उठली.",
-            "2": "माया लगेच उठली",
-            "3": "माया लगेच उठली"
+            "2": "माया लगेच उठली,",
+            "3": "माया लगेच उठली,"
+          }
+        },
+        {
+          "id": "leo_wake",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo is waking up",
+          "region": {
+            "cx": 80,
+            "cy": 56,
+            "rx": 10,
+            "ry": 13
+          },
+          "match": {
+            "1": "लिओ उठतोय."
           }
         },
         {
           "id": "duck_sleep",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck sleeps on pillow",
+          "scoped": "handoff",
+          "label_en": "Duck is asleep",
           "region": {
             "cx": 61,
-            "cy": 84,
-            "rx": 11,
+            "cy": 83,
+            "rx": 10,
             "ry": 12
           },
           "match": {
             "1": "बदक अजून झोपलंय!",
-            "2": "बदक अजून उशीवर झोपलंय!",
-            "3": "बदक मात्र उशीवर पालथे पडून अजून झोपलं होतं!"
+            "2": "पण बदक अजून उशीवर झोपलंय!",
+            "3": "पण खोडकर बदक मात्र उशीवर पालथे पडून अजून झोपलं होतं!"
           }
         }
       ],
@@ -393,37 +408,96 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "kids_brush",
+          "id": "maya_brush",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Brushing teeth",
+          "scoped": "handoff",
+          "label_en": "Maya brushes teeth",
           "region": {
-            "cx": 38,
-            "cy": 58,
-            "rx": 22,
-            "ry": 24
+            "cx": 30,
+            "cy": 61,
+            "rx": 9,
+            "ry": 27
           },
           "match": {
-            "1": "माया दात घासतेय.",
-            "2": "दात घासतात.",
-            "3": "दात घासत होते."
+            "1": "माया दात घासतेय."
           }
         },
         {
-          "id": "duck_brush",
-          "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck & bubbles",
+          "id": "leo_brush",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo brushes teeth",
           "region": {
-            "cx": 68,
-            "cy": 72,
-            "rx": 14,
-            "ry": 18
+            "cx": 43,
+            "cy": 63,
+            "rx": 8,
+            "ry": 25
           },
           "match": {
-            "1": "बदक फुगे बनवतंय!",
-            "2": "मोठे फुगे उडतात!",
-            "3": "रंगीबेरंगी फुगे उडू लागले!"
+            "1": "लिओ दात घासतोय."
+          }
+        },
+        {
+          "id": "kids_brush",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo brush teeth",
+          "region": {
+            "cx": 36,
+            "cy": 62,
+            "rx": 15,
+            "ry": 27
+          },
+          "match": {
+            "2": "माया आणि लिओ दात घासतात.",
+            "3": "माया आणि लिओ छान दात घासत होते."
+          }
+        },
+        {
+          "id": "duck_bubbles",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck makes bubbles",
+          "region": {
+            "cx": 69,
+            "cy": 36,
+            "rx": 14,
+            "ry": 27
+          },
+          "match": {
+            "1": "बदक फुगे बनवतंय!"
+          }
+        },
+        {
+          "id": "duck_only",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck brushes too",
+          "region": {
+            "cx": 67,
+            "cy": 47,
+            "rx": 9,
+            "ry": 16
+          },
+          "match": {
+            "2": "बदक पण ब्रश करतंय",
+            "3": "तितक्यात बदकाने स्वतःची चोच घासायला घेतली"
+          }
+        },
+        {
+          "id": "bubbles_up",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Floating bubbles!",
+          "region": {
+            "cx": 70,
+            "cy": 27,
+            "rx": 14,
+            "ry": 22
+          },
+          "match": {
+            "2": "आणि सगळीकडे मोठे फुगे उडतात!",
+            "3": "आणि पाहता पाहता सगळीकडे रंगीबेरंगी फुगे उडू लागले!"
           }
         }
       ],
@@ -574,25 +648,25 @@
         {
           "id": "leo_water",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Washing with water",
+          "scoped": "handoff",
+          "label_en": "Leo washes face",
           "region": {
             "cx": 43,
-            "cy": 56,
-            "rx": 10,
-            "ry": 22
+            "cy": 61,
+            "rx": 8,
+            "ry": 24
           },
           "match": {
-            "1": "पाण्याने तोंड धुतोय.",
-            "2": "पाण्याने तोंड धुतो.",
-            "3": "थंडगार पाण्याने तोंड धुतले"
+            "1": "लिओ पाण्याने तोंड धुतोय.",
+            "2": "लिओ पाण्याने तोंड धुतो.",
+            "3": "लिओने थंडगार पाण्याने तोंड धुतले आणि तो खदखदून हसला."
           }
         },
         {
           "id": "duck_splash",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck splashes!",
+          "scoped": "handoff",
+          "label_en": "Duck jumps in water",
           "region": {
             "cx": 61,
             "cy": 47,
@@ -600,26 +674,32 @@
             "ry": 14
           },
           "match": {
-            "1": "उडी मारली.",
-            "2": "उडी मारली",
-            "3": "उडी मारली,"
+            "1": "बदकाने पाण्यात उडी मारली.",
+            "2": "तितक्यात बदकाने सिंकमध्ये उडी मारली",
+            "3": "पण बदकाने थेट सिंकमध्येच धबकन उडी मारली,"
           }
         },
         {
           "id": "bird_wet",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Wet bird!",
+          "scoped": "handoff",
+          "label_en": "Bird gets soaked",
           "region": {
             "cx": 79,
             "cy": 40,
-            "rx": 9,
+            "rx": 8,
             "ry": 16
           },
+          "bubble": {
+            "mr": "अरेरे!",
+            "en": "Oh no!",
+            "x": 83,
+            "y": 10
+          },
           "match": {
-            "1": "पक्षी ओला झाला.",
-            "2": "पक्षी पुरता ओला झाला!",
-            "3": "बिचारा पक्षी पार ओला झाला!"
+            "1": "पक्षी ओला झाला. अरेरे!",
+            "2": "आणि पक्षी पुरता ओला झाला!",
+            "3": "आणि बिचारा पक्षी पार ओला झाला!"
           }
         }
       ],
@@ -770,35 +850,58 @@
         {
           "id": "maya_dress",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Putting on clothes",
+          "scoped": "handoff",
+          "label_en": "Getting dressed",
           "region": {
             "cx": 33,
             "cy": 55,
-            "rx": 10,
+            "rx": 9,
             "ry": 24
           },
           "match": {
-            "1": "कपडे घालतेय.",
-            "2": "कपडे घातले.",
-            "3": "उबदार कपडे घातले,"
+            "1": "माया कपडे घालतेय.",
+            "2": "माया आणि लिओने कपडे घातले.",
+            "3": "माया आणि लिओने आपले उबदार कपडे घातले,"
+          }
+        },
+        {
+          "id": "leo_sock",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Where is Leo's sock?",
+          "region": {
+            "cx": 64,
+            "cy": 57,
+            "rx": 10,
+            "ry": 22
+          },
+          "bubble": {
+            "mr": "मोजा कुठे आहे?",
+            "en": "Where is my sock?",
+            "x": 63,
+            "y": 14
+          },
+          "match": {
+            "1": "लिओ विचारतोय, \"माझा मोजा कुठे आहे?\"",
+            "2": "पण लिओचा एक मोजा कुठे गेला?",
+            "3": "पण लिओचा एक मोजा काही सापडेना!"
           }
         },
         {
           "id": "duck_sock",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck wears sock!",
+          "scoped": "handoff",
+          "label_en": "Duck wears the sock!",
           "region": {
             "cx": 80,
-            "cy": 77,
-            "rx": 11,
+            "cy": 76,
+            "rx": 10,
             "ry": 17
           },
           "match": {
-            "1": "लिओचा मोजा घातलाय!",
-            "2": "तो मोजा घातलाय!",
-            "3": "तोच मोजा स्वेटरसारखा घालून"
+            "1": "बदकाने लिओचा मोजा घातलाय!",
+            "2": "बघ, बदकाने तो मोजा घातलाय!",
+            "3": "अचानक त्याने पाहिले—बदक तोच मोजा स्वेटरसारखा घालून ऐटीत फिरत होतं!"
           }
         }
       ],
@@ -939,35 +1042,52 @@
         {
           "id": "ai_comb",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Combing Maya's hair",
+          "scoped": "handoff",
+          "label_en": "Mom combs Maya's hair",
           "region": {
             "cx": 31,
-            "cy": 52,
+            "cy": 56,
             "rx": 15,
-            "ry": 25
+            "ry": 32
           },
           "match": {
-            "1": "केस विंचरतेय.",
-            "2": "मायाचे केस विंचरून",
-            "3": "मायाचे केस विंचरून"
+            "1": "आई मायाचे केस विंचरतेय.",
+            "2": "आईने मायाचे केस विंचरून",
+            "3": "आईने मायाचे केस विंचरून"
+          }
+        },
+        {
+          "id": "maya_ribbon",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Tying ribbon",
+          "region": {
+            "cx": 28,
+            "cy": 50,
+            "rx": 8,
+            "ry": 11
+          },
+          "match": {
+            "1": "केसावर रिबन बांधतेय.",
+            "2": "लाल रिबन बांधली.",
+            "3": "तिला सुंदर लाल रिबन बांधली."
           }
         },
         {
           "id": "bird_feather",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Combing duck's feather!",
+          "scoped": "handoff",
+          "label_en": "Bird combs Duck's feather",
           "region": {
             "cx": 78,
-            "cy": 41,
-            "rx": 12,
+            "cy": 42,
+            "rx": 13,
             "ry": 14
           },
           "match": {
-            "1": "पीसं विंचरतोय!",
-            "2": "पीस छान विंचरले!",
-            "3": "कुरळे पीस मात्र पक्षाने मोठ्या थाटात विंचरले!"
+            "1": "पक्षी बदकाची पीसं विंचरतोय!",
+            "2": "आरशासमोर पक्षाने बदकाचे एक पीस छान विंचरले!",
+            "3": "आरशासमोर बसलेल्या बदकाचे एकुलते एक कुरळे पीस मात्र पक्षाने मोठ्या थाटात विंचरले!"
           }
         }
       ],
@@ -1112,37 +1232,71 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "hot_pohe",
+          "id": "ai_poha",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Warm poha",
+          "scoped": "handoff",
+          "label_en": "Mom serves warm pohe",
           "region": {
             "cx": 38,
-            "cy": 56,
-            "rx": 17,
+            "cy": 46,
+            "rx": 11,
+            "ry": 21
+          },
+          "match": {
+            "1": "आई गरम पोहे देतेय.",
+            "2": "आईने गरम पोहे दिले.",
+            "3": "गरमागरम पोह्यांचा मस्त सुगंध आला!"
+          }
+        },
+        {
+          "id": "kids_eat",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo eat pohe",
+          "region": {
+            "cx": 38,
+            "cy": 61,
+            "rx": 22,
             "ry": 20
           },
           "match": {
-            "1": "गरम पोहे देतेय.",
-            "2": "गरम पोहे दिले.",
-            "3": "गरमागरम पोह्यांचा"
+            "1": "माया आणि लिओ पोहे खातायत.",
+            "2": "माया आणि लिओ छान खातात,",
+            "3": "माया आणि लिओ आवडीने पोहे खात होते,"
           }
         },
         {
           "id": "duck_spoon",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Spoon & flying poha!",
+          "scoped": "handoff",
+          "label_en": "Duck grabs big spoon",
           "region": {
             "cx": 75,
-            "cy": 52,
-            "rx": 14,
-            "ry": 21
+            "cy": 59,
+            "rx": 13,
+            "ry": 17
           },
           "match": {
-            "1": "चमचा घेतलाय—पोहे पक्ष्यावर उडाले!",
-            "2": "मोठ्या चमच्याने पोहे उडवले!",
-            "3": "चमच्यातून पोहे चक्क हवेत उडाले!"
+            "1": "बदकाने चमचा घेतलाय—",
+            "2": "पण बदकाने मोठ्या चमच्याने",
+            "3": "पण बदकाच्या मोठ्या चमच्यातून"
+          }
+        },
+        {
+          "id": "poha_flies",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Pohe flies onto Bird!",
+          "region": {
+            "cx": 78,
+            "cy": 43,
+            "rx": 15,
+            "ry": 17
+          },
+          "match": {
+            "1": "पोहे पक्ष्यावर उडाले!",
+            "2": "पोहे उडवले!",
+            "3": "पोहे चक्क हवेत उडाले!"
           }
         }
       ],
@@ -1293,35 +1447,68 @@
         {
           "id": "kids_milk",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Drinking milk",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo drink milk",
           "region": {
             "cx": 35,
             "cy": 54,
-            "rx": 17,
-            "ry": 19
+            "rx": 18,
+            "ry": 20
           },
           "match": {
-            "1": "दूध पितायत.",
-            "2": "गरम दूध पितात.",
-            "3": "गरम दूध प्यायले."
+            "1": "माया आणि लिओ दूध पितायत.",
+            "2": "माया आणि लिओ गरम दूध पितात.",
+            "3": "माया आणि लिओने गरम दूध प्यायले."
+          }
+        },
+        {
+          "id": "duck_spill",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck tips the cup",
+          "region": {
+            "cx": 79,
+            "cy": 56,
+            "rx": 12,
+            "ry": 20
+          },
+          "match": {
+            "1": "बदकाचा कप पडला.",
+            "2": "बदकाचा कप पडला",
+            "3": "बदकाने स्ट्रॉने दूध ओढायचा प्रयत्न केला, कप कलंडला,"
           }
         },
         {
           "id": "milk_spilled",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Spilled milk!",
+          "scoped": "handoff",
+          "label_en": "Milk spilled!",
           "region": {
-            "cx": 72,
-            "cy": 67,
-            "rx": 22,
-            "ry": 26
+            "cx": 69,
+            "cy": 77,
+            "rx": 13,
+            "ry": 13
           },
           "match": {
-            "1": "दूध सांडलं!",
-            "2": "दूध सांडलं!",
-            "3": "दूध सांडलं—आणि पक्षाला पांढरी मिशी आली!"
+            "1": "अरेरे, दूध सांडलं!",
+            "2": "आणि अरेरे, दूध सांडलं!",
+            "3": "दूध सांडलं—"
+          }
+        },
+        {
+          "id": "bird_mustache",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Bird's milk mustache",
+          "region": {
+            "cx": 56,
+            "cy": 70,
+            "rx": 9,
+            "ry": 13
+          },
+          "match": {
+            "2": "पक्षाच्या चोचीवर दूध लागलं!",
+            "3": "आणि पक्षाला पांढरी मिशी आली!"
           }
         }
       ],
@@ -1460,37 +1647,83 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "kids_shoes",
+          "id": "maya_shoes",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Putting on shoes",
+          "scoped": "handoff",
+          "label_en": "Maya puts on shoes",
           "region": {
-            "cx": 74,
-            "cy": 62,
-            "rx": 15,
-            "ry": 21
+            "cx": 68,
+            "cy": 61,
+            "rx": 9,
+            "ry": 22
           },
           "match": {
-            "1": "बूट घालतोय.",
-            "2": "बूट घालतात.",
-            "3": "आपले बूट घातले."
+            "1": "माया बूट घालतेय."
           }
         },
         {
-          "id": "duck_falls",
+          "id": "leo_shoes",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo puts on shoes",
+          "region": {
+            "cx": 82,
+            "cy": 64,
+            "rx": 8,
+            "ry": 21
+          },
+          "match": {
+            "1": "लिओ बूट घालतोय."
+          }
+        },
+        {
+          "id": "kids_shoes",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo put on shoes",
+          "region": {
+            "cx": 75,
+            "cy": 62,
+            "rx": 15,
+            "ry": 23
+          },
+          "match": {
+            "2": "बाकावर बसून माया आणि लिओ बूट घालतात.",
+            "3": "बाकावर बसून माया आणि लिओने पटापट आपले बूट घातले."
+          }
+        },
+        {
+          "id": "duck_big_shoe",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck tumbles in big shoe!",
+          "scoped": "handoff",
+          "label_en": "Duck tries big shoe",
+          "region": {
+            "cx": 48,
+            "cy": 60,
+            "rx": 7,
+            "ry": 11
+          },
+          "match": {
+            "1": "बदकाने एक मोठा बूट घातलाय.",
+            "2": "बदकाने मोठा बूट घातला",
+            "3": "बदकाने एका पायात मोठा बूट चढवला,"
+          }
+        },
+        {
+          "id": "duck_tumble",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck tumbles!",
           "region": {
             "cx": 39,
             "cy": 70,
-            "rx": 15,
-            "ry": 18
+            "rx": 14,
+            "ry": 17
           },
           "match": {
             "1": "धडाप—बदक पडलं!",
-            "2": "खाली पडलं!",
-            "3": "जमिनीवर पडलं!"
+            "2": "आणि ते धडाप करून खाली पडलं!",
+            "3": "दोन पावले टाकली—आणि धडाप करून जमिनीवर पडलं!"
           }
         }
       ],
@@ -1631,35 +1864,68 @@
         {
           "id": "maya_bag",
           "type": "routine",
-          "scoped": true,
-          "label_en": "School backpack",
+          "scoped": "handoff",
+          "label_en": "Maya takes her backpack",
           "region": {
-            "cx": 38,
-            "cy": 58,
-            "rx": 11,
-            "ry": 28
+            "cx": 37,
+            "cy": 60,
+            "rx": 9,
+            "ry": 29
           },
           "match": {
-            "1": "दप्तर घेतलं.",
-            "2": "दप्तर घेतले,",
-            "3": "दप्तर पाठीवर घेतले,"
+            "1": "मायाने दप्तर घेतलं.",
+            "2": "मायाने आपले दप्तर घेतले,",
+            "3": "मायाने आपले दप्तर पाठीवर घेतले,"
+          }
+        },
+        {
+          "id": "leo_bag_wiggle",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo opens backpack",
+          "region": {
+            "cx": 61,
+            "cy": 70,
+            "rx": 11,
+            "ry": 22
+          },
+          "match": {
+            "1": "लिओ दप्तर उघडतोय.",
+            "2": "पण लिओचे दप्तर हलू लागले!",
+            "3": "पण लिओचे दप्तर अचानक हलू लागले!"
+          }
+        },
+        {
+          "id": "bird_peeks",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Bird peeks down",
+          "region": {
+            "cx": 65,
+            "cy": 38,
+            "rx": 9,
+            "ry": 11
+          },
+          "match": {
+            "2": "पक्षाने पाहिले—",
+            "3": "पक्षाने डोकावून पाहिले—"
           }
         },
         {
           "id": "duck_hides",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck hides in backpack!",
+          "scoped": "handoff",
+          "label_en": "Duck hiding inside!",
           "region": {
             "cx": 58,
-            "cy": 77,
-            "rx": 10,
+            "cy": 76,
+            "rx": 9,
             "ry": 15
           },
           "match": {
             "1": "आत बदक लपलंय!",
             "2": "बदक दप्तरात लपलंय!",
-            "3": "बदक चक्क दप्तरात लपलं होतं!"
+            "3": "शाळेत जायला बदक चक्क दप्तरात लपलं होतं!"
           }
         }
       ],
@@ -1815,7 +2081,71 @@
           "tail": "bottom-left"
         }
       ],
-      "story_beats": [],
+      "story_beats": [
+        {
+          "id": "kids_letsgo",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo: Let's go!",
+          "region": {
+            "cx": 23,
+            "cy": 65,
+            "rx": 13,
+            "ry": 23
+          },
+          "bubble": {
+            "mr": "चला!",
+            "en": "Let's go!",
+            "x": 23,
+            "y": 17
+          },
+          "match": {
+            "1": "माया आणि लिओ म्हणतात, \"चला!\"",
+            "2": "चला आता शाळेची वेळ झाली!",
+            "3": "आणि माया-लिओ म्हणाले, \"चला!\""
+          }
+        },
+        {
+          "id": "ai_waves",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mom waves goodbye",
+          "region": {
+            "cx": 49,
+            "cy": 57,
+            "rx": 9,
+            "ry": 26
+          },
+          "match": {
+            "1": "आई टाटा करतेय.",
+            "2": "आईने प्रेमाने टाटा केलं—",
+            "3": "आईने हसून निरोप दिला"
+          }
+        },
+        {
+          "id": "duck_wait",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck runs: Wait!",
+          "region": {
+            "cx": 71,
+            "cy": 71,
+            "rx": 12,
+            "ry": 23
+          },
+          "bubble": {
+            "mr": "थांबा!",
+            "en": "Wait!",
+            "x": 78,
+            "y": 24
+          },
+          "match": {
+            "1": "बदक उलटं धावतंय—\"थांबा!\"",
+            "2": "मागून एक बूट घालून बदकही धावत आलं—जणू \"थांबा!\" असं सांगतंय!",
+            "3": "दाराबाहेर पाऊल टाकताच मागून एकच बूट घालून धावत बदक ओरडलं, \"अरे, माझ्यासाठी थांबा!\""
+          }
+        }
+      ],
       "sentence_quiz": {
         "prompt_en": "Mom is waving bye-bye.",
         "target_mr": "आई टाटा करतेय.",

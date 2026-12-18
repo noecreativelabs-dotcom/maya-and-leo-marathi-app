@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.5.0";
+  const APP_ASSET_VER = "2.5.1";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -2159,9 +2159,12 @@
 
     resolved.sort((a, b) => a.startIdx - b.startIdx);
     resolved.forEach((b, i) => {
-      if (b.scoped === true) {
-        const wStart = timeline.cum[b.startIdx] / timeline.totalWeight;
-        const wEnd = timeline.cum[b.endIdx] / timeline.totalWeight;
+      const wStart = timeline.cum[b.startIdx] / timeline.totalWeight;
+      const wEnd = timeline.cum[b.endIdx] / timeline.totalWeight;
+      if (b.scoped === "handoff") {
+        b.startFrac = b.startIdx === 0 ? 0 : Math.max(0.015, wStart - 0.015);
+        b.endFrac = Math.min(1.0, Math.max(wEnd + 0.08, b.startFrac + 0.16));
+      } else if (b.scoped === true) {
         b.startFrac = Math.max(0, wStart - 0.03);
         b.endFrac = Math.min(1.0, Math.max(wEnd + 0.06, b.startFrac + 0.18));
       } else {
@@ -2171,7 +2174,14 @@
     });
     resolved.forEach((b, i) => {
       if (i + 1 < resolved.length) {
-        b.endFrac = Math.max(b.startFrac, Math.min(b.endFrac, resolved[i + 1].startFrac));
+        const nextStart = resolved[i + 1].startFrac;
+        if (b.scoped === "handoff" && resolved[i + 1].startIdx - b.endIdx <= 18) {
+          b.endFrac = Math.max(b.startFrac, nextStart);
+        } else {
+          b.endFrac = Math.max(b.startFrac, Math.min(b.endFrac, nextStart));
+        }
+      } else if (b.scoped === "handoff") {
+        b.endFrac = 1.0;
       }
     });
     return resolved;
