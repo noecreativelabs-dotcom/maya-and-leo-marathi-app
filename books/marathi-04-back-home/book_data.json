@@ -203,9 +203,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "kids_home",
           "type": "routine",
-          "label_en": "Maya & Leo come home",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo arrive home",
           "region": {
             "cx": 38,
             "cy": 62,
@@ -215,14 +216,14 @@
           "match": {
             "1": "माया आणि लिओ घरी आले.",
             "2": "शाळेतून माया आणि लिओ हसत घरी आले.",
-            "3": "दुपारी माया आणि लिओ शाळेतून आनंदाने घरी परतले."
-          },
-          "scoped": true
+            "3": "माया आणि लिओ शाळेतून आनंदाने घरी परतले."
+          }
         },
         {
-          "id": "b2",
+          "id": "ai_door",
           "type": "routine",
-          "label_en": "Mom by the door",
+          "scoped": "handoff",
+          "label_en": "Mom opens the front door",
           "region": {
             "cx": 23,
             "cy": 56,
@@ -231,15 +232,15 @@
           },
           "match": {
             "1": "आई दाराजवळ उभी आहे.",
-            "2": "आईने दार उघडले",
+            "2": "आईने दार उघडले—",
             "3": "आईने प्रेमाने दार उघडले,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_door",
           "type": "comedy",
-          "label_en": "Duck peeking behind the door!",
+          "scoped": "handoff",
+          "label_en": "Duck peeks behind door",
           "region": {
             "cx": 62,
             "cy": 56,
@@ -248,10 +249,9 @@
           },
           "match": {
             "1": "बदक दारामागून डोकावतंय!",
-            "2": "बदक दारामागून हळूच डोकावतंय!",
-            "3": "अर्ध्या उघड्या दारामागून बदक गंमत करत डोकावू लागले!"
-          },
-          "scoped": true
+            "2": "आणि बदक दारामागून हळूच डोकावतंय!",
+            "3": "आणि अर्ध्या उघड्या दारामागून बदक गंमत करत डोकावू लागले!"
+          }
         }
       ]
     },
@@ -396,9 +396,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "maya_wash",
           "type": "routine",
-          "label_en": "Maya washes her hands",
+          "scoped": "handoff",
+          "label_en": "Maya washes hands",
           "region": {
             "cx": 43,
             "cy": 62,
@@ -407,15 +408,14 @@
           },
           "match": {
             "1": "माया हात धुतेय.",
-            "2": "घरी आल्यावर माया स्वच्छ हात धुतेय",
-            "3": "माया"
-          },
-          "scoped": true
+            "2": "माया स्वच्छ हात धुतेय"
+          }
         },
         {
-          "id": "b2",
+          "id": "leo_dry",
           "type": "routine",
-          "label_en": "Leo wipes his hands",
+          "scoped": "handoff",
+          "label_en": "Leo dries hands",
           "region": {
             "cx": 59,
             "cy": 62,
@@ -424,15 +424,29 @@
           },
           "match": {
             "1": "लिओ हात पुसतोय.",
-            "2": "लिओ हात पुसतोय.",
-            "3": "लिओने बाथरूममध्ये"
-          },
-          "scoped": true
+            "2": "आणि लिओ हात पुसतोय."
+          }
         },
         {
-          "id": "b3",
+          "id": "kids_wash",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo wash hands cleanly",
+          "region": {
+            "cx": 50,
+            "cy": 62,
+            "rx": 17,
+            "ry": 28
+          },
+          "match": {
+            "3": "माया आणि लिओने बाथरूममध्ये स्वच्छ हात धुतले."
+          }
+        },
+        {
+          "id": "duck_soap",
           "type": "comedy",
-          "label_en": "Soap slipped from Duck!",
+          "scoped": "handoff",
+          "label_en": "Slippery soap slips from Duck",
           "region": {
             "cx": 68,
             "cy": 48,
@@ -441,15 +455,15 @@
           },
           "match": {
             "1": "बदकाच्या हातातून साबण निसटला.",
-            "2": "बदकाच्या हातातून निसरडा साबण निसटला",
+            "2": "बदकाच्या हातातून निसरडा साबण निसटला—",
             "3": "बदकानेही साबण घेतला,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b4",
+          "id": "soap_flies",
           "type": "comedy",
-          "label_en": "Soap flew up!",
+          "scoped": "handoff",
+          "label_en": "Pink soap flies upward!",
           "region": {
             "cx": 59,
             "cy": 23,
@@ -460,8 +474,7 @@
             "1": "साबण वर उडाला!",
             "2": "आणि सरळ वर उडाला!",
             "3": "पण निसरडा गुलाबी साबण त्याच्या हातातून निसटून सरळ हवेत वर उडाला!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -613,9 +626,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "ai_mango",
           "type": "routine",
-          "label_en": "Mom puts mango on the table",
+          "scoped": "handoff",
+          "label_en": "Mom places sweet mango on table",
           "region": {
             "cx": 28,
             "cy": 48,
@@ -623,16 +637,16 @@
             "ry": 32
           },
           "match": {
-            "1": "गोड आंबा ठेवला.",
+            "1": "आईने टेबलावर गोड आंबा ठेवला.",
             "2": "आईने टेबलावर गोड पिवळा आंबा ठेवला.",
-            "3": "स्वयंपाकघरात आईने टेबलावर ताज्या गोड आंब्याच्या फोडी ठेवल्या."
-          },
-          "scoped": true
+            "3": "आईने टेबलावर ताज्या गोड आंब्याच्या फोडी ठेवल्या."
+          }
         },
         {
-          "id": "b2",
+          "id": "kids_mango",
           "type": "routine",
-          "label_en": "Maya & Leo eat mango",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo eat mango slices",
           "region": {
             "cx": 50,
             "cy": 52,
@@ -641,15 +655,15 @@
           },
           "match": {
             "1": "माया आणि लिओ आंबा खातायत.",
-            "2": "माया आणि लिओ आंबा खातायत",
+            "2": "माया आणि लिओ आंबा खातायत—",
             "3": "माया आणि लिओ चवीने आंबा खाऊ लागले,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_under_table",
           "type": "comedy",
-          "label_en": "Duck peeks up from under the table!",
+          "scoped": "handoff",
+          "label_en": "Duck peeks up from under table",
           "region": {
             "cx": 64,
             "cy": 76,
@@ -658,10 +672,9 @@
           },
           "match": {
             "1": "बदक टेबलाखालून वर डोकावतंय!",
-            "2": "बदक टेबलाच्या खालून वर डोकावतंय, कारण त्याला पण आंबा हवाय!",
+            "2": "आणि बदक टेबलाच्या खालून वर डोकावतंय, कारण त्याला पण आंबा हवाय!",
             "3": "आणि बदक मात्र टेबलाच्या खालून वर डोकावत आंब्याची वाट पाहू लागले!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -806,9 +819,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "maya_study",
           "type": "routine",
-          "label_en": "Maya is studying",
+          "scoped": "handoff",
+          "label_en": "Maya studies at table",
           "region": {
             "cx": 28,
             "cy": 62,
@@ -816,16 +830,14 @@
             "ry": 24
           },
           "match": {
-            "1": "माया अभ्यास करतेय.",
-            "2": "माया",
-            "3": "माया"
-          },
-          "scoped": true
+            "1": "माया अभ्यास करतेय."
+          }
         },
         {
-          "id": "b2",
+          "id": "leo_study",
           "type": "routine",
-          "label_en": "Leo is studying too",
+          "scoped": "handoff",
+          "label_en": "Leo studies beside Maya",
           "region": {
             "cx": 45,
             "cy": 62,
@@ -833,16 +845,30 @@
             "ry": 22
           },
           "match": {
-            "1": "लिओ पण अभ्यास करतोय.",
-            "2": "लिओ",
-            "3": "लिओ"
-          },
-          "scoped": true
+            "1": "लिओ पण अभ्यास करतोय."
+          }
         },
         {
-          "id": "b3",
+          "id": "kids_study",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo study peacefully",
+          "region": {
+            "cx": 37,
+            "cy": 62,
+            "rx": 18,
+            "ry": 25
+          },
+          "match": {
+            "2": "माया आणि लिओ टेबलावर छान अभ्यास करतायत.",
+            "3": "माया आणि लिओने शांतपणे बसून आपला अभ्यास केला."
+          }
+        },
+        {
+          "id": "duck_pencil_under",
           "type": "comedy",
-          "label_en": "Duck under the table!",
+          "scoped": "handoff",
+          "label_en": "Duck plays with pencil under table",
           "region": {
             "cx": 72,
             "cy": 79,
@@ -853,8 +879,7 @@
             "1": "बदक टेबलाखाली बसून पेन्सिलशी खेळतंय!",
             "2": "आणि बदक टेबलाखाली बसून पिवळ्या पेन्सिलशी खेळतंय!",
             "3": "पण बदकाने मात्र टेबलाखाली बसून पिवळी पेन्सिल चोचीत धरत मस्त खोड्या सुरू केल्या!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -999,8 +1024,9 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "kids_toys",
           "type": "routine",
+          "scoped": "handoff",
           "label_en": "Maya & Leo play with toys",
           "region": {
             "cx": 34,
@@ -1011,14 +1037,14 @@
           "match": {
             "1": "माया आणि लिओ खेळण्यांशी खेळतायत.",
             "2": "माया आणि लिओ मस्त खेळण्यांशी खेळतायत.",
-            "3": "अभ्यासानंतर माया आणि लिओ रंगीत खेळण्यांशी खेळू लागले."
-          },
-          "scoped": true
+            "3": "माया आणि लिओ रंगीत खेळण्यांशी खेळू लागले."
+          }
         },
         {
-          "id": "b2",
+          "id": "duck_curtain",
           "type": "comedy",
-          "label_en": "Duck hides behind the curtain",
+          "scoped": "handoff",
+          "label_en": "Duck hides behind curtain",
           "region": {
             "cx": 86,
             "cy": 68,
@@ -1027,15 +1053,15 @@
           },
           "match": {
             "1": "बदक पडद्यामागे लपलंय.",
-            "2": "अचानक बदक पडद्यामागे लपलंय",
-            "3": "ते पडद्यामागे लपलं"
-          },
-          "scoped": true
+            "2": "अचानक बदक पडद्यामागे लपलंय—",
+            "3": "बदकाने लपाछपी सुरू केली आणि ते पडद्यामागे लपलं—"
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_feet",
           "type": "comedy",
-          "label_en": "Two orange feet showing!",
+          "scoped": "handoff",
+          "label_en": "Two orange feet peek out!",
           "region": {
             "cx": 81,
             "cy": 84,
@@ -1044,10 +1070,9 @@
           },
           "match": {
             "1": "त्याचे दोन पाय दिसतायत!",
-            "2": "खाली त्याचे दोन नारंगी पाय दिसतायत!",
-            "3": "दोन नारंगी पाय अगदी स्पष्ट दिसत होते!"
-          },
-          "scoped": true
+            "2": "बघ, खाली त्याचे दोन नारंगी पाय दिसतायत!",
+            "3": "पण खालून त्याचे दोन नारंगी पाय अगदी स्पष्ट दिसत होते!"
+          }
         }
       ]
     },
@@ -1193,9 +1218,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "leo_seeks",
           "type": "routine",
-          "label_en": "Leo searches behind the sofa",
+          "scoped": "handoff",
+          "label_en": "Leo looks behind sofa",
           "region": {
             "cx": 33,
             "cy": 58,
@@ -1203,33 +1229,32 @@
             "ry": 18
           },
           "match": {
-            "1": "लिओ बदकाला शोधतोय. तो सोफ्यामागे बघतोय.",
-            "2": "लपाछपीत लिओ बदकाला शोधतोय. तो सोफ्यामागे बघतोय,",
+            "1": "लिओ बदकाला शोधतोय. तो सोफ्यामागे बघतोय. बदक तिथे नाही!",
+            "2": "लपाछपीत लिओ बदकाला शोधतोय. तो सोफ्यामागे बघतोय, पण बदक तिथे नाही!",
             "3": "लपाछपीच्या खेळात लिओ सगळीकडे बदकाला शोधू लागला आणि सोफ्यामागे वाकून पाहू लागला."
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b2",
+          "id": "maya_points",
           "type": "routine",
-          "label_en": "Maya spots the trick!",
+          "scoped": "handoff",
+          "label_en": "Maya spots Duck with a smile",
           "region": {
             "cx": 20,
-            "cy": 64,
-            "rx": 10,
+            "cy": 63,
+            "rx": 9.5,
             "ry": 27
           },
           "match": {
-            "1": "बदक तिथे नाही!",
-            "2": "बदक तिथे नाही!",
-            "3": "मायाला मात्र लगेच गंमत दिसली"
-          },
-          "scoped": true
+            "2": "माया हसली—",
+            "3": "मायाला मात्र लगेच गंमत दिसली—"
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_cushion",
           "type": "comedy",
-          "label_en": "Duck under the sofa pillow!",
+          "scoped": "handoff",
+          "label_en": "Duck tucked under sofa cushion",
           "region": {
             "cx": 61,
             "cy": 56,
@@ -1239,9 +1264,8 @@
           "match": {
             "1": "बदक सोफ्यावरच्या उशीखाली बसलंय!",
             "2": "बदक सोफ्यावरच्या उशीखाली लपून बसलंय!",
-            "3": "बदक अगदी शांत बसलं होतं!"
-          },
-          "scoped": true
+            "3": "सोफ्यावरच्या मऊ उशीखाली बदक अगदी शांत बसलं होतं!"
+          }
         }
       ]
     },
@@ -1393,43 +1417,44 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "kids_garden",
           "type": "routine",
-          "label_en": "Maya & Leo come outside",
+          "scoped": "handoff",
+          "label_en": "Kids step outside to garden",
           "region": {
             "cx": 42,
-            "cy": 58,
-            "rx": 15,
-            "ry": 28
+            "cy": 57,
+            "rx": 14,
+            "ry": 29
           },
           "match": {
-            "1": "बाहेर बागेत आली.",
+            "1": "मुलं बाहेर बागेत आली.",
             "2": "माया आणि लिओ बाहेर बागेत आले.",
-            "3": "थंड वाऱ्यात माया आणि लिओ घराबाहेर बागेत आले."
-          },
-          "scoped": true
+            "3": "माया आणि लिओ घराबाहेर बागेत आले."
+          }
         },
         {
-          "id": "b2",
+          "id": "maya_water_plants",
           "type": "routine",
-          "label_en": "Maya waters the plants",
+          "scoped": "handoff",
+          "label_en": "Maya waters potted plants",
           "region": {
-            "cx": 49,
-            "cy": 56,
-            "rx": 12,
-            "ry": 24
+            "cx": 42,
+            "cy": 48,
+            "rx": 14,
+            "ry": 22
           },
           "match": {
             "1": "माया झाडांना पाणी घालतेय.",
-            "2": "माया झाडांना पाणी घालतेय",
+            "2": "माया झाडांना पाणी घालतेय—",
             "3": "मायाने झारीने फुलांच्या कुंड्यांना पाणी घातले,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_water_dance",
           "type": "comedy",
-          "label_en": "Duck dances under the water!",
+          "scoped": "handoff",
+          "label_en": "Duck dances under water spray",
           "region": {
             "cx": 65,
             "cy": 72,
@@ -1440,8 +1465,7 @@
             "1": "बदक थेट पाण्यात उभं राहून नाचतंय!",
             "2": "आणि बदक थेट पाण्याखाली उभं राहून नाचतंय!",
             "3": "आणि बदकाने थेट त्या फवाऱ्याखाली उभे राहून आनंदाने नाचायला सुरुवात केली!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -1603,55 +1627,70 @@
       ],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "cat_wall",
           "type": "routine",
-          "label_en": "An alert cat on the wall",
+          "scoped": "handoff",
+          "label_en": "Orange cat perched on garden wall",
           "region": {
-            "cx": 65,
-            "cy": 43,
+            "cx": 64,
+            "cy": 42,
             "rx": 8,
-            "ry": 11
+            "ry": 12
           },
           "match": {
             "1": "भिंतीवर एक मांजर बसलीय.",
             "2": "बागेच्या भिंतीवर एक नारंगी मांजर बसलीय.",
             "3": "बागेच्या भिंतीवर एक नारंगी मांजर सावधपणे बसली होती."
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b2",
-          "type": "comedy",
-          "label_en": "Duck goes close — Meow!",
+          "id": "kids_watch_cat",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo smile from afar",
           "region": {
-            "cx": 69,
+            "cx": 36,
             "cy": 56,
+            "rx": 11,
+            "ry": 23
+          },
+          "match": {
+            "3": "माया आणि लिओ लांबूनच हसत होते,"
+          }
+        },
+        {
+          "id": "duck_near_cat",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck inches up close to cat",
+          "region": {
+            "cx": 71,
+            "cy": 59,
             "rx": 12,
-            "ry": 22
+            "ry": 23
           },
           "match": {
             "1": "बदक मांजरीच्या अगदी जवळ गेलं. मांजर म्हणाली, \"म्याऊ!\"",
-            "2": "बदक हळूच मांजरीच्या अगदी जवळ गेलं",
-            "3": "बदक अगदी जवळ गेलं—"
-          },
-          "scoped": true
+            "2": "बदक हळूच मांजरीच्या अगदी जवळ गेलं—मांजरीने चिडून \"म्याऊ!\" केले",
+            "3": "पण बदक अगदी जवळ गेलं—"
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_steps_back",
           "type": "comedy",
-          "label_en": "Duck hops back!",
+          "scoped": "handoff",
+          "label_en": "Duck hops quickly back",
           "region": {
             "cx": 74,
-            "cy": 72,
+            "cy": 71,
             "rx": 10,
             "ry": 16
           },
           "match": {
             "1": "बदक पटकन मागे सरकलं!",
-            "2": "बदक पटकन मागे सरकलं!",
-            "3": "मागे सरकलं!"
-          },
-          "scoped": true
+            "2": "आणि बदक पटकन मागे सरकलं!",
+            "3": "आणि मांजरीने जरा रागावून \"म्याऊ!\" म्हणताच बदक टुणकन मागे सरकलं!"
+          }
         }
       ]
     },
@@ -1797,9 +1836,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "ai_story",
           "type": "routine",
-          "label_en": "Mom tells a story",
+          "scoped": "handoff",
+          "label_en": "Mom reads a story on sofa",
           "region": {
             "cx": 50,
             "cy": 58,
@@ -1808,15 +1848,29 @@
           },
           "match": {
             "1": "आई गोष्ट सांगतेय.",
-            "2": "आई सोफ्यावर बसून मस्त गोष्ट सांगतेय.",
-            "3": "आईने माया"
-          },
-          "scoped": true
+            "2": "आई सोफ्यावर बसून मस्त गोष्ट सांगतेय."
+          }
         },
         {
-          "id": "b2",
+          "id": "ai_kids_story",
           "type": "routine",
-          "label_en": "Maya & Leo sit close",
+          "scoped": "handoff",
+          "label_en": "Mom reads story with Maya & Leo",
+          "region": {
+            "cx": 50,
+            "cy": 60,
+            "rx": 17,
+            "ry": 27
+          },
+          "match": {
+            "3": "आईने माया आणि लिओला सोफ्यावर जवळ बसवून एक गोड गोष्ट सांगायला सुरुवात केली."
+          }
+        },
+        {
+          "id": "kids_listen",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo sit close listening",
           "region": {
             "cx": 50,
             "cy": 62,
@@ -1825,15 +1879,14 @@
           },
           "match": {
             "1": "माया आणि लिओ जवळ बसलेत.",
-            "2": "माया आणि लिओ जवळ बसलेत",
-            "3": "लिओला सोफ्यावर"
-          },
-          "scoped": true
+            "2": "माया आणि लिओ जवळ बसलेत—"
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_behind",
           "type": "comedy",
-          "label_en": "Duck listens behind Mom!",
+          "scoped": "handoff",
+          "label_en": "Duck listens from behind Mom",
           "region": {
             "cx": 61,
             "cy": 42,
@@ -1843,9 +1896,8 @@
           "match": {
             "1": "बदक आईच्या मागे बसलंय. ते पण गोष्ट ऐकतंय!",
             "2": "आणि बदक आईच्या मागे बसून शांतपणे गोष्ट ऐकतंय!",
-            "3": "बदकही मोठ्या आवडीने गोष्ट ऐकू लागलं!"
-          },
-          "scoped": true
+            "3": "तेवढ्यात आईच्या खांद्यामागे हळूच बसून बदकही मोठ्या आवडीने गोष्ट ऐकू लागलं!"
+          }
         }
       ]
     },
@@ -1996,9 +2048,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "all_inside",
           "type": "routine",
-          "label_en": "Everyone inside home",
+          "scoped": "handoff",
+          "label_en": "Everyone comes inside",
           "region": {
             "cx": 52,
             "cy": 58,
@@ -2008,13 +2061,13 @@
           "match": {
             "1": "सगळे घरात आत आलेत.",
             "2": "सगळे घरात आत आलेत.",
-            "3": "बाहेर छान संध्याकाळ झाली आणि सगळे उबदार घरात आत आले."
-          },
-          "scoped": true
+            "3": "सगळे उबदार घरात आत आले."
+          }
         },
         {
-          "id": "b2",
+          "id": "kids_hug_ai",
           "type": "routine",
+          "scoped": "handoff",
           "label_en": "Maya & Leo hug Mom",
           "region": {
             "cx": 52,
@@ -2024,15 +2077,15 @@
           },
           "match": {
             "1": "माया आणि लिओने आईला मिठी मारली.",
-            "2": "माया आणि लिओने आईला गोड मिठी मारली",
+            "2": "माया आणि लिओने आईला गोड मिठी मारली—",
             "3": "माया आणि लिओने आईला प्रेमाची घट्ट मिठी मारली,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_hug",
           "type": "comedy",
-          "label_en": "Duck's giant group hug!",
+          "scoped": "handoff",
+          "label_en": "Duck joins the big hug",
           "region": {
             "cx": 48,
             "cy": 77,
@@ -2043,8 +2096,7 @@
             "1": "बदकानेही सगळ्यांना मिठी मारली!",
             "2": "आणि बदकाने पण धावत येऊन सगळ्यांना मोठी मिठी मारली!",
             "3": "आणि बदकानेही पंख पसरून त्या गोड मिठीत धावत येऊन सगळ्यांना मोठी मिठी मारली!"
-          },
-          "scoped": true
+          }
         }
       ]
     }

@@ -200,26 +200,26 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "moon_window",
           "type": "routine",
-          "label_en": "Night sky & moon",
+          "scoped": "handoff",
+          "label_en": "Moon shining outside window",
           "region": {
-            "cx": 85,
-            "cy": 28,
-            "rx": 8,
-            "ry": 14
+            "cx": 84,
+            "cy": 24,
+            "rx": 7.5,
+            "ry": 13
           },
           "match": {
-            "1": "रात्र झाली.",
-            "2": "बाहेर शांत रात्र झाली आणि आकाशात पांढरा चंद्र आलाय.",
-            "3": "बाहेर शांत रात्र झाली आणि निळ्या आकाशात सुंदर चंद्र उगवला."
-          },
-          "scoped": true
+            "2": "आकाशात पांढरा चंद्र आलाय.",
+            "3": "निळ्या आकाशात सुंदर चंद्र उगवला."
+          }
         },
         {
-          "id": "b2",
+          "id": "kids_moon",
           "type": "routine",
-          "label_en": "Maya & Leo watch the moon",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo look out at moon",
           "region": {
             "cx": 73,
             "cy": 61,
@@ -228,15 +228,15 @@
           },
           "match": {
             "1": "माया आणि लिओ चंद्र बघतायत.",
-            "2": "माया आणि लिओ चंद्र बघतायत",
+            "2": "माया आणि लिओ चंद्र बघतायत—",
             "3": "माया आणि लिओ खिडकीतून चंद्र पाहू लागले,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_wave_moon",
           "type": "comedy",
-          "label_en": "Duck waves bye-bye to moon!",
+          "scoped": "handoff",
+          "label_en": "Duck climbs stool & waves to moon",
           "region": {
             "cx": 88,
             "cy": 74,
@@ -247,8 +247,7 @@
             "1": "बदक स्टूलवर चढलंय. ते चंद्राला टाटा करतंय!",
             "2": "आणि बदक स्टूलवर चढून चंद्राला टाटा करतंय!",
             "3": "आणि बदकाने स्टूलवर चढून चंद्राला प्रेमाने टाटा केला!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -385,55 +384,55 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "family_dinner",
           "type": "routine",
-          "label_en": "Everyone eats dinner",
+          "scoped": "handoff",
+          "label_en": "Family eats dinner together",
           "region": {
-            "cx": 44,
-            "cy": 58,
+            "cx": 43,
+            "cy": 56,
             "rx": 26,
             "ry": 30
           },
           "match": {
             "1": "सगळे जेवण करतायत.",
             "2": "सगळे टेबलावर गरम जेवण करतायत.",
-            "3": "रात्री सगळे स्वयंपाकघरात उबदार जेवण करत होते."
-          },
-          "scoped": true
+            "3": "सगळे स्वयंपाकघरात उबदार जेवण करत होते."
+          }
         },
         {
-          "id": "b2",
+          "id": "maya_blows",
           "type": "routine",
-          "label_en": "Maya eats slowly",
+          "scoped": "handoff",
+          "label_en": "Maya blows gently on warm food",
           "region": {
-            "cx": 46,
-            "cy": 58,
+            "cx": 45,
+            "cy": 56,
             "rx": 10,
-            "ry": 20
+            "ry": 21
           },
           "match": {
             "1": "माया हळू हळू खातेय.",
-            "2": "माया हळू हळू फुंकर मारून खातेय",
+            "2": "माया हळू हळू फुंकर मारून खातेय—",
             "3": "माया हळू हळू फुंकर मारत खात होती,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b3",
+          "id": "duck_hot",
           "type": "comedy",
-          "label_en": "Hot dinner for Duck!",
+          "scoped": "handoff",
+          "label_en": "Duck takes a hot bite!",
           "region": {
             "cx": 82,
-            "cy": 74,
+            "cy": 73,
             "rx": 11,
-            "ry": 20
+            "ry": 21
           },
           "match": {
             "1": "बदकाने पटकन घास घेतला. अरेरे, जेवण गरम आहे!",
             "2": "पण बदकाने पटकन घास घेतला, आणि त्याला गरम लागलं!",
             "3": "पण बदकाने घाईने पटकन घास घेतला आणि गरम लागताच दोन्ही पंखांनी वारा घालू लागले!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -570,26 +569,41 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "maya_plate",
           "type": "routine",
-          "label_en": "Maya clears her plate",
+          "scoped": "handoff",
+          "label_en": "Maya picks up her plate",
           "region": {
-            "cx": 33,
-            "cy": 58,
-            "rx": 12,
+            "cx": 31,
+            "cy": 57,
+            "rx": 11,
             "ry": 32
           },
           "match": {
-            "1": "जेवण झालं. मायाने ताट उचललं.",
-            "2": "जेवण संपलं आणि मायाने स्वतःचं ताट उचललं.",
-            "3": "जेवण झाल्यावर माया आणि लिओने आपली ताटे नीट उचलून ठेवली."
-          },
-          "scoped": true
+            "1": "मायाने ताट उचललं.",
+            "2": "मायाने स्वतःचं ताट उचललं."
+          }
         },
         {
-          "id": "b2",
+          "id": "kids_plates",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo clear dinner plates",
+          "region": {
+            "cx": 36,
+            "cy": 59,
+            "rx": 17,
+            "ry": 32
+          },
+          "match": {
+            "3": "माया आणि लिओने आपली ताटे नीट उचलून ठेवली."
+          }
+        },
+        {
+          "id": "duck_bowl_hat",
           "type": "comedy",
-          "label_en": "Duck marches with bowl helmet!",
+          "scoped": "handoff",
+          "label_en": "Duck wears bowl like a crown",
           "region": {
             "cx": 76,
             "cy": 68,
@@ -600,8 +614,7 @@
             "1": "बदकाने रिकामी वाटी डोक्यावर ठेवलीय. ते हळू हळू चालतंय!",
             "2": "बदकाने रिकामी वाटी डोक्यावर टोपीसारखी ठेवलीय आणि ते हळू हळू चालतंय!",
             "3": "बदकाने मात्र एक रिकामी वाटी उलटी करून डोक्यावर ठेवली आणि राजासारखे हळू हळू चालू लागले!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -750,29 +763,30 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "kids_pajama",
           "type": "routine",
-          "label_en": "Maya & Leo in pajamas",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo wear soft pajamas",
           "region": {
-            "cx": 37,
+            "cx": 36,
             "cy": 60,
             "rx": 12,
             "ry": 28
           },
           "match": {
             "1": "माया आणि लिओ पजामा घालतायत.",
-            "2": "झोपण्यासाठी माया आणि लिओ मऊ पजामा घालतायत.",
-            "3": "झोपण्याची तयारी करत माया आणि लिओने आपले चांदण्यांचे मऊ पजामा घातले."
-          },
-          "scoped": true
+            "2": "माया आणि लिओ मऊ पजामा घालतायत.",
+            "3": "माया आणि लिओने आपले चांदण्यांचे मऊ पजामा घातले."
+          }
         },
         {
-          "id": "b2",
+          "id": "duck_long_pajama",
           "type": "comedy",
-          "label_en": "Duck's super long pajama legs!",
+          "scoped": "handoff",
+          "label_en": "Duck trails extra-long pajama legs",
           "region": {
             "cx": 74,
-            "cy": 76,
+            "cy": 75,
             "rx": 16,
             "ry": 18
           },
@@ -780,8 +794,7 @@
             "1": "बदकाने पण लिओचा पजामा घातलाय. पाय खूप लांब झालेत!",
             "2": "बदकानेही लिओचा पजामा घातलाय—त्याचे पाय जमिनीवर खूप लांब लोळतायत!",
             "3": "बदकानेही लिओचा पजामा अंगावर चढवला, पण त्याचे लांब पाय मागे फरफटत राहिल्याने सगळेच हसू लागले!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -918,54 +931,67 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "kids_sky",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Watching the night sky",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo gaze at night sky",
           "region": {
-            "cx": 34,
-            "cy": 56,
-            "rx": 14,
-            "ry": 26
+            "cx": 33,
+            "cy": 58,
+            "rx": 12,
+            "ry": 22
           },
           "match": {
-            "1": "आकाश बघतायत.",
-            "2": "निळं आकाश बघतायत.",
-            "3": "शांत आकाश पाहत होते."
+            "1": "माया आणि लिओ खिडकीतून आकाश बघतायत.",
+            "2": "माया आणि लिओ खिडकीतून शांत निळं आकाश बघतायत."
           }
         },
         {
-          "id": "b2",
-          "type": "comedy",
-          "scoped": true,
-          "label_en": "Twinkling stars (चांदण्या)",
+          "id": "all_sky",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Kids & Duck watch starry sky",
           "region": {
-            "cx": 35,
-            "cy": 33,
-            "rx": 11,
+            "cx": 39,
+            "cy": 56,
+            "rx": 18,
+            "ry": 23
+          },
+          "match": {
+            "3": "माया, लिओ आणि बदक खिडकीतून चांदण्यांनी भरलेले शांत आकाश पाहत होते."
+          }
+        },
+        {
+          "id": "stars_window",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Twinkling stars outside window",
+          "region": {
+            "cx": 36,
+            "cy": 34,
+            "rx": 10,
             "ry": 14
           },
           "match": {
             "1": "आकाशात चांदण्या चमकतायत.",
-            "2": "सुंदर चांदण्या चमकतायत",
-            "3": "चमकणाऱ्या चांदण्या"
+            "2": "आकाशात सुंदर चांदण्या चमकतायत"
           }
         },
         {
-          "id": "b3",
+          "id": "duck_count_stars",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck counts stars!",
+          "scoped": "handoff",
+          "label_en": "Duck counts twinkling stars",
           "region": {
-            "cx": 49,
-            "cy": 56,
-            "rx": 10,
-            "ry": 22
+            "cx": 48,
+            "cy": 54,
+            "rx": 9.5,
+            "ry": 20
           },
           "match": {
             "1": "बदक पंख वर करून चांदण्या मोजतंय!",
-            "2": "बदक दोन्ही पंख वर करून चांदण्या मोजतंय!",
-            "3": "मोजण्याचा गंमतीशीर प्रयत्न करू लागलं!"
+            "2": "आणि बदक दोन्ही पंख वर करून चांदण्या मोजतंय!",
+            "3": "बदक मात्र पंख उंचावून चमकणाऱ्या चांदण्या मोजण्याचा गंमतीशीर प्रयत्न करू लागलं!"
           }
         }
       ]
@@ -1125,9 +1151,10 @@
       ],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "kids_bed",
           "type": "routine",
-          "label_en": "Maya & Leo on the bed",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo sit on bed",
           "region": {
             "cx": 38,
             "cy": 54,
@@ -1138,25 +1165,24 @@
             "1": "माया आणि लिओ पलंगावर बसलेत.",
             "2": "माया आणि लिओ आपापल्या पलंगावर जाऊन बसलेत.",
             "3": "माया आणि लिओ हळूच आपापल्या मऊ पलंगावर चढून बसले."
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b2",
+          "id": "duck_yawn",
           "type": "comedy",
-          "label_en": "Duck's giant yawn!",
+          "scoped": "handoff",
+          "label_en": "Duck lets out a huge yawn",
           "region": {
             "cx": 75,
-            "cy": 72,
+            "cy": 71,
             "rx": 11,
             "ry": 22
           },
           "match": {
             "1": "बदक मोठी जांभई देत, \"मला झोप नाही येत आहे!\" म्हणत आहे.",
             "2": "बदक मोठी जांभई देत, \"मला अजिबात झोप नाही येत आहे!\" असे म्हणत आहे.",
-            "3": "अजिबात झोप नाही येत आहे!\" म्हणत होतं"
-          },
-          "scoped": true
+            "3": "बदक अजूनही थाटात \"मला अजिबात झोप नाही येत आहे!\" म्हणत होतं—पण बोलता बोलताच त्याला केवढी मोठी जांभई आली!"
+          }
         }
       ]
     },
@@ -1299,11 +1325,12 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "ai_blanket",
           "type": "routine",
-          "label_en": "Mom tucks blankets",
+          "scoped": "handoff",
+          "label_en": "Mom tucks Maya & Leo under blanket",
           "region": {
-            "cx": 46,
+            "cx": 45,
             "cy": 56,
             "rx": 19,
             "ry": 24
@@ -1312,25 +1339,24 @@
             "1": "आईने माया आणि लिओवर पांघरूण घातलं.",
             "2": "आईने प्रेमाने माया आणि लिओवर उबदार पांघरूण घातलं.",
             "3": "आईने माया आणि लिओच्या अंगावर मऊशार पांघरूण नीट पांघरले."
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b2",
+          "id": "duck_cocoon",
           "type": "comedy",
-          "label_en": "Duck in a soft blanket roll!",
+          "scoped": "handoff",
+          "label_en": "Duck cozy cocoon with beak peeking",
           "region": {
             "cx": 75,
             "cy": 76,
             "rx": 14,
-            "ry": 18
+            "ry": 17
           },
           "match": {
             "1": "बदक मऊ पांघरूणात गुंडाळलंय. त्याची चोच बाहेर दिसतेय.",
             "2": "बदक मऊ पांघरूणात गोल गुंडाळून बसलंय आणि त्याची चोच बाहेर दिसतेय.",
             "3": "बदकानेही एक मोठे मऊ पांघरूण स्वतःभोवती गोल गुंडाळून घेतले, आणि त्यातून त्याची नारंगी चोच बाहेर डोकावत होती!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -1471,7 +1497,42 @@
         }
       },
       "speech_bubbles": [],
-      "story_beats": []
+      "story_beats": [
+        {
+          "id": "ai_lamp_off",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mom turns off the bedside lamp",
+          "region": {
+            "cx": 62,
+            "cy": 48,
+            "rx": 9,
+            "ry": 20
+          },
+          "match": {
+            "1": "आईने दिवा बंद केला.",
+            "2": "आईने मोठा दिवा बंद केला",
+            "3": "आईने खोलीचा दिवा हळुवार बंद केला"
+          }
+        },
+        {
+          "id": "duck_eyes_close",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Sleepy Duck's eyes slowly close",
+          "region": {
+            "cx": 79,
+            "cy": 82,
+            "rx": 11,
+            "ry": 12
+          },
+          "match": {
+            "1": "बदकाचे डोळे हळू हळू मिटतायत.",
+            "2": "छोट्या चांदणीच्या प्रकाशात बदकाचे डोळे हळू हळू मिटतायत.",
+            "3": "मंद प्रकाशात मऊ पांघरूणात बसलेल्या बदकाचे डोळे आता हळू हळू मिटू लागले."
+          }
+        }
+      ]
     },
     {
       "page_number": 9,
@@ -1618,9 +1679,10 @@
       "speech_bubbles": [],
       "story_beats": [
         {
-          "id": "b1",
+          "id": "kids_eyes_closed",
           "type": "routine",
-          "label_en": "Maya & Leo close their eyes",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo fast asleep",
           "region": {
             "cx": 66,
             "cy": 58,
@@ -1630,43 +1692,42 @@
           "match": {
             "1": "माया आणि लिओने डोळे मिटले.",
             "2": "माया आणि लिओने शांतपणे डोळे मिटले.",
-            "3": "शांत खोलीत माया आणि लिओने हळूच डोळे मिटून घेतले."
-          },
-          "scoped": true
+            "3": "माया आणि लिओने हळूच डोळे मिटून घेतले."
+          }
         },
         {
-          "id": "b2",
+          "id": "duck_asleep",
           "type": "comedy",
-          "label_en": "Duck is sound asleep",
+          "scoped": "handoff",
+          "label_en": "Duck fast asleep too",
           "region": {
             "cx": 62,
             "cy": 81,
-            "rx": 9,
+            "rx": 9.5,
             "ry": 14
           },
           "match": {
             "1": "बदक झोपलं.",
-            "2": "\"मला झोप नाही\" म्हणणारे बदकही झोपलं",
+            "2": "\"मला झोप नाही\" म्हणणारे बदकही झोपलं—",
             "3": "एवढा वेळ जागे राहणारे बदकही गाढ झोपलं,"
-          },
-          "scoped": true
+          }
         },
         {
-          "id": "b3",
+          "id": "mango_dream",
           "type": "comedy",
-          "label_en": "Sweet mango dream!",
+          "scoped": "handoff",
+          "label_en": "Sweet mango dream cloud",
           "region": {
             "cx": 72,
             "cy": 33,
-            "rx": 10,
+            "rx": 11,
             "ry": 13
           },
           "match": {
             "1": "ते आंब्याचं गोड स्वप्न बघतंय.",
             "2": "आणि आता ते आंब्याचं गोड स्वप्न बघतंय.",
-            "3": "स्वप्नात गोड आंबा व लाडू पाहून हसू लागलं."
-          },
-          "scoped": true
+            "3": "आणि स्वप्नात गोड आंबा व लाडू पाहून हसू लागलं."
+          }
         }
       ]
     },
@@ -1817,7 +1878,25 @@
           "tail": "bottom-left"
         }
       ],
-      "story_beats": []
+      "story_beats": [
+        {
+          "id": "ai_goodnight",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mom whispers Goodnight at door",
+          "region": {
+            "cx": 20,
+            "cy": 55,
+            "rx": 8.5,
+            "ry": 28
+          },
+          "match": {
+            "1": "आई हळूच म्हणते, \"गोड झोप, शुभरात्री!\"",
+            "2": "आई दाराजवळून हळूच म्हणते, \"गोड झोप, शुभरात्री!\"",
+            "3": "आई खोलीकडे प्रेमाने पाहत हळुवार म्हणते, \"शुभरात्री!\""
+          }
+        }
+      ]
     }
   ]
 }

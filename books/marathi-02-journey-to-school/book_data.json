@@ -168,7 +168,8 @@
         {
           "id": "kids_walk",
           "type": "routine",
-          "label_en": "Maya & Leo walk on path",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo walk down street",
           "region": {
             "cx": 27,
             "cy": 59,
@@ -179,18 +180,18 @@
             "1": "माया आणि लिओ रस्त्याने चाललेत.",
             "2": "माया आणि लिओ स्वच्छ रस्त्याने शाळेला निघाले.",
             "3": "सकाळच्या शांत रस्त्यावरून माया आणि लिओ आनंदाने शाळेला निघाले."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "leo_puddle",
           "type": "routine",
-          "label_en": "Leo: Look, a puddle!",
+          "scoped": "handoff",
+          "label_en": "Leo points at puddle",
           "region": {
-            "cx": 37,
-            "cy": 59,
-            "rx": 11,
-            "ry": 25
+            "cx": 36,
+            "cy": 60,
+            "rx": 10,
+            "ry": 24
           },
           "bubble": {
             "mr": "बघ, डबके!",
@@ -200,15 +201,14 @@
           },
           "match": {
             "1": "लिओ म्हणतो, \"बघ, डबके!\"",
-            "2": "लिओ म्हणाला, \"बघ, डबके!\"",
-            "3": "मोठे डबके दिसताच"
-          },
-          "scoped": true
+            "2": "लिओ म्हणाला, \"बघ, डबके!\""
+          }
         },
         {
           "id": "duck_puddle",
           "type": "comedy",
-          "label_en": "Duck splashes in puddle!",
+          "scoped": "handoff",
+          "label_en": "Duck splashes in puddle",
           "region": {
             "cx": 69,
             "cy": 73,
@@ -218,9 +218,8 @@
           "match": {
             "1": "बदकाने डबक्यात उडी मारली!",
             "2": "आणि बदकाने थेट डबक्यात उडी मारली!",
-            "3": "धबकन उडी मारली!"
-          },
-          "scoped": true
+            "3": "समोर मोठे डबके दिसताच खोडकर बदकाने चक्क त्यात धबकन उडी मारली!"
+          }
         }
       ],
       "sentence_quiz": {
@@ -366,24 +365,25 @@
         {
           "id": "maya_flower",
           "type": "routine",
-          "label_en": "Maya & Leo look at the yellow flower",
+          "scoped": "handoff",
+          "label_en": "Maya looks at yellow flower",
           "region": {
-            "cx": 26,
-            "cy": 62,
-            "rx": 22,
-            "ry": 28
+            "cx": 29,
+            "cy": 59,
+            "rx": 17,
+            "ry": 29
           },
           "match": {
             "1": "माया एक पिवळे फूल बघतेय.",
             "2": "वाटेत मायाने एक पिवळे फूल पाहिले.",
             "3": "बागेच्या कुंपणाजवळ मायाने ताजे झेंडूचे फूल पाहिले."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_sniffs",
           "type": "comedy",
-          "label_en": "Duck goes near the flowers",
+          "scoped": "handoff",
+          "label_en": "Duck approaches flower",
           "region": {
             "cx": 75,
             "cy": 72,
@@ -394,16 +394,16 @@
             "1": "बदक फुलाजवळ गेलं.",
             "2": "बदक जवळ गेले,",
             "3": "बदकाने फुलाचा वास घ्यायला चोच पुढे केली,"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "bee_on_beak",
           "type": "comedy",
-          "label_en": "Bee on Duck's beak!",
+          "scoped": "handoff",
+          "label_en": "Bee lands on Duck's beak",
           "region": {
             "cx": 73,
-            "cy": 59,
+            "cy": 57,
             "rx": 9,
             "ry": 11
           },
@@ -411,8 +411,7 @@
             "1": "त्याच्या चोचीवर एक मधमाशी बसली!",
             "2": "आणि फुलावरून एक मधमाशी त्याच्या चोचीवर बसली!",
             "3": "तशीच एक गुंगुणणारी मधमाशी त्याच्या चोचीवर येऊन बसली!"
-          },
-          "scoped": true
+          }
         }
       ],
       "sentence_quiz": {
@@ -556,10 +555,10 @@
       },
       "story_beats": [
         {
-          "id": "bike",
+          "id": "red_bike",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Red bicycle",
+          "scoped": "handoff",
+          "label_en": "Red bicycle under tree",
           "region": {
             "cx": 70,
             "cy": 68,
@@ -567,26 +566,57 @@
             "ry": 23
           },
           "match": {
-            "1": "लाल सायकल आहे.",
-            "2": "लाल सायकल आली.",
-            "3": "छान सायकल आली."
+            "1": "झाडाखाली लाल सायकल आहे.",
+            "2": "वाटेत एक लाल सायकल आली.",
+            "3": "रस्त्यावरून टणटण करत एक छान सायकल आली."
+          }
+        },
+        {
+          "id": "bird_bike",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Bird sits on bicycle",
+          "region": {
+            "cx": 75,
+            "cy": 38,
+            "rx": 9,
+            "ry": 12
+          },
+          "match": {
+            "1": "पक्षी सायकलवर बसतो."
+          }
+        },
+        {
+          "id": "kids_step_aside",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo step aside",
+          "region": {
+            "cx": 30,
+            "cy": 59,
+            "rx": 16,
+            "ry": 28
+          },
+          "match": {
+            "2": "माया आणि लिओ बाजूला उभे राहिले,",
+            "3": "माया आणि लिओ नीट बाजूला सरकले,"
           }
         },
         {
           "id": "duck_basket",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Duck in basket!",
+          "scoped": "handoff",
+          "label_en": "Duck rides in bicycle basket",
           "region": {
             "cx": 64,
             "cy": 44,
-            "rx": 11,
+            "rx": 10,
             "ry": 17
           },
           "match": {
             "1": "बदक टोपलीत बसलंय!",
-            "2": "सायकलच्या टोपलीत बसलं!",
-            "3": "टोपलीत आरामात जाऊन बसलं!"
+            "2": "पण बदक टुणकन सायकलच्या टोपलीत बसलं!",
+            "3": "पण थकलेले बदक चक्क पुढे असलेल्या टोपलीत आरामात जाऊन बसलं!"
           }
         }
       ],
@@ -737,7 +767,8 @@
         {
           "id": "red_signal",
           "type": "routine",
-          "label_en": "Red traffic light",
+          "scoped": "handoff",
+          "label_en": "Red traffic signal",
           "region": {
             "cx": 38,
             "cy": 32,
@@ -748,17 +779,17 @@
             "1": "लाल दिवा लागलाय.",
             "2": "चौकात लाल दिवा लागला.",
             "3": "चौकाजवळ येताच सिग्नलचा लाल दिवा चमकला."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "maya_wait",
           "type": "routine",
-          "label_en": "Maya & Leo wait on sidewalk",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo wait safely",
           "region": {
-            "cx": 27,
-            "cy": 64,
-            "rx": 13,
+            "cx": 28,
+            "cy": 63,
+            "rx": 13.5,
             "ry": 24
           },
           "bubble": {
@@ -771,13 +802,13 @@
             "1": "माया आणि लिओ फुटपाथवर थांबलेत.",
             "2": "माया म्हणाली, \"लाल दिवा, थांबा!\" मुले फुटपाथवर शांत थांबली,",
             "3": "माया म्हणाली, \"लाल दिवा, थांबा!\" माया आणि लिओ फुटपाथवर शिस्तीने थांबले,"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_flies",
           "type": "comedy",
-          "label_en": "Duck flies high overhead!",
+          "scoped": "handoff",
+          "label_en": "Duck flies high above",
           "region": {
             "cx": 70,
             "cy": 23,
@@ -788,8 +819,7 @@
             "1": "बदक वरून उडालं!",
             "2": "पण बदक पंख पसरून वरून उडाले!",
             "3": "तर बदकाने थेट पंख पसरले आणि ते आकाशातून वरून उडालं!"
-          },
-          "scoped": true
+          }
         }
       ],
       "sentence_quiz": {
@@ -927,27 +957,43 @@
       },
       "story_beats": [
         {
-          "id": "tree",
+          "id": "big_tree",
           "type": "routine",
-          "scoped": true,
-          "label_en": "Big green tree",
+          "scoped": "handoff",
+          "label_en": "Big leafy green tree",
           "region": {
-            "cx": 30,
-            "cy": 48,
-            "rx": 17,
-            "ry": 28
+            "cx": 28,
+            "cy": 24,
+            "rx": 21,
+            "ry": 18
           },
           "match": {
-            "1": "हिरवे झाड आहे.",
-            "2": "मोठे झाड होते.",
-            "3": "हिरव्यागार झाडाखाली"
+            "1": "रस्त्यावर एक मोठे हिरवे झाड आहे.",
+            "2": "रस्त्याच्या कडेला मोठे झाड होते.",
+            "3": "रस्त्याच्या कडेला पसरलेल्या हिरव्यागार झाडाखाली"
           }
         },
         {
-          "id": "leaf",
+          "id": "cool_shade",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Cool shade over kids",
+          "region": {
+            "cx": 30,
+            "cy": 64,
+            "rx": 15,
+            "ry": 25
+          },
+          "match": {
+            "1": "माया आणि लिओ सावलीत चाललेत.",
+            "3": "थंड सावली होती."
+          }
+        },
+        {
+          "id": "leaf_on_duck",
           "type": "comedy",
-          "scoped": true,
-          "label_en": "Big leaf on Duck!",
+          "scoped": "handoff",
+          "label_en": "Big leaf lands over Duck's eyes",
           "region": {
             "cx": 70,
             "cy": 69,
@@ -955,9 +1001,9 @@
             "ry": 20
           },
           "match": {
-            "1": "एक पान पडलं!",
-            "2": "पान खाली पडले",
-            "3": "मोठे पान घरंगळत खाली आले"
+            "1": "बदकाच्या डोळ्यांवर एक पान पडलं!",
+            "2": "वाऱ्याने एक मोठे पान खाली पडले आणि थेट बदकाच्या डोळ्यांवर बसलं!",
+            "3": "अचानक एक मोठे पान घरंगळत खाली आले आणि चक्क बदकाच्या डोळ्यांवर झाकणसारखं बसलं!"
           }
         }
       ],
@@ -1104,7 +1150,8 @@
         {
           "id": "cute_puppy",
           "type": "routine",
-          "label_en": "Friendly little puppy",
+          "scoped": "handoff",
+          "label_en": "Little puppy arrives",
           "region": {
             "cx": 40,
             "cy": 78,
@@ -1115,15 +1162,15 @@
             "1": "एक छोटा कुत्रा आलाय.",
             "2": "वाटेत एक गोड छोटा कुत्रा भेटला.",
             "3": "बागेजवळ एक गोंडस छोटा कुत्रा शेपटी हलवत आला."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "leo_pets",
           "type": "routine",
-          "label_en": "Leo pets puppy",
+          "scoped": "handoff",
+          "label_en": "Leo gently pets puppy",
           "region": {
-            "cx": 33,
+            "cx": 32,
             "cy": 69,
             "rx": 14,
             "ry": 22
@@ -1132,13 +1179,13 @@
             "1": "लिओ कुत्र्याला गोंजारतोय.",
             "2": "लिओ त्याला प्रेमाने गोंजारतो,",
             "3": "लिओने त्याला प्रेमाने गोंजारले,"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_runs",
           "type": "comedy",
-          "label_en": "Duck runs away!",
+          "scoped": "handoff",
+          "label_en": "Duck flaps and runs away",
           "region": {
             "cx": 78,
             "cy": 70,
@@ -1149,8 +1196,7 @@
             "1": "कुत्रा भुंकला. बदक धावलं!",
             "2": "पण कुत्र्याची शेपटी बघून बदक जोरात धावले!",
             "3": "पण खेळकर कुत्रा जवळ येताच घाबरलेले बदक पंख फडफडवत धावले!"
-          },
-          "scoped": true
+          }
         }
       ],
       "sentence_quiz": {
@@ -1296,7 +1342,8 @@
         {
           "id": "yellow_bus",
           "type": "routine",
-          "label_en": "Yellow school bus",
+          "scoped": "handoff",
+          "label_en": "Yellow school bus arrives",
           "region": {
             "cx": 77,
             "cy": 52,
@@ -1307,13 +1354,13 @@
             "1": "एक पिवळी बस आली.",
             "2": "थांब्यावर पिवळी शाळेची बस आली.",
             "3": "थांब्यावर चमकणारी पिवळी शाळेची बस येऊन थांबली."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "kids_wave_bus",
           "type": "routine",
-          "label_en": "Kids wave at bus",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo wave at bus",
           "region": {
             "cx": 29,
             "cy": 63,
@@ -1321,19 +1368,33 @@
             "ry": 24
           },
           "match": {
-            "1": "मुले हात हलवतायत.",
+            "1": "मुले हात हलवतायत."
+          }
+        },
+        {
+          "id": "bus_kids_wave",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Friends wave from bus windows",
+          "region": {
+            "cx": 77,
+            "cy": 48,
+            "rx": 14,
+            "ry": 10
+          },
+          "match": {
             "2": "मुले बसमधून हात हलवतात,",
             "3": "आतल्या मित्रांनी आनंदाने हात हलवले,"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_window",
           "type": "comedy",
-          "label_en": "Duck's beak on window!",
+          "scoped": "handoff",
+          "label_en": "Duck presses beak to window",
           "region": {
-            "cx": 64,
-            "cy": 57,
+            "cx": 63,
+            "cy": 58,
             "rx": 10,
             "ry": 17
           },
@@ -1341,8 +1402,7 @@
             "1": "बदक खिडकीतून आत बघतंय!",
             "2": "आणि बदकाने आपली चोच बसच्या खिडकीवर दाबली!",
             "3": "तर कुतूहलाने बदकाने चक्क आपली चोच बसच्या खिडकीला चिकटवली!"
-          },
-          "scoped": true
+          }
         }
       ],
       "sentence_quiz": {
@@ -1498,28 +1558,29 @@
         {
           "id": "meet_friends",
           "type": "routine",
-          "label_en": "Meeting school friends",
+          "scoped": "handoff",
+          "label_en": "Meeting friends near school",
           "region": {
-            "cx": 38,
+            "cx": 45,
             "cy": 56,
-            "rx": 18,
-            "ry": 23
+            "rx": 21,
+            "ry": 25
           },
           "match": {
             "1": "शाळेजवळ मित्र भेटले.",
             "2": "शाळेजवळ माया आणि लिओचे मित्र भेटले.",
             "3": "शाळेच्या वाटेवर माया आणि लिओचे आवडते मित्र भेटले"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "friends_hi",
           "type": "routine",
-          "label_en": "Friends say Hi!",
+          "scoped": "handoff",
+          "label_en": "Friends wave and say Hi!",
           "region": {
-            "cx": 53,
-            "cy": 54,
-            "rx": 12,
+            "cx": 56,
+            "cy": 55,
+            "rx": 11,
             "ry": 21
           },
           "bubble": {
@@ -1531,26 +1592,25 @@
           "match": {
             "1": "सगळे \"हाय!\" म्हणतायत.",
             "2": "त्यांनी हसून \"हाय!\" म्हटले,",
-            "3": "हात हलवला."
-          },
-          "scoped": true
+            "3": "आणि त्यांनी हसून हात हलवला."
+          }
         },
         {
           "id": "duck_laughs",
           "type": "comedy",
-          "label_en": "Duck bows & everyone laughs!",
+          "scoped": "handoff",
+          "label_en": "Duck's silly tumble",
           "region": {
-            "cx": 69,
-            "cy": 73,
-            "rx": 13,
-            "ry": 16
+            "cx": 72,
+            "cy": 71,
+            "rx": 12,
+            "ry": 15
           },
           "match": {
             "1": "बदकाची गंमत बघून सगळे हसले!",
             "2": "आणि बदकाची गंमत पाहून सगळे खूप हसले!",
             "3": "त्यांना पाहून बदकाने ऐटीत सलाम ठोकला, पण तोल जाऊन सगळे खळखळून हसले!"
-          },
-          "scoped": true
+          }
         }
       ],
       "sentence_quiz": {
@@ -1700,24 +1760,25 @@
         {
           "id": "maya_umbrella",
           "type": "routine",
+          "scoped": "handoff",
           "label_en": "Maya opens umbrella",
           "region": {
             "cx": 28,
             "cy": 54,
             "rx": 15,
-            "ry": 27
+            "ry": 29
           },
           "match": {
-            "1": "पाऊस पडतोय. मायाने छत्री उघडली.",
-            "2": "थोडा पाऊस सुरू झाला म्हणून मायाने छत्री उघडली.",
-            "3": "आकाशातून हलकेच पावसाचे थेंब पडू लागले आणि मायाने आपली छत्री उघडली."
-          },
-          "scoped": true
+            "1": "मायाने छत्री उघडली.",
+            "2": "मायाने छत्री उघडली.",
+            "3": "मायाने आपली छत्री उघडली."
+          }
         },
         {
           "id": "gusty_wind",
           "type": "comedy",
-          "label_en": "Wind blows!",
+          "scoped": "handoff",
+          "label_en": "Strong gust of wind",
           "region": {
             "cx": 82,
             "cy": 48,
@@ -1734,13 +1795,13 @@
             "1": "जोरात वारा आला.",
             "2": "पण जोरात वारा सुटला",
             "3": "तितक्यात वाऱ्याची मोठी झुळूक आली"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_umbrella_flip",
           "type": "comedy",
-          "label_en": "Duck's umbrella flips!",
+          "scoped": "handoff",
+          "label_en": "Duck's umbrella flips inside out",
           "region": {
             "cx": 69,
             "cy": 70,
@@ -1751,8 +1812,7 @@
             "1": "बदकाची छत्री उलटी झाली!",
             "2": "आणि बदकाची छत्री उलटी झाली!",
             "3": "आणि बदकाची छत्री चक्क उलटी पलटली!"
-          },
-          "scoped": true
+          }
         }
       ],
       "sentence_quiz": {
@@ -1911,10 +1971,11 @@
         {
           "id": "kids_school",
           "type": "routine",
-          "label_en": "Maya & Leo: Here's school!",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo reach school",
           "region": {
             "cx": 34,
-            "cy": 68,
+            "cy": 66,
             "rx": 15,
             "ry": 25
           },
@@ -1927,14 +1988,14 @@
           "match": {
             "1": "माया आणि लिओ म्हणतात, \"शाळा आली!\"",
             "2": "शेवटी शाळा आली! माया आणि लिओ आनंदाने आत गेले.",
-            "3": "शाळा जवळ आली"
-          },
-          "scoped": true
+            "3": "पाहता पाहता सुंदर शाळा जवळ आली आणि माया-लिओ आनंदात आत धावले."
+          }
         },
         {
           "id": "bird_bell",
           "type": "comedy",
-          "label_en": "Calling Bird rings bell!",
+          "scoped": "handoff",
+          "label_en": "Bird rings school bell",
           "region": {
             "cx": 86,
             "cy": 36,
@@ -1951,13 +2012,13 @@
             "1": "पक्षी घंटा वाजवतोय.",
             "2": "पक्षाने मोठी घंटा वाजवली",
             "3": "पक्षाने मोठ्या उत्साहात पितळेची घंटा वाजवली,"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_peeks_gate",
           "type": "comedy",
-          "label_en": "Duck peeks through gate!",
+          "scoped": "handoff",
+          "label_en": "Duck peeks through gate",
           "region": {
             "cx": 78,
             "cy": 75,
@@ -1966,10 +2027,9 @@
           },
           "match": {
             "1": "बदक दारातून डोकावतंय!",
-            "2": "बदक दारातून डोकावून पाहू लागलं!",
-            "3": "बदक दाराआडून आत डोकावू लागलं!"
-          },
-          "scoped": true
+            "2": "आणि बदक दारातून डोकावून पाहू लागलं!",
+            "3": "तर बदक दाराआडून आत डोकावू लागलं!"
+          }
         }
       ],
       "sentence_quiz": {

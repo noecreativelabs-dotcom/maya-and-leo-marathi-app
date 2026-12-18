@@ -202,7 +202,8 @@
         {
           "id": "maya_desk",
           "type": "routine",
-          "label_en": "Maya at her desk",
+          "scoped": "handoff",
+          "label_en": "Maya sits in classroom",
           "region": {
             "cx": 31,
             "cy": 62,
@@ -210,16 +211,14 @@
             "ry": 22
           },
           "match": {
-            "1": "माया वर्गात आली.",
-            "2": "माया",
-            "3": "माया"
-          },
-          "scoped": true
+            "1": "माया वर्गात आली."
+          }
         },
         {
           "id": "leo_desk",
           "type": "routine",
-          "label_en": "Leo at his desk",
+          "scoped": "handoff",
+          "label_en": "Leo sits in classroom",
           "region": {
             "cx": 41,
             "cy": 63,
@@ -227,16 +226,30 @@
             "ry": 21
           },
           "match": {
-            "1": "लिओ वर्गात आला.",
-            "2": "लिओ",
-            "3": "लिओ"
+            "1": "लिओ वर्गात आला."
+          }
+        },
+        {
+          "id": "kids_desks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo arrive in class",
+          "region": {
+            "cx": 36,
+            "cy": 62,
+            "rx": 15,
+            "ry": 23
           },
-          "scoped": true
+          "match": {
+            "2": "माया आणि लिओ वर्गात येऊन बसले.",
+            "3": "माया आणि लिओ हसत वर्गात आले."
+          }
         },
         {
           "id": "bird_teacher",
           "type": "comedy",
-          "label_en": "Teacher Bird at chalkboard",
+          "scoped": "handoff",
+          "label_en": "Bird plays teacher",
           "region": {
             "cx": 80,
             "cy": 46,
@@ -247,13 +260,13 @@
             "1": "पक्षी शिक्षक झालाय!",
             "2": "पक्षी चष्मा घालून शिक्षक झालाय,",
             "3": "पक्षाने चष्मा आणि खडू घेऊन शिक्षकाचा थाट केला,"
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_chair",
           "type": "comedy",
-          "label_en": "Duck climbs teacher's chair",
+          "scoped": "handoff",
+          "label_en": "Duck climbs onto teacher's chair",
           "region": {
             "cx": 89,
             "cy": 62,
@@ -262,10 +275,9 @@
           },
           "match": {
             "1": "बदक शिक्षकाच्या खुर्चीवर चढलं!",
-            "2": "बदक शिक्षकाच्या खुर्चीवर चढलं!",
-            "3": "थेट शिक्षकाच्या मोठ्या खुर्चीवर चढलं!"
-          },
-          "scoped": true
+            "2": "आणि बदक शिक्षकाच्या खुर्चीवर चढलं!",
+            "3": "आणि बदक मात्र थेट शिक्षकाच्या मोठ्या खुर्चीवर चढलं!"
+          }
         }
       ]
     },
@@ -404,7 +416,8 @@
         {
           "id": "maya_book",
           "type": "routine",
-          "label_en": "Maya reads a book",
+          "scoped": "handoff",
+          "label_en": "Maya reads book",
           "region": {
             "cx": 30,
             "cy": 56,
@@ -414,14 +427,14 @@
           "match": {
             "1": "माया पुस्तक वाचतेय.",
             "2": "माया छान गोष्ट वाचतेय",
-            "3": "वाचनाच्या वेळेत मायाने चित्रपुस्तक उघडले"
-          },
-          "scoped": true
+            "3": "मायाने चित्रपुस्तक उघडले"
+          }
         },
         {
           "id": "leo_book",
           "type": "routine",
-          "label_en": "Leo looks at the book",
+          "scoped": "handoff",
+          "label_en": "Leo looks at story",
           "region": {
             "cx": 43,
             "cy": 58,
@@ -432,12 +445,12 @@
             "1": "लिओ पुस्तक बघतोय.",
             "2": "आणि लिओ ऐकतोय.",
             "3": "आणि लिओ मन लावून पाहू लागला."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_upside",
           "type": "comedy",
+          "scoped": "handoff",
           "label_en": "Duck holds book upside down",
           "region": {
             "cx": 72,
@@ -447,10 +460,9 @@
           },
           "match": {
             "1": "बदकाने पुस्तक उलटे धरलंय!",
-            "2": "पुस्तक उलटे",
+            "2": "बदक म्हणालं, \"मी पण वाचणार!\"—पण पुस्तक उलटे आहे!",
             "3": "बदकाने मात्र पुस्तक अगदी उलटे धरून गंभीर चेहरा केला!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -589,6 +601,7 @@
         {
           "id": "leo_pencil",
           "type": "routine",
+          "scoped": "handoff",
           "label_en": "Leo writes with pencil",
           "region": {
             "cx": 43,
@@ -597,16 +610,14 @@
             "ry": 26
           },
           "match": {
-            "1": "लिओ पेन्सिलने लिहितोय.",
-            "2": "लिओ",
-            "3": "लिओ"
-          },
-          "scoped": true
+            "1": "लिओ पेन्सिलने लिहितोय."
+          }
         },
         {
           "id": "maya_pencil",
           "type": "routine",
-          "label_en": "Maya writes too",
+          "scoped": "handoff",
+          "label_en": "Maya writes with pencil",
           "region": {
             "cx": 18,
             "cy": 65,
@@ -614,16 +625,30 @@
             "ry": 26
           },
           "match": {
-            "1": "माया पण लिहितेय.",
-            "2": "माया",
-            "3": "माया"
+            "1": "माया पण लिहितेय."
+          }
+        },
+        {
+          "id": "kids_pencil",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo & Maya write with pencils",
+          "region": {
+            "cx": 31,
+            "cy": 65,
+            "rx": 24,
+            "ry": 27
           },
-          "scoped": true
+          "match": {
+            "2": "लिओ आणि माया पेन्सिलने छान लिहितायत.",
+            "3": "लिओ आणि मायाने पिवळ्या पेन्सिलीने वहीत छान लिहिले."
+          }
         },
         {
           "id": "duck_chalk",
           "type": "comedy",
-          "label_en": "Duck gets white chalk on beak",
+          "scoped": "handoff",
+          "label_en": "Duck gets chalk on beak",
           "region": {
             "cx": 74,
             "cy": 60,
@@ -634,8 +659,7 @@
             "1": "बदकाने खडू घेतलाय—चोच पांढरी झाली!",
             "2": "बदकाने फळ्यावर खडूने रेघा काढल्या आणि त्याची चोच पांढरी झाली!",
             "3": "बदकाने मात्र पांढरा खडू चोचीत धरून फळ्यावर वेड्यावाकड्या रेघा काढल्या आणि स्वतःची चोच पांढरी केली!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -774,7 +798,8 @@
         {
           "id": "maya_paint",
           "type": "routine",
-          "label_en": "Maya paints a picture",
+          "scoped": "handoff",
+          "label_en": "Maya paints picture",
           "region": {
             "cx": 24,
             "cy": 57,
@@ -783,14 +808,13 @@
           },
           "match": {
             "1": "माया चित्र काढतेय.",
-            "2": "माया",
-            "3": "माया"
-          },
-          "scoped": true
+            "3": "मायाने सूर्य आणि झाडाचे सुंदर चित्र काढले."
+          }
         },
         {
           "id": "leo_paint",
           "type": "routine",
+          "scoped": "handoff",
           "label_en": "Leo paints too",
           "region": {
             "cx": 50,
@@ -799,15 +823,29 @@
             "ry": 30
           },
           "match": {
-            "1": "लिओ पण चित्र काढतोय.",
-            "2": "लिओ"
+            "1": "लिओ पण चित्र काढतोय."
+          }
+        },
+        {
+          "id": "kids_paint",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo paint pictures",
+          "region": {
+            "cx": 36,
+            "cy": 58,
+            "rx": 26,
+            "ry": 32
           },
-          "scoped": true
+          "match": {
+            "2": "माया आणि लिओ मस्त चित्र काढतायत."
+          }
         },
         {
           "id": "duck_blue_beak",
           "type": "comedy",
-          "label_en": "Blue paint on Duck's beak",
+          "scoped": "handoff",
+          "label_en": "Duck gets blue paint on beak",
           "region": {
             "cx": 81,
             "cy": 73,
@@ -818,8 +856,7 @@
             "1": "बदकाच्या चोचीला निळा रंग लागला!",
             "2": "बदकाने ब्रश पकडला, पण निळा रंग त्याच्या चोचीवरच लागला!",
             "3": "बदकाने रंग काढायचा प्रयत्न केला, आणि निळा रंग थेट त्याच्या चोचीवर सांडला!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -958,6 +995,7 @@
         {
           "id": "kids_blocks",
           "type": "routine",
+          "scoped": "handoff",
           "label_en": "Maya & Leo count blocks",
           "region": {
             "cx": 33,
@@ -968,14 +1006,14 @@
           "match": {
             "1": "माया आणि लिओ ठोकळे मोजतायत.",
             "2": "माया आणि लिओ मिळून ठोकळे मोजतायत—",
-            "3": "माया आणि लिओ"
-          },
-          "scoped": true
+            "3": "माया आणि लिओ रंगीत ठोकळे मोजत बसले."
+          }
         },
         {
           "id": "count_123",
           "type": "routine",
-          "label_en": "One, two, three!",
+          "scoped": "handoff",
+          "label_en": "Counting 1, 2, 3!",
           "region": {
             "cx": 35,
             "cy": 86,
@@ -990,15 +1028,14 @@
           },
           "match": {
             "1": "\"एक, दोन, तीन!\"",
-            "2": "\"एक, दोन, तीन!\"",
-            "3": "रंगीत ठोकळे मोजत बसले."
-          },
-          "scoped": true
+            "2": "\"एक, दोन, तीन!\""
+          }
         },
         {
           "id": "duck_tall",
           "type": "comedy",
-          "label_en": "Duck's super tall block tower",
+          "scoped": "handoff",
+          "label_en": "Duck stacks a giant tower",
           "region": {
             "cx": 74,
             "cy": 58,
@@ -1009,8 +1046,7 @@
             "1": "बदकाचे ठोकळे खूप उंच झालेत!",
             "2": "बदकाने सगळे ठोकळे एकावर एक ठेवले—किती उंच!",
             "3": "बदकाने मात्र सर्व ठोकळे एकावर एक रचून डोक्यापेक्षा उंच थर लावला आणि तो डगमगू लागला!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -1149,6 +1185,7 @@
         {
           "id": "maya_sing",
           "type": "routine",
+          "scoped": "handoff",
           "label_en": "Maya sings a song",
           "region": {
             "cx": 25,
@@ -1164,15 +1201,14 @@
           },
           "match": {
             "1": "माया म्हणते, \"आपण गाणे गाऊ!\"",
-            "2": "माया म्हणाली, \"चला, आपण गाणे गाऊ!\"",
-            "3": "माया"
-          },
-          "scoped": true
+            "2": "माया म्हणाली, \"चला, आपण गाणे गाऊ!\""
+          }
         },
         {
           "id": "leo_clap",
           "type": "routine",
-          "label_en": "Leo claps along",
+          "scoped": "handoff",
+          "label_en": "Leo claps hands",
           "region": {
             "cx": 42,
             "cy": 64,
@@ -1181,14 +1217,28 @@
           },
           "match": {
             "1": "लिओ टाळ्या वाजवतोय.",
-            "2": "लिओ टाळ्या वाजवून गातोय,",
-            "3": "लिओ टाळ्या वाजवत"
+            "2": "लिओ टाळ्या वाजवून गातोय,"
+          }
+        },
+        {
+          "id": "kids_sing",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo sing and clap",
+          "region": {
+            "cx": 34,
+            "cy": 63,
+            "rx": 19,
+            "ry": 27
           },
-          "scoped": true
+          "match": {
+            "3": "माया आणि लिओ टाळ्या वाजवत गोड गाणे गाऊ लागले."
+          }
         },
         {
           "id": "duck_drum",
           "type": "comedy",
+          "scoped": "handoff",
           "label_en": "Duck plays the big drum",
           "region": {
             "cx": 70,
@@ -1200,8 +1250,7 @@
             "1": "बदक ढोल वाजवतंय!",
             "2": "आणि बदकाने पायांनी मोठा ढोल वाजवला!",
             "3": "बदकाने मात्र मोठ्या ढोलावर चढून आपल्या पायांनी ढम-ढम ताल धरला!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -1340,7 +1389,8 @@
         {
           "id": "maya_tiffin",
           "type": "routine",
-          "label_en": "Maya opens her lunchbox",
+          "scoped": "handoff",
+          "label_en": "Maya opens lunchbox",
           "region": {
             "cx": 41,
             "cy": 60,
@@ -1349,15 +1399,14 @@
           },
           "match": {
             "1": "मायाने डबा उघडला.",
-            "2": "मधल्या सुट्टीत मायाने डबा उघडला",
-            "3": "माया"
-          },
-          "scoped": true
+            "2": "मायाने डबा उघडला"
+          }
         },
         {
           "id": "leo_snack",
           "type": "routine",
-          "label_en": "Maya shares snack with Leo",
+          "scoped": "handoff",
+          "label_en": "Leo receives snack",
           "region": {
             "cx": 52,
             "cy": 61,
@@ -1366,15 +1415,29 @@
           },
           "match": {
             "1": "ती लिओला खाऊ देतेय.",
-            "2": "आणि लिओला खाऊ दिला.",
-            "3": "लिओने बागेतील बाकावर"
+            "2": "आणि लिओला खाऊ दिला."
+          }
+        },
+        {
+          "id": "kids_tiffin",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo open lunchboxes",
+          "region": {
+            "cx": 46,
+            "cy": 60,
+            "rx": 18,
+            "ry": 29
           },
-          "scoped": true
+          "match": {
+            "3": "माया आणि लिओने बागेतील बाकावर बसून आपापले डबे उघडले."
+          }
         },
         {
           "id": "duck_ladoo",
           "type": "comedy",
-          "label_en": "Duck holds a big golden ladoo",
+          "scoped": "handoff",
+          "label_en": "Duck snags a sweet ladoo",
           "region": {
             "cx": 79,
             "cy": 71,
@@ -1384,9 +1447,8 @@
           "match": {
             "1": "बदकाने एक मोठा लाडू घेतलाय!",
             "2": "बदकाने मात्र एक मोठा लाडू चोचीत धरला!",
-            "3": "गोड पिवळा लाडू चोचीत पकडला!"
-          },
-          "scoped": true
+            "3": "बदक हळूच पुढे सरकलं आणि त्याने एक गोड पिवळा लाडू चोचीत पकडला!"
+          }
         }
       ]
     },
@@ -1525,7 +1587,8 @@
         {
           "id": "leo_swing",
           "type": "routine",
-          "label_en": "Leo sits on the swing",
+          "scoped": "handoff",
+          "label_en": "Leo sits on swing",
           "region": {
             "cx": 39,
             "cy": 60,
@@ -1534,15 +1597,15 @@
           },
           "match": {
             "1": "लिओ झोक्यावर बसलाय.",
-            "2": "मैदानावर लिओ झोक्यावर खेळतोय",
-            "3": "सुट्टीत मैदानावर लिओ आनंदाने झोका घेत होता"
-          },
-          "scoped": true
+            "2": "लिओ झोक्यावर खेळतोय",
+            "3": "लिओ आनंदाने झोका घेत होता"
+          }
         },
         {
           "id": "maya_push",
           "type": "routine",
-          "label_en": "Maya pushes Leo gently",
+          "scoped": "handoff",
+          "label_en": "Maya pushes the swing",
           "region": {
             "cx": 27,
             "cy": 60,
@@ -1553,13 +1616,13 @@
             "1": "माया त्याला झोका देतेय.",
             "2": "आणि माया त्याला हळू झोका देतेय.",
             "3": "आणि माया त्याला हळुवार ढकलत होती."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_ball",
           "type": "comedy",
-          "label_en": "Duck balances on the ball",
+          "scoped": "handoff",
+          "label_en": "Duck balances on playground ball",
           "region": {
             "cx": 78,
             "cy": 66,
@@ -1570,8 +1633,7 @@
             "1": "बदक चेंडूवर उभं राहिलंय!",
             "2": "बदकाने चेंडूवर उभे राहण्याची गंमत केली!",
             "3": "तिकडे बदक मोठ्या रंगीत चेंडूवर तोल सांभाळत पंख फडफडवत होते!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -1710,7 +1772,8 @@
         {
           "id": "maya_slide",
           "type": "routine",
-          "label_en": "Maya plays on the slide",
+          "scoped": "handoff",
+          "label_en": "Maya glides down slide",
           "region": {
             "cx": 21,
             "cy": 57,
@@ -1720,14 +1783,14 @@
           "match": {
             "1": "माया घसरगुंडीवर खेळतेय.",
             "2": "माया घसरगुंडीवरून खाली आली",
-            "3": "मैदानावर माया घसरगुंडीवरून हसत खाली आली"
-          },
-          "scoped": true
+            "3": "माया घसरगुंडीवरून हसत खाली आली"
+          }
         },
         {
           "id": "leo_turn",
           "type": "routine",
-          "label_en": "Leo: Now me!",
+          "scoped": "handoff",
+          "label_en": "Leo awaits his turn",
           "region": {
             "cx": 40,
             "cy": 69,
@@ -1744,13 +1807,13 @@
             "1": "लिओ म्हणतो, \"आता मी!\"",
             "2": "आणि लिओ म्हणाला, \"आता मी!\"",
             "3": "आणि लिओ पुढे सरकला."
-          },
-          "scoped": true
+          }
         },
         {
           "id": "duck_seesaw",
           "type": "comedy",
-          "label_en": "Duck bounces on the see-saw",
+          "scoped": "handoff",
+          "label_en": "Duck hops on seesaw",
           "region": {
             "cx": 78,
             "cy": 66,
@@ -1761,8 +1824,7 @@
             "1": "बदक सी-सॉवर उड्या मारतंय!",
             "2": "तिकडे बदक सी-सॉवर उड्या मारून खेळतंय!",
             "3": "तिकडे बदकाने मात्र रिकाम्या सी-सॉवर उड्या मारण्याचा मजेदार खेळ शोधून काढला!"
-          },
-          "scoped": true
+          }
         }
       ]
     },
@@ -1907,7 +1969,8 @@
         {
           "id": "maya_star",
           "type": "routine",
-          "label_en": "Maya got a gold star",
+          "scoped": "handoff",
+          "label_en": "Maya gets a golden star",
           "region": {
             "cx": 35,
             "cy": 57,
@@ -1915,16 +1978,14 @@
             "ry": 34
           },
           "match": {
-            "1": "मायाला एक तारा मिळाला.",
-            "2": "माया",
-            "3": "माया"
-          },
-          "scoped": true
+            "1": "मायाला एक तारा मिळाला."
+          }
         },
         {
           "id": "leo_star",
           "type": "routine",
-          "label_en": "Leo got a gold star",
+          "scoped": "handoff",
+          "label_en": "Leo gets a golden star",
           "region": {
             "cx": 50,
             "cy": 62,
@@ -1932,16 +1993,30 @@
             "ry": 27
           },
           "match": {
-            "1": "लिओला एक तारा मिळाला.",
-            "2": "लिओला",
-            "3": "लिओला"
+            "1": "लिओला एक तारा मिळाला."
+          }
+        },
+        {
+          "id": "kids_star",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo get golden stars",
+          "region": {
+            "cx": 42,
+            "cy": 59,
+            "rx": 18,
+            "ry": 34
           },
-          "scoped": true
+          "match": {
+            "2": "माया आणि लिओला सोनेरी तारा मिळाला.",
+            "3": "छान कामासाठी माया आणि लिओला चमकणारा सोनेरी तारा मिळाला,"
+          }
         },
         {
           "id": "duck_proud",
           "type": "comedy",
-          "label_en": "Duck had a great day!",
+          "scoped": "handoff",
+          "label_en": "Duck beams proudly with star",
           "region": {
             "cx": 69,
             "cy": 69,
@@ -1951,9 +2026,8 @@
           "match": {
             "1": "बदकाचा दिवस छान गेला. ते खूप खूश आहे!",
             "2": "बदकाचाही दिवस खूप मस्त गेला—स्वतःवर ते खूप खूश आहे!",
-            "3": "बदक स्वतःवर खूप खूश झालं"
-          },
-          "scoped": true
+            "3": "आणि कपाळावरचा तारा मिरवत बदक स्वतःवर खूप खूश झालं—त्याचा दिवस अगदी छान गेला!"
+          }
         }
       ]
     }
