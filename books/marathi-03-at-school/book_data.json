@@ -16,7 +16,7 @@
     "slug": "marathi-03-at-school",
     "title_mr": "शाळा",
     "title_translit": "Shaalaa",
-    "title_phonetic": "shaa-layt!",
+    "title_phonetic": "shaa-laa",
     "title_en": "School",
     "subtitle": "A Maya and Leo Learn Marathi Picture Book",
     "cover_image": "assets/scenes/cover.jpg",
@@ -95,16 +95,28 @@
         "correct_sentence_phonetic": "Maya aa-ni Leo var-gaat aa-lay.",
         "correct_sentence_en": "Maya and Leo came into the classroom.",
         "correct_audio_slug": "ans_01_correct",
-        "comedy_sentence_mr": "बदक शिक्षकाच्या खुर्चीवर चढले!",
-        "comedy_sentence_phonetic": "ba-dak shik-sha-kaa-chyaa khoor-chee-var chadh-lay!",
+        "comedy_sentence_mr": "बदक शिक्षकाच्या खुर्चीवर चढलं!",
+        "comedy_sentence_phonetic": "ba-dak shik-sha-kaa-chyaa khoor-chee-var chadh-la!",
         "comedy_sentence_en": "Silly Duck climbed onto the teacher's chair!",
-        "comedy_audio_slug": "ans_01_comedy"
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "वर्गात",
+          "phonetic": "var-gaat",
+          "en": "In the classroom",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "खुर्चीवर!",
+          "phonetic": "khoor-chee-var!",
+          "en": "On the chair!",
+          "audio_slug": "qz_01_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Duck climbed onto the teacher's chair!",
-        "target_mr": "बदक शिक्षकाच्या खुर्चीवर चढले!",
-        "target_phonetic": "Ba-dak shik-sha-kaa-chyaa khur-chee-var chadh-le!",
-        "audio_slug": "ans_01_comedy",
+        "target_mr": "बदक शिक्षकाच्या खुर्चीवर चढलं!",
+        "target_phonetic": "Ba-dak shik-sha-kaa-chyaa khoor-chee-var chadh-la!",
+        "audio_slug": "sq_sent_01",
         "spotlight_type": "comedy",
         "sov_hint_en": "Who (बदक) + whose chair (शिक्षकाच्या खुर्चीवर) + action (चढले!) at the end!",
         "tokens": [
@@ -127,10 +139,10 @@
             "audio_slug": "sq_khurchivar"
           },
           {
-            "mr": "चढले!",
-            "phonetic": "chadh-le",
+            "mr": "चढलं!",
+            "phonetic": "chadh-la!",
             "en": "climbed",
-            "audio_slug": "sq_chadhle"
+            "audio_slug": "sq_chadhla"
           }
         ],
         "distractors": [
@@ -151,19 +163,19 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "माया वर्गात आली. लिओ वर्गात आला. पक्षी शिक्षक झालाय! बदक शिक्षकाच्या खुर्चीवर चढले!",
+            "story_mr": "माया वर्गात आली. लिओ वर्गात आला. पक्षी शिक्षक झालाय! बदक शिक्षकाच्या खुर्चीवर चढलं!",
             "story_phonetic": "Maya var-gaat aa-lee. Leo var-gaat aa-laa. pak-shee shik-shak jhaa-laay! ba-dak shik-sha-kaa-chyaa khoor-chee-var chadh-lay!",
             "story_en": "Maya came into the classroom. Leo came into the classroom. Bird became the teacher! Duck climbed onto the teacher's chair!",
             "story_audio_slug": "story_l1_01"
           },
           "2": {
-            "story_mr": "माया आणि लिओ वर्गात येऊन बसले. पक्षी चष्मा घालून शिक्षक झालाय, आणि बदक शिक्षकाच्या खुर्चीवर चढले!",
+            "story_mr": "माया आणि लिओ वर्गात येऊन बसले. पक्षी चष्मा घालून शिक्षक झालाय, आणि बदक शिक्षकाच्या खुर्चीवर चढलं!",
             "story_phonetic": "Maya aa-ni Leo var-gaat yay-oon bas-lay. pak-shee chash-maa ghaa-loon shik-shak jhaa-laay, aa-ni ba-dak shik-sha-kaa-chyaa khoor-chee-var chadh-lay!",
             "story_en": "Maya and Leo came into the classroom and sat down. Bird put on glasses to be the teacher, and Duck climbed onto the teacher's chair!",
             "story_audio_slug": "story_l2_01"
           },
           "3": {
-            "story_mr": "सकाळी माया आणि लिओ हसत वर्गात आले. पक्षाने चष्मा आणि खडू घेऊन शिक्षकाचा थाट केला, आणि बदक मात्र थेट शिक्षकाच्या मोठ्या खुर्चीवर चढले!",
+            "story_mr": "सकाळी माया आणि लिओ हसत वर्गात आले. पक्षाने चष्मा आणि खडू घेऊन शिक्षकाचा थाट केला, आणि बदक मात्र थेट शिक्षकाच्या मोठ्या खुर्चीवर चढलं!",
             "story_phonetic": "sa-kaa-lee Maya aa-ni Leo ha-sat var-gaat aa-lay. pak-shaa-nay chash-maa aa-ni kha-doo ghay-oon shik-sha-kaa-chaa thaat kay-laa, aa-ni ba-dak maa-tra thayt shik-sha-kaa-chyaa mo-thyaa khoor-chee-var chadh-lay!",
             "story_en": "In the morning, Maya and Leo came smiling into the classroom. Calling Bird played teacher with glasses and chalk, while Silly Duck climbed right onto the teacher's big chair!",
             "story_audio_slug": "story_l3_01"
@@ -199,9 +211,10 @@
           },
           "match": {
             "1": "माया वर्गात आली.",
-            "2": "माया आणि लिओ वर्गात येऊन बसले.",
-            "3": "सकाळी माया आणि लिओ हसत वर्गात आले."
-          }
+            "2": "माया",
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "leo_desk",
@@ -214,8 +227,11 @@
             "ry": 21
           },
           "match": {
-            "1": "लिओ वर्गात आला."
-          }
+            "1": "लिओ वर्गात आला.",
+            "2": "लिओ",
+            "3": "लिओ"
+          },
+          "scoped": true
         },
         {
           "id": "bird_teacher",
@@ -231,7 +247,8 @@
             "1": "पक्षी शिक्षक झालाय!",
             "2": "पक्षी चष्मा घालून शिक्षक झालाय,",
             "3": "पक्षाने चष्मा आणि खडू घेऊन शिक्षकाचा थाट केला,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "duck_chair",
@@ -244,10 +261,11 @@
             "ry": 20
           },
           "match": {
-            "1": "बदक शिक्षकाच्या खुर्चीवर चढले!",
-            "2": "आणि बदक शिक्षकाच्या खुर्चीवर चढले!",
-            "3": "आणि बदक मात्र थेट शिक्षकाच्या मोठ्या खुर्चीवर चढले!"
-          }
+            "1": "बदक शिक्षकाच्या खुर्चीवर चढलं!",
+            "2": "बदक शिक्षकाच्या खुर्चीवर चढलं!",
+            "3": "थेट शिक्षकाच्या मोठ्या खुर्चीवर चढलं!"
+          },
+          "scoped": true
         }
       ]
     },
@@ -277,9 +295,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly head feather) looking very serious while holding an open picture book completely upside down"
       },
       "interactive_quiz": {
-        "question_en": "What is Maya reading on the rug?",
-        "question_mr": "माया काय वाचतेय?",
-        "question_phonetic": "Maya kaay vaach-tay?",
+        "question_en": "What are Maya and Duck holding in their hands?",
+        "question_mr": "माया आणि बदक हातात काय धरतात?",
+        "question_phonetic": "Maya aa-ni ba-dak haa-taat kaay dhar-taat?",
         "question_audio_slug": "q_02_book",
         "correct_sentence_mr": "माया छान पुस्तक वाचतेय.",
         "correct_sentence_phonetic": "Maya chhaan poos-tak vaach-tay.",
@@ -288,13 +306,25 @@
         "comedy_sentence_mr": "बदकाने पुस्तक उलटे धरलंय!",
         "comedy_sentence_phonetic": "ba-da-kaa-nay poos-tak ool-tay dhar-lay!",
         "comedy_sentence_en": "Silly Duck is holding the book upside down!",
-        "comedy_audio_slug": "ans_02_comedy"
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "सरळ पुस्तक",
+          "phonetic": "sa-ral poos-tak",
+          "en": "Right-side-up book",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "उलटं पुस्तक!",
+          "phonetic": "ool-ta poos-tak!",
+          "en": "Upside-down book!",
+          "audio_slug": "qz_02_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is reading a book.",
         "target_mr": "माया पुस्तक वाचतेय.",
         "target_phonetic": "Maya pus-tak vaach-tey.",
-        "audio_slug": "story_l1_02",
+        "audio_slug": "sq_sent_02",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (माया) + what (पुस्तक) + action (वाचतेय) at the very end!",
         "tokens": [
@@ -341,8 +371,8 @@
             "story_audio_slug": "story_l1_02"
           },
           "2": {
-            "story_mr": "माया छान गोष्ट वाचतेय आणि लिओ ऐकतोय. बदक म्हणते, \"मी पण वाचते!\"—पण पुस्तक उलटे आहे!",
-            "story_phonetic": "Maya chhaan gosh-ta vaach-tay aa-ni Leo aik-toy. ba-dak mhan-tay, \"mee pan vaach-tay!\"—pan poos-tak ool-tay aa-hay!",
+            "story_mr": "माया छान गोष्ट वाचतेय आणि लिओ ऐकतोय. बदक म्हणालं, \"मी पण वाचणार!\"—पण पुस्तक उलटे आहे!",
+            "story_phonetic": "Maya chhaan gosh-ta vaach-tay aa-ni Leo aik-toy. ba-dak mha-naa-la, \"mee pan vaach-naar!\"—pan poos-tak ool-tay aa-hay!",
             "story_en": "Maya is reading a nice story and Leo is listening. Duck says, \"I am reading too!\"—but the book is upside down!",
             "story_audio_slug": "story_l2_02"
           },
@@ -385,7 +415,8 @@
             "1": "माया पुस्तक वाचतेय.",
             "2": "माया छान गोष्ट वाचतेय",
             "3": "वाचनाच्या वेळेत मायाने चित्रपुस्तक उघडले"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "leo_book",
@@ -401,7 +432,8 @@
             "1": "लिओ पुस्तक बघतोय.",
             "2": "आणि लिओ ऐकतोय.",
             "3": "आणि लिओ मन लावून पाहू लागला."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "duck_upside",
@@ -415,9 +447,10 @@
           },
           "match": {
             "1": "बदकाने पुस्तक उलटे धरलंय!",
-            "2": "बदक म्हणते, \"मी पण वाचते!\"—पण पुस्तक उलटे आहे!",
+            "2": "पुस्तक उलटे",
             "3": "बदकाने मात्र पुस्तक अगदी उलटे धरून गंभीर चेहरा केला!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -458,7 +491,19 @@
         "comedy_sentence_mr": "बदकाने खडू घेतलाय—चोच पांढरी झाली!",
         "comedy_sentence_phonetic": "ba-da-kaa-nay kha-doo ghet-laay—choch paan-dha-ree jhaa-lee!",
         "comedy_sentence_en": "Duck took chalk—its beak turned white!",
-        "comedy_audio_slug": "ans_03_comedy"
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "पेन्सिलने",
+          "phonetic": "pen-sil-nay",
+          "en": "With a pencil",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "खडूने!",
+          "phonetic": "kha-doo-nay!",
+          "en": "With chalk!",
+          "audio_slug": "qz_03_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Leo is writing with a pencil.",
@@ -553,9 +598,10 @@
           },
           "match": {
             "1": "लिओ पेन्सिलने लिहितोय.",
-            "2": "लिओ आणि माया पेन्सिलने छान लिहितायत.",
-            "3": "लिओ आणि मायाने पिवळ्या पेन्सिलीने वहीत छान लिहिले."
-          }
+            "2": "लिओ",
+            "3": "लिओ"
+          },
+          "scoped": true
         },
         {
           "id": "maya_pencil",
@@ -568,8 +614,11 @@
             "ry": 26
           },
           "match": {
-            "1": "माया पण लिहितेय."
-          }
+            "1": "माया पण लिहितेय.",
+            "2": "माया",
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "duck_chalk",
@@ -585,7 +634,8 @@
             "1": "बदकाने खडू घेतलाय—चोच पांढरी झाली!",
             "2": "बदकाने फळ्यावर खडूने रेघा काढल्या आणि त्याची चोच पांढरी झाली!",
             "3": "बदकाने मात्र पांढरा खडू चोचीत धरून फळ्यावर वेड्यावाकड्या रेघा काढल्या आणि स्वतःची चोच पांढरी केली!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -626,13 +676,25 @@
         "comedy_sentence_mr": "बदकाच्या चोचीला निळा रंग लागला!",
         "comedy_sentence_phonetic": "ba-da-kaa-chyaa cho-chee-laa ni-laa ran-ga laag-laa!",
         "comedy_sentence_en": "Blue paint got on Silly Duck's beak!",
-        "comedy_audio_slug": "ans_04_comedy"
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "चित्र",
+          "phonetic": "chi-tra",
+          "en": "Picture",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "रंग!",
+          "phonetic": "rang!",
+          "en": "Paint!",
+          "audio_slug": "qz_04_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is drawing a picture.",
         "target_mr": "माया चित्र काढतेय.",
         "target_phonetic": "Maya chi-tra kaadh-tey.",
-        "audio_slug": "story_l1_04",
+        "audio_slug": "sq_sent_04",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (माया) + what (चित्र) + action (काढतेय) at the end!",
         "tokens": [
@@ -673,8 +735,8 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "माया चित्र काढतेय. लिओ पण चित्र काढतोय. बदकाच्या चोचीला निळा रंग लागला!",
-            "story_phonetic": "Maya chi-tra kaadh-tay. Leo pan chi-tra kaadh-toy. ba-da-kaa-chyaa cho-chee-laa ni-laa ran-ga laag-laa!",
+            "story_mr": "मग माया चित्र काढतेय. लिओ पण चित्र काढतोय. बदकाच्या चोचीला निळा रंग लागला!",
+            "story_phonetic": "mag Maya chi-tra kaadh-tay. Leo pan chi-tra kaadh-toy. bad-kaa-chyaa cho-chee-laa ni-laa rang laag-laa!",
             "story_en": "Maya is drawing a picture. Leo is drawing a picture too. Blue paint got on Duck's beak!",
             "story_audio_slug": "story_l1_04"
           },
@@ -721,9 +783,10 @@
           },
           "match": {
             "1": "माया चित्र काढतेय.",
-            "2": "माया आणि लिओ मस्त चित्र काढतायत.",
-            "3": "चित्रकलेच्या तासाला मायाने सूर्य आणि झाडाचे सुंदर चित्र काढले."
-          }
+            "2": "माया",
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "leo_paint",
@@ -736,8 +799,10 @@
             "ry": 30
           },
           "match": {
-            "1": "लिओ पण चित्र काढतोय."
-          }
+            "1": "लिओ पण चित्र काढतोय.",
+            "2": "लिओ"
+          },
+          "scoped": true
         },
         {
           "id": "duck_blue_beak",
@@ -753,7 +818,8 @@
             "1": "बदकाच्या चोचीला निळा रंग लागला!",
             "2": "बदकाने ब्रश पकडला, पण निळा रंग त्याच्या चोचीवरच लागला!",
             "3": "बदकाने रंग काढायचा प्रयत्न केला, आणि निळा रंग थेट त्याच्या चोचीवर सांडला!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -783,9 +849,9 @@
         "vocab_card_visual": "A comically tall, slightly leaning tower of 9 colorful wooden blocks with chubby cream-white Silly Duck looking way up at the top in amazement"
       },
       "interactive_quiz": {
-        "question_en": "What are Maya and Leo counting on the rug?",
-        "question_mr": "माया आणि लिओ काय मोजतायत?",
-        "question_phonetic": "Maya aa-ni Leo kaay moj-taa-yat?",
+        "question_en": "What is stacked in front of Maya-Leo and Duck on the table?",
+        "question_mr": "टेबलावर माया-लिओ आणि बदकासमोर काय ठेवलंय?",
+        "question_phonetic": "tayb-laa-var Maya-Leo aa-ni bad-kaa-sa-mor kaay thayv-lay?",
         "question_audio_slug": "q_05_blocks",
         "correct_sentence_mr": "माया आणि लिओ ठोकळे मोजतायत.",
         "correct_sentence_phonetic": "Maya aa-ni Leo thok-lay moj-taa-yat.",
@@ -794,13 +860,25 @@
         "comedy_sentence_mr": "बदकाचे ठोकळे खूप उंच झालेत!",
         "comedy_sentence_phonetic": "ba-da-kaa-chay thok-lay khoop oon-cha jhaa-layt!",
         "comedy_sentence_en": "Silly Duck's blocks got super tall!",
-        "comedy_audio_slug": "ans_05_comedy"
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "रंगीत ठोकळे",
+          "phonetic": "ran-geet tho-ka-lay",
+          "en": "Colorful blocks",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "उंच मनोरा!",
+          "phonetic": "oonch ma-no-raa!",
+          "en": "Tall tower!",
+          "audio_slug": "qz_05_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is counting blocks.",
         "target_mr": "माया ठोकळे मोजतेय.",
         "target_phonetic": "Maya thok-le moj-tey.",
-        "audio_slug": "story_l1_05",
+        "audio_slug": "sq_sent_05",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (माया) + what (ठोकळे) + action (मोजतेय) at the end!",
         "tokens": [
@@ -890,8 +968,9 @@
           "match": {
             "1": "माया आणि लिओ ठोकळे मोजतायत.",
             "2": "माया आणि लिओ मिळून ठोकळे मोजतायत—",
-            "3": "गणिताच्या खेळात माया आणि लिओ रंगीत ठोकळे मोजत बसले."
-          }
+            "3": "माया आणि लिओ"
+          },
+          "scoped": true
         },
         {
           "id": "count_123",
@@ -911,8 +990,10 @@
           },
           "match": {
             "1": "\"एक, दोन, तीन!\"",
-            "2": "\"एक, दोन, तीन!\""
-          }
+            "2": "\"एक, दोन, तीन!\"",
+            "3": "रंगीत ठोकळे मोजत बसले."
+          },
+          "scoped": true
         },
         {
           "id": "duck_tall",
@@ -928,7 +1009,8 @@
             "1": "बदकाचे ठोकळे खूप उंच झालेत!",
             "2": "बदकाने सगळे ठोकळे एकावर एक ठेवले—किती उंच!",
             "3": "बदकाने मात्र सर्व ठोकळे एकावर एक रचून डोक्यापेक्षा उंच थर लावला आणि तो डगमगू लागला!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -969,13 +1051,25 @@
         "comedy_sentence_mr": "बदक मोठ्या ढोलावर नाचून ढोल वाजवतंय!",
         "comedy_sentence_phonetic": "ba-dak mo-thyaa dho-laa-var naa-choon dhol vaaj-va-tay!",
         "comedy_sentence_en": "Silly Duck is dancing on the big drum to play it!",
-        "comedy_audio_slug": "ans_06_comedy"
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "गाणे",
+          "phonetic": "gaa-nay",
+          "en": "Song",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "ढोल!",
+          "phonetic": "dhol!",
+          "en": "Drum!",
+          "audio_slug": "qz_06_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Duck is playing the drum!",
         "target_mr": "बदक ढोल वाजवतंय!",
         "target_phonetic": "Ba-dak dhol vaaj-va-tay!",
-        "audio_slug": "story_l1_06",
+        "audio_slug": "sq_sent_06",
         "spotlight_type": "comedy",
         "sov_hint_en": "Who (बदक) + what (ढोल) + action (वाजवतंय!) at the end!",
         "tokens": [
@@ -1071,8 +1165,9 @@
           "match": {
             "1": "माया म्हणते, \"आपण गाणे गाऊ!\"",
             "2": "माया म्हणाली, \"चला, आपण गाणे गाऊ!\"",
-            "3": "संगीताच्या तासाला माया आणि लिओ टाळ्या वाजवत गोड गाणे गाऊ लागले."
-          }
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "leo_clap",
@@ -1086,8 +1181,10 @@
           },
           "match": {
             "1": "लिओ टाळ्या वाजवतोय.",
-            "2": "लिओ टाळ्या वाजवून गातोय,"
-          }
+            "2": "लिओ टाळ्या वाजवून गातोय,",
+            "3": "लिओ टाळ्या वाजवत"
+          },
+          "scoped": true
         },
         {
           "id": "duck_drum",
@@ -1103,7 +1200,8 @@
             "1": "बदक ढोल वाजवतंय!",
             "2": "आणि बदकाने पायांनी मोठा ढोल वाजवला!",
             "3": "बदकाने मात्र मोठ्या ढोलावर चढून आपल्या पायांनी ढम-ढम ताल धरला!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -1133,9 +1231,9 @@
         "vocab_card_visual": "A big round golden-yellow Indian sweet besan ladoo on a tiny saucer with chubby Silly Duck peeking happily behind it"
       },
       "interactive_quiz": {
-        "question_en": "What did Maya open for snack time?",
-        "question_mr": "मायाने खाऊसाठी काय उघडले?",
-        "question_phonetic": "Maya-nay khaa-oo-saa-thee kaay oo-ghad-lay?",
+        "question_en": "At snack time, what does Maya open and what does Duck grab?",
+        "question_mr": "मधल्या सुट्टीत माया काय उघडते आणि बदक काय घेतो?",
+        "question_phonetic": "madh-lyaa soot-teet Maya kaay oo-ghad-tay aa-ni ba-dak kaay ghay-to?",
         "question_audio_slug": "q_07_lunchbox",
         "correct_sentence_mr": "मायाने आपला डबा उघडला.",
         "correct_sentence_phonetic": "Maya-nay aap-laa da-baa oo-ghad-laa.",
@@ -1144,13 +1242,25 @@
         "comedy_sentence_mr": "बदकाने एक मोठा लाडू घेतलाय!",
         "comedy_sentence_phonetic": "ba-da-kaa-nay ayk mo-thaa laa-doo ghet-laay!",
         "comedy_sentence_en": "Silly Duck grabbed a big golden ladoo!",
-        "comedy_audio_slug": "ans_07_comedy"
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "डबा",
+          "phonetic": "da-baa",
+          "en": "Lunchbox",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "लाडू!",
+          "phonetic": "laa-doo!",
+          "en": "Ladoo!",
+          "audio_slug": "qz_07_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya opened the lunchbox.",
         "target_mr": "मायाने डबा उघडला.",
         "target_phonetic": "Maya-ne da-baa u-ghad-laa.",
-        "audio_slug": "story_l1_07",
+        "audio_slug": "sq_sent_07",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (मायाने) + what (डबा) + action (उघडला) at the end!",
         "tokens": [
@@ -1203,7 +1313,7 @@
             "story_audio_slug": "story_l2_07"
           },
           "3": {
-            "story_mr": "दुपारच्या सुट्टीत माया आणि लिओने बागेतील बाकावर बसून आपापले डबे उघडले. बदक हळूच पुढे सरकले आणि त्याने एक गोड पिवळा लाडू चोचीत पकडला!",
+            "story_mr": "दुपारच्या सुट्टीत माया आणि लिओने बागेतील बाकावर बसून आपापले डबे उघडले. बदक हळूच पुढे सरकलं आणि त्याने एक गोड पिवळा लाडू चोचीत पकडला!",
             "story_phonetic": "doo-paar-chyaa soot-teet Maya aa-ni Leo-nay baa-gay-teel baa-kaa-var ba-soon aa-paap-lay da-bay oo-ghad-lay. ba-dak ha-looch poo-dhay sa-rak-lay aa-ni tyaa-nay ayk god piv-laa laa-doo cho-cheet pa-kad-laa!",
             "story_en": "During afternoon break, Maya and Leo sat on the sunny bench and opened their lunchboxes. Silly Duck waddled closer and snagged a big golden sweet ladoo in its beak!",
             "story_audio_slug": "story_l3_07"
@@ -1240,8 +1350,9 @@
           "match": {
             "1": "मायाने डबा उघडला.",
             "2": "मधल्या सुट्टीत मायाने डबा उघडला",
-            "3": "दुपारच्या सुट्टीत माया आणि लिओने बागेतील बाकावर बसून आपापले डबे उघडले."
-          }
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "leo_snack",
@@ -1255,8 +1366,10 @@
           },
           "match": {
             "1": "ती लिओला खाऊ देतेय.",
-            "2": "आणि लिओला खाऊ दिला."
-          }
+            "2": "आणि लिओला खाऊ दिला.",
+            "3": "लिओने बागेतील बाकावर"
+          },
+          "scoped": true
         },
         {
           "id": "duck_ladoo",
@@ -1271,8 +1384,9 @@
           "match": {
             "1": "बदकाने एक मोठा लाडू घेतलाय!",
             "2": "बदकाने मात्र एक मोठा लाडू चोचीत धरला!",
-            "3": "बदक हळूच पुढे सरकले आणि त्याने एक गोड पिवळा लाडू चोचीत पकडला!"
-          }
+            "3": "गोड पिवळा लाडू चोचीत पकडला!"
+          },
+          "scoped": true
         }
       ]
     },
@@ -1313,7 +1427,19 @@
         "comedy_sentence_mr": "बदक चेंडूवर उभं राहिलंय!",
         "comedy_sentence_phonetic": "ba-dak chayn-doo-var oo-bha raa-hi-lay!",
         "comedy_sentence_en": "Silly Duck stood up on top of the ball!",
-        "comedy_audio_slug": "ans_08_comedy"
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "झोक्यावर",
+          "phonetic": "jho-kyaa-var",
+          "en": "On the swing",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "चेंडूवर!",
+          "phonetic": "chen-doo-var!",
+          "en": "On the ball!",
+          "audio_slug": "qz_08_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Leo is sitting on the swing.",
@@ -1410,7 +1536,8 @@
             "1": "लिओ झोक्यावर बसलाय.",
             "2": "मैदानावर लिओ झोक्यावर खेळतोय",
             "3": "सुट्टीत मैदानावर लिओ आनंदाने झोका घेत होता"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "maya_push",
@@ -1426,7 +1553,8 @@
             "1": "माया त्याला झोका देतेय.",
             "2": "आणि माया त्याला हळू झोका देतेय.",
             "3": "आणि माया त्याला हळुवार ढकलत होती."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "duck_ball",
@@ -1442,7 +1570,8 @@
             "1": "बदक चेंडूवर उभं राहिलंय!",
             "2": "बदकाने चेंडूवर उभे राहण्याची गंमत केली!",
             "3": "तिकडे बदक मोठ्या रंगीत चेंडूवर तोल सांभाळत पंख फडफडवत होते!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -1483,7 +1612,19 @@
         "comedy_sentence_mr": "बदक सी-सॉवर उड्या मारतंय!",
         "comedy_sentence_phonetic": "ba-dak see-saw-var oo-dyaa maar-tay!",
         "comedy_sentence_en": "Silly Duck is bouncing up and down on the see-saw!",
-        "comedy_audio_slug": "ans_09_comedy"
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "घसरगुंडीवर",
+          "phonetic": "gha-sar-goon-dee-var",
+          "en": "On the slide",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "सी-सॉवर!",
+          "phonetic": "see-saw-var!",
+          "en": "On the seesaw!",
+          "audio_slug": "qz_09_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is playing on the slide.",
@@ -1580,7 +1721,8 @@
             "1": "माया घसरगुंडीवर खेळतेय.",
             "2": "माया घसरगुंडीवरून खाली आली",
             "3": "मैदानावर माया घसरगुंडीवरून हसत खाली आली"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "leo_turn",
@@ -1602,7 +1744,8 @@
             "1": "लिओ म्हणतो, \"आता मी!\"",
             "2": "आणि लिओ म्हणाला, \"आता मी!\"",
             "3": "आणि लिओ पुढे सरकला."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "duck_seesaw",
@@ -1618,7 +1761,8 @@
             "1": "बदक सी-सॉवर उड्या मारतंय!",
             "2": "तिकडे बदक सी-सॉवर उड्या मारून खेळतंय!",
             "3": "तिकडे बदकाने मात्र रिकाम्या सी-सॉवर उड्या मारण्याचा मजेदार खेळ शोधून काढला!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -1648,9 +1792,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly head feather) puffing out its chest beaming with pure joy and pride wearing a shiny gold star sticker right on its forehead"
       },
       "interactive_quiz": {
-        "question_en": "What shiny sticker did Maya and Leo get at the end of school?",
-        "question_mr": "माया आणि लिओला काय मिळाले?",
-        "question_phonetic": "Maya aa-ni Leo-laa kaay mi-laa-lay?",
+        "question_en": "At the end of the day, what did Maya and Leo earn at school?",
+        "question_mr": "दिवस संपल्यावर माया आणि लिओला शाळेत काय मिळालं?",
+        "question_phonetic": "di-vas samp-lyaa-var Maya aa-ni Leo-laa shaa-layt kaay mi-laa-la?",
         "question_audio_slug": "q_10_star",
         "correct_sentence_mr": "माया आणि लिओला सोनेरी तारा मिळाला!",
         "correct_sentence_phonetic": "Maya aa-ni Leo-laa so-nay-ree taa-raa mi-laa-laa!",
@@ -1659,13 +1803,25 @@
         "comedy_sentence_mr": "बदकाचा दिवस छान गेला—ते खूप खूश आहे!",
         "comedy_sentence_phonetic": "ba-da-kaa-chaa di-vas chhaan gay-laa—tay khoop khoosh aa-hay!",
         "comedy_sentence_en": "Silly Duck had a great day—it is so happy and proud!",
-        "comedy_audio_slug": "ans_10_comedy"
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "सोनेरी तारा",
+          "phonetic": "so-nay-ree taa-raa",
+          "en": "Golden star",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "मोठा लाडू!",
+          "phonetic": "mo-thaa laa-doo!",
+          "en": "Big ladoo!",
+          "audio_slug": "qz_10_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya got a star.",
         "target_mr": "मायाला एक तारा मिळाला.",
         "target_phonetic": "Maya-laa ek taa-raa mi-laa-laa.",
-        "audio_slug": "story_l1_10",
+        "audio_slug": "sq_sent_10",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (मायाला) + a star (एक तारा) + action (मिळाला) at the end!",
         "tokens": [
@@ -1724,7 +1880,7 @@
             "story_audio_slug": "story_l2_10"
           },
           "3": {
-            "story_mr": "शाळेचा दिवस मजेत संपला! छान कामासाठी माया आणि लिओला चमकणारा सोनेरी तारा मिळाला, आणि कपाळावरचा तारा मिरवत बदक स्वतःवर खूप खूश झाले—त्याचा दिवस अगदी छान गेला!",
+            "story_mr": "शाळेचा दिवस मजेत संपला! छान कामासाठी माया आणि लिओला चमकणारा सोनेरी तारा मिळाला, आणि कपाळावरचा तारा मिरवत बदक स्वतःवर खूप खूश झालं—त्याचा दिवस अगदी छान गेला!",
             "story_phonetic": "shaa-lay-chaa di-vas ma-jayt sam-plaa! chhaan kaa-maa-saa-thee Maya aa-ni Leo-laa cha-mak-naa-raa so-nay-ree taa-raa mi-laa-laa, aa-ni ka-paa-laa-var-chaa taa-raa mir-vat ba-dak sva-tah-var khoop khoosh jhaa-lay—tyaa-chaa di-vas ag-dee chhaan gay-laa!",
             "story_en": "The school day ended with smiles! Maya and Leo earned gleaming gold stars, and Silly Duck beamed with pride showing off the gold star on its forehead after such a wonderful day!",
             "story_audio_slug": "story_l3_10"
@@ -1760,9 +1916,10 @@
           },
           "match": {
             "1": "मायाला एक तारा मिळाला.",
-            "2": "शाळा सुटायची वेळ झाली! माया आणि लिओला सोनेरी तारा मिळाला.",
-            "3": "शाळेचा दिवस मजेत संपला! छान कामासाठी माया आणि लिओला चमकणारा सोनेरी तारा मिळाला,"
-          }
+            "2": "माया",
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "leo_star",
@@ -1775,8 +1932,11 @@
             "ry": 27
           },
           "match": {
-            "1": "लिओला एक तारा मिळाला."
-          }
+            "1": "लिओला एक तारा मिळाला.",
+            "2": "लिओला",
+            "3": "लिओला"
+          },
+          "scoped": true
         },
         {
           "id": "duck_proud",
@@ -1791,8 +1951,9 @@
           "match": {
             "1": "बदकाचा दिवस छान गेला. ते खूप खूश आहे!",
             "2": "बदकाचाही दिवस खूप मस्त गेला—स्वतःवर ते खूप खूश आहे!",
-            "3": "आणि कपाळावरचा तारा मिरवत बदक स्वतःवर खूप खूश झाले—त्याचा दिवस अगदी छान गेला!"
-          }
+            "3": "बदक स्वतःवर खूप खूश झालं"
+          },
+          "scoped": true
         }
       ]
     }

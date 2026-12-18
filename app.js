@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.4.0";
+  const APP_ASSET_VER = "2.5.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -422,9 +422,19 @@
         onEndedCallback();
       }
     });
-    audio.play().catch(() => {
-      clearRing();
-    });
+    audio.play().then(
+      () => {
+        if (state.activeAudio === audio) state.onAudioPlayBlocked = null;
+      },
+      () => {
+        clearRing();
+        if (typeof state.onAudioPlayBlocked === "function") {
+          const onBlocked = state.onAudioPlayBlocked;
+          state.onAudioPlayBlocked = null;
+          onBlocked();
+        }
+      }
+    );
   }
 
   function playScriptAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback) {
@@ -481,7 +491,7 @@
   function pickPairedScriptForBook(bookId) {
     const avail = getAvailableScriptLessons();
     const match = avail.find((l) => l.paired_book_id === bookId);
-    return (match && match.id) || (avail[0] && avail[0].id) || "script-01";
+    return (match && match.id) || (avail.length && avail[avail.length - 1].id) || "script-01";
   }
 
   // ---------- View Switching ----------
@@ -668,7 +678,8 @@
     if (scriptSubEl) {
       const pairedId = pickPairedScriptForBook(lesson.id);
       const sl = getAvailableScriptLessons().find((x) => x.id === pairedId);
-      scriptSubEl.textContent = sl ? `Lesson ${sl.lesson_number} · ${(sl.summary_letters || []).join(" ")}` : "Letters, Mixer & Words";
+      const labelPrefix = sl && sl.paired_book_id === lesson.id ? "Lesson" : "Practice Lesson";
+      scriptSubEl.textContent = sl ? `${labelPrefix} ${sl.lesson_number} · ${(sl.summary_letters || []).join(" ")}` : "Letters, Mixer & Words";
     }
     setView("book-hub");
   }
@@ -1417,8 +1428,13 @@
 
     const kindEl = document.getElementById("script-letter-kind");
     if (kindEl) {
-      kindEl.textContent = item.kind === "vowel" ? "Vowel · स्वर" : "Consonant · व्यंजन";
-      kindEl.className = `word-badge ${item.kind === "vowel" ? "badge-comedy" : "badge-routine"}`;
+      kindEl.textContent =
+        item.kind === "vowel"
+          ? "Vowel · स्वर"
+          : item.kind === "matra"
+            ? "Vowel Mark · स्वरचिन्ह"
+            : "Consonant · व्यंजन";
+      kindEl.className = `word-badge ${item.kind === "vowel" || item.kind === "matra" ? "badge-comedy" : "badge-routine"}`;
     }
     document.getElementById("script-letter-char").textContent = item.char;
 
@@ -2049,15 +2065,29 @@
     const wrapToken = (text, word, cls) => {
       const root = word.replace(/[!?.]+$/g, "").trim();
       if (!root) return text;
-      const stem = root.length >= 3 ? root.slice(0, -1) : root;
-      const escRoot = root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const escStem = stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const reExact = new RegExp(`([\\u0900-\\u097F]*${escRoot}[\\u0900-\\u097F]*)`);
-      if (reExact.test(text)) {
-        return text.replace(reExact, `<span class="${cls}">$1</span>`);
+      const candidates = [root];
+      if (root.endsWith("णे") && root.length >= 4) {
+        candidates.push(root.slice(0, -2));
       }
-      const reStem = new RegExp(`([\\u0900-\\u097F]*${escStem}[\\u0900-\\u097F]*)`);
-      return text.replace(reStem, `<span class="${cls}">$1</span>`);
+      if (root.endsWith("सा") && root.length >= 3) {
+        candidates.push(`${root.slice(0, -2)}श`);
+      }
+      if (root.endsWith("रा") && root.length >= 3) {
+        candidates.push(`${root.slice(0, -2)}ऱ्या`);
+        candidates.push(`${root.slice(0, -2)}\u0931\u094d\u092f\u093e`);
+      }
+      if (root.length >= 3) {
+        candidates.push(root.slice(0, -1));
+      }
+      for (const cand of candidates) {
+        if (!cand) continue;
+        const esc = cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`([\\u0900-\\u097F]*${esc}[\\u0900-\\u097F]*)`);
+        if (re.test(text)) {
+          return text.replace(re, `<span class="${cls}">$1</span>`);
+        }
+      }
+      return text;
     };
     out = wrapToken(out, routineWord, "hl-routine");
     out = wrapToken(out, comedyWord, "hl-comedy");
@@ -2395,37 +2425,43 @@
     syncStoryTextToggle();
     syncHighlightsToggle();
 
-    const startBeat = () => {
-      if (state.readaloudRenderSeq !== seq || state.view !== "readaloud") return;
-      img.dataset.loadedSrc = nextSrc;
-      if (autoSpeak && state.readaloudAuto) {
-        playCurrentReadaloudPage(true);
-      } else {
-        const hasScoped = beats.some((b) => b.scoped);
-        if (!beats.length || hasScoped) {
-          setReadaloudBeat(sp, null);
-        } else {
-          const initialBeat =
-            state.readaloudBeat && typeof state.readaloudBeat === "object"
-              ? beats.find((b) => b.id === state.readaloudBeat.id) || beats[0]
-              : beats[0];
-          setReadaloudBeat(sp, initialBeat);
-        }
-      }
-    };
-
     if (!isNewImage || (img.complete && img.naturalWidth > 0)) {
-      startBeat();
+      img.dataset.loadedSrc = nextSrc;
     } else {
-      let started = false;
-      const fireOnce = () => {
-        if (started) return;
-        started = true;
-        startBeat();
+      const markLoaded = () => {
+        if (state.readaloudRenderSeq === seq) {
+          img.dataset.loadedSrc = nextSrc;
+        }
       };
-      img.addEventListener("load", fireOnce, { once: true });
-      img.addEventListener("error", fireOnce, { once: true });
-      setTimeout(fireOnce, 400);
+      img.addEventListener("load", markLoaded, { once: true });
+      img.addEventListener("error", markLoaded, { once: true });
+    }
+
+    if (autoSpeak && state.readaloudAuto) {
+      state.onAudioPlayBlocked = () => {
+        if (!state.readaloudAuto || state.readaloudRenderSeq !== seq || state.view !== "readaloud") return;
+        state.readaloudAuto = false;
+        stopAudio();
+        syncAutoplayBtn();
+        if (beats.length && isHighlightsOn()) {
+          setReadaloudBeat(sp, beats[0]);
+        } else {
+          setReadaloudBeat(sp, null);
+        }
+      };
+      playCurrentReadaloudPage(true);
+      if (!state.activeAudio) state.onAudioPlayBlocked = null;
+    } else {
+      state.onAudioPlayBlocked = null;
+      if (!beats.length || !isHighlightsOn()) {
+        setReadaloudBeat(sp, null);
+      } else {
+        const initialBeat =
+          state.readaloudBeat && typeof state.readaloudBeat === "object"
+            ? beats.find((b) => b.id === state.readaloudBeat.id) || beats[0]
+            : beats[0];
+        setReadaloudBeat(sp, initialBeat);
+      }
     }
   }
 
@@ -3570,6 +3606,11 @@
         playCurrentReadaloudPage(true);
       } else {
         stopAudio();
+        const sp = state.bookData?.spreads?.[state.readaloudIndex];
+        if (sp && !state.readaloudBeat && isHighlightsOn()) {
+          const beats = getResolvedBeats(sp);
+          if (beats.length) setReadaloudBeat(sp, beats[0]);
+        }
       }
     };
     document.getElementById("btn-readaloud-autoplay").addEventListener("click", toggleAutoplay);

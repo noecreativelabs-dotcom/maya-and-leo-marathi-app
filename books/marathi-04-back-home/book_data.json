@@ -16,7 +16,7 @@
     "slug": "marathi-04-back-home",
     "title_mr": "संध्याकाळ",
     "title_translit": "Sandhyaakaal",
-    "title_phonetic": "gha-ree pa-rat!",
+    "title_phonetic": "san-dhyaa-kaal",
     "title_en": "Evening at Home",
     "subtitle": "A Maya and Leo Learn Marathi Picture Book",
     "cover_image": "assets/scenes/cover.jpg",
@@ -98,7 +98,19 @@
         "comedy_sentence_mr": "बदक दारामागून डोकावतंय!",
         "comedy_sentence_phonetic": "ba-dak daa-raa-maa-goon do-kaa-va-tay!",
         "comedy_sentence_en": "Silly Duck is peeking from behind the door!",
-        "comedy_audio_slug": "ans_01_comedy"
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "घरी",
+          "phonetic": "gha-ree",
+          "en": "Home",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "दारामागे!",
+          "phonetic": "daa-raa-maa-gay!",
+          "en": "Behind the door!",
+          "audio_slug": "qz_01_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Duck is peeking from behind the door!",
@@ -204,7 +216,8 @@
             "1": "माया आणि लिओ घरी आले.",
             "2": "शाळेतून माया आणि लिओ हसत घरी आले.",
             "3": "दुपारी माया आणि लिओ शाळेतून आनंदाने घरी परतले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -220,7 +233,8 @@
             "1": "आई दाराजवळ उभी आहे.",
             "2": "आईने दार उघडले",
             "3": "आईने प्रेमाने दार उघडले,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -236,7 +250,8 @@
             "1": "बदक दारामागून डोकावतंय!",
             "2": "बदक दारामागून हळूच डोकावतंय!",
             "3": "अर्ध्या उघड्या दारामागून बदक गंमत करत डोकावू लागले!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -277,7 +292,19 @@
         "comedy_sentence_mr": "बदकाच्या हातातून साबण निसटला. साबण वर उडाला!",
         "comedy_sentence_phonetic": "ba-da-kaa-chyaa haa-taa-toon saa-ban ni-sat-laa. saa-ban var oo-daa-laa!",
         "comedy_sentence_en": "The soap slipped out of Duck's hands. The soap flew up!",
-        "comedy_audio_slug": "ans_02_comedy"
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "हात",
+          "phonetic": "haat",
+          "en": "Hands",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "साबण!",
+          "phonetic": "saa-ban!",
+          "en": "Soap!",
+          "audio_slug": "qz_02_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is washing her hands.",
@@ -381,8 +408,9 @@
           "match": {
             "1": "माया हात धुतेय.",
             "2": "घरी आल्यावर माया स्वच्छ हात धुतेय",
-            "3": "घरी आल्याबरोबर माया आणि लिओने बाथरूममध्ये स्वच्छ हात धुतले."
-          }
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -396,8 +424,10 @@
           },
           "match": {
             "1": "लिओ हात पुसतोय.",
-            "2": "लिओ हात पुसतोय."
-          }
+            "2": "लिओ हात पुसतोय.",
+            "3": "लिओने बाथरूममध्ये"
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -413,7 +443,8 @@
             "1": "बदकाच्या हातातून साबण निसटला.",
             "2": "बदकाच्या हातातून निसरडा साबण निसटला",
             "3": "बदकानेही साबण घेतला,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b4",
@@ -429,7 +460,8 @@
             "1": "साबण वर उडाला!",
             "2": "आणि सरळ वर उडाला!",
             "3": "पण निसरडा गुलाबी साबण त्याच्या हातातून निसटून सरळ हवेत वर उडाला!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -459,9 +491,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) crouched under a warm wooden kitchen table peeking eagerly upward over the edge"
       },
       "interactive_quiz": {
-        "question_en": "What sweet fruit did Mom put on the table?",
-        "question_mr": "आईने टेबलावर काय ठेवले?",
-        "question_phonetic": "aa-ee-nay table-aa-var kaay thayv-lay?",
+        "question_en": "What sweet treat did Mom place on the table?",
+        "question_mr": "आईने टेबलावर गोड काय ठेवलंय?",
+        "question_phonetic": "aa-ee-nay tayb-laa-var god kaay thayv-lay?",
         "question_audio_slug": "q_03_mango",
         "correct_sentence_mr": "आईने टेबलावर आंबा ठेवला.",
         "correct_sentence_phonetic": "aa-ee-nay table-aa-var aam-baa thayv-laa.",
@@ -470,7 +502,19 @@
         "comedy_sentence_mr": "बदक टेबलाच्या खालून वर डोकावतंय!",
         "comedy_sentence_phonetic": "ba-dak table-aa-chyaa khaa-loon var do-kaa-va-tay!",
         "comedy_sentence_en": "Silly Duck is peeking up from under the table!",
-        "comedy_audio_slug": "ans_03_comedy"
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "आंबा",
+          "phonetic": "aam-baa",
+          "en": "Mango",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "टेबल!",
+          "phonetic": "tay-bal!",
+          "en": "Table!",
+          "audio_slug": "qz_03_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Mom put mango on the table.",
@@ -523,8 +567,8 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "आईने टेबलावर आंबा ठेवला. माया आणि लिओ आंबा खातायत. बदक टेबलाच्या खालून वर डोकावतंय. त्याला पण आंबा हवाय!",
-            "story_phonetic": "aa-ee-nay table-aa-var aam-baa thayv-laa. Maya aa-ni Leo aam-baa khaa-taayt. ba-dak table-aa-chyaa khaa-loon var do-kaa-va-tay. tyaa-laa pan aam-baa ha-vaay!",
+            "story_mr": "आईने टेबलावर गोड आंबा ठेवला. माया आणि लिओ आंबा खातायत. बदक टेबलाखालून वर डोकावतंय!",
+            "story_phonetic": "aa-ee-nay tayb-laa-var god aam-baa thayv-laa. Maya aa-ni Leo aam-baa khaa-taayt. ba-dak tayb-laa-khaa-loon var do-kaa-va-tay!",
             "story_en": "Mom put mango on the table. Maya and Leo are eating mango. Duck is peeking up from under the table. It wants mango too!",
             "story_audio_slug": "story_l1_03"
           },
@@ -579,10 +623,11 @@
             "ry": 32
           },
           "match": {
-            "1": "आईने टेबलावर आंबा ठेवला.",
+            "1": "गोड आंबा ठेवला.",
             "2": "आईने टेबलावर गोड पिवळा आंबा ठेवला.",
             "3": "स्वयंपाकघरात आईने टेबलावर ताज्या गोड आंब्याच्या फोडी ठेवल्या."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -598,7 +643,8 @@
             "1": "माया आणि लिओ आंबा खातायत.",
             "2": "माया आणि लिओ आंबा खातायत",
             "3": "माया आणि लिओ चवीने आंबा खाऊ लागले,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -611,10 +657,11 @@
             "ry": 18
           },
           "match": {
-            "1": "बदक टेबलाच्या खालून वर डोकावतंय. त्याला पण आंबा हवाय!",
+            "1": "बदक टेबलाखालून वर डोकावतंय!",
             "2": "बदक टेबलाच्या खालून वर डोकावतंय, कारण त्याला पण आंबा हवाय!",
             "3": "आणि बदक मात्र टेबलाच्या खालून वर डोकावत आंब्याची वाट पाहू लागले!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -655,7 +702,19 @@
         "comedy_sentence_mr": "बदक टेबलाखाली बसून पेन्सिलशी खेळतंय!",
         "comedy_sentence_phonetic": "ba-dak table-aa-khaa-lee ba-soon pencil-shee khayl-tay!",
         "comedy_sentence_en": "Silly Duck is sitting under the table playing with a pencil!",
-        "comedy_audio_slug": "ans_04_comedy"
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "अभ्यास",
+          "phonetic": "abh-yaas",
+          "en": "Homework",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "खेळणी!",
+          "phonetic": "khayl-nee!",
+          "en": "Toys!",
+          "audio_slug": "qz_04_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is studying.",
@@ -758,9 +817,10 @@
           },
           "match": {
             "1": "माया अभ्यास करतेय.",
-            "2": "माया आणि लिओ टेबलावर छान अभ्यास करतायत.",
-            "3": "दुपारी माया आणि लिओने शांतपणे बसून आपला अभ्यास केला."
-          }
+            "2": "माया",
+            "3": "माया"
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -773,8 +833,11 @@
             "ry": 22
           },
           "match": {
-            "1": "लिओ पण अभ्यास करतोय."
-          }
+            "1": "लिओ पण अभ्यास करतोय.",
+            "2": "लिओ",
+            "3": "लिओ"
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -790,7 +853,8 @@
             "1": "बदक टेबलाखाली बसून पेन्सिलशी खेळतंय!",
             "2": "आणि बदक टेबलाखाली बसून पिवळ्या पेन्सिलशी खेळतंय!",
             "3": "पण बदकाने मात्र टेबलाखाली बसून पिवळी पेन्सिल चोचीत धरत मस्त खोड्या सुरू केल्या!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -831,7 +895,19 @@
         "comedy_sentence_mr": "बदक पडद्यामागे लपलंय. त्याचे दोन पाय दिसतायत!",
         "comedy_sentence_phonetic": "ba-dak pad-dyaa-maa-gay lap-lay. tyaa-chay don paay dis-taayt!",
         "comedy_sentence_en": "Duck is hiding behind the curtain. Its two feet are showing!",
-        "comedy_audio_slug": "ans_05_comedy"
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "खेळण्यांशी",
+          "phonetic": "khayl-nyaan-shee",
+          "en": "With toys",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "पडद्याशी!",
+          "phonetic": "pad-dyaa-shee!",
+          "en": "With curtain!",
+          "audio_slug": "qz_05_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Duck is hiding behind the curtain!",
@@ -890,7 +966,7 @@
             "story_audio_slug": "story_l2_05"
           },
           "3": {
-            "story_mr": "अभ्यासानंतर माया आणि लिओ रंगीत खेळण्यांशी खेळू लागले. बदकाने लपाछपी सुरू केली आणि ते पडद्यामागे लपले—पण खालून त्याचे दोन नारंगी पाय अगदी स्पष्ट दिसत होते!",
+            "story_mr": "अभ्यासानंतर माया आणि लिओ रंगीत खेळण्यांशी खेळू लागले. बदकाने लपाछपी सुरू केली आणि ते पडद्यामागे लपलं—पण खालून त्याचे दोन नारंगी पाय अगदी स्पष्ट दिसत होते!",
             "story_phonetic": "ab-hyaa-saa-nan-tar Maya aa-ni Leo ran-geet khayl-nyaan-shee khay-loo laag-lay. ba-da-kaa-nay la-paa-chha-pee soo-roo kay-lee aa-ni tay pad-dyaa-maa-gay lap-lay—pan khaa-loon tyaa-chay don naa-ran-gee paay ag-dee spash-ta di-sat ho-tay!",
             "story_en": "After homework, Maya and Leo played with colorful toys on the rug. Duck started hide-and-seek behind the curtain—except its two bright orange feet stuck right out underneath!",
             "story_audio_slug": "story_l3_05"
@@ -936,7 +1012,8 @@
             "1": "माया आणि लिओ खेळण्यांशी खेळतायत.",
             "2": "माया आणि लिओ मस्त खेळण्यांशी खेळतायत.",
             "3": "अभ्यासानंतर माया आणि लिओ रंगीत खेळण्यांशी खेळू लागले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -951,8 +1028,9 @@
           "match": {
             "1": "बदक पडद्यामागे लपलंय.",
             "2": "अचानक बदक पडद्यामागे लपलंय",
-            "3": "बदकाने लपाछपी सुरू केली आणि ते पडद्यामागे लपले"
-          }
+            "3": "ते पडद्यामागे लपलं"
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -967,8 +1045,9 @@
           "match": {
             "1": "त्याचे दोन पाय दिसतायत!",
             "2": "खाली त्याचे दोन नारंगी पाय दिसतायत!",
-            "3": "पण खालून त्याचे दोन नारंगी पाय अगदी स्पष्ट दिसत होते!"
-          }
+            "3": "दोन नारंगी पाय अगदी स्पष्ट दिसत होते!"
+          },
+          "scoped": true
         }
       ]
     },
@@ -1009,7 +1088,19 @@
         "comedy_sentence_mr": "बदक सोफ्यावरच्या उशीखाली बसलंय!",
         "comedy_sentence_phonetic": "ba-dak sofa-yaa-var-chyaa oo-shee-khaa-lee bas-lay!",
         "comedy_sentence_en": "Silly Duck is sitting under the pillow on the sofa!",
-        "comedy_audio_slug": "ans_06_comedy"
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "सोफ्यामागे",
+          "phonetic": "so-phyaa-maa-gay",
+          "en": "Behind the sofa",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "उशीखाली!",
+          "phonetic": "oo-shee-khaa-lee!",
+          "en": "Under the pillow!",
+          "audio_slug": "qz_06_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Leo is looking behind the sofa.",
@@ -1068,7 +1159,7 @@
             "story_audio_slug": "story_l2_06"
           },
           "3": {
-            "story_mr": "लपाछपीच्या खेळात लिओ सगळीकडे बदकाला शोधू लागला आणि सोफ्यामागे वाकून पाहू लागला. मायाला मात्र लगेच गंमत दिसली—सोफ्यावरच्या मऊ उशीखाली बदक अगदी शांत बसले होते!",
+            "story_mr": "लपाछपीच्या खेळात लिओ सगळीकडे बदकाला शोधू लागला आणि सोफ्यामागे वाकून पाहू लागला. मायाला मात्र लगेच गंमत दिसली—सोफ्यावरच्या मऊ उशीखाली बदक अगदी शांत बसलं होतं!",
             "story_phonetic": "la-paa-chha-pee-chyaa khay-laat Leo sag-lee-ka-day ba-da-kaa-laa sho-dhoo laag-laa aa-ni sofa-yaa-maa-gay vaa-koon paa-hoo laag-laa. Maya-laa maa-tra la-gaych gam-mat dis-lee—sofa-yaa-var-chyaa ma-oo oo-shee-khaa-lee ba-dak ag-dee shaant bas-lay ho-tay!",
             "story_en": "During hide-and-seek, Leo searched everywhere and leaned behind the sofa. Maya spotted the trick right away—Duck was sitting completely still under the soft pillow right on top of the sofa!",
             "story_audio_slug": "story_l3_06"
@@ -1115,7 +1206,8 @@
             "1": "लिओ बदकाला शोधतोय. तो सोफ्यामागे बघतोय.",
             "2": "लपाछपीत लिओ बदकाला शोधतोय. तो सोफ्यामागे बघतोय,",
             "3": "लपाछपीच्या खेळात लिओ सगळीकडे बदकाला शोधू लागला आणि सोफ्यामागे वाकून पाहू लागला."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1131,7 +1223,8 @@
             "1": "बदक तिथे नाही!",
             "2": "बदक तिथे नाही!",
             "3": "मायाला मात्र लगेच गंमत दिसली"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -1146,8 +1239,9 @@
           "match": {
             "1": "बदक सोफ्यावरच्या उशीखाली बसलंय!",
             "2": "बदक सोफ्यावरच्या उशीखाली लपून बसलंय!",
-            "3": "सोफ्यावरच्या मऊ उशीखाली बदक अगदी शांत बसले होते!"
-          }
+            "3": "बदक अगदी शांत बसलं होतं!"
+          },
+          "scoped": true
         }
       ]
     },
@@ -1188,13 +1282,25 @@
         "comedy_sentence_mr": "बदक पाण्याखाली उभं राहिलंय. ते पाण्यात नाचतंय!",
         "comedy_sentence_phonetic": "ba-dak paa-nyaa-khaa-lee oo-bha raa-hi-lay. tay paa-nyaat naach-tay!",
         "comedy_sentence_en": "Duck stood under the water. It's dancing in the water!",
-        "comedy_audio_slug": "ans_07_comedy"
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "बागेत",
+          "phonetic": "baa-gayt",
+          "en": "In the garden",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "स्वयंपाकघरात!",
+          "phonetic": "sva-yam-paak-gha-raat!",
+          "en": "In the kitchen!",
+          "audio_slug": "qz_07_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is watering the plants.",
         "target_mr": "माया झाडांना पाणी घालतेय.",
         "target_phonetic": "Maya jhaa-daan-naa paa-nee ghaal-tey.",
-        "audio_slug": "story_l1_07",
+        "audio_slug": "sq_sent_07",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (माया) + to what (झाडांना) + what (पाणी) + action (घालतेय.) at the end!",
         "tokens": [
@@ -1241,8 +1347,8 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "माया आणि लिओ बाहेर बागेत आले. माया झाडांना पाणी घालतेय. बदक पाण्याखाली उभं राहिलंय. ते पाण्यात नाचतंय!",
-            "story_phonetic": "Maya aa-ni Leo baa-hayr baa-gayt aa-lay. Maya jhaa-daan-naa paa-nee ghaal-tay. ba-dak paa-nyaa-khaa-lee oo-bha raa-hi-lay. tay paa-nyaat naach-tay!",
+            "story_mr": "संध्याकाळी मुलं बाहेर बागेत आली. माया झाडांना पाणी घालतेय. बदक थेट पाण्यात उभं राहून नाचतंय!",
+            "story_phonetic": "san-dhyaa-kaa-lee moo-la baa-hayr baa-gayt aa-lee. Maya jhaa-daan-naa paa-nee ghaal-tay. ba-dak thayt paa-nyaat oo-bha raa-hoon naach-tay!",
             "story_en": "Maya and Leo came outside to the garden. Maya is watering the plants. Duck is standing under the water. It's dancing in the water!",
             "story_audio_slug": "story_l1_07"
           },
@@ -1297,10 +1403,11 @@
             "ry": 28
           },
           "match": {
-            "1": "माया आणि लिओ बाहेर बागेत आले.",
+            "1": "बाहेर बागेत आली.",
             "2": "माया आणि लिओ बाहेर बागेत आले.",
             "3": "थंड वाऱ्यात माया आणि लिओ घराबाहेर बागेत आले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1316,7 +1423,8 @@
             "1": "माया झाडांना पाणी घालतेय.",
             "2": "माया झाडांना पाणी घालतेय",
             "3": "मायाने झारीने फुलांच्या कुंड्यांना पाणी घातले,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -1329,10 +1437,11 @@
             "ry": 17
           },
           "match": {
-            "1": "बदक पाण्याखाली उभं राहिलंय. ते पाण्यात नाचतंय!",
+            "1": "बदक थेट पाण्यात उभं राहून नाचतंय!",
             "2": "आणि बदक थेट पाण्याखाली उभं राहून नाचतंय!",
             "3": "आणि बदकाने थेट त्या फवाऱ्याखाली उभे राहून आनंदाने नाचायला सुरुवात केली!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -1373,7 +1482,19 @@
         "comedy_sentence_mr": "बदक मांजरीच्या अगदी जवळ गेलं. मांजर म्हणाली, \"म्याऊ!\" बदक पटकन मागे सरकलं!",
         "comedy_sentence_phonetic": "ba-dak maan-jree-chyaa ag-dee ja-val gay-la. maan-jar mha-naa-lee, \"myaa-oo!\" ba-dak pat-kan maa-gay sa-rak-la!",
         "comedy_sentence_en": "Duck went very close to the cat. The cat said, \"Meow!\" Duck quickly stepped back!",
-        "comedy_audio_slug": "ans_08_comedy"
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "मांजर",
+          "phonetic": "maan-jar",
+          "en": "Cat",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "बदक!",
+          "phonetic": "ba-dak!",
+          "en": "Duck!",
+          "audio_slug": "qz_08_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "A cat is sitting on the wall.",
@@ -1438,7 +1559,7 @@
             "story_audio_slug": "story_l2_08"
           },
           "3": {
-            "story_mr": "बागेच्या भिंतीवर एक नारंगी मांजर सावधपणे बसली होती. माया आणि लिओ लांबूनच हसत होते, पण बदक अगदी जवळ गेले—आणि मांजरीने जरा रागावून \"म्याऊ!\" म्हणताच बदक टुणकन मागे सरकले!",
+            "story_mr": "बागेच्या भिंतीवर एक नारंगी मांजर सावधपणे बसली होती. माया आणि लिओ लांबूनच हसत होते, पण बदक अगदी जवळ गेलं—आणि मांजरीने जरा रागावून \"म्याऊ!\" म्हणताच बदक टुणकन मागे सरकलं!",
             "story_phonetic": "baa-gay-chyaa bhin-tee-var ayk naa-ran-gee maan-jar saa-vadh-pa-nay bas-lee ho-tee. Maya aa-ni Leo laam-boo-nach ha-sat ho-tay, pan ba-dak ag-dee ja-val gay-lay—aa-ni maan-jree-nay ja-raa raa-gaa-voon \"myaa-oo!\" mhan-taach ba-dak toon-kan maa-gay sa-rak-lay!",
             "story_en": "On the garden wall sat an alert orange cat. Maya and Leo smiled politely from a step away, while Duck crept right up close—until a mildly annoyed \"Meow!\" made Duck hop straight backward!",
             "story_audio_slug": "story_l3_08"
@@ -1495,7 +1616,8 @@
             "1": "भिंतीवर एक मांजर बसलीय.",
             "2": "बागेच्या भिंतीवर एक नारंगी मांजर बसलीय.",
             "3": "बागेच्या भिंतीवर एक नारंगी मांजर सावधपणे बसली होती."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1510,8 +1632,9 @@
           "match": {
             "1": "बदक मांजरीच्या अगदी जवळ गेलं. मांजर म्हणाली, \"म्याऊ!\"",
             "2": "बदक हळूच मांजरीच्या अगदी जवळ गेलं",
-            "3": "माया आणि लिओ लांबूनच हसत होते, पण बदक अगदी जवळ गेले"
-          }
+            "3": "बदक अगदी जवळ गेलं—"
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -1526,8 +1649,9 @@
           "match": {
             "1": "बदक पटकन मागे सरकलं!",
             "2": "बदक पटकन मागे सरकलं!",
-            "3": "आणि मांजरीने जरा रागावून \"म्याऊ!\" म्हणताच बदक टुणकन मागे सरकले!"
-          }
+            "3": "मागे सरकलं!"
+          },
+          "scoped": true
         }
       ]
     },
@@ -1568,7 +1692,19 @@
         "comedy_sentence_mr": "बदक आईच्या मागे बसलंय. ते पण गोष्ट ऐकतंय!",
         "comedy_sentence_phonetic": "ba-dak aa-ee-chyaa maa-gay bas-lay. tay pan gosh-ta ayk-tay!",
         "comedy_sentence_en": "Duck is sitting behind Mom. It is listening to the story too!",
-        "comedy_audio_slug": "ans_09_comedy"
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "गोष्ट",
+          "phonetic": "gosh-ta",
+          "en": "Story",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "गाणं!",
+          "phonetic": "gaa-na!",
+          "en": "Song!",
+          "audio_slug": "qz_09_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Mom is telling a story.",
@@ -1627,7 +1763,7 @@
             "story_audio_slug": "story_l2_09"
           },
           "3": {
-            "story_mr": "संध्याकाळी आईने माया आणि लिओला सोफ्यावर जवळ बसवून एक गोड गोष्ट सांगायला सुरुवात केली. तेवढ्यात आईच्या खांद्यामागे हळूच बसून बदकही मोठ्या आवडीने गोष्ट ऐकू लागले!",
+            "story_mr": "संध्याकाळी आईने माया आणि लिओला सोफ्यावर जवळ बसवून एक गोड गोष्ट सांगायला सुरुवात केली. तेवढ्यात आईच्या खांद्यामागे हळूच बसून बदकही मोठ्या आवडीने गोष्ट ऐकू लागलं!",
             "story_phonetic": "san-dhyaa-kaa-lee aa-ee-nay Maya aa-ni Leo-laa sofa-yaa-var ja-val bas-voon ayk god gosh-ta saan-gaay-laa soo-roo-vaat kay-lee. tayv-dhyaat aa-ee-chyaa khaan-dyaa-maa-gay ha-looch ba-soon ba-dak-hee mo-thyaa aav-dee-nay gosh-ta ay-koo laag-lay!",
             "story_en": "In the evening glow, Mom gathered Maya and Leo close on the sofa to read a sweet story. Quietly perched right behind Mom's shoulder, Duck leaned in fascinated to listen too!",
             "story_audio_slug": "story_l3_09"
@@ -1673,8 +1809,9 @@
           "match": {
             "1": "आई गोष्ट सांगतेय.",
             "2": "आई सोफ्यावर बसून मस्त गोष्ट सांगतेय.",
-            "3": "संध्याकाळी आईने माया आणि लिओला सोफ्यावर जवळ बसवून एक गोड गोष्ट सांगायला सुरुवात केली."
-          }
+            "3": "आईने माया"
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1688,8 +1825,10 @@
           },
           "match": {
             "1": "माया आणि लिओ जवळ बसलेत.",
-            "2": "माया आणि लिओ जवळ बसलेत"
-          }
+            "2": "माया आणि लिओ जवळ बसलेत",
+            "3": "लिओला सोफ्यावर"
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -1704,8 +1843,9 @@
           "match": {
             "1": "बदक आईच्या मागे बसलंय. ते पण गोष्ट ऐकतंय!",
             "2": "आणि बदक आईच्या मागे बसून शांतपणे गोष्ट ऐकतंय!",
-            "3": "तेवढ्यात आईच्या खांद्यामागे हळूच बसून बदकही मोठ्या आवडीने गोष्ट ऐकू लागले!"
-          }
+            "3": "बदकही मोठ्या आवडीने गोष्ट ऐकू लागलं!"
+          },
+          "scoped": true
         }
       ]
     },
@@ -1746,7 +1886,19 @@
         "comedy_sentence_mr": "बदक पण धावत आलं. त्याने सगळ्यांना मोठी मिठी मारली!",
         "comedy_sentence_phonetic": "ba-dak pan dhaa-vat aa-la. tyaa-nay sag-lyaan-naa mo-thee mi-thee maar-lee!",
         "comedy_sentence_en": "Duck came running too. It gave everyone a big hug!",
-        "comedy_audio_slug": "ans_10_comedy"
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "घरात आत",
+          "phonetic": "gha-raat aat",
+          "en": "Inside home",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "अंगणात बाहेर!",
+          "phonetic": "an-ga-naat baa-hayr!",
+          "en": "Out in the yard!",
+          "audio_slug": "qz_10_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Everyone has come inside the house.",
@@ -1799,8 +1951,8 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "सगळे घरात आत आलेत. माया आणि लिओने आईला मिठी मारली. बदक पण धावत आलं. त्याने सगळ्यांना मोठी मिठी मारली!",
-            "story_phonetic": "sag-lay gha-raat aat aa-layt. Maya aa-ni Leo-nay aa-ee-laa mi-thee maar-lee. ba-dak pan dhaa-vat aa-la. tyaa-nay sag-lyaan-naa mo-thee mi-thee maar-lee!",
+            "story_mr": "शेवटी सगळे घरात आत आलेत. माया आणि लिओने आईला मिठी मारली. बदकानेही सगळ्यांना मिठी मारली!",
+            "story_phonetic": "shayv-tee sag-lay gha-raat aat aa-layt. Maya aa-ni Leo-nay aa-ee-laa mi-thee maar-lee. bad-kaa-nay-hee sag-lyaan-naa mi-thee maar-lee!",
             "story_en": "Everyone has come inside the house. Maya and Leo gave Mom a hug. Duck came running too. It gave everyone a big hug!",
             "story_audio_slug": "story_l1_10"
           },
@@ -1857,7 +2009,8 @@
             "1": "सगळे घरात आत आलेत.",
             "2": "सगळे घरात आत आलेत.",
             "3": "बाहेर छान संध्याकाळ झाली आणि सगळे उबदार घरात आत आले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1873,7 +2026,8 @@
             "1": "माया आणि लिओने आईला मिठी मारली.",
             "2": "माया आणि लिओने आईला गोड मिठी मारली",
             "3": "माया आणि लिओने आईला प्रेमाची घट्ट मिठी मारली,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -1886,10 +2040,11 @@
             "ry": 16
           },
           "match": {
-            "1": "बदक पण धावत आलं. त्याने सगळ्यांना मोठी मिठी मारली!",
+            "1": "बदकानेही सगळ्यांना मिठी मारली!",
             "2": "आणि बदकाने पण धावत येऊन सगळ्यांना मोठी मिठी मारली!",
             "3": "आणि बदकानेही पंख पसरून त्या गोड मिठीत धावत येऊन सगळ्यांना मोठी मिठी मारली!"
-          }
+          },
+          "scoped": true
         }
       ]
     }

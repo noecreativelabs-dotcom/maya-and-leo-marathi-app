@@ -200,6 +200,23 @@
       "speech_bubbles": [],
       "story_beats": [
         {
+          "id": "b0_vimaan",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Airplane (विमान)",
+          "region": {
+            "cx": 44.0,
+            "cy": 55.0,
+            "rx": 36.0,
+            "ry": 36.0
+          },
+          "match": {
+            "1": "विमानात",
+            "2": "विमानात",
+            "3": "विमानात"
+          }
+        },
+        {
           "id": "b1_dhag",
           "type": "comedy",
           "scoped": true,
@@ -1024,6 +1041,23 @@
       "speech_bubbles": [],
       "story_beats": [
         {
+          "id": "b0_naach",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Dancing together (नाचतायत)",
+          "region": {
+            "cx": 34.0,
+            "cy": 57.0,
+            "rx": 18.5,
+            "ry": 25.0
+          },
+          "match": {
+            "1": "नाचतायत",
+            "2": "नाचतायत",
+            "3": "नाचतायत"
+          }
+        },
+        {
           "id": "b1_talya",
           "type": "comedy",
           "scoped": true,
@@ -1506,6 +1540,23 @@
       "speech_bubbles": [],
       "story_beats": [
         {
+          "id": "b0_dukaan",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Favorite store (दुकानात)",
+          "region": {
+            "cx": 60.5,
+            "cy": 62.0,
+            "rx": 16.5,
+            "ry": 20.5
+          },
+          "match": {
+            "1": "दुकानात",
+            "2": "दुकानात",
+            "3": "दुकानात"
+          }
+        },
+        {
           "id": "b1_aaggadi",
           "type": "comedy",
           "scoped": true,
@@ -1659,25 +1710,47 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 10.5,
-          "cy": 28.0,
-          "rx": 9.5,
-          "ry": 13.0
+          "cx": 30.0,
+          "cy": 58.0,
+          "rx": 16.0,
+          "ry": 28.0
         },
-        "comedy": null
+        "comedy": {
+          "cx": 14.0,
+          "cy": 26.0,
+          "rx": 11.0,
+          "ry": 14.0
+        }
       },
       "speech_bubbles": [],
       "story_beats": [
+        {
+          "id": "b0_gaadi",
+          "type": "routine",
+          "scoped": true,
+          "label_en": "Mama driving car (गाडी चालवतोय)",
+          "region": {
+            "cx": 30.0,
+            "cy": 58.0,
+            "rx": 16.0,
+            "ry": 28.0
+          },
+          "match": {
+            "1": "गाडी चालवतोय",
+            "2": "गाडी चालवतोय",
+            "3": "गाडी चालवतोय"
+          }
+        },
         {
           "id": "b1_dive",
           "type": "comedy",
           "scoped": true,
           "label_en": "Glowing night lights (दिवे)",
           "region": {
-            "cx": 10.5,
-            "cy": 28.0,
-            "rx": 9.5,
-            "ry": 13.0
+            "cx": 14.0,
+            "cy": 26.0,
+            "rx": 11.0,
+            "ry": 14.0
           },
           "match": {
             "1": "सुंदर दिवे",

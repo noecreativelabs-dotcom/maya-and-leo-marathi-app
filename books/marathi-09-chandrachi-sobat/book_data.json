@@ -95,9 +95,9 @@
         "correct_sentence_phonetic": "sag-lay an-ga-naat aa-lay.",
         "correct_sentence_en": "Everyone came to the backyard.",
         "correct_audio_slug": "ans_01_correct",
-        "comedy_sentence_mr": "हाहा! चंद्रावर नाही—सगळे अंगणात आले आणि वर मोठा चंद्र चमकतोय!",
-        "comedy_sentence_phonetic": "haa-haa! chan-draa-var naa-hee—sag-lay an-ga-naat aa-lay aa-ni var mo-thaa chan-dra cha-mak-toy!",
-        "comedy_sentence_en": "Haha! Not onto the moon—everyone came to the backyard and a big moon shines high above!",
+        "comedy_sentence_mr": "अरेच्चा, चंद्रावर नाही—सगळे अंगणात आले आणि वर मोठा चंद्र चमकतोय!",
+        "comedy_sentence_phonetic": "a-ray-chaa, chan-draa-var naa-hee—sag-lay an-ga-naat aa-lay aa-ni var mo-thaa chan-dra cha-mak-toy!",
+        "comedy_sentence_en": "Oh my, not on the moon—everyone stepped into the backyard and the big moon shines above!",
         "comedy_audio_slug": "ans_01_comedy",
         "routine_choice": {
           "mr": "अंगणात",
@@ -141,16 +141,16 @@
         ],
         "distractors": [
           {
-            "mr": "अंगण",
-            "phonetic": "an-gan",
-            "en": "backyard",
-            "audio_slug": "mr_01_angan"
+            "mr": "थांबला!",
+            "phonetic": "thaamb-laa!",
+            "en": "stopped",
+            "audio_slug": "mr_02_thambla"
           },
           {
-            "mr": "झाड",
-            "phonetic": "jhaad",
-            "en": "tree",
-            "audio_slug": "mr_05_jhaad"
+            "mr": "का?",
+            "phonetic": "kaa?",
+            "en": "why?",
+            "audio_slug": "mr_03_kaa"
           }
         ]
       },
@@ -448,8 +448,8 @@
             "story_audio_slug": "story_l1_03"
           },
           "2": {
-            "story_mr": "मायाने आईला विचारलं, \"आई, मी चालले की चंद्र माझ्या मागे का येतो?\"",
-            "story_phonetic": "Maya-nay aa-ee-laa vi-chaar-la, \"aa-ee, mee chaal-lay kee chan-dra maa-jhyaa maa-gay kaa yay-to?\"",
+            "story_mr": "मायाने आईला प्रश्न विचारला, \"आई, मी चालले की चंद्र माझ्या मागे का येतो?\"",
+            "story_phonetic": "Maya-nay aa-ee-laa prash-na vi-chaar-laa, \"aa-ee, mee chaal-lay kee chan-dra maa-jhyaa maa-gay kaa yay-to?\"",
             "story_en": "Maya asked Mom, \"Mom, whenever I walk, why does the moon follow me?\"",
             "story_audio_slug": "story_l2_03"
           },
@@ -515,9 +515,9 @@
         "correct_sentence_phonetic": "Leo bo-taa-nay chan-draa-ka-day daa-khav-toy—aa-ni sag-lyaan-chay haat ay-kaach di-shay-laa aa-hayt!",
         "correct_sentence_en": "Leo is pointing with his finger—and everyone's arms point in the exact same direction!",
         "correct_audio_slug": "ans_04_correct",
-        "comedy_sentence_mr": "हाहा! पायाने नाही—लिओ बोटाने दाखवतोय आणि सगळ्यांचे हात एकाच दिशेला आहेत!",
-        "comedy_sentence_phonetic": "haa-haa! paa-yaa-nay naa-hee—Leo bo-taa-nay daa-khav-toy aa-ni sag-lyaan-chay haat ay-kaach di-shay-laa aa-hayt!",
-        "comedy_sentence_en": "Haha! Not with a foot—Leo is pointing with his finger and everyone's arms go in the same direction!",
+        "comedy_sentence_mr": "अय्यो, पायाने नाही—लिओ बोटाने दाखवतोय आणि सगळ्यांचे हात एकाच दिशेला आहेत!",
+        "comedy_sentence_phonetic": "ay-yo, paa-yaa-nay naa-hee—Leo bo-taa-nay daa-khav-toy aa-ni sag-lyaan-chay haat ay-kaach di-shay-laa aa-hayt!",
+        "comedy_sentence_en": "Whoops, not with a foot—Leo is pointing with his finger and everyone's arms point the exact same way!",
         "comedy_audio_slug": "ans_04_comedy"
       },
       "sentence_quiz": {
@@ -571,8 +571,8 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "आई म्हणाली, \"सगळे चंद्राकडे बोट दाखवा!\" बघा, सगळ्यांचे हात एकाच दिशेला आहेत!",
-            "story_phonetic": "aa-ee mha-naa-lee, \"sag-lay chan-draa-ka-day bot daa-khvaa!\" ba-ghaa, sag-lyaan-chay haat ay-kaach di-shay-laa aa-hayt!",
+            "story_mr": "आई म्हणाली, \"सगळे चंद्राकडे बोट दाखवा!\" बघ, सगळ्यांचे हात एकाच दिशेला आहेत!",
+            "story_phonetic": "aa-ee mha-naa-lee, \"sag-lay chan-draa-ka-day bot daa-khvaa!\" bagh, sag-lyaan-chay haat ay-kaach di-shay-laa aa-hayt!",
             "story_en": "Mom said, \"Everyone, point at the moon!\" Look, everyone's arms point in the same direction!",
             "story_audio_slug": "story_l1_04"
           },
@@ -723,8 +723,8 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "\"आता सगळे झाडाकडे बोट दाखवा!\" बघा, त्यांचे हात झाडावर मिळाले!",
-            "story_phonetic": "\"aa-taa sag-lay jhaa-daa-ka-day bot daa-khvaa!\" ba-ghaa, tyaan-chay haat jhaa-daa-var mi-laa-lay!",
+            "story_mr": "\"आता सगळे झाडाकडे बोट दाखवा!\" बघ, झाड जवळ आहे—हातांची रेषा झाडावर मिळाली!",
+            "story_phonetic": "\"aa-taa sag-lay jhaa-daa-ka-day bot daakh-vaa!\" bagh, jhaad ja-val aa-hay—haa-taan-chee ray-shaa jhaa-daa-var mi-laa-lee!",
             "story_en": "\"Now everyone, point at the tree!\" Look, their arms met at the tree!",
             "story_audio_slug": "story_l1_05"
           },
@@ -864,24 +864,24 @@
         ],
         "distractors": [
           {
-            "mr": "जवळ!",
-            "phonetic": "ja-val",
-            "en": "near",
-            "audio_slug": "mr_05_javal"
+            "mr": "उडणे",
+            "phonetic": "ood-nay",
+            "en": "flying",
+            "audio_slug": "mr_08_oodane"
           },
           {
-            "mr": "झाड",
-            "phonetic": "jhaad",
-            "en": "tree",
-            "audio_slug": "mr_05_jhaad"
+            "mr": "हरकत नाही!",
+            "phonetic": "har-kat naa-hee!",
+            "en": "that's okay",
+            "audio_slug": "mr_07_harkat_naahi"
           }
         ]
       },
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "आईने सांगितलं, \"झाड आपल्या जवळ आहे. चंद्र खूप दूर आहे. म्हणून चंद्र आपल्या बरोबर येतो असं वाटतं, पण झाड नाही.\"",
-            "story_phonetic": "aa-ee-nay saan-git-la, \"jhaad aap-lyaa ja-val aa-hay. chan-dra khoop door aa-hay. mha-noon chan-dra aap-lyaa ba-ro-bar yay-to a-sa vaat-ta, pan jhaad naa-hee.\"",
+            "story_mr": "आई म्हणाली, \"झाड जवळ, पण चंद्र खूप दूर आहे. विचार कर—चंद्र सोबत वाटतो!\"",
+            "story_phonetic": "aa-ee mha-naa-lee, \"jhaad ja-val, pan chan-dra khoop door aa-hay. vi-chaar kar—chan-dra so-bat vaat-to!\"",
             "story_en": "Mom explained, \"The tree is close to us. The moon is very far away. That's why it feels like the moon comes along with us, but not the tree.\"",
             "story_audio_slug": "story_l1_06"
           },
@@ -953,9 +953,9 @@
         "correct_sentence_phonetic": "aa-ee has-lee—\"kaa-hee har-kat naa-hee!\"",
         "correct_sentence_en": "Mom smiled—\"That's okay!\"",
         "correct_audio_slug": "ans_07_correct",
-        "comedy_sentence_mr": "हाहा! नाही—आईने प्रेमाने सांगितलं, \"काही हरकत नाही!\"",
-        "comedy_sentence_phonetic": "haa-haa! naa-hee—aa-ee-nay pray-maa-nay saan-git-la, \"kaa-hee har-kat naa-hee!\"",
-        "comedy_sentence_en": "Haha! No—Mom lovingly told her, \"That's okay!\"",
+        "comedy_sentence_mr": "छे छे, तसं नाही—आईने प्रेमाने सांगितलं, \"काही हरकत नाही!\"",
+        "comedy_sentence_phonetic": "chhay chhay, ta-sa naa-hee—aa-ee-nay pray-maa-nay saan-git-la, \"kaa-hee har-kat naa-hee!\"",
+        "comedy_sentence_en": "Oh no, not that—Mom said gently, \"That's okay!\"",
         "comedy_audio_slug": "ans_07_comedy"
       },
       "sentence_quiz": {
@@ -1003,8 +1003,8 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "\"चंद्राकडे बोट दाखवताना सगळ्यांचे हात एकाच दिशेला जातात. पण झाडाकडे दाखवताना ते झाडावर मिळतात.\" माया म्हणाली, \"पण का? मला समजलं नाही.\" आई हसली—\"काही हरकत नाही!\"",
-            "story_phonetic": "\"chan-draa-ka-day bot daa-khav-taa-naa sag-lyaan-chay haat ay-kaach di-shay-laa jaa-taat. pan jhaa-daa-ka-day daa-khav-taa-naa tay jhaa-daa-var mil-taat.\" Maya mha-naa-lee, \"pan kaa? ma-laa sa-maj-la naa-hee.\" aa-ee has-lee—\"kaa-hee har-kat naa-hee!\"",
+            "story_mr": "माया म्हणाली, \"पण का? मला समजलं नाही.\" आई हसली—\"काही हरकत नाही!\"",
+            "story_phonetic": "Maya mha-naa-lee, \"pan kaa? ma-laa sa-maj-la naa-hee.\" aa-ee has-lee—\"kaa-hee har-kat naa-hee!\"",
             "story_en": "\"When pointing at the moon, everyone's arms go in the same direction. When pointing at the tree, they meet on the tree.\" Maya said, \"But why? I didn't understand.\" Mom smiled—\"That's okay!\"",
             "story_audio_slug": "story_l1_07"
           },
@@ -1067,18 +1067,18 @@
           "audio_slug": "qz_08_a"
         },
         "comedy_choice": {
-          "mr": "चंद्रावर!",
-          "phonetic": "chan-draa-var!",
-          "en": "Onto the moon!",
+          "mr": "ढगावर!",
+          "phonetic": "dha-gaa-var!",
+          "en": "On a cloud!",
           "audio_slug": "qz_08_b"
         },
         "correct_sentence_mr": "बरोबर! झाड जवळ आहे, म्हणून बदक उडून पटकन झाडावर बसलं!",
         "correct_sentence_phonetic": "ba-ro-bar! jhaad ja-val aa-hay, mha-noon ba-dak oo-doon pat-kan jhaa-daa-var bas-la!",
         "correct_sentence_en": "Right! The tree is close, so Duck flew right up onto the tree!",
         "correct_audio_slug": "ans_08_correct",
-        "comedy_sentence_mr": "हाहा! चंद्र खूप दूर आहे—चंद्राकडे उडताना बदक दमलं!",
-        "comedy_sentence_phonetic": "haa-haa! chan-dra khoop door aa-hay—chan-draa-ka-day ood-taa-naa ba-dak dam-la!",
-        "comedy_sentence_en": "Haha! The moon is very far away—trying to fly to the moon made Duck tired!",
+        "comedy_sentence_mr": "बापरे, ढगावर नाही—चंद्र खूप दूर आहे, तिकडे उडताना बदक दमलं!",
+        "comedy_sentence_phonetic": "baap-ray, dha-gaa-var naa-hee—chan-dra khoop door aa-hay, tik-day ood-taa-naa ba-dak dam-la!",
+        "comedy_sentence_en": "Goodness, not on a cloud—the moon is so far away that Duck got tired flying toward it!",
         "comedy_audio_slug": "ans_08_comedy"
       },
       "sentence_quiz": {
@@ -1138,8 +1138,8 @@
             "story_audio_slug": "story_l2_08"
           },
           "3": {
-            "story_mr": "बदकाला वाटलं, मी पण चंद्राकडे जातो! ते उडून पटकन जवळच्या झाडावर बसलं, पण चंद्राकडे उडताना मात्र खूप दमून खाली बसलं!",
-            "story_phonetic": "ba-da-kaa-laa vaat-la, mee pan chan-draa-ka-day jaa-to! tay oo-doon pat-kan ja-val-chyaa jhaa-daa-var bas-la, pan chan-draa-ka-day ood-taa-naa maa-tra khoop da-moon khaa-lee bas-la!",
+            "story_mr": "बदकही चंद्राकडे उडायला निघालं! ते उडून पटकन जवळच्या झाडावर बसलं, पण चंद्राकडे उडताना मात्र खूप दमलं आणि खाली बसलं!",
+            "story_phonetic": "ba-dak-hee chan-draa-ka-day oo-daay-laa ni-ghaa-la! tay oo-doon pat-kan ja-val-chyaa jhaa-daa-var bas-la, pan chan-draa-ka-day ood-taa-naa maa-tra khoop dam-la aa-ni khaa-lee bas-la!",
             "story_en": "Duck thought, I'll fly right to the moon too! It hopped easily onto the nearby tree branch, yet trying to fly toward the distant moon left it flopped tired on the grass!",
             "story_audio_slug": "story_l3_08"
           }
@@ -1193,7 +1193,7 @@
           "match": {
             "1": "दमलं!",
             "2": "दमलं!",
-            "3": "दमून"
+            "3": "दमलं"
           }
         }
       ]
@@ -1501,9 +1501,9 @@
           "audio_slug": "qz_11_a"
         },
         "comedy_choice": {
-          "mr": "सूर्य आलाय!",
-          "phonetic": "soor-ya aa-laay!",
-          "en": "The sun came in!",
+          "mr": "तळपता सूर्य!",
+          "phonetic": "ta-lap-taa soor-ya!",
+          "en": "Blazing sun!",
           "audio_slug": "qz_11_b"
         }
       },

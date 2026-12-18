@@ -87,9 +87,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) standing on a little wooden footstool waving one wing happily up at a glowing silver crescent moon"
       },
       "interactive_quiz": {
-        "question_en": "What time of day is it outside the window?",
-        "question_mr": "बाहेर काय झाली आहे?",
-        "question_phonetic": "baa-hayr kaay jhaa-lee aa-hay?",
+        "question_en": "Darkness has fallen outside—what time is it now?",
+        "question_mr": "खिडकीबाहेर काळोख पसरलाय—आता कोणती वेळ झाली आहे?",
+        "question_phonetic": "khid-kee-baa-hayr kaa-lokh pa-sar-laay—aa-taa kon-tee vayl jhaa-lee aa-hay?",
         "question_audio_slug": "q_01_night",
         "correct_sentence_mr": "रात्र झाली.",
         "correct_sentence_phonetic": "raa-tra jhaa-lee.",
@@ -98,7 +98,19 @@
         "comedy_sentence_mr": "बदक स्टूलवर चढलंय. ते चंद्राला टाटा करतंय!",
         "comedy_sentence_phonetic": "ba-dak stool-var chadh-lay. tay chan-draa-laa ta-ta kar-tay!",
         "comedy_sentence_en": "Duck climbed onto a stool. It is waving bye-bye to the moon!",
-        "comedy_audio_slug": "ans_01_comedy"
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "रात्र",
+          "phonetic": "raa-tra",
+          "en": "Night",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "चंद्र!",
+          "phonetic": "chan-dra!",
+          "en": "Moon!",
+          "audio_slug": "qz_01_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Duck is waving bye-bye to the moon!",
@@ -201,7 +213,8 @@
             "1": "रात्र झाली.",
             "2": "बाहेर शांत रात्र झाली आणि आकाशात पांढरा चंद्र आलाय.",
             "3": "बाहेर शांत रात्र झाली आणि निळ्या आकाशात सुंदर चंद्र उगवला."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -217,7 +230,8 @@
             "1": "माया आणि लिओ चंद्र बघतायत.",
             "2": "माया आणि लिओ चंद्र बघतायत",
             "3": "माया आणि लिओ खिडकीतून चंद्र पाहू लागले,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -233,7 +247,8 @@
             "1": "बदक स्टूलवर चढलंय. ते चंद्राला टाटा करतंय!",
             "2": "आणि बदक स्टूलवर चढून चंद्राला टाटा करतंय!",
             "3": "आणि बदकाने स्टूलवर चढून चंद्राला प्रेमाने टाटा केला!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -263,9 +278,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) with beak open fanning its beak with both wings beside a steaming bowl of hot food"
       },
       "interactive_quiz": {
-        "question_en": "What is everyone eating at the kitchen table?",
-        "question_mr": "सगळे टेबलावर काय करतायत?",
-        "question_phonetic": "sag-lay table-aa-var kaay kar-taayt?",
+        "question_en": "Sitting at the table, how is Maya eating her dinner?",
+        "question_mr": "माया टेबलावर बसून जेवण कशी खातेय?",
+        "question_phonetic": "Maya tayb-laa-var ba-soon jay-van ka-shee khaa-tay?",
         "question_audio_slug": "q_02_dinner",
         "correct_sentence_mr": "सगळे जेवण करतायत.",
         "correct_sentence_phonetic": "sag-lay jay-van kar-taayt.",
@@ -274,13 +289,25 @@
         "comedy_sentence_mr": "बदकाने पटकन घास घेतला. अरेरे, जेवण गरम आहे!",
         "comedy_sentence_phonetic": "ba-da-kaa-nay pat-kan ghaas ghet-laa. a-ray-ray, jay-van ga-ram aa-hay!",
         "comedy_sentence_en": "Duck took a bite quickly. Oh no, the dinner is hot!",
-        "comedy_audio_slug": "ans_02_comedy"
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "हळू हळू",
+          "phonetic": "ha-loo ha-loo",
+          "en": "Slowly",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "पटकन!",
+          "phonetic": "pat-kan!",
+          "en": "Quickly!",
+          "audio_slug": "qz_02_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya is eating slowly.",
         "target_mr": "माया हळू हळू खातेय.",
         "target_phonetic": "Maya ha-loo ha-loo khaa-tey.",
-        "audio_slug": "story_l1_02",
+        "audio_slug": "sq_sent_02",
         "spotlight_type": "routine",
         "sov_hint_en": "Who (माया) + how (हळू हळू) + action (खातेय.) at the end!",
         "tokens": [
@@ -371,7 +398,8 @@
             "1": "सगळे जेवण करतायत.",
             "2": "सगळे टेबलावर गरम जेवण करतायत.",
             "3": "रात्री सगळे स्वयंपाकघरात उबदार जेवण करत होते."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -387,7 +415,8 @@
             "1": "माया हळू हळू खातेय.",
             "2": "माया हळू हळू फुंकर मारून खातेय",
             "3": "माया हळू हळू फुंकर मारत खात होती,"
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -403,7 +432,8 @@
             "1": "बदकाने पटकन घास घेतला. अरेरे, जेवण गरम आहे!",
             "2": "पण बदकाने पटकन घास घेतला, आणि त्याला गरम लागलं!",
             "3": "पण बदकाने घाईने पटकन घास घेतला आणि गरम लागताच दोन्ही पंखांनी वारा घालू लागले!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -444,7 +474,19 @@
         "comedy_sentence_mr": "बदकाने रिकामी वाटी डोक्यावर ठेवलीय. ते हळू हळू चालतंय!",
         "comedy_sentence_phonetic": "ba-da-kaa-nay ri-kaa-mee vaa-tee do-kyaa-var thayv-leey. tay ha-loo ha-loo chaal-tay!",
         "comedy_sentence_en": "Duck put an empty bowl on its head. It is walking slowly!",
-        "comedy_audio_slug": "ans_03_comedy"
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "ताट",
+          "phonetic": "taat",
+          "en": "Plate",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "वाटी!",
+          "phonetic": "vaa-tee!",
+          "en": "Bowl!",
+          "audio_slug": "qz_03_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya picked up her plate.",
@@ -541,7 +583,8 @@
             "1": "जेवण झालं. मायाने ताट उचललं.",
             "2": "जेवण संपलं आणि मायाने स्वतःचं ताट उचललं.",
             "3": "जेवण झाल्यावर माया आणि लिओने आपली ताटे नीट उचलून ठेवली."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -557,7 +600,8 @@
             "1": "बदकाने रिकामी वाटी डोक्यावर ठेवलीय. ते हळू हळू चालतंय!",
             "2": "बदकाने रिकामी वाटी डोक्यावर टोपीसारखी ठेवलीय आणि ते हळू हळू चालतंय!",
             "3": "बदकाने मात्र एक रिकामी वाटी उलटी करून डोक्यावर ठेवली आणि राजासारखे हळू हळू चालू लागले!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -587,9 +631,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) wearing oversized cranberry-striped pajama pants with super long floppy pant legs trailing across the floor"
       },
       "interactive_quiz": {
-        "question_en": "What cozy bedtime clothes are Maya and Leo putting on?",
-        "question_mr": "माया आणि लिओ काय घालतायत?",
-        "question_phonetic": "Maya aa-ni Leo kaay ghaal-taayt?",
+        "question_en": "Before bed, which outfits did Maya and Leo put on?",
+        "question_mr": "झोपायच्या आधी माया आणि लिओने कोणते कपडे घातलेत?",
+        "question_phonetic": "jho-paay-chyaa aa-dhee Maya aa-ni Leo-nay kon-tay kap-day ghaat-layt?",
         "question_audio_slug": "q_04_pajamas",
         "correct_sentence_mr": "माया आणि लिओ पजामा घालतायत.",
         "correct_sentence_phonetic": "Maya aa-ni Leo pajama ghaal-taayt.",
@@ -598,7 +642,19 @@
         "comedy_sentence_mr": "बदकाने पण लिओचा पजामा घातलाय. पाय खूप लांब झालेत!",
         "comedy_sentence_phonetic": "ba-da-kaa-nay pan Leo-chaa pajama ghaat-laay. paay khoop laamb jhaa-layt!",
         "comedy_sentence_en": "Duck put on Leo's pajamas too. The legs are very long!",
-        "comedy_audio_slug": "ans_04_comedy"
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "चांदण्यांचा पजामा",
+          "phonetic": "chaan-da-nyaan-chaa pa-jaa-maa",
+          "en": "Starry pajamas",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "लांब पजामा!",
+          "phonetic": "laamb pa-jaa-maa!",
+          "en": "Long pajamas!",
+          "audio_slug": "qz_04_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya and Leo are putting on pajamas.",
@@ -707,7 +763,8 @@
             "1": "माया आणि लिओ पजामा घालतायत.",
             "2": "झोपण्यासाठी माया आणि लिओ मऊ पजामा घालतायत.",
             "3": "झोपण्याची तयारी करत माया आणि लिओने आपले चांदण्यांचे मऊ पजामा घातले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -723,7 +780,8 @@
             "1": "बदकाने पण लिओचा पजामा घातलाय. पाय खूप लांब झालेत!",
             "2": "बदकानेही लिओचा पजामा घातलाय—त्याचे पाय जमिनीवर खूप लांब लोळतायत!",
             "3": "बदकानेही लिओचा पजामा अंगावर चढवला, पण त्याचे लांब पाय मागे फरफटत राहिल्याने सगळेच हसू लागले!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -731,7 +789,7 @@
       "page_number": 5,
       "id": "p05_sky_window",
       "setting": "bedroom",
-      "visual_summary": "Maya, Leo, and Duck look out the bedroom window at the starry indigo sky; Duck raises both wings stretching upward trying to touch a twinkling star.",
+      "visual_summary": "Maya, Leo, and Duck look out the bedroom window at twinkling stars in the indigo night sky; Duck raises both wings counting stars!",
       "calling_bird_accessory": "Tiny round brass stargazer spectacles perched on the window frame",
       "image": "assets/scenes/scene_05.jpg",
       "routine_word": {
@@ -744,65 +802,65 @@
         "vocab_card_visual": "A dreamy circular vignette of a serene deep-blue night sky filled with soft golden twinkling stars and wispy clouds"
       },
       "comedy_word": {
-        "mr": "खिडकी!",
-        "translit": "Khiḍakī!",
-        "phonetic": "khid-kee!",
-        "en": "Window!",
-        "audio_slug": "mr_05_khidki",
-        "vocab_card_image": "assets/vocab_cards/card_05_khidki.jpg",
-        "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) standing on tiptoe at a wooden window stretching both wings high toward a twinkling star outside"
+        "mr": "चांदण्या!",
+        "translit": "Chāndaṇyā!",
+        "phonetic": "chaan-da-nyaa!",
+        "en": "Stars!",
+        "audio_slug": "mr_05_chaandanyaa",
+        "vocab_card_image": "assets/vocab_cards/card_05_chaandanyaa.jpg",
+        "vocab_card_visual": "Dreamy deep-indigo evening sky watercolor patch filled with twinkling warm golden and pale-silver stars on cream watercolor paper"
       },
       "interactive_quiz": {
-        "question_en": "What are Maya, Leo, and Duck looking at through the window?",
-        "question_mr": "माया, लिओ आणि बदक खिडकीतून काय बघत आहेत?",
-        "question_phonetic": "Maya, Leo aa-ni ba-dak khid-kee-toon kaay ba-ghat aa-hayt?",
+        "question_en": "Through the bedroom window, what are Maya, Leo, and Duck watching up above?",
+        "question_mr": "माया, लिओ आणि बदक खिडकीतून वर आकाशात काय बघतायत?",
+        "question_phonetic": "Maya, Leo aa-ni ba-dak khid-kee-toon var aa-kaa-shaat kaay bagh-taayt?",
         "question_audio_slug": "q_05_sky",
-        "correct_sentence_mr": "माया, लिओ आणि बदक खिडकीतून आकाश बघत आहेत.",
-        "correct_sentence_phonetic": "Maya, Leo aa-ni ba-dak khid-kee-toon aa-kaash ba-ghat aa-hayt.",
-        "correct_sentence_en": "Maya, Leo, and Duck are looking at the sky through the window.",
+        "correct_sentence_mr": "माया आणि लिओ खिडकीतून शांत निळं आकाश बघतायत.",
+        "correct_sentence_phonetic": "Maya aa-ni Leo khid-kee-toon shaant ni-la aa-kaash bagh-taayt.",
+        "correct_sentence_en": "Maya and Leo are looking at the calm indigo sky through the window.",
         "correct_audio_slug": "ans_05_correct",
-        "comedy_sentence_mr": "बदक पंख वर करून ताऱ्याला हात लावायचा प्रयत्न करतंय.",
-        "comedy_sentence_phonetic": "ba-dak pankha var ka-roon taa-ryaa-laa haat laa-vaay-chaa pra-yat-na kar-tay.",
-        "comedy_sentence_en": "Duck is lifting its wings trying to touch a star.",
-        "comedy_audio_slug": "ans_05_comedy"
+        "comedy_sentence_mr": "आकाशात चांदण्या चमकतायत—आणि बदक पंख वर करून चांदण्या मोजतंय!",
+        "comedy_sentence_phonetic": "aa-kaa-shaat chaan-da-nyaa cha-mak-taayt—aa-ni ba-dak pankha var ka-roon chaan-da-nyaa moj-tay!",
+        "comedy_sentence_en": "Stars are twinkling in the sky—and Duck lifts its wings counting them!",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "आकाश",
+          "phonetic": "aa-kaash",
+          "en": "Sky",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "चांदण्या!",
+          "phonetic": "chaan-da-nyaa!",
+          "en": "Stars!",
+          "audio_slug": "qz_05_b"
+        }
       },
       "sentence_quiz": {
-        "prompt_en": "Duck is looking at the sky through the window.",
-        "target_mr": "बदक खिडकीतून आकाश बघत आहे.",
-        "target_phonetic": "Ba-dak khid-kee-toon aa-kaash ba-ghat aa-he.",
-        "audio_slug": "ans_05_correct",
-        "spotlight_type": "routine",
-        "sov_hint_en": "Who (बदक) + through where (खिडकीतून) + what (आकाश) + action (बघत आहे.) at the end!",
+        "prompt_en": "Stars are shining in the sky.",
+        "target_mr": "आकाशात चांदण्या चमकतायत.",
+        "target_phonetic": "Aa-kaa-shaat chaan-da-nyaa cha-mak-taayt.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Where (आकाशात) + who/what (चांदण्या) + action (चमकतायत.) at the end!",
         "tokens": [
           {
-            "mr": "बदक",
-            "phonetic": "ba-dak",
-            "en": "Duck",
-            "audio_slug": "sq_badak"
+            "mr": "आकाशात",
+            "phonetic": "aa-kaa-shaat",
+            "en": "in the sky",
+            "audio_slug": "sq_aakashat"
           },
           {
-            "mr": "खिडकीतून",
-            "phonetic": "khid-kee-toon",
-            "en": "through the window",
-            "audio_slug": "sq_khidkitun"
+            "mr": "चांदण्या",
+            "phonetic": "chaan-da-nyaa",
+            "en": "stars",
+            "audio_slug": "mr_05_chaandanyaa"
           },
           {
-            "mr": "आकाश",
-            "phonetic": "aa-kaash",
-            "en": "sky",
-            "audio_slug": "mr_05_aakash"
-          },
-          {
-            "mr": "बघत",
-            "phonetic": "ba-ghat",
-            "en": "looking",
-            "audio_slug": "sq_baghat"
-          },
-          {
-            "mr": "आहे.",
-            "phonetic": "aa-he",
-            "en": "is",
-            "audio_slug": "sq_aahe"
+            "mr": "चमकतायत.",
+            "phonetic": "cha-mak-taayt",
+            "en": "are shining",
+            "audio_slug": "sq_chamaktayt"
           }
         ],
         "distractors": [
@@ -823,21 +881,21 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "माया, लिओ आणि बदक खिडकीतून आकाश बघत आहेत. बदक पंख वर करून ताऱ्याला हात लावायचा प्रयत्न करतंय.",
-            "story_phonetic": "Maya, Leo aa-ni ba-dak khid-kee-toon aa-kaash ba-ghat aa-hayt. ba-dak pankha var ka-roon taa-ryaa-laa haat laa-vaay-chaa pra-yat-na kar-tay.",
-            "story_en": "Maya, Leo, and Duck are looking at the sky through the window. Duck is raising its wings trying to touch a star.",
+            "story_mr": "माया आणि लिओ खिडकीतून आकाश बघतायत. आकाशात चांदण्या चमकतायत. बदक पंख वर करून चांदण्या मोजतंय!",
+            "story_phonetic": "Maya aa-ni Leo khid-kee-toon aa-kaash bagh-taayt. aa-kaa-shaat chaan-da-nyaa cha-mak-taayt. ba-dak pankha var ka-roon chaan-da-nyaa moj-tay!",
+            "story_en": "Maya and Leo watch the sky from the window. Stars shine in the sky. Duck lifts its wings counting stars!",
             "story_audio_slug": "story_l1_05"
           },
           "2": {
-            "story_mr": "माया, लिओ आणि बदक खिडकीतून शांत निळं आकाश बघत आहेत. बदक दोन्ही पंख वर करून चमकणाऱ्या ताऱ्याला हात लावायचा प्रयत्न करतंय!",
-            "story_phonetic": "Maya, Leo aa-ni ba-dak khid-kee-toon shaant ni-la aa-kaash ba-ghat aa-hayt. ba-dak don-hee pankha var ka-roon cha-mak-naa-ryaa taa-ryaa-laa haat laa-vaay-chaa pra-yat-na kar-tay!",
-            "story_en": "Maya, Leo, and Duck watch the calm indigo sky through the window. Duck raises both wings trying to touch a twinkling star!",
+            "story_mr": "माया आणि लिओ खिडकीतून शांत निळं आकाश बघतायत. आकाशात सुंदर चांदण्या चमकतायत आणि बदक दोन्ही पंख वर करून चांदण्या मोजतंय!",
+            "story_phonetic": "Maya aa-ni Leo khid-kee-toon shaant ni-la aa-kaash bagh-taayt. aa-kaa-shaat soon-dar chaan-da-nyaa cha-mak-taayt aa-ni ba-dak don-hee pankha var ka-roon chaan-da-nyaa moj-tay!",
+            "story_en": "Maya and Leo look at the calm indigo sky. Pretty stars shine outside and Duck raises both wings counting them!",
             "story_audio_slug": "story_l2_05"
           },
           "3": {
-            "story_mr": "झोपण्यापूर्वी माया, लिओ आणि बदक खिडकीतून चांदण्यांनी भरलेले शांत आकाश पाहत होते. बदक मात्र पंख उंचावून चमकणाऱ्या ताऱ्याला हात लावण्याचा गंमतीशीर प्रयत्न करू लागले!",
-            "story_phonetic": "jhop-nyaa-poor-vee Maya, Leo aa-ni ba-dak khid-kee-toon chaan-da-nyaan-nee bhar-lay-lay shaant aa-kaash paa-hat ho-tay. ba-dak maa-tra pankha oon-chaa-voon cha-mak-naa-ryaa taa-ryaa-laa haat laav-nyaa-chaa gam-tee-sheer pra-yat-na ka-roo laag-lay!",
-            "story_en": "Before bed, Maya, Leo, and Duck gazed out the window at the starry night sky. Duck stretched its wings high in a funny earnest attempt to touch a twinkling star!",
+            "story_mr": "झोपण्यापूर्वी माया, लिओ आणि बदक खिडकीतून चांदण्यांनी भरलेले शांत आकाश पाहत होते. बदक मात्र पंख उंचावून चमकणाऱ्या चांदण्या मोजण्याचा गंमतीशीर प्रयत्न करू लागलं!",
+            "story_phonetic": "jhop-nyaa-poor-vee Maya, Leo aa-ni ba-dak khid-kee-toon chaan-da-nyaan-nee bhar-lay-lay shaant aa-kaash paa-hat ho-tay. ba-dak maa-tra pankha oon-chaa-voon cha-mak-naa-ryaa chaan-da-nyaa moj-nyaa-chaa gam-tee-sheer pra-yat-na ka-roo laag-la!",
+            "story_en": "Before bed, Maya, Leo, and Duck gazed out at the star-filled sky. Duck stretched its wings in a funny earnest attempt to count the twinkling stars!",
             "story_audio_slug": "story_l3_05"
           }
         },
@@ -851,10 +909,10 @@
           "ry": 26
         },
         "comedy": {
-          "cx": 49,
-          "cy": 56,
-          "rx": 10,
-          "ry": 22
+          "cx": 35,
+          "cy": 33,
+          "rx": 11,
+          "ry": 14
         }
       },
       "speech_bubbles": [],
@@ -862,23 +920,42 @@
         {
           "id": "b1",
           "type": "routine",
-          "label_en": "Watching the starry sky",
+          "scoped": true,
+          "label_en": "Watching the night sky",
           "region": {
-            "cx": 36,
-            "cy": 54,
-            "rx": 16,
-            "ry": 28
+            "cx": 34,
+            "cy": 56,
+            "rx": 14,
+            "ry": 26
           },
           "match": {
-            "1": "माया, लिओ आणि बदक खिडकीतून आकाश बघत आहेत.",
-            "2": "माया, लिओ आणि बदक खिडकीतून शांत निळं आकाश बघत आहेत.",
-            "3": "झोपण्यापूर्वी माया, लिओ आणि बदक खिडकीतून चांदण्यांनी भरलेले शांत आकाश पाहत होते."
+            "1": "आकाश बघतायत.",
+            "2": "निळं आकाश बघतायत.",
+            "3": "शांत आकाश पाहत होते."
           }
         },
         {
           "id": "b2",
           "type": "comedy",
-          "label_en": "Duck reaches for a star!",
+          "scoped": true,
+          "label_en": "Twinkling stars (चांदण्या)",
+          "region": {
+            "cx": 35,
+            "cy": 33,
+            "rx": 11,
+            "ry": 14
+          },
+          "match": {
+            "1": "आकाशात चांदण्या चमकतायत.",
+            "2": "सुंदर चांदण्या चमकतायत",
+            "3": "चमकणाऱ्या चांदण्या"
+          }
+        },
+        {
+          "id": "b3",
+          "type": "comedy",
+          "scoped": true,
+          "label_en": "Duck counts stars!",
           "region": {
             "cx": 49,
             "cy": 56,
@@ -886,9 +963,9 @@
             "ry": 22
           },
           "match": {
-            "1": "बदक पंख वर करून ताऱ्याला हात लावायचा प्रयत्न करतंय.",
-            "2": "बदक दोन्ही पंख वर करून चमकणाऱ्या ताऱ्याला हात लावायचा प्रयत्न करतंय!",
-            "3": "बदक मात्र पंख उंचावून चमकणाऱ्या ताऱ्याला हात लावण्याचा गंमतीशीर प्रयत्न करू लागले!"
+            "1": "बदक पंख वर करून चांदण्या मोजतंय!",
+            "2": "बदक दोन्ही पंख वर करून चांदण्या मोजतंय!",
+            "3": "मोजण्याचा गंमतीशीर प्रयत्न करू लागलं!"
           }
         }
       ]
@@ -919,9 +996,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) with droopy sleepy eyes letting out a gigantic adorable wide-beak yawn"
       },
       "interactive_quiz": {
-        "question_en": "Where are Maya and Leo sitting now?",
-        "question_mr": "माया आणि लिओ कुठे बसलेत?",
-        "question_phonetic": "Maya aa-ni Leo koo-thay bas-layt?",
+        "question_en": "While yawning, where are Maya and Leo sitting?",
+        "question_mr": "जांभई देताना माया आणि लिओ कुठे बसलेत?",
+        "question_phonetic": "jaam-bha-ee day-taa-naa Maya aa-ni Leo koo-thay bas-layt?",
         "question_audio_slug": "q_06_bed",
         "correct_sentence_mr": "माया आणि लिओ पलंगावर बसलेत.",
         "correct_sentence_phonetic": "Maya aa-ni Leo pa-lan-gaa-var bas-layt.",
@@ -930,7 +1007,19 @@
         "comedy_sentence_mr": "बदक मोठी जांभई देत, \"मला झोप नाही येत आहे!\" म्हणत आहे.",
         "comedy_sentence_phonetic": "ba-dak mo-thee jaam-bha-ee dayt, \"ma-laa jhop naa-hee yayt aa-hay!\" mha-nat aa-hay.",
         "comedy_sentence_en": "Duck gives a big yawn and says, \"I am not sleepy!\"",
-        "comedy_audio_slug": "ans_06_comedy"
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "पलंगावर",
+          "phonetic": "pa-lan-gaa-var",
+          "en": "On the bed",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "खुर्चीवर!",
+          "phonetic": "khoor-chee-var!",
+          "en": "On the chair!",
+          "audio_slug": "qz_06_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya and Leo are sitting on the bed.",
@@ -1001,7 +1090,7 @@
             "story_audio_slug": "story_l2_06"
           },
           "3": {
-            "story_mr": "माया आणि लिओ हळूच आपापल्या मऊ पलंगावर चढून बसले. बदक अजूनही थाटात \"मला अजिबात झोप नाही येत आहे!\" म्हणत होते—पण बोलता बोलताच त्याला केवढी मोठी जांभई आली!",
+            "story_mr": "माया आणि लिओ हळूच आपापल्या मऊ पलंगावर चढून बसले. बदक अजूनही थाटात \"मला अजिबात झोप नाही येत आहे!\" म्हणत होतं—पण बोलता बोलताच त्याला केवढी मोठी जांभई आली!",
             "story_phonetic": "Maya aa-ni Leo ha-looch aa-paap-lyaa ma-oo pa-lan-gaa-var chad-hoon bas-lay. ba-dak a-joon-hee thaa-taat \"ma-laa a-ji-baat jhop naa-hee yayt aa-hay!\" mha-nat ho-tay—pan bol-taa bol-taach tyaa-laa kayv-dhee mo-thee jaam-bha-ee aa-lee!",
             "story_en": "Maya and Leo climbed gently onto their soft beds. Duck still declared boldly, \"I am not sleepy at all!\"—right in the middle of an enormous sleepy yawn!",
             "story_audio_slug": "story_l3_06"
@@ -1049,7 +1138,8 @@
             "1": "माया आणि लिओ पलंगावर बसलेत.",
             "2": "माया आणि लिओ आपापल्या पलंगावर जाऊन बसलेत.",
             "3": "माया आणि लिओ हळूच आपापल्या मऊ पलंगावर चढून बसले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1064,8 +1154,9 @@
           "match": {
             "1": "बदक मोठी जांभई देत, \"मला झोप नाही येत आहे!\" म्हणत आहे.",
             "2": "बदक मोठी जांभई देत, \"मला अजिबात झोप नाही येत आहे!\" असे म्हणत आहे.",
-            "3": "बदक अजूनही थाटात \"मला अजिबात झोप नाही येत आहे!\" म्हणत होते—पण बोलता बोलताच त्याला केवढी मोठी जांभई आली!"
-          }
+            "3": "अजिबात झोप नाही येत आहे!\" म्हणत होतं"
+          },
+          "scoped": true
         }
       ]
     },
@@ -1095,9 +1186,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck wrapped completely inside a giant fluffy soft cream blanket roll with only its curly top feather and orange beak poking out"
       },
       "interactive_quiz": {
-        "question_en": "What cozy cover did Mom tuck over Maya and Leo?",
-        "question_mr": "आईने माया आणि लिओवर काय घातलं?",
-        "question_phonetic": "aa-ee-nay Maya aa-ni Leo-var kaay ghaat-la?",
+        "question_en": "At bedtime, what is Duck cozily wrapped inside?",
+        "question_mr": "झोपताना बदक कशात मऊ गुरफटलंय?",
+        "question_phonetic": "jhop-taa-naa ba-dak ka-shaat ma-oo goor-phat-lay?",
         "question_audio_slug": "q_07_blanket",
         "correct_sentence_mr": "आईने माया आणि लिओवर पांघरूण घातलं.",
         "correct_sentence_phonetic": "aa-ee-nay Maya aa-ni Leo-var paangh-roon ghaat-la.",
@@ -1106,7 +1197,19 @@
         "comedy_sentence_mr": "बदक मऊ पांघरूणात गुंडाळलंय. त्याची चोच बाहेर दिसतेय.",
         "comedy_sentence_phonetic": "ba-dak ma-oo paangh-roo-naat goon-daal-lay. tyaa-chee choch baa-hayr dis-tay.",
         "comedy_sentence_en": "Duck is wrapped in a soft blanket. Its beak is showing outside.",
-        "comedy_audio_slug": "ans_07_comedy"
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "पांघरूणात",
+          "phonetic": "paan-gha-roo-naat",
+          "en": "In the blanket",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "दप्तरात!",
+          "phonetic": "dap-ta-raat!",
+          "en": "In the backpack!",
+          "audio_slug": "qz_07_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Duck is wrapped in a soft blanket!",
@@ -1209,7 +1312,8 @@
             "1": "आईने माया आणि लिओवर पांघरूण घातलं.",
             "2": "आईने प्रेमाने माया आणि लिओवर उबदार पांघरूण घातलं.",
             "3": "आईने माया आणि लिओच्या अंगावर मऊशार पांघरूण नीट पांघरले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1225,7 +1329,8 @@
             "1": "बदक मऊ पांघरूणात गुंडाळलंय. त्याची चोच बाहेर दिसतेय.",
             "2": "बदक मऊ पांघरूणात गोल गुंडाळून बसलंय आणि त्याची चोच बाहेर दिसतेय.",
             "3": "बदकानेही एक मोठे मऊ पांघरूण स्वतःभोवती गोल गुंडाळून घेतले, आणि त्यातून त्याची नारंगी चोच बाहेर डोकावत होती!"
-          }
+          },
+          "scoped": true
         }
       ]
     },
@@ -1255,9 +1360,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) tucked inside a cream blanket with heavy sleepy eyelids drooping gently shut"
       },
       "interactive_quiz": {
-        "question_en": "What filled the room when Mom turned off the light?",
-        "question_mr": "दिवा बंद झाल्यावर खोलीत काय झाला?",
-        "question_phonetic": "di-vaa band jhaa-lyaa-var kho-leet kaay jhaa-laa?",
+        "question_en": "After turning off the lamp, how did the room feel?",
+        "question_mr": "दिवा बंद झाल्यावर खोलीत कसे वातावरण झाले?",
+        "question_phonetic": "di-vaa band jhaa-lyaa-var kho-leet ka-say vaa-taa-va-ran jhaa-lay?",
         "question_audio_slug": "q_08_dark",
         "correct_sentence_mr": "खोलीत शांत अंधार झाला.",
         "correct_sentence_phonetic": "kho-leet shaant an-dhaar jhaa-laa.",
@@ -1266,7 +1371,19 @@
         "comedy_sentence_mr": "बदकाचे डोळे हळू हळू मिटतायत.",
         "comedy_sentence_phonetic": "ba-da-kaa-chay do-lay ha-loo ha-loo mit-taayt.",
         "comedy_sentence_en": "Duck's eyes are slowly closing.",
-        "comedy_audio_slug": "ans_08_comedy"
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "शांत अंधार",
+          "phonetic": "shaant an-dhaar",
+          "en": "Quiet dark",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "तेजस्वी उजेड!",
+          "phonetic": "tay-jas-vee oo-jayd!",
+          "en": "Bright light!",
+          "audio_slug": "qz_08_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "The room became quietly dark.",
@@ -1354,56 +1471,7 @@
         }
       },
       "speech_bubbles": [],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Mom turns off the light",
-          "region": {
-            "cx": 62,
-            "cy": 48,
-            "rx": 9,
-            "ry": 20
-          },
-          "match": {
-            "1": "आईने दिवा बंद केला.",
-            "2": "आईने मोठा दिवा बंद केला",
-            "3": "आईने खोलीचा दिवा हळुवार बंद केला"
-          }
-        },
-        {
-          "id": "b2",
-          "type": "routine",
-          "label_en": "Quiet darkness in the room",
-          "region": {
-            "cx": 64,
-            "cy": 58,
-            "rx": 22,
-            "ry": 24
-          },
-          "match": {
-            "1": "खोलीत शांत अंधार झाला.",
-            "2": "आणि खोलीत शांत अंधार झाला.",
-            "3": "आणि सर्वत्र गोड शांत अंधार पसरला."
-          }
-        },
-        {
-          "id": "b3",
-          "type": "comedy",
-          "label_en": "Duck's sleepy eyes closing",
-          "region": {
-            "cx": 79,
-            "cy": 84,
-            "rx": 11,
-            "ry": 12
-          },
-          "match": {
-            "1": "बदकाचे डोळे हळू हळू मिटतायत.",
-            "2": "छोट्या चांदणीच्या प्रकाशात बदकाचे डोळे हळू हळू मिटतायत.",
-            "3": "मंद प्रकाशात मऊ पांघरूणात बसलेल्या बदकाचे डोळे आता हळू हळू मिटू लागले."
-          }
-        }
-      ]
+      "story_beats": []
     },
     {
       "page_number": 9,
@@ -1439,10 +1507,22 @@
         "correct_sentence_phonetic": "Maya aa-ni Leo-nay do-lay mit-lay.",
         "correct_sentence_en": "Maya and Leo closed their eyes.",
         "correct_audio_slug": "ans_09_correct",
-        "comedy_sentence_mr": "बदक झोपले. ते आंब्याचं गोड स्वप्न बघतंय.",
-        "comedy_sentence_phonetic": "ba-dak jhop-lay. tay aam-byaa-cha god svap-na bagh-tay.",
+        "comedy_sentence_mr": "बदक झोपलं. ते आंब्याचं गोड स्वप्न बघतंय.",
+        "comedy_sentence_phonetic": "ba-dak jhop-la. tay aam-byaa-cha god svap-na bagh-tay.",
         "comedy_sentence_en": "Duck fell asleep. It is having a sweet dream of mango.",
-        "comedy_audio_slug": "ans_09_comedy"
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "डोळे",
+          "phonetic": "do-lay",
+          "en": "Eyes",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "स्वप्न!",
+          "phonetic": "svap-na!",
+          "en": "Dream!",
+          "audio_slug": "qz_09_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Maya and Leo closed their eyes.",
@@ -1501,19 +1581,19 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "माया आणि लिओने डोळे मिटले. बदक झोपले. ते आंब्याचं गोड स्वप्न बघतंय.",
+            "story_mr": "माया आणि लिओने डोळे मिटले. बदक झोपलं. ते आंब्याचं गोड स्वप्न बघतंय.",
             "story_phonetic": "Maya aa-ni Leo-nay do-lay mit-lay. ba-dak jhop-lay. tay aam-byaa-cha god svap-na bagh-tay.",
             "story_en": "Maya and Leo closed their eyes. Duck fell asleep. It is having a sweet dream of mango.",
             "story_audio_slug": "story_l1_09"
           },
           "2": {
-            "story_mr": "माया आणि लिओने शांतपणे डोळे मिटले. \"मला झोप नाही\" म्हणणारे बदकही झोपले—आणि आता ते आंब्याचं गोड स्वप्न बघतंय.",
+            "story_mr": "माया आणि लिओने शांतपणे डोळे मिटले. \"मला झोप नाही\" म्हणणारे बदकही झोपलं—आणि आता ते आंब्याचं गोड स्वप्न बघतंय.",
             "story_phonetic": "Maya aa-ni Leo-nay shaant-pa-nay do-lay mit-lay. \"ma-laa jhop naa-hee\" mhan-naa-ray ba-dak-hee jhop-lay—aa-ni aa-taa tay aam-byaa-cha god svap-na bagh-tay.",
             "story_en": "Maya and Leo peacefully closed their eyes. Even Duck, who insisted it wasn't sleepy, fell asleep—and now it's having a sweet dream of mango.",
             "story_audio_slug": "story_l2_09"
           },
           "3": {
-            "story_mr": "शांत खोलीत माया आणि लिओने हळूच डोळे मिटून घेतले. एवढा वेळ जागे राहणारे बदकही गाढ झोपले, आणि स्वप्नात गोड आंबा व लाडू पाहून हसू लागले.",
+            "story_mr": "शांत खोलीत माया आणि लिओने हळूच डोळे मिटून घेतले. एवढा वेळ जागे राहणारे बदकही गाढ झोपलं, आणि स्वप्नात गोड आंबा व लाडू पाहून हसू लागलं.",
             "story_phonetic": "shaant kho-leet Maya aa-ni Leo-nay ha-looch do-lay mi-toon ghet-lay. ayv-dhaa vayl jaa-gay raa-haa-naa-ray ba-dak-hee gaadh jhop-lay, aa-ni svap-naat god aam-baa va laa-doo paa-hoon ha-soo laag-lay.",
             "story_en": "In the quiet moonlit room, Maya and Leo gently closed their eyes. Even wide-awake Duck fell deeply asleep, smiling in a sweet dream of golden mango and ladoo.",
             "story_audio_slug": "story_l3_09"
@@ -1551,7 +1631,8 @@
             "1": "माया आणि लिओने डोळे मिटले.",
             "2": "माया आणि लिओने शांतपणे डोळे मिटले.",
             "3": "शांत खोलीत माया आणि लिओने हळूच डोळे मिटून घेतले."
-          }
+          },
+          "scoped": true
         },
         {
           "id": "b2",
@@ -1564,10 +1645,11 @@
             "ry": 14
           },
           "match": {
-            "1": "बदक झोपले.",
-            "2": "\"मला झोप नाही\" म्हणणारे बदकही झोपले",
-            "3": "एवढा वेळ जागे राहणारे बदकही गाढ झोपले,"
-          }
+            "1": "बदक झोपलं.",
+            "2": "\"मला झोप नाही\" म्हणणारे बदकही झोपलं",
+            "3": "एवढा वेळ जागे राहणारे बदकही गाढ झोपलं,"
+          },
+          "scoped": true
         },
         {
           "id": "b3",
@@ -1582,8 +1664,9 @@
           "match": {
             "1": "ते आंब्याचं गोड स्वप्न बघतंय.",
             "2": "आणि आता ते आंब्याचं गोड स्वप्न बघतंय.",
-            "3": "आणि स्वप्नात गोड आंबा व लाडू पाहून हसू लागले."
-          }
+            "3": "स्वप्नात गोड आंबा व लाडू पाहून हसू लागलं."
+          },
+          "scoped": true
         }
       ]
     },
@@ -1624,7 +1707,19 @@
         "comedy_sentence_mr": "सगळे गोड झोपलेत.",
         "comedy_sentence_phonetic": "sag-lay god jhop-layt.",
         "comedy_sentence_en": "Everyone is sleeping sweetly.",
-        "comedy_audio_slug": "ans_10_comedy"
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "शुभरात्री!",
+          "phonetic": "shoo-bha-raa-tree!",
+          "en": "Goodnight!",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "सुप्रभात!",
+          "phonetic": "soo-pra-bhaat!",
+          "en": "Good morning!",
+          "audio_slug": "qz_10_b"
+        }
       },
       "sentence_quiz": {
         "prompt_en": "Mom softly says, \"Goodnight!\"",
@@ -1677,14 +1772,14 @@
       "full_story": {
         "levels": {
           "1": {
-            "story_mr": "आई हळूच म्हणते, \"शुभरात्री!\"",
-            "story_phonetic": "aa-ee ha-looch mhan-tay, \"shoo-bha-raa-tree!\"",
+            "story_mr": "आई हळूच म्हणते, \"गोड झोप, शुभरात्री!\"",
+            "story_phonetic": "aa-ee ha-looch mhan-tay, \"god jhop, shoo-bha-raa-tree!\"",
             "story_en": "Mom softly says, \"Goodnight!\"",
             "story_audio_slug": "story_l1_10"
           },
           "2": {
-            "story_mr": "सगळे शांत झोपलेत. आई दाराजवळून हळूच म्हणते, \"शुभरात्री!\"",
-            "story_phonetic": "sag-lay shaant jhop-layt. aa-ee daa-raa-ja-va-loon ha-looch mhan-tay, \"shoo-bha-raa-tree!\"",
+            "story_mr": "सगळे शांत झोपलेत. आई दाराजवळून हळूच म्हणते, \"गोड झोप, शुभरात्री!\"",
+            "story_phonetic": "sag-lay shaant jhop-layt. aa-ee daa-raa-ja-va-loon ha-looch mhan-tay, \"god jhop, shoo-bha-raa-tree!\"",
             "story_en": "Everyone is sleeping peacefully. From the doorway, Mom softly says, \"Goodnight!\"",
             "story_audio_slug": "story_l2_10"
           },
@@ -1722,24 +1817,7 @@
           "tail": "bottom-left"
         }
       ],
-      "story_beats": [
-        {
-          "id": "b1",
-          "type": "routine",
-          "label_en": "Mom whispers Goodnight!",
-          "region": {
-            "cx": 21,
-            "cy": 54,
-            "rx": 9,
-            "ry": 28
-          },
-          "match": {
-            "1": "आई हळूच म्हणते, \"शुभरात्री!\"",
-            "2": "आई दाराजवळून हळूच म्हणते, \"शुभरात्री!\"",
-            "3": "आई खोलीकडे प्रेमाने पाहत हळुवार म्हणते, \"शुभरात्री!\""
-          }
-        }
-      ]
+      "story_beats": []
     }
   ]
 }
