@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.7.0";
+  const APP_ASSET_VER = "2.7.1";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -2232,10 +2232,13 @@
     const label = state.readaloudAuto
       ? '<span aria-hidden="true">&#10074;&#10074;</span> Pause'
       : '<span aria-hidden="true">&#9654;</span> Play';
-    const btn = document.getElementById("btn-readaloud-autoplay");
-    if (btn) btn.innerHTML = label;
-    const fsBtn = document.getElementById("btn-ra-fs-autoplay");
-    if (fsBtn) fsBtn.innerHTML = label;
+    ["btn-readaloud-autoplay", "btn-ra-fs-autoplay"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = label;
+      el.classList.toggle("is-playing", state.readaloudAuto);
+      el.setAttribute("aria-pressed", String(state.readaloudAuto));
+    });
     const frame = document.getElementById("readaloud-frame");
     if (frame) frame.classList.toggle("is-playing", state.readaloudAuto);
     syncWakeLock();
@@ -3540,20 +3543,31 @@
       });
     });
 
-    document.getElementById("readaloud-frame").addEventListener("click", () => {
-      if (!isHighlightsOn()) return;
-      const sp = state.bookData && state.bookData.spreads[state.readaloudIndex];
-      if (!sp) return;
-      const beats = getResolvedBeats(sp);
-      if (!beats.length) {
-        setReadaloudBeat(sp, null);
+    let raDidSwipe = false;
+    let raSwipeResetTimer = null;
+
+    const toggleAutoplay = (ev) => {
+      if (ev) ev.stopPropagation();
+      state.readaloudAuto = !state.readaloudAuto;
+      syncAutoplayBtn();
+      if (state.readaloudAuto) {
+        playCurrentReadaloudPage(true);
+      } else {
+        stopAudio();
+        const sp = state.bookData?.spreads?.[state.readaloudIndex];
+        if (sp && !state.readaloudBeat && isHighlightsOn()) {
+          const beats = getResolvedBeats(sp);
+          if (beats.length) setReadaloudBeat(sp, beats[0]);
+        }
+      }
+    };
+
+    document.getElementById("readaloud-frame").addEventListener("click", (ev) => {
+      if (raDidSwipe) {
+        raDidSwipe = false;
         return;
       }
-      if (state.readaloudBeat) {
-        setReadaloudBeat(sp, null);
-      } else {
-        setReadaloudBeat(sp, beats[0]);
-      }
+      toggleAutoplay(ev);
     });
 
     const raRoutinePill = document.getElementById("ra-pill-routine");
@@ -3616,36 +3630,9 @@
     if (raTextBtn) raTextBtn.addEventListener("click", toggleStoryText);
     if (raFsTextBtn) raFsTextBtn.addEventListener("click", toggleStoryText);
 
-    const toggleAutoplay = (ev) => {
-      if (ev) ev.stopPropagation();
-      state.readaloudAuto = !state.readaloudAuto;
-      syncAutoplayBtn();
-      if (state.readaloudAuto) {
-        playCurrentReadaloudPage(true);
-      } else {
-        stopAudio();
-        const sp = state.bookData?.spreads?.[state.readaloudIndex];
-        if (sp && !state.readaloudBeat && isHighlightsOn()) {
-          const beats = getResolvedBeats(sp);
-          if (beats.length) setReadaloudBeat(sp, beats[0]);
-        }
-      }
-    };
     document.getElementById("btn-readaloud-autoplay").addEventListener("click", toggleAutoplay);
     const fsAutoBtn = document.getElementById("btn-ra-fs-autoplay");
     if (fsAutoBtn) fsAutoBtn.addEventListener("click", toggleAutoplay);
-
-    const centerPlayBtn = document.getElementById("btn-frame-center-play");
-    if (centerPlayBtn) {
-      centerPlayBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        if (!state.readaloudAuto) {
-          state.readaloudAuto = true;
-          syncAutoplayBtn();
-          playCurrentReadaloudPage(true);
-        }
-      });
-    }
 
     const fsEnterBtn = document.getElementById("btn-ra-fullscreen");
     if (fsEnterBtn) {
@@ -3730,6 +3717,7 @@
     raFrame.addEventListener(
       "touchstart",
       (ev) => {
+        raDidSwipe = false;
         if (ev.touches && ev.touches.length === 1) raTouchX = ev.touches[0].clientX;
       },
       { passive: true }
@@ -3741,6 +3729,12 @@
         const dx = ev.changedTouches[0].clientX - raTouchX;
         raTouchX = null;
         if (Math.abs(dx) >= 48) {
+          raDidSwipe = true;
+          if (raSwipeResetTimer) clearTimeout(raSwipeResetTimer);
+          raSwipeResetTimer = setTimeout(() => {
+            raDidSwipe = false;
+            raSwipeResetTimer = null;
+          }, 400);
           if (dx < 0) goRaNext();
           else goRaPrev();
         }

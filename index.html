@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=2.7.0" />
+  <link rel="stylesheet" href="styles.css?v=2.7.1" />
 </head>
 <body>
   <div class="paper-shell">
@@ -414,8 +414,8 @@
       <!-- ==================== VIEW 3B: FULL STORY ==================== -->
       <section id="view-readaloud" class="view hidden" aria-label="Listen to full story">
         <div class="book-stage" id="ra-stage">
-          <!-- Normal View Level Selector (Centered & Clearly Labeled) -->
-          <div class="sub-control-bar ra-normal-controls ra-level-only">
+          <!-- Normal View Level & View Controls -->
+          <div class="sub-control-bar ra-normal-controls">
             <div class="level-bar-group">
               <span class="level-bar-label">Level</span>
               <div class="segmented-bar level-bar" role="tablist" aria-label="Reading level">
@@ -424,59 +424,50 @@
                 <button class="level-btn" data-level="3" type="button" role="tab" aria-selected="false">3 &middot; Rich</button>
               </div>
             </div>
+            <div class="ra-view-tools" role="group" aria-label="Story display options">
+              <button id="btn-ra-highlights" class="ra-tool-pill active" type="button" aria-pressed="true" title="Show or hide picture highlights">Highlights On</button>
+              <button id="btn-ra-text" class="ra-tool-pill active" type="button" aria-pressed="true" title="Show or hide story text">Text On</button>
+              <button id="btn-ra-fullscreen" class="ra-tool-pill ra-tool-icon" type="button" aria-label="Wide full-screen story mode" title="Full-screen wide mode">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>
+              </button>
+            </div>
           </div>
 
-          <!-- Child-Safe Full-Screen Top Bar (Minimal: ONLY Page # & Hold-to-Exit) -->
+          <!-- Child-Safe Full-Screen Top Bar -->
           <div id="ra-fs-bar" class="ra-fs-bar hidden">
             <span id="ra-fs-page" class="quiet-counter">1 / 10</span>
-            <button id="btn-ra-fs-exit" class="fs-exit-btn" type="button" aria-label="Hold to exit wide mode" title="Press and hold to exit">
-              <span class="hold-fill" aria-hidden="true"></span>
-              <span class="hold-label">&#10005; Hold to Exit</span>
-            </button>
+            <div class="ra-fs-right" role="group" aria-label="Full-screen story options">
+              <button id="btn-ra-fs-highlights" class="fs-toggle-btn active" type="button" aria-pressed="true" title="Show or hide picture highlights">Highlights On</button>
+              <button id="btn-ra-fs-text" class="fs-toggle-btn active" type="button" aria-pressed="true" title="Show or hide story text">Text On</button>
+              <button id="btn-ra-fs-exit" class="fs-exit-btn" type="button" aria-label="Hold to exit wide mode" title="Press and hold to exit">
+                <span class="hold-fill" aria-hidden="true"></span>
+                <span class="hold-label">&#10005; Hold to Exit</span>
+              </button>
+            </div>
             <span id="ra-fs-toast" class="ra-fs-toast hidden" role="status" aria-live="polite">Hold a moment to exit</span>
           </div>
 
           <div class="ra-theater-layout">
             <div class="ra-media-col">
-              <div id="readaloud-frame" class="story-frame" title="Tap picture to toggle spotlight, or swipe to turn page">
+              <div id="readaloud-frame" class="story-frame" title="Tap picture to play or pause, or swipe to turn page">
                 <img id="readaloud-img" class="story-img" src="" alt="" />
                 <div id="readaloud-spotlight" class="spotlight-layer"></div>
                 <div id="readaloud-bubbles" class="bubble-layer" aria-hidden="true"></div>
-
-                <!-- Calm YouTube-Style Center Play Button (Visible Only When Paused) -->
-                <button id="btn-frame-center-play" class="frame-center-play" type="button" aria-label="Play story">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                </button>
-
-                <!-- Calm YouTube-Style Bottom Corner Overlay Bar (On the Picture) -->
-                <div class="story-overlay-bar">
-                  <div class="overlay-group">
-                    <button id="btn-readaloud-autoplay" class="overlay-pill overlay-play" type="button" aria-label="Play or pause story">
-                      <span aria-hidden="true">&#9654;</span> Play
-                    </button>
-                  </div>
-                  <div class="overlay-group">
-                    <button id="btn-ra-highlights" class="overlay-pill overlay-highlights active" type="button" aria-pressed="true" title="Show or hide picture highlights">
-                      Highlights On
-                    </button>
-                    <button id="btn-ra-text" class="overlay-pill overlay-text active" type="button" aria-pressed="true" title="Show or hide story text">
-                      Text On
-                    </button>
-                    <button id="btn-ra-fullscreen" class="overlay-pill overlay-icon-only" type="button" aria-label="Wide full-screen story mode" title="Full-screen wide mode">
-                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
 
             <div class="ra-text-col">
-              <!-- Single Clean Page Navigation Bar -->
+              <!-- Single Combined Play & Page Navigation Bar -->
               <nav class="stage-nav ra-nav" aria-label="Story page navigation">
                 <button id="btn-ra-prev" class="nav-btn compact-nav-btn" type="button">&larr; Prev</button>
-                <div class="ra-page-center">
-                  <div id="readaloud-dots" class="story-dots" role="group" aria-label="Jump to page"></div>
-                  <span id="ra-quick-page" class="quiet-counter">1 / 10</span>
+                <div class="ra-nav-center">
+                  <button id="btn-readaloud-autoplay" class="autoplay-pill ra-play-btn" type="button" aria-label="Play or pause story" aria-pressed="false">
+                    <span aria-hidden="true">&#9654;</span> Play
+                  </button>
+                  <div class="ra-page-center">
+                    <div id="readaloud-dots" class="story-dots" role="group" aria-label="Jump to page"></div>
+                    <span id="ra-quick-page" class="quiet-counter">1 / 10</span>
+                  </div>
                 </div>
                 <button id="btn-ra-next" class="primary-btn compact-nav-btn" type="button">Next &rarr;</button>
               </nav>
@@ -557,6 +548,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=2.7.0"></script>
+  <script src="app.js?v=2.7.1"></script>
 </body>
 </html>
