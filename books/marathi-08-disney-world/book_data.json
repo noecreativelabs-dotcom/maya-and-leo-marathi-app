@@ -1,0 +1,2033 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "book_number": 8,
+    "next_book_slug": "marathi-09-chandrachi-sobat",
+    "next_book_title_en": "Moon's Company",
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-08-disney-world",
+    "title_mr": "डिस्नी वर्ल्डची सहल!",
+    "title_translit": "Ḍisnī Varlḍachī Sahal!",
+    "title_phonetic": "Disney World-chee sa-hal!",
+    "title_en": "Trip to Disney World",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Join Maya, Leo, Āī, Mami, Meera-tai, Rohan-dada, Calling Bird, and Silly Duck on a sunny trip to Disney World—reading maps, gazing at a magical castle, riding painted horses, spinning cups, a calm canal boat, cool ice cream in the shade, pink balloons, flying elephants, a golden-hour parade, and peaceful night fireworks!",
+    "pdf_meta": {
+      "setting_labels": {
+        "park_gate": "Park Entrance · बागेचे दार",
+        "castle_plaza": "Magic Park · जादूची बाग",
+        "carousel_ride": "Carousel · सोनेरी चक्र",
+        "teacup_ride": "Spinning Cups · फिरते कप",
+        "storybook_canal": "Boat Canal · शांत नदी",
+        "park_plaza": "Shady Plaza · गार सावली",
+        "elephant_ride": "Sky Elephants · उडता हत्ती",
+        "parade_street": "Parade Avenue · मिरवणूक रस्ता"
+      },
+      "legend_routine": "Sunny park-trip word Maya, Leo, and their cousins explore on each spread!",
+      "legend_comedy": "Silly Duck&rsquo;s playful theme-park twist on every page!",
+      "welcome_tip": "<strong>Read-Aloud Tip:</strong> Cover the English words and read Maya and Leo&rsquo;s sunny Disney World adventure right from the pictures and two Marathi word cards!",
+      "dict_heading": "Trip to Disney World Words",
+      "dict_heading_mr": "डिस्नी वर्ल्डची सहल!",
+      "activity_heading": "Park Adventure Picture Detective Hunt!",
+      "hunt_items": [
+        "<strong>Spot Calling Bird:</strong> Find Calling Bird&rsquo;s tiny park accessory on every page (pastel sun visor, golden star, red bow tie, spiral lollipop, sailor cap, sunglasses, pink balloon, aviator goggles, parade drum, fluffy earmuffs)!",
+        "<strong>Morning to Night:</strong> Trace the sky from morning at the Park Entrance (Page 1) through sunny afternoon shade (Page 6) and golden-hour parade (Page 9) to starry fireworks (Page 10)!",
+        "<strong>Silly Duck&rsquo;s Silly Moments:</strong> Which page shows Duck wearing a golden paper crown (<strong>मुकुट!</strong>), and which page shows Duck spinning dizzy (<strong>चक्कर!</strong>)?",
+        "<strong>Cozy Ears at Night:</strong> Find the page where Duck and Calling Bird both wear fluffy earmuffs while colorful fireworks (<strong>फटाके</strong>) light up the sky!"
+      ],
+      "answer_key": "Golden crown = Page 3 &bull; Dizzy spinning cup = Page 4 &bull; Earmuffs &amp; fireworks = Page 10!",
+      "bonus_tip": "<strong>Family Outing Bonus:</strong> Pick 3 Marathi words from this book (like <strong>सहल</strong>, <strong>आइस्क्रीम</strong>, or <strong>आनंद!</strong>) and use them on your next family day out!",
+      "draw_heading": "Draw Your Own Silly Duck Park Adventure!",
+      "back_heading": "<span class=\"mr-inline-h2\">डिस्नी वर्ल्डची सहल!</span> &mdash; Trip to Disney World",
+      "back_blurb": "Reading maps at the park gate, gazing at a magical castle, riding painted carousel horses, spinning cups, gliding in a calm boat under a stone bridge, eating cool ice cream in the shade, holding pink balloons, soaring on sky elephants, cheering at a musical parade, and watching starry fireworks&mdash;with Silly Duck turning every stop into a giggle!",
+      "back_art": "assets/scenes/scene_10.jpg"
+    }
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_park_gate",
+      "setting": "park_gate",
+      "visual_summary": "Wide sunny park entrance: tall decorative (text-free) gateway arch with flower beds. Mom & Mami behind; Rohan-dada unfolds a big colorful (text-free, picture-only) park map and points the way while Meera-tai, Maya and Leo look on. Silly Duck holds its own little map upside down and waddles off the wrong way. Calling Bird on the arch in a tiny sun visor.",
+      "calling_bird_accessory": "Tiny pastel sun visor",
+      "image": "assets/scenes/scene_01.jpg",
+      "routine_word": {
+        "mr": "सहल",
+        "translit": "Sahal",
+        "phonetic": "sa-hal",
+        "en": "Trip / Outing",
+        "audio_slug": "mr_01_sahal",
+        "vocab_card_image": "assets/vocab_cards/card_01_sahal.jpg",
+        "vocab_card_visual": "A cheerful little family day-trip scene with a woven picnic tote, sun hat, and winding stone path leading toward a sunny park gateway arch (generic, zero logos, zero text) on warm cream watercolor paper"
+      },
+      "comedy_word": {
+        "mr": "नकाशा!",
+        "translit": "Nakāshā!",
+        "phonetic": "na-kaa-shaa!",
+        "en": "Map!",
+        "audio_slug": "mr_01_nakasha",
+        "vocab_card_image": "assets/vocab_cards/card_01_nakasha.jpg",
+        "vocab_card_visual": "A single folded colorful illustrated park map lying open on warm cream watercolor paper with tiny simple picture icons of a castle, trees, and pond — strictly zero letters, zero words, zero numbers"
+      },
+      "interactive_quiz": {
+        "question_en": "What trip is it today?",
+        "question_mr": "आज कसली सहल आहे?",
+        "question_phonetic": "aaj kas-lee sa-hal aa-hay?",
+        "question_audio_slug": "q_01_trip",
+        "correct_sentence_mr": "हो! आज डिस्नी वर्ल्डची सहल आहे, आणि रोहन-दादा नकाशा बघतोय!",
+        "correct_sentence_phonetic": "ho! aaj Disney World-chee sa-hal aa-hay, aa-ni Rohan-daa-daa na-kaa-shaa bagh-toy!",
+        "correct_sentence_en": "Yes! Today is the trip to Disney World, and Rohan-dada is looking at the map!",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "चंद्रावर नाही! आज डिस्नी वर्ल्डची सहल आहे—आणि बदकाचा नकाशा उलटा आहे!",
+        "comedy_sentence_phonetic": "chan-draa-var naa-hee! aaj Disney World-chee sa-hal aa-hay—aa-ni ba-daa-kaa-chaa na-kaa-shaa ul-taa aa-hay!",
+        "comedy_sentence_en": "Not to the Moon! Today is the trip to Disney World—and Duck's map is upside down!",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "डिस्नी वर्ल्डची",
+          "phonetic": "Disney World-chee",
+          "en": "To Disney World",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "चंद्राची!",
+          "phonetic": "chan-draa-chee!",
+          "en": "To the Moon!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Rohan-dada is looking at the map.",
+        "target_mr": "रोहन-दादा नकाशा बघतोय.",
+        "target_phonetic": "Rohan-daa-daa na-kaa-shaa bagh-toy.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (रोहन-दादा) + what (नकाशा) + verb (बघतोय.) at the end!",
+        "tokens": [
+          {
+            "mr": "रोहन-दादा",
+            "phonetic": "Rohan-daa-daa",
+            "en": "Rohan-dada",
+            "audio_slug": "sq_rohandada"
+          },
+          {
+            "mr": "नकाशा",
+            "phonetic": "na-kaa-shaa",
+            "en": "map",
+            "audio_slug": "mr_01_nakasha"
+          },
+          {
+            "mr": "बघतोय.",
+            "phonetic": "bagh-toy",
+            "en": "is looking at",
+            "audio_slug": "sq_baghtoy"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "मीरा-ताई",
+            "phonetic": "Meera-taa-ee",
+            "en": "Meera-tai",
+            "audio_slug": "sq_meeratai"
+          },
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आज डिस्नी वर्ल्डची सहल! रोहन-दादा नकाशा बघतोय, पण बदक नकाशा उलटा धरतंय!",
+            "story_phonetic": "aaj Disney World-chee sa-hal! Rohan-daa-daa na-kaa-shaa bagh-toy, pan ba-dak na-kaa-shaa ul-taa dhar-tay!",
+            "story_en": "Today is the trip to Disney World! Rohan-dada is looking at the map, but Duck is holding its map upside down!",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "आज सगळे डिस्नी वर्ल्डच्या सहलीला आलेत! दारातच रोहन-दादा मोठा नकाशा उघडतो आणि रस्ता दाखवतो. पण बदकाने स्वतःचा छोटा नकाशा उलटा धरलाय!",
+            "story_phonetic": "aaj sag-lay Disney World-chyaa sa-ha-lee-laa aa-layt! daa-raa-tach Rohan-daa-daa mo-thaa na-kaa-shaa ugh-ad-to aa-ni ras-taa daa-khav-to. pan ba-daa-kaa-nay swa-ta-haa-chaa cho-taa na-kaa-shaa ul-taa dhar-laay!",
+            "story_en": "Today everyone has come on a trip to Disney World! Right at the gate, Rohan-dada opens a big map and shows the way. But Duck is holding its own little map upside down!",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "आज सकाळी आई, मामी आणि चौघं मुलं डिस्नी वर्ल्डच्या सहलीला आलेत—वा, किती मोठं प्रवेशद्वार! रोहन-दादा मोठा नकाशा उघडून म्हणतो, \"आधी महाल, मग राईड्स!\" पण बदकाने आपला नकाशा उलटा धरलाय, आणि ते भलत्याच दिशेने चाललंय!",
+            "story_phonetic": "aaj sa-kaa-lee aa-ee, maa-mee aa-ni chau-gha mu-la Disney World-chyaa sa-ha-lee-laa aa-layt—vaa, kit-tee mo-tha pra-vaysh-dvaar! Rohan-daa-daa mo-thaa na-kaa-shaa ugh-doon mhan-to, \"aa-dhee ma-haal, mag raa-eeds!\" pan ba-daa-kaa-nay aap-laa na-kaa-shaa ul-taa dhar-laay, aa-ni tay bhal-tyaach di-shay-nay chaal-lay!",
+            "story_en": "This morning Mom, Mami, and the four kids have come on a trip to Disney World—wow, what a big entrance! Rohan-dada opens a big map and says, “First the castle, then the rides!” But Duck is holding its map upside down, and it's walking off in the wrong direction!",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 45.0,
+          "cy": 52.0,
+          "rx": 31.5,
+          "ry": 43.0
+        },
+        "comedy": {
+          "cx": 84.5,
+          "cy": 79.0,
+          "rx": 11.0,
+          "ry": 18.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "trip_gate",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Family at the park gate",
+          "region": {
+            "cx": 45.0,
+            "cy": 50.5,
+            "rx": 31.5,
+            "ry": 44.5
+          },
+          "match": {
+            "1": "आज डिस्नी वर्ल्डची सहल!",
+            "2": "आज सगळे डिस्नी वर्ल्डच्या सहलीला आलेत!",
+            "3": "आज सकाळी आई, मामी आणि चौघं मुलं डिस्नी वर्ल्डच्या सहलीला आलेत—"
+          }
+        },
+        {
+          "id": "rohan_map",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Rohan-dada reads the map",
+          "region": {
+            "cx": 47.0,
+            "cy": 59.0,
+            "rx": 13.5,
+            "ry": 27.5
+          },
+          "match": {
+            "1": "रोहन-दादा नकाशा बघतोय,",
+            "2": "दारातच रोहन-दादा मोठा नकाशा उघडतो आणि रस्ता दाखवतो.",
+            "3": "रोहन-दादा मोठा नकाशा उघडून म्हणतो, \"आधी महाल, मग राईड्स!\""
+          }
+        },
+        {
+          "id": "duck_map",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck's upside-down map",
+          "region": {
+            "cx": 84.5,
+            "cy": 79.0,
+            "rx": 11.0,
+            "ry": 18.0
+          },
+          "match": {
+            "1": "पण बदक नकाशा उलटा धरतंय!",
+            "2": "पण बदकाने स्वतःचा छोटा नकाशा उलटा धरलाय!",
+            "3": "पण बदकाने आपला नकाशा उलटा धरलाय, आणि ते भलत्याच दिशेने चाललंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_castle_magic",
+      "setting": "castle_plaza",
+      "visual_summary": "Castle plaza, late morning: a tall generic blue-and-gold fairy-tale castle (original design) behind a round fountain. Maya gasps with joy, Leo stares open-mouthed, Meera-tai & Rohan-dada smile at their reactions. Silly Duck waves a little sparkly star wand — at that very moment the fountain spray glitters like a rainbow. Calling Bird on the fountain rim with a tiny sparkle star.",
+      "calling_bird_accessory": "Tiny golden sparkle star on head",
+      "image": "assets/scenes/scene_02.jpg",
+      "routine_word": {
+        "mr": "महाल",
+        "translit": "Mahāl",
+        "phonetic": "ma-haal",
+        "en": "Castle / Palace",
+        "audio_slug": "mr_02_mahal",
+        "vocab_card_image": "assets/vocab_cards/card_02_mahal.jpg",
+        "vocab_card_visual": "An original whimsical pale-cream fairytale castle with rounded cobalt-blue roofs, gold trim, and tiny blank pennants centered on warm cream watercolor paper (NOT any real theme-park castle silhouette, zero logos, zero text)"
+      },
+      "comedy_word": {
+        "mr": "जादू!",
+        "translit": "Jādū!",
+        "phonetic": "jaa-doo!",
+        "en": "Magic!",
+        "audio_slug": "mr_02_jadu",
+        "vocab_card_image": "assets/vocab_cards/card_02_jadu.jpg",
+        "vocab_card_visual": "A simple wooden toy star wand topped with a soft glowing gold star trailing delicate rainbow watercolor sparkles across warm cream paper, zero castle, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is in front of everyone?",
+        "question_mr": "सगळ्यांसमोर काय आहे?",
+        "question_phonetic": "sag-lyaan-sa-mor kaay aa-hay?",
+        "question_audio_slug": "q_02_castle",
+        "correct_sentence_mr": "वा! सगळ्यांसमोर मोठा महाल आहे, आणि बदक जादू करतंय!",
+        "correct_sentence_phonetic": "vaa! sag-lyaan-sa-mor mo-thaa ma-haal aa-hay, aa-ni ba-dak jaa-doo kar-tay!",
+        "correct_sentence_en": "Wow! A big castle is in front of everyone, and Duck is doing magic!",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "नकाशा तर रोहन-दादाच्या हातात आहे! समोर मोठा महाल आहे.",
+        "comedy_sentence_phonetic": "na-kaa-shaa tar Rohan-daa-daa-chyaa haa-taat aa-hay! sa-mor mo-thaa ma-haal aa-hay.",
+        "comedy_sentence_en": "The map is in Rohan-dada's hand! A big castle is in front of them.",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "मोठा महाल",
+          "phonetic": "mo-thaa ma-haal",
+          "en": "A big castle",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "मोठा नकाशा!",
+          "phonetic": "mo-thaa na-kaa-shaa!",
+          "en": "A big map!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The castle is big.",
+        "target_mr": "महाल मोठा आहे.",
+        "target_phonetic": "ma-haal mo-thaa aa-hay.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (महाल) + describing word (मोठा) + verb (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "महाल",
+            "phonetic": "ma-haal",
+            "en": "castle",
+            "audio_slug": "mr_02_mahal"
+          },
+          {
+            "mr": "मोठा",
+            "phonetic": "mo-thaa",
+            "en": "big",
+            "audio_slug": "sq_motha"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "काठी",
+            "phonetic": "kaa-thee",
+            "en": "wand",
+            "audio_slug": "sq_kathi"
+          },
+          {
+            "mr": "नदी",
+            "phonetic": "na-dee",
+            "en": "river",
+            "audio_slug": "sq_nadi"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "समोर मोठा महाल आहे! वा! बदक काठी फिरवून जादू करतंय!",
+            "story_phonetic": "sa-mor mo-thaa ma-haal aa-hay! vaa! ba-dak kaa-thee phir-voon jaa-doo kar-tay!",
+            "story_en": "A big castle is in front of them! Wow! Duck is waving a wand and doing magic!",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "मग सगळे उंच महालासमोर पोहोचतात. वा, किती सुंदर! माया आश्चर्याने बघतेय, आणि बदक छोटी चमचमती काठी फिरवून जादू करतंय!",
+            "story_phonetic": "mag sag-lay unch ma-haa-laa-sa-mor po-hoch-taat. vaa, kit-tee soon-dar! Maya aash-char-yaa-nay bagh-tay, aa-ni ba-dak cho-tee cham-cham-tee kaa-thee phir-voon jaa-doo kar-tay!",
+            "story_en": "Then everyone reaches the tall castle. Wow, how beautiful! Maya gazes in wonder, and Duck waves a little sparkly wand to do magic!",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "मग सगळे निळ्या-सोनेरी उंच महालासमोर पोहोचतात. \"वा! किती सुंदर!\" माया आनंदाने म्हणते, आणि लिओ तोंड उघडं ठेवून बघतच राहतो. बदक छोटी चमचमती काठी हलवून जादू करतंय—आणि नेमके तेव्हाच कारंज्याचे थेंब इंद्रधनुष्यासारखे चमकतात!",
+            "story_phonetic": "mag sag-lay ni-lyaa-so-nay-ree unch ma-haa-laa-sa-mor po-hoch-taat. \"vaa! kit-tee soon-dar!\" Maya aa-nan-daa-nay mhan-tay, aa-ni Leo tond ugh-da thay-voon ba-ghat-ach raah-to. ba-dak cho-tee cham-cham-tee kaa-thee ha-la-voon jaa-doo kar-tay—aa-ni nay-ma-kay tay-vhaach kaa-ran-jyaa-chay thaymb in-dra-dha-nush-yaa-saar-khay cha-mak-taat!",
+            "story_en": "Then everyone reaches the tall blue-and-gold castle. “Wow! How beautiful!” Maya says happily, and Leo just keeps staring with his mouth open. Duck waves its little sparkly wand to do magic—and just then, the fountain drops sparkle like a rainbow!",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 52.0,
+          "cy": 29.5,
+          "rx": 20.0,
+          "ry": 29.0
+        },
+        "comedy": {
+          "cx": 73.5,
+          "cy": 74.0,
+          "rx": 10.5,
+          "ry": 19.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "castle",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "The tall castle",
+          "region": {
+            "cx": 52.0,
+            "cy": 29.5,
+            "rx": 20.0,
+            "ry": 29.0
+          },
+          "match": {
+            "1": "समोर मोठा महाल आहे!",
+            "2": "मग सगळे उंच महालासमोर पोहोचतात.",
+            "3": "मग सगळे निळ्या-सोनेरी उंच महालासमोर पोहोचतात."
+          }
+        },
+        {
+          "id": "maya_wow",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya's joyful gasp",
+          "region": {
+            "cx": 40.5,
+            "cy": 65.5,
+            "rx": 8.0,
+            "ry": 26.0
+          },
+          "match": {
+            "2": "माया आश्चर्याने बघतेय,",
+            "3": "\"वा! किती सुंदर!\" माया आनंदाने म्हणते,"
+          }
+        },
+        {
+          "id": "leo_stare",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo stares open-mouthed",
+          "region": {
+            "cx": 31.0,
+            "cy": 72.0,
+            "rx": 8.0,
+            "ry": 22.0
+          },
+          "match": {
+            "3": "आणि लिओ तोंड उघडं ठेवून बघतच राहतो."
+          }
+        },
+        {
+          "id": "duck_magic",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck's sparkly wand",
+          "region": {
+            "cx": 73.5,
+            "cy": 74.0,
+            "rx": 10.5,
+            "ry": 19.0
+          },
+          "match": {
+            "1": "बदक काठी फिरवून जादू करतंय!",
+            "2": "आणि बदक छोटी चमचमती काठी फिरवून जादू करतंय!",
+            "3": "बदक छोटी चमचमती काठी हलवून जादू करतंय—"
+          }
+        },
+        {
+          "id": "fountain_sparkle",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Fountain glitters",
+          "region": {
+            "cx": 91.5,
+            "cy": 64.5,
+            "rx": 8.5,
+            "ry": 20.0
+          },
+          "match": {
+            "3": "आणि नेमके तेव्हाच कारंज्याचे थेंब इंद्रधनुष्यासारखे चमकतात!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_carousel_crown",
+      "setting": "carousel_ride",
+      "visual_summary": "Golden carousel under a striped canopy (text-free). Maya and Leo sit on tall painted carousel horses with waist straps buckled; Meera-tai stands on the platform beside them holding the brass pole. Silly Duck sits like a king on a tiny pony-sized carousel horse wearing a golden paper crown, chest puffed out. Calling Bird on a canopy pole in a tiny bow tie.",
+      "calling_bird_accessory": "Tiny red bow tie",
+      "image": "assets/scenes/scene_03.jpg",
+      "routine_word": {
+        "mr": "घोडा",
+        "translit": "Ghoḍā",
+        "phonetic": "gho-daa",
+        "en": "Horse",
+        "audio_slug": "mr_03_ghoda",
+        "vocab_card_image": "assets/vocab_cards/card_03_ghoda.jpg",
+        "vocab_card_visual": "One classic painted wooden carousel horse in soft cream and teal with a gentle golden saddle on a slender brass pole centered on warm cream watercolor paper, zero crown, zero text"
+      },
+      "comedy_word": {
+        "mr": "मुकुट!",
+        "translit": "Mukuṭ!",
+        "phonetic": "mu-kut!",
+        "en": "Crown!",
+        "audio_slug": "mr_03_mukut",
+        "vocab_card_image": "assets/vocab_cards/card_03_mukut.jpg",
+        "vocab_card_visual": "A single cute folded shiny golden paper toy crown sitting alone on textured warm cream watercolor paper, zero horse, zero duck, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo sitting on?",
+        "question_mr": "माया आणि लिओ कशावर बसलेत?",
+        "question_phonetic": "Maya aa-ni Leo ka-shaa-var bas-layt?",
+        "question_audio_slug": "q_03_horse",
+        "correct_sentence_mr": "हो! माया आणि लिओ पट्टा लावून रंगीत घोड्यांवर बसलेत!",
+        "correct_sentence_phonetic": "ho! Maya aa-ni Leo pat-taa laa-voon ran-geet ghod-yaan-var bas-layt!",
+        "correct_sentence_en": "Yes! Maya and Leo are buckled in on colorful horses!",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "मुकुट तर बदकाच्या डोक्यावर आहे! माया आणि लिओ घोड्यांवर बसलेत.",
+        "comedy_sentence_phonetic": "mu-kut tar ba-daa-kaa-chyaa do-kyaa-var aa-hay! Maya aa-ni Leo ghod-yaan-var bas-layt.",
+        "comedy_sentence_en": "The crown is on Duck's head! Maya and Leo are sitting on horses.",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "घोड्यांवर",
+          "phonetic": "ghod-yaan-var",
+          "en": "On horses",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "मुकुटांवर!",
+          "phonetic": "mu-ku-taan-var!",
+          "en": "On crowns!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo is sitting on a horse.",
+        "target_mr": "लिओ घोड्यावर बसलाय.",
+        "target_phonetic": "Leo ghod-yaa-var bas-laay.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओ) + where (घोड्यावर) + verb (बसलाय.) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "घोड्यावर",
+            "phonetic": "ghod-yaa-var",
+            "en": "on a horse",
+            "audio_slug": "sq_ghodyavar"
+          },
+          {
+            "mr": "बसलाय.",
+            "phonetic": "bas-laay",
+            "en": "is sitting",
+            "audio_slug": "sq_baslay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया आणि लिओ रंगीत घोड्यांवर बसलेत. बदक मुकुट घालून म्हणतं, \"छोटा घोडा!\"",
+            "story_phonetic": "Maya aa-ni Leo ran-geet ghod-yaan-var bas-layt. ba-dak mu-kut ghaa-loon mhan-ta, \"cho-taa gho-daa!\"",
+            "story_en": "Maya and Leo are sitting on colorful horses. Duck wears a crown and says, “Tiny horse!”",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "त्यानंतर माया आणि लिओ गोल फिरणाऱ्या रंगीत घोड्यांवर पट्टा लावून बसतात. मीरा-ताई शेजारी उभी आहे. बदक सोनेरी मुकुट घालून म्हणतं, \"हा घोडा अगदी छोटा आहे!\"",
+            "story_phonetic": "tyaa-nan-tar Maya aa-ni Leo gol phir-naa-ryaa ran-geet ghod-yaan-var pat-taa laa-voon bas-taat. Meera-taa-ee shay-jaa-ree oo-bhee aa-hay. ba-dak so-nay-ree mu-kut ghaa-loon mhan-ta, \"haa gho-daa a-gdee cho-taa aa-hay!\"",
+            "story_en": "After that, Maya and Leo buckle in on colorful horses that go round and round. Meera-tai stands right beside them. Duck wears a golden crown and says, “This horse is so tiny!”",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "त्यानंतर सगळे सोनेरी चक्राकडे जातात. माया आणि लिओ पट्टा लावून उंच, रंगीत घोड्यांवर बसतात, आणि मीरा-ताई शेजारी उभी राहून खांब धरते. बदक एका छोट्या घोड्यावर सोनेरी मुकुट घालून राजासारखं बसलंय आणि ऐटीत म्हणतंय, \"हा घोडा अगदी छोटा आहे!\"",
+            "story_phonetic": "tyaa-nan-tar sag-lay so-nay-ree chak-raa-ka-day jaa-taat. Maya aa-ni Leo pat-taa laa-voon unch, ran-geet ghod-yaan-var bas-taat, aa-ni Meera-taa-ee shay-jaa-ree oo-bhee raa-hoon khaamb dhar-tay. ba-dak ay-kaa cho-tyaa ghod-yaa-var so-nay-ree mu-kut ghaa-loon raa-jaa-saar-kha bas-lay aa-ni ai-teet mhan-tay, \"haa gho-daa a-gdee cho-taa aa-hay!\"",
+            "story_en": "After that, everyone heads to the golden carousel. Maya and Leo buckle in on tall, colorful horses, and Meera-tai stands beside them holding the pole. Duck sits like a king on a little horse wearing a golden crown and proudly says, “This horse is so tiny!”",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50.5,
+          "cy": 58.0,
+          "rx": 26.0,
+          "ry": 34.0
+        },
+        "comedy": {
+          "cx": 85.0,
+          "cy": 66.5,
+          "rx": 10.0,
+          "ry": 23.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "carousel_wide",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "The golden carousel",
+          "region": {
+            "cx": 50.0,
+            "cy": 48.0,
+            "rx": 46.5,
+            "ry": 43.0
+          },
+          "match": {
+            "3": "त्यानंतर सगळे सोनेरी चक्राकडे जातात."
+          }
+        },
+        {
+          "id": "kids_horses",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo on horses",
+          "region": {
+            "cx": 50.5,
+            "cy": 58.0,
+            "rx": 26.0,
+            "ry": 34.0
+          },
+          "match": {
+            "1": "माया आणि लिओ रंगीत घोड्यांवर बसलेत.",
+            "2": "त्यानंतर माया आणि लिओ गोल फिरणाऱ्या रंगीत घोड्यांवर पट्टा लावून बसतात.",
+            "3": "माया आणि लिओ पट्टा लावून उंच, रंगीत घोड्यांवर बसतात,"
+          }
+        },
+        {
+          "id": "meera_beside",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Meera-tai stands beside",
+          "region": {
+            "cx": 21.5,
+            "cy": 60.0,
+            "rx": 9.5,
+            "ry": 34.0
+          },
+          "match": {
+            "2": "मीरा-ताई शेजारी उभी आहे.",
+            "3": "आणि मीरा-ताई शेजारी उभी राहून खांब धरते."
+          }
+        },
+        {
+          "id": "duck_crown",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck in a crown",
+          "region": {
+            "cx": 85.0,
+            "cy": 66.5,
+            "rx": 10.0,
+            "ry": 23.0
+          },
+          "match": {
+            "1": "बदक मुकुट घालून म्हणतं, \"छोटा घोडा!\"",
+            "2": "बदक सोनेरी मुकुट घालून म्हणतं, \"हा घोडा अगदी छोटा आहे!\"",
+            "3": "बदक एका छोट्या घोड्यावर सोनेरी मुकुट घालून राजासारखं बसलंय आणि ऐटीत म्हणतंय, \"हा घोडा अगदी छोटा आहे!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_teacup_dizzy",
+      "setting": "teacup_ride",
+      "visual_summary": "Spinning-cups ride under a lantern-strung canopy. Rohan-dada, Maya and Leo sit inside a giant blue-and-yellow cup, laughing, Rohan gently turning the center wheel. In a tiny cup beside them, Silly Duck has spun its wheel far too fast — swirly eyes, curly feather drooping, little dizzy stars circling its head. Calling Bird clings to the canopy holding a tiny spiral lollipop.",
+      "calling_bird_accessory": "Tiny pastel spiral lollipop",
+      "image": "assets/scenes/scene_04.jpg",
+      "routine_word": {
+        "mr": "कप",
+        "translit": "Kap",
+        "phonetic": "kap",
+        "en": "Cup",
+        "audio_slug": "mr_04_kap",
+        "vocab_card_image": "assets/vocab_cards/card_04_kap.jpg",
+        "vocab_card_visual": "A single plain cheerful painted sky-blue and sunny-yellow round teacup sitting on a matching saucer centered on warm cream watercolor paper, zero swirls, zero duck, zero text"
+      },
+      "comedy_word": {
+        "mr": "चक्कर!",
+        "translit": "Chakkar!",
+        "phonetic": "chak-kar!",
+        "en": "Dizzy!",
+        "audio_slug": "mr_04_chakkar",
+        "vocab_card_image": "assets/vocab_cards/card_04_chakkar.jpg",
+        "vocab_card_visual": "Cute cream-white Silly Duck with one curly top feather showing comical swirly spiral eyes and soft golden dizzy stars and swirl arcs circling its head on warm cream watercolor paper, zero cup, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is everyone spinning around in?",
+        "question_mr": "सगळे कशात बसून फिरतायत?",
+        "question_phonetic": "sag-lay ka-shaat ba-soon phir-taayt?",
+        "question_audio_slug": "q_04_cup",
+        "correct_sentence_mr": "हो! सगळे मोठ्या कपात गोल गोल फिरतायत—हुर्रे!",
+        "correct_sentence_phonetic": "ho! sag-lay mo-thyaa ka-paat gol gol phir-taayt—hur-ray!",
+        "correct_sentence_en": "Yes! Everyone is spinning round and round in a big cup—hooray!",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "बादलीत? नाही! सगळे मोठ्या कपात फिरतायत—आणि बदकाला चक्कर आली!",
+        "comedy_sentence_phonetic": "baad-leet? naa-hee! sag-lay mo-thyaa ka-paat phir-taayt—aa-ni ba-daa-kaa-laa chak-kar aa-lee!",
+        "comedy_sentence_en": "In a bucket? No! Everyone is spinning in a big cup—and Duck got dizzy!",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "मोठ्या कपात",
+          "phonetic": "mo-thyaa ka-paat",
+          "en": "In a big cup",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "मोठ्या बादलीत!",
+          "phonetic": "mo-thyaa baad-leet!",
+          "en": "In a big bucket!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is dizzy.",
+        "target_mr": "बदकाला चक्कर आली.",
+        "target_phonetic": "ba-daa-kaa-laa chak-kar aa-lee.",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदकाला) + what (चक्कर) + verb (आली.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदकाला",
+            "phonetic": "ba-daa-kaa-laa",
+            "en": "to Duck",
+            "audio_slug": "sq_badakala"
+          },
+          {
+            "mr": "चक्कर",
+            "phonetic": "chak-kar",
+            "en": "dizzy",
+            "audio_slug": "mr_04_chakkar"
+          },
+          {
+            "mr": "आली.",
+            "phonetic": "aa-lee",
+            "en": "came",
+            "audio_slug": "sq_aali"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "घोडा",
+            "phonetic": "gho-daa",
+            "en": "horse",
+            "audio_slug": "mr_03_ghoda"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "सगळे मोठ्या कपात गोल गोल फिरतायत. बदकाला आता चक्कर आली!",
+            "story_phonetic": "sag-lay mo-thyaa ka-paat gol gol phir-taayt. ba-daa-kaa-laa aa-taa chak-kar aa-lee!",
+            "story_en": "Everyone is spinning round and round in a big cup. Duck is dizzy now!",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "मग रोहन-दादा, माया आणि लिओ एका मोठ्या फिरत्या कपात बसतात. कप गोल गोल फिरतो, आणि सगळे हसतात. पण छोट्या कपातल्या बदकाला मात्र चक्कर आली!",
+            "story_phonetic": "mag Rohan-daa-daa, Maya aa-ni Leo ay-kaa mo-thyaa phir-tyaa ka-paat bas-taat. kap gol gol phir-to, aa-ni sag-lay has-taat. pan cho-tyaa ka-paat-lyaa ba-daa-kaa-laa maa-tra chak-kar aa-lee!",
+            "story_en": "Then Rohan-dada, Maya, and Leo sit in a big spinning cup. The cup spins round and round, and everyone laughs. But Duck, in the little cup, gets dizzy!",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "थोड्या वेळाने रोहन-दादा, माया आणि लिओ एका मोठ्या निळ्या-पिवळ्या कपात बसतात, आणि दादा मधलं चाक हळूहळू फिरवतो. \"हुर्रे!\" कप गोल गोल फिरतो! शेजारच्या छोट्या कपात बदक जोरजोरात चाक फिरवतं—पण लवकरच त्याचे डोळे गरगरतात, आणि बदकाला जोरदार चक्कर येते!",
+            "story_phonetic": "tho-dyaa vay-laa-nay Rohan-daa-daa, Maya aa-ni Leo ay-kaa mo-thyaa ni-lyaa-piv-lyaa ka-paat bas-taat, aa-ni daa-daa madh-la chaak ha-loo-ha-loo phi-rav-to. \"hur-ray!\" kap gol gol phir-to! shay-jaar-chyaa cho-tyaa ka-paat ba-dak jor-jo-raat chaak phi-ra-va-ta—pan lav-ka-rach tyaa-chay do-lay gar-gar-taat, aa-ni ba-daa-kaa-laa jor-daar chak-kar yay-tay!",
+            "story_en": "A little later, Rohan-dada, Maya, and Leo sit in a big blue-and-yellow cup, and Dada slowly turns the center wheel. “Hooray!” The cup spins round and round! In the little cup next door, Duck spins its wheel super fast—but soon its eyes go swirly, and Duck gets really dizzy!",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.58
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 38.0,
+          "cy": 56.5,
+          "rx": 25.0,
+          "ry": 36.0
+        },
+        "comedy": {
+          "cx": 79.5,
+          "cy": 66.5,
+          "rx": 11.5,
+          "ry": 20.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "big_cup",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Three in the big cup",
+          "region": {
+            "cx": 38.0,
+            "cy": 56.5,
+            "rx": 25.0,
+            "ry": 36.0
+          },
+          "match": {
+            "1": "सगळे मोठ्या कपात गोल गोल फिरतायत.",
+            "2": "मग रोहन-दादा, माया आणि लिओ एका मोठ्या फिरत्या कपात बसतात.",
+            "3": "थोड्या वेळाने रोहन-दादा, माया आणि लिओ एका मोठ्या निळ्या-पिवळ्या कपात बसतात,"
+          }
+        },
+        {
+          "id": "rohan_wheel",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Rohan-dada turns the wheel",
+          "region": {
+            "cx": 33.5,
+            "cy": 48.0,
+            "rx": 10.5,
+            "ry": 20.0
+          },
+          "match": {
+            "3": "आणि दादा मधलं चाक हळूहळू फिरवतो."
+          }
+        },
+        {
+          "id": "duck_dizzy",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Dizzy Duck in the tiny cup",
+          "region": {
+            "cx": 79.5,
+            "cy": 66.5,
+            "rx": 11.5,
+            "ry": 20.5
+          },
+          "match": {
+            "1": "बदकाला आता चक्कर आली!",
+            "2": "पण छोट्या कपातल्या बदकाला मात्र चक्कर आली!",
+            "3": "शेजारच्या छोट्या कपात बदक जोरजोरात चाक फिरवतं—पण लवकरच त्याचे डोळे गरगरतात, आणि बदकाला जोरदार चक्कर येते!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_boat_bridge",
+      "setting": "storybook_canal",
+      "visual_summary": "Calm, shady canal with lily pads and willow trees. Mom, Mami, Maya and Leo sit in a small wooden boat wearing bright life jackets, gliding toward a low arched stone bridge. Silly Duck (recovered) sits on the bow and quacks up at the bridge; faint watercolor echo ripples drawn under the arch. Calling Bird on the bridge railing in a tiny sailor cap.",
+      "calling_bird_accessory": "Tiny white sailor cap",
+      "image": "assets/scenes/scene_05.jpg",
+      "routine_word": {
+        "mr": "होडी",
+        "translit": "Hoḍī",
+        "phonetic": "ho-dee",
+        "en": "Boat",
+        "audio_slug": "mr_05_hodi",
+        "vocab_card_image": "assets/vocab_cards/card_05_hodi.jpg",
+        "vocab_card_visual": "A single cozy small wooden rowboat gliding gently on calm soft blue-green watercolor ripples with a tiny lily pad on warm cream paper, zero bridge, zero text"
+      },
+      "comedy_word": {
+        "mr": "पूल!",
+        "translit": "Pūl!",
+        "phonetic": "pool!",
+        "en": "Bridge!",
+        "audio_slug": "mr_05_pool",
+        "vocab_card_image": "assets/vocab_cards/card_05_pool.jpg",
+        "vocab_card_visual": "A single charming low arched stone footbridge spanning calm watercolor water centered on warm cream paper, zero boat, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Mom, Mami, Maya, and Leo riding on the water?",
+        "question_mr": "आई, मामी, माया आणि लिओ पाण्यावर कशातून फिरतायत?",
+        "question_phonetic": "aa-ee, maa-mee, Maya aa-ni Leo paa-nyaa-var ka-shaa-toon phir-taayt?",
+        "question_audio_slug": "q_05_boat",
+        "correct_sentence_mr": "हो! सगळे शांत होडीतून फिरतायत, आणि वर दगडी पूल आहे!",
+        "correct_sentence_phonetic": "ho! sag-lay shaant ho-dee-toon phir-taayt, aa-ni var dag-dee pool aa-hay!",
+        "correct_sentence_en": "Yes! Everyone is riding in a calm boat, and above is a stone bridge!",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "कप तर गोल गोल फिरणारा होता! आता सगळे शांत होडीतून फिरतायत.",
+        "comedy_sentence_phonetic": "kap tar gol gol phir-naa-raa ho-taa! aa-taa sag-lay shaant ho-dee-toon phir-taayt.",
+        "comedy_sentence_en": "The cup was for spinning round and round! Now everyone is riding in a calm boat.",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "होडीतून",
+          "phonetic": "ho-dee-toon",
+          "en": "In a boat",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "कपातून!",
+          "phonetic": "ka-paa-toon!",
+          "en": "In a cup!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The boat is floating slowly.",
+        "target_mr": "होडी हळू तरंगतेय.",
+        "target_phonetic": "ho-dee ha-loo ta-rang-tay.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (होडी) + how (हळू) + verb (तरंगतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "होडी",
+            "phonetic": "ho-dee",
+            "en": "boat",
+            "audio_slug": "mr_05_hodi"
+          },
+          {
+            "mr": "हळू",
+            "phonetic": "ha-loo",
+            "en": "slowly",
+            "audio_slug": "sq_halu"
+          },
+          {
+            "mr": "तरंगतेय.",
+            "phonetic": "ta-rang-tay",
+            "en": "is floating",
+            "audio_slug": "sq_tarangtey"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "महाल",
+            "phonetic": "ma-haal",
+            "en": "castle",
+            "audio_slug": "mr_02_mahal"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आता सगळे शांत होडीत बसलेत. वर दगडी पूल आहे! बदक \"क्वॅक!\" म्हणतं आणि आवाज घुमतो.",
+            "story_phonetic": "aa-taa sag-lay shaant ho-deet bas-layt. var dag-dee pool aa-hay! ba-dak \"kwack!\" mhan-ta aa-ni aa-vaaj ghum-to.",
+            "story_en": "Now everyone is sitting in a calm boat. Above is a stone bridge! Duck says “Quack!” and the sound echoes.",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "आता आई, मामी, माया आणि लिओ एका शांत होडीत बसतात. होडी हळूच पाण्यावर तरंगते. वर दगडी पूल आहे! बदक \"क्वॅक!\" म्हणतं, आणि पुलाखाली आवाज घुमतो.",
+            "story_phonetic": "aa-taa aa-ee, maa-mee, Maya aa-ni Leo ay-kaa shaant ho-deet bas-taat. ho-dee ha-looch paa-nyaa-var ta-rang-tay. var dag-dee pool aa-hay! ba-dak \"kwack!\" mhan-ta, aa-ni pu-laa-khaa-lee aa-vaaj ghum-to.",
+            "story_en": "Now Mom, Mami, Maya, and Leo sit in a calm boat. The boat floats gently on the water. Above is a stone bridge! Duck says “Quack!” and the sound echoes under the bridge.",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "चक्कर थांबल्यावर आई, मामी, माया आणि लिओ लाईफ-जॅकेट घालून एका लाकडी होडीत बसतात, आणि होडी शांत पाण्यावर हळूहळू पुढे तरंगते. वर कमानीसारखा दगडी पूल आहे! बदक \"क्वॅक!\" म्हणतं, आणि पुलाखाली प्रतिध्वनी घुमतो—\"क्वॅक... क्वॅक... क्वॅक!\" आता बदक खूप खूश आहे!",
+            "story_phonetic": "chak-kar thaam-blyaa-var aa-ee, maa-mee, Maya aa-ni Leo life-jacket ghaa-loon ay-kaa laak-dee ho-deet bas-taat, aa-ni ho-dee shaant paa-nyaa-var ha-loo-ha-loo poo-dhay ta-rang-tay. var ka-maa-nee-saar-khaa dag-dee pool aa-hay! ba-dak \"kwack!\" mhan-ta, aa-ni pu-laa-khaa-lee pra-ti-dhwa-nee ghum-to—\"kwack... kwack... kwack!\" aa-taa ba-dak khoop khoosh aa-hay!",
+            "story_en": "Once the dizziness stops, Mom, Mami, Maya, and Leo put on life jackets and sit in a wooden boat, which floats slowly ahead on the calm water. Above is an arched stone bridge! Duck says “Quack!” and an echo rings under the bridge—“Quack... quack... quack!” Duck is so happy now!",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.58
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 38.0,
+          "cy": 59.0,
+          "rx": 27.5,
+          "ry": 30.0
+        },
+        "comedy": {
+          "cx": 75.5,
+          "cy": 48.0,
+          "rx": 23.0,
+          "ry": 26.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "boat_ride",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Family in the boat",
+          "region": {
+            "cx": 38.0,
+            "cy": 59.0,
+            "rx": 27.5,
+            "ry": 30.0
+          },
+          "match": {
+            "1": "आता सगळे शांत होडीत बसलेत.",
+            "2": "आता आई, मामी, माया आणि लिओ एका शांत होडीत बसतात.",
+            "3": "चक्कर थांबल्यावर आई, मामी, माया आणि लिओ लाईफ-जॅकेट घालून एका लाकडी होडीत बसतात,"
+          }
+        },
+        {
+          "id": "stone_bridge",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "The arched stone bridge",
+          "region": {
+            "cx": 75.5,
+            "cy": 48.0,
+            "rx": 23.0,
+            "ry": 26.5
+          },
+          "match": {
+            "1": "वर दगडी पूल आहे!",
+            "2": "वर दगडी पूल आहे!",
+            "3": "वर कमानीसारखा दगडी पूल आहे!"
+          }
+        },
+        {
+          "id": "duck_echo",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck quacks for the echo",
+          "region": {
+            "cx": 61.5,
+            "cy": 54.5,
+            "rx": 11.5,
+            "ry": 18.0
+          },
+          "match": {
+            "1": "बदक \"क्वॅक!\" म्हणतं आणि आवाज घुमतो.",
+            "2": "बदक \"क्वॅक!\" म्हणतं, आणि पुलाखाली आवाज घुमतो.",
+            "3": "बदक \"क्वॅक!\" म्हणतं, आणि पुलाखाली प्रतिध्वनी घुमतो—\"क्वॅक... क्वॅक... क्वॅक!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_icecream_shade",
+      "setting": "park_plaza",
+      "visual_summary": "Shady plaza under a big leafy tree, benches, hot bright sun beyond the shade line. Mami hands out colorful ice-cream cones; Maya & Meera-tai chat as they eat, Rohan-dada grins, Leo has a drop of strawberry ice cream on his nose. Silly Duck has gulped half a cone in one bite — eyes squeezed shut, curly feather shivering, tiny frosty swirls around it. Calling Bird on the bench back in tiny sunglasses.",
+      "calling_bird_accessory": "Tiny dark round sunglasses",
+      "image": "assets/scenes/scene_06.jpg",
+      "routine_word": {
+        "mr": "आइस्क्रीम",
+        "translit": "Āiskrīm",
+        "phonetic": "ice-cream",
+        "en": "Ice cream",
+        "audio_slug": "mr_06_icecream",
+        "vocab_card_image": "assets/vocab_cards/card_06_icecream.jpg",
+        "vocab_card_visual": "One cheerful waffle ice-cream cone topped with soft pink strawberry and creamy vanilla scoops centered on warm cream watercolor paper, zero frost swirls, zero text"
+      },
+      "comedy_word": {
+        "mr": "थंड!",
+        "translit": "Ṭhaṇḍ!",
+        "phonetic": "thand!",
+        "en": "Cold!",
+        "audio_slug": "mr_06_thand",
+        "vocab_card_image": "assets/vocab_cards/card_06_thand.jpg",
+        "vocab_card_visual": "Delicate pale frosty-blue watercolor snowflakes and soft chilly wind swirls floating around a tiny frosted ice cube on warm cream paper, zero cone, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is everyone eating in the shade?",
+        "question_mr": "दुपारी सगळे सावलीत काय खातायत?",
+        "question_phonetic": "du-paa-ree sag-lay saav-leet kaay khaa-taayt?",
+        "question_audio_slug": "q_06_icecream",
+        "correct_sentence_mr": "हो! दुपारी सगळे सावलीत गार आइस्क्रीम खातायत!",
+        "correct_sentence_phonetic": "ho! du-paa-ree sag-lay saav-leet gaar ice-cream khaa-taayt!",
+        "correct_sentence_en": "Yes! In the afternoon everyone is eating cool ice cream in the shade!",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "इतक्या उन्हात गरम सूप? नाही रे! सगळे गार आइस्क्रीम खातायत.",
+        "comedy_sentence_phonetic": "it-kyaa un-haat ga-ram soop? naa-hee ray! sag-lay gaar ice-cream khaa-taayt.",
+        "comedy_sentence_en": "Hot soup in all this sun? No way! Everyone is eating cool ice cream.",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "गार आइस्क्रीम",
+          "phonetic": "gaar ice-cream",
+          "en": "Cool ice cream",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "गरम सूप!",
+          "phonetic": "ga-ram soop!",
+          "en": "Hot soup!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The ice cream is cold.",
+        "target_mr": "आइस्क्रीम थंड आहे.",
+        "target_phonetic": "ice-cream thand aa-hay.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (आइस्क्रीम) + describing word (थंड) + verb (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "आइस्क्रीम",
+            "phonetic": "ice-cream",
+            "en": "ice cream",
+            "audio_slug": "mr_06_icecream"
+          },
+          {
+            "mr": "थंड",
+            "phonetic": "thand",
+            "en": "cold",
+            "audio_slug": "mr_06_thand"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "थंडी",
+            "phonetic": "than-dee",
+            "en": "cold weather",
+            "audio_slug": "sq_thandi"
+          },
+          {
+            "mr": "खातोय",
+            "phonetic": "khaa-toy",
+            "en": "is eating",
+            "audio_slug": "sq_khatoy"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "दुपारी सगळे सावलीत आइस्क्रीम खातायत. बदक थरथरतं—\"अरे बापरे, किती थंड!\"",
+            "story_phonetic": "du-paa-ree sag-lay saav-leet ice-cream khaa-taayt. ba-dak thar-thar-ta—\"a-ray baap-ray, kit-tee thand!\"",
+            "story_en": "In the afternoon, everyone is eating ice cream in the shade. Duck shivers—“Oh my, so cold!”",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "दुपारी ऊन खूप आहे, म्हणून सगळे झाडाखाली सावलीत बसून आइस्क्रीम खातायत. लिओ हळूहळू चाटतोय, पण बदक एकदम मोठा घास घेतं—\"अरे बापरे, किती थंड!\"",
+            "story_phonetic": "du-paa-ree oon khoop aa-hay, mha-noon sag-lay jhaa-daa-khaa-lee saav-leet ba-soon ice-cream khaa-taayt. Leo ha-loo-ha-loo chaat-toy, pan ba-dak ayk-dam mo-thaa ghaas gay-ta—\"a-ray baap-ray, kit-tee thand!\"",
+            "story_en": "In the afternoon it's very sunny, so everyone sits in the shade under a tree eating ice cream. Leo licks slowly, but Duck takes one huge bite—“Oh my, so cold!”",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "दुपारी ऊन तापलंय, म्हणून मामी सगळ्यांना गार सावलीत घेऊन जाते, आणि प्रत्येकाला रंगीत आइस्क्रीम मिळतं. माया आणि मीरा-ताई गप्पा मारत खातायत, लिओच्या नाकावर आइस्क्रीमचा थेंब लागलाय, आणि बदक एकाच घासात अर्धा कोन गिळतं—\"अरे बापरे! किती थंड!\" त्याचं कुरळं पीस थरथरतंय!",
+            "story_phonetic": "du-paa-ree oon taap-lay, mha-noon maa-mee sag-lyaan-naa gaar saav-leet gay-oon jaa-tay, aa-ni prat-yay-kaa-laa ran-geet ice-cream mil-ta. Maya aa-ni Meera-taa-ee gap-paa maa-rat khaa-taayt, Leo-chyaa naa-kaa-var ice-cream-chaa thaymb laag-laay, aa-ni ba-dak ay-kaach ghaa-saat ar-dhaa kon gil-ta—\"a-ray baap-ray! kit-tee thand!\" tyaa-cha kur-la pees thar-thar-tay!",
+            "story_en": "In the afternoon the sun is hot, so Mami takes everyone into the cool shade, and each one gets a colorful ice cream. Maya and Meera-tai chat while they eat, a drop of ice cream is on Leo's nose, and Duck gulps half a cone in one bite—“Oh my! So cold!” Its curly feather is shivering!",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.58
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 48.5,
+          "cy": 55.0,
+          "rx": 41.0,
+          "ry": 33.0
+        },
+        "comedy": {
+          "cx": 68.5,
+          "cy": 80.5,
+          "rx": 9.0,
+          "ry": 16.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "shade_icecream",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Ice cream in the shade",
+          "region": {
+            "cx": 48.5,
+            "cy": 55.0,
+            "rx": 41.0,
+            "ry": 33.0
+          },
+          "match": {
+            "1": "दुपारी सगळे सावलीत आइस्क्रीम खातायत.",
+            "2": "म्हणून सगळे झाडाखाली सावलीत बसून आइस्क्रीम खातायत.",
+            "3": "म्हणून मामी सगळ्यांना गार सावलीत घेऊन जाते, आणि प्रत्येकाला रंगीत आइस्क्रीम मिळतं."
+          }
+        },
+        {
+          "id": "maya_meera",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Meera-tai chat",
+          "region": {
+            "cx": 41.0,
+            "cy": 58.0,
+            "rx": 16.5,
+            "ry": 27.5
+          },
+          "match": {
+            "3": "माया आणि मीरा-ताई गप्पा मारत खातायत,"
+          }
+        },
+        {
+          "id": "leo_lick",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo and his ice cream",
+          "region": {
+            "cx": 80.0,
+            "cy": 56.5,
+            "rx": 8.5,
+            "ry": 22.0
+          },
+          "match": {
+            "2": "लिओ हळूहळू चाटतोय,",
+            "3": "लिओच्या नाकावर आइस्क्रीमचा थेंब लागलाय,"
+          }
+        },
+        {
+          "id": "duck_cold",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck's brain-freeze",
+          "region": {
+            "cx": 68.5,
+            "cy": 80.5,
+            "rx": 9.0,
+            "ry": 16.5
+          },
+          "match": {
+            "1": "बदक थरथरतं—\"अरे बापरे, किती थंड!\"",
+            "2": "पण बदक एकदम मोठा घास घेतं—\"अरे बापरे, किती थंड!\"",
+            "3": "आणि बदक एकाच घासात अर्धा कोन गिळतं—\"अरे बापरे! किती थंड!\" त्याचं कुरळं पीस थरथरतंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_pink_balloons",
+      "setting": "park_plaza",
+      "visual_summary": "Same plaza, sunnier edge, near a (text-free) balloon cart. Meera-tai hands Maya and Leo light-pink balloons; the two jump with joy. Silly Duck has tied its own small pink balloon's string around one orange foot and stands on tiptoe as the balloon tugs upward (feet stay on the ground — safe). Calling Bird holding a tiny pink balloon in its beak.",
+      "calling_bird_accessory": "Tiny pink balloon string in beak",
+      "image": "assets/scenes/scene_07.jpg",
+      "routine_word": {
+        "mr": "गुलाबी",
+        "translit": "Gulābī",
+        "phonetic": "gu-laa-bee",
+        "en": "Pink",
+        "audio_slug": "mr_07_gulabi",
+        "vocab_card_image": "assets/vocab_cards/card_07_gulabi.jpg",
+        "vocab_card_visual": "A soft pastel pink watercolor paint swatch beside a plump light-pink balloon centered on warm cream watercolor paper, zero loose string curl, zero text"
+      },
+      "comedy_word": {
+        "mr": "दोरा!",
+        "translit": "Dorā!",
+        "phonetic": "do-raa!",
+        "en": "String!",
+        "audio_slug": "mr_07_dora",
+        "vocab_card_image": "assets/vocab_cards/card_07_dora.jpg",
+        "vocab_card_visual": "A single delicate curled white cotton string tied into a neat loop lying alone on textured warm cream watercolor paper, zero balloon, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are the balloons like?",
+        "question_mr": "फुगे कसे आहेत?",
+        "question_phonetic": "phu-gay ka-say aa-hayt?",
+        "question_audio_slug": "q_07_pink",
+        "correct_sentence_mr": "हो! मीरा-ताईने हलके गुलाबी फुगे दिलेत!",
+        "correct_sentence_phonetic": "ho! Meera-taa-ee-nay hal-kay gu-laa-bee phu-gay di-layt!",
+        "correct_sentence_en": "Yes! Meera-tai gave them light pink balloons!",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "चौकोनी फुगे? गंमतच! फुगे गोल आणि गुलाबी आहेत.",
+        "comedy_sentence_phonetic": "chau-ko-nee phu-gay? gam-ma-tach! phu-gay gol aa-ni gu-laa-bee aa-hayt.",
+        "comedy_sentence_en": "Square balloons? How silly! The balloons are round and pink.",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "गुलाबी",
+          "phonetic": "gu-laa-bee",
+          "en": "Pink",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "चौकोनी!",
+          "phonetic": "chau-ko-nee!",
+          "en": "Square!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The balloon is pink.",
+        "target_mr": "फुगा गुलाबी आहे.",
+        "target_phonetic": "phu-gaa gu-laa-bee aa-hay.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "What (फुगा) + color (गुलाबी) + verb (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "फुगा",
+            "phonetic": "phu-gaa",
+            "en": "balloon",
+            "audio_slug": "sq_phuga"
+          },
+          {
+            "mr": "गुलाबी",
+            "phonetic": "gu-laa-bee",
+            "en": "pink",
+            "audio_slug": "mr_07_gulabi"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "फुगे",
+            "phonetic": "phu-gay",
+            "en": "balloons",
+            "audio_slug": "sq_phuge"
+          },
+          {
+            "mr": "उडतोय",
+            "phonetic": "ud-toy",
+            "en": "is flying",
+            "audio_slug": "sq_udtoy"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मीरा-ताई माया आणि लिओला गुलाबी फुगे देते. बदक फुग्याचा दोरा पायाला बांधतंय!",
+            "story_phonetic": "Meera-taa-ee Maya aa-ni Leo-laa gu-laa-bee phu-gay day-tay. ba-dak phu-gyaa-chaa do-raa paa-yaa-laa baandh-tay!",
+            "story_en": "Meera-tai gives Maya and Leo pink balloons. Duck is tying the balloon string to its foot!",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "मग मीरा-ताई माया आणि लिओला गुलाबी फुगे घेऊन देते. माया आणि लिओ खूश आहेत! बदक स्वतःच्या पायाला फुग्याचा दोरा बांधतंय आणि चवड्यांवर उभं राहतंय!",
+            "story_phonetic": "mag Meera-taa-ee Maya aa-ni Leo-laa gu-laa-bee phu-gay gay-oon day-tay. Maya aa-ni Leo khoosh aa-hayt! ba-dak swa-ta-haa-chyaa paa-yaa-laa phu-gyaa-chaa do-raa baandh-tay aa-ni chav-dyaan-var oo-bha raah-tay!",
+            "story_en": "Then Meera-tai buys Maya and Leo pink balloons. Maya and Leo are happy! Duck is tying the balloon string to its own foot and standing on tiptoe!",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "आइस्क्रीम संपल्यावर मीरा-ताई माया आणि लिओसाठी हलके गुलाबी फुगे घेते, आणि बदकासाठी एक छोटा. \"मस्त, ताई!\" दोघं आनंदाने उड्या मारतात. बदक आपल्या पायाला फुग्याचा दोरा बांधतंय, आणि फुगा वर ओढतो तेव्हा चवड्यांवर उभं राहून म्हणतंय, \"बघ, मी उडणार!\"",
+            "story_phonetic": "ice-cream sam-pa-lyaa-var Meera-taa-ee Maya aa-ni Leo-saa-thee hal-kay gu-laa-bee phu-gay gay-tay, aa-ni ba-daa-kaa-saa-thee ayk cho-taa. \"mast, taa-ee!\" do-gha aa-nan-daa-nay ud-yaa maar-taat. ba-dak aap-lyaa paa-yaa-laa phu-gyaa-chaa do-raa baandh-tay, aa-ni phu-gaa var odh-to tay-vhaa chav-dyaan-var oo-bha raa-hoon mhan-tay, \"bagh, mee ud-naar!\"",
+            "story_en": "When the ice cream is finished, Meera-tai buys light pink balloons for Maya and Leo, and a little one for Duck. “Awesome, Tai!” the two of them jump happily. Duck ties the balloon string to its foot, and when the balloon tugs upward, it stands on tiptoe saying, “Look, I'm going to fly!”",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.58
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 41.0,
+          "cy": 45.0,
+          "rx": 25.0,
+          "ry": 42.0
+        },
+        "comedy": {
+          "cx": 72.5,
+          "cy": 67.5,
+          "rx": 10.0,
+          "ry": 28.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "meera_balloons",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Meera-tai with pink balloons",
+          "region": {
+            "cx": 41.0,
+            "cy": 45.0,
+            "rx": 25.0,
+            "ry": 42.0
+          },
+          "match": {
+            "1": "मीरा-ताई माया आणि लिओला गुलाबी फुगे देते.",
+            "2": "मग मीरा-ताई माया आणि लिओला गुलाबी फुगे घेऊन देते.",
+            "3": "आइस्क्रीम संपल्यावर मीरा-ताई माया आणि लिओसाठी हलके गुलाबी फुगे घेते, आणि बदकासाठी एक छोटा."
+          }
+        },
+        {
+          "id": "kids_happy",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo jump for joy",
+          "region": {
+            "cx": 49.0,
+            "cy": 61.5,
+            "rx": 15.5,
+            "ry": 26.5
+          },
+          "match": {
+            "2": "माया आणि लिओ खूश आहेत!",
+            "3": "\"मस्त, ताई!\" दोघं आनंदाने उड्या मारतात."
+          }
+        },
+        {
+          "id": "duck_string",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck ties the string to its foot",
+          "region": {
+            "cx": 72.5,
+            "cy": 67.5,
+            "rx": 10.0,
+            "ry": 28.5
+          },
+          "match": {
+            "1": "बदक फुग्याचा दोरा पायाला बांधतंय!",
+            "2": "बदक स्वतःच्या पायाला फुग्याचा दोरा बांधतंय आणि चवड्यांवर उभं राहतंय!",
+            "3": "बदक आपल्या पायाला फुग्याचा दोरा बांधतंय, आणि फुगा वर ओढतो तेव्हा चवड्यांवर उभं राहून म्हणतंय, \"बघ, मी उडणार!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_sky_elephants",
+      "setting": "elephant_ride",
+      "visual_summary": "Sky-blue flying-elephant ride (original generic design: plain round sky-blue elephants with small ears, NO hats, NO character styling) rising gently over a flower garden. Leo & Rohan-dada share one elephant, Maya & Meera-tai another, all lap belts buckled. Silly Duck sits in Leo's lap with eyes squeezed shut, gripping tight — balloon tucked safely away. Calling Bird flies alongside in tiny aviator goggles.",
+      "calling_bird_accessory": "Tiny brass aviator goggles",
+      "image": "assets/scenes/scene_08.jpg",
+      "routine_word": {
+        "mr": "हत्ती",
+        "translit": "Hattī",
+        "phonetic": "hat-tee",
+        "en": "Elephant",
+        "audio_slug": "mr_08_hatti",
+        "vocab_card_image": "assets/vocab_cards/card_08_hatti.jpg",
+        "vocab_card_visual": "A single cute round plain pastel sky-blue toy elephant with small rounded ears and a smiling little trunk (NO hat, NO collar, generic original design) centered on warm cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "घट्ट!",
+        "translit": "Ghaṭṭ!",
+        "phonetic": "ghatt!",
+        "en": "Tight!",
+        "audio_slug": "mr_08_ghatta",
+        "vocab_card_image": "assets/vocab_cards/card_08_ghatta.jpg",
+        "vocab_card_visual": "Two gentle child hands holding firmly and tightly onto a smooth brass safety bar showing a cozy snug grip on warm cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "Which animal are Leo and Rohan-dada sitting on?",
+        "question_mr": "लिओ आणि रोहन-दादा कोणत्या प्राण्यावर बसलेत?",
+        "question_phonetic": "Leo aa-ni Rohan-daa-daa kon-tyaa praan-yaa-var bas-layt?",
+        "question_audio_slug": "q_08_elephant",
+        "correct_sentence_mr": "हो! लिओ आणि रोहन-दादा उडत्या हत्तीवर बसलेत—वा, किती उंच!",
+        "correct_sentence_phonetic": "ho! Leo aa-ni Rohan-daa-daa ud-tyaa hat-tee-var bas-layt—vaa, kit-tee unch!",
+        "correct_sentence_en": "Yes! Leo and Rohan-dada are sitting on a flying elephant—wow, so high!",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "बदकावर? बदक तर लिओच्या मांडीवर घट्ट बसलंय! ते उडत्या हत्तीवर बसलेत.",
+        "comedy_sentence_phonetic": "ba-daa-kaa-var? ba-dak tar Leo-chyaa maan-dee-var ghatt bas-lay! tay ud-tyaa hat-tee-var bas-layt.",
+        "comedy_sentence_en": "On Duck? Duck is sitting tight in Leo's lap! They are sitting on a flying elephant.",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "हत्तीवर",
+          "phonetic": "hat-tee-var",
+          "en": "On an elephant",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "बदकावर!",
+          "phonetic": "ba-daa-kaa-var!",
+          "en": "On Duck!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is holding on tight.",
+        "target_mr": "बदक घट्ट पकडतंय.",
+        "target_phonetic": "ba-dak ghatt pa-ka-da-tay.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + how (घट्ट) + verb (पकडतंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "घट्ट",
+            "phonetic": "ghatt",
+            "en": "tight",
+            "audio_slug": "mr_08_ghatta"
+          },
+          {
+            "mr": "पकडतंय.",
+            "phonetic": "pa-ka-da-tay",
+            "en": "is holding",
+            "audio_slug": "sq_pakadtay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "हत्ती",
+            "phonetic": "hat-tee",
+            "en": "elephant",
+            "audio_slug": "mr_08_hatti"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "लिओ आणि रोहन-दादा उडत्या हत्तीवर बसलेत. बदक घट्ट पकडून बसलंय—\"किती उंच!\"",
+            "story_phonetic": "Leo aa-ni Rohan-daa-daa ud-tyaa hat-tee-var bas-layt. ba-dak ghatt pa-ka-doon bas-lay—\"kit-tee unch!\"",
+            "story_en": "Leo and Rohan-dada are sitting on a flying elephant. Duck is holding on tight—“So high!”",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "नंतर सगळे उडत्या हत्तींच्या राईडवर जातात. लिओ आणि रोहन-दादा एका हत्तीवर पट्टा लावून बसलेत, आणि हत्ती हळूच वर-खाली उडतो. बदक लिओच्या मांडीवर घट्ट पकडून बसलंय!",
+            "story_phonetic": "nan-tar sag-lay ud-tyaa hat-teen-chyaa raa-eed-var jaa-taat. Leo aa-ni Rohan-daa-daa ay-kaa hat-tee-var pat-taa laa-voon bas-layt, aa-ni hat-tee ha-looch var-khaa-lee ud-to. ba-dak Leo-chyaa maan-dee-var ghatt pa-ka-doon bas-lay!",
+            "story_en": "Next, everyone goes to the flying-elephant ride. Leo and Rohan-dada sit buckled on one elephant, and the elephant gently flies up and down. Duck sits in Leo's lap, holding on tight!",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "मग सगळे आकाशी-निळ्या उडत्या हत्तींच्या राईडकडे उत्साहाने जातात. लिओ आणि रोहन-दादा एका हत्तीवर, आणि माया आणि मीरा-ताई दुसऱ्या हत्तीवर पट्टे लावून बसतात. हत्ती हळूच वर जातो—\"वा! किती उंच!\" यावेळी बदक लिओच्या मांडीवर डोळे मिटून घट्ट पकडून बसलंय!",
+            "story_phonetic": "mag sag-lay aa-kaa-shee-ni-lyaa ud-tyaa hat-teen-chyaa raa-eed-ka-day ut-saa-haa-nay jaa-taat. Leo aa-ni Rohan-daa-daa ay-kaa hat-tee-var, aa-ni Maya aa-ni Meera-taa-ee doos-ryaa hat-tee-var pat-tay laa-voon bas-taat. hat-tee ha-looch var jaa-to—\"vaa! kit-tee unch!\" yaa-vay-lee ba-dak Leo-chyaa maan-dee-var do-lay mi-toon ghatt pa-ka-doon bas-lay!",
+            "story_en": "Then everyone heads eagerly to the sky-blue flying-elephant ride. Leo and Rohan-dada buckle in on one elephant, and Maya and Meera-tai on another. The elephant rises gently—“Wow! So high!” This time Duck sits in Leo's lap with its eyes shut, holding on tight!",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.58
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 74.5,
+          "cy": 60.0,
+          "rx": 22.5,
+          "ry": 34.5
+        },
+        "comedy": {
+          "cx": 76.0,
+          "cy": 48.5,
+          "rx": 6.5,
+          "ry": 11.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "leo_rohan_elephant",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo & Rohan-dada's elephant",
+          "region": {
+            "cx": 74.5,
+            "cy": 60.0,
+            "rx": 22.5,
+            "ry": 34.5
+          },
+          "match": {
+            "1": "लिओ आणि रोहन-दादा उडत्या हत्तीवर बसलेत.",
+            "2": "लिओ आणि रोहन-दादा एका हत्तीवर पट्टा लावून बसलेत,",
+            "3": "लिओ आणि रोहन-दादा एका हत्तीवर,"
+          }
+        },
+        {
+          "id": "maya_meera_elephant",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Meera-tai's elephant",
+          "region": {
+            "cx": 29.0,
+            "cy": 46.0,
+            "rx": 17.5,
+            "ry": 27.0
+          },
+          "match": {
+            "3": "आणि माया आणि मीरा-ताई दुसऱ्या हत्तीवर पट्टे लावून बसतात."
+          }
+        },
+        {
+          "id": "duck_tight",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck holds on tight",
+          "region": {
+            "cx": 76.0,
+            "cy": 48.5,
+            "rx": 6.5,
+            "ry": 11.5
+          },
+          "match": {
+            "1": "बदक घट्ट पकडून बसलंय—\"किती उंच!\"",
+            "2": "बदक लिओच्या मांडीवर घट्ट पकडून बसलंय!",
+            "3": "यावेळी बदक लिओच्या मांडीवर डोळे मिटून घट्ट पकडून बसलंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_parade_music",
+      "setting": "parade_street",
+      "visual_summary": "Golden-hour parade avenue. The family stands on the sidewalk behind a soft velvet rope; a colorful parade approaches — flower-covered floats, sparkly (generic, non-character) costumes, waving dancers, a drummer and a trumpeter. Maya & Leo clap; Silly Duck wiggles its tail and dances to the beat on the curb side of the rope. Calling Bird on a lamppost with a tiny drum.",
+      "calling_bird_accessory": "Tiny miniature parade drum",
+      "image": "assets/scenes/scene_09.jpg",
+      "routine_word": {
+        "mr": "मिरवणूक",
+        "translit": "Mirvaṇūk",
+        "phonetic": "mir-va-nook",
+        "en": "Parade",
+        "audio_slug": "mr_09_mirvanuk",
+        "vocab_card_image": "assets/vocab_cards/card_09_mirvanuk.jpg",
+        "vocab_card_visual": "A cheerful miniature flower-covered pastel parade float cart with blank colorful bunting pennants rolling along a sunny lane on warm cream watercolor paper (generic, zero logos, zero text)"
+      },
+      "comedy_word": {
+        "mr": "संगीत!",
+        "translit": "Saṅgīt!",
+        "phonetic": "san-geet!",
+        "en": "Music!",
+        "audio_slug": "mr_09_sangeet",
+        "vocab_card_image": "assets/vocab_cards/card_09_sangeet.jpg",
+        "vocab_card_visual": "A small shiny brass trumpet and a round wooden parade drum with delicate floating watercolor musical notes on warm cream paper, zero parade float, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is coming down the street?",
+        "question_mr": "रस्त्यावर काय येते?",
+        "question_phonetic": "ras-tyaa-var kaay yay-tay?",
+        "question_audio_slug": "q_09_parade",
+        "correct_sentence_mr": "हो! रस्त्यावर मोठी मिरवणूक येते, आणि संगीत वाजतंय!",
+        "correct_sentence_phonetic": "ho! ras-tyaa-var mo-thee mir-va-nook yay-tay, aa-ni san-geet vaa-ja-tay!",
+        "correct_sentence_en": "Yes! A big parade is coming down the street, and music is playing!",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "रस्त्यावर होडी? होडी तर नदीत होती! रस्त्यावर मोठी मिरवणूक येते.",
+        "comedy_sentence_phonetic": "ras-tyaa-var ho-dee? ho-dee tar na-deet ho-tee! ras-tyaa-var mo-thee mir-va-nook yay-tay.",
+        "comedy_sentence_en": "A boat on the street? The boat was on the canal! A big parade is coming down the street.",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "मोठी मिरवणूक",
+          "phonetic": "mo-thee mir-va-nook",
+          "en": "A big parade",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "मोठी होडी!",
+          "phonetic": "mo-thee ho-dee!",
+          "en": "A big boat!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Nice music is playing.",
+        "target_mr": "छान संगीत वाजतंय.",
+        "target_phonetic": "chhaan san-geet vaa-ja-tay.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "routine",
+        "sov_hint_en": "How (छान) + what (संगीत) + verb (वाजतंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "छान",
+            "phonetic": "chhaan",
+            "en": "nice",
+            "audio_slug": "sq_chhan"
+          },
+          {
+            "mr": "संगीत",
+            "phonetic": "san-geet",
+            "en": "music",
+            "audio_slug": "mr_09_sangeet"
+          },
+          {
+            "mr": "वाजतंय.",
+            "phonetic": "vaa-ja-tay",
+            "en": "is playing",
+            "audio_slug": "sq_vajtay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "ढोल",
+            "phonetic": "dhol",
+            "en": "drum",
+            "audio_slug": "sq_dhol"
+          },
+          {
+            "mr": "मिरवणूक",
+            "phonetic": "mir-va-nook",
+            "en": "parade",
+            "audio_slug": "mr_09_mirvanuk"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "संध्याकाळी रस्त्यावर मोठी मिरवणूक येते! संगीत वाजतंय, आणि बदक नाचतंय!",
+            "story_phonetic": "sandh-yaa-kaa-lee ras-tyaa-var mo-thee mir-va-nook yay-tay! san-geet vaa-ja-tay, aa-ni ba-dak naach-tay!",
+            "story_en": "In the evening, a big parade is coming down the street! Music is playing, and Duck is dancing!",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "संध्याकाळी सगळे दोरीच्या मागे उभे राहून रंगीबेरंगी मिरवणूक बघतायत. ढोल आणि ट्रम्पेटचं संगीत वाजतंय, आणि बदक तालावर नाचतंय!",
+            "story_phonetic": "sandh-yaa-kaa-lee sag-lay do-ree-chyaa maa-gay oo-bhay raa-hoon ran-gee-bay-ran-gee mir-va-nook bagh-taayt. dhol aa-ni trum-pet-cha san-geet vaa-ja-tay, aa-ni ba-dak taa-laa-var naach-tay!",
+            "story_en": "In the evening, everyone stands behind the rope watching the colorful parade. Drum and trumpet music is playing, and Duck is dancing to the beat!",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "संध्याकाळी सगळे फुटपाथवर दोरीच्या मागे उभे राहतात, आणि रंगीबेरंगी मिरवणूक हळूहळू जवळ येते—फुलांनी सजवलेल्या गाड्या, चमचमते पोशाख, आणि हात हलवणारे नर्तक! ढोल आणि ट्रम्पेटचं संगीत सुरू होतं, माया आणि लिओ टाळ्या वाजवतात, आणि बदक शेपटी हलवत तालावर नाचतंय—पण यावेळी चक्कर न येता!",
+            "story_phonetic": "sandh-yaa-kaa-lee sag-lay foot-paath-var do-ree-chyaa maa-gay oo-bhay raah-taat, aa-ni ran-gee-bay-ran-gee mir-va-nook ha-loo-ha-loo ja-val yay-tay—phu-laan-nee saj-av-lay-lyaa gaa-dyaa, cham-cham-tay po-shaakh, aa-ni haat ha-lav-naa-ray nar-tak! dhol aa-ni trum-pet-cha san-geet su-roo ho-ta, Maya aa-ni Leo taa-lyaa vaa-jav-taat, aa-ni ba-dak shayp-tee ha-la-vat taa-laa-var naach-tay—pan yaa-vay-lee chak-kar na yay-taa!",
+            "story_en": "In the evening, everyone stands on the sidewalk behind the rope as the colorful parade slowly comes closer—flower-decorated floats, sparkly costumes, and waving dancers! Drum and trumpet music starts, Maya and Leo clap, and Duck wiggles its tail and dances to the beat—without getting dizzy this time!",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 72.0,
+          "cy": 44.0,
+          "rx": 26.5,
+          "ry": 24.5
+        },
+        "comedy": {
+          "cx": 85.0,
+          "cy": 45.5,
+          "rx": 12.0,
+          "ry": 19.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "family_rope",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Family behind the rope",
+          "region": {
+            "cx": 42.5,
+            "cy": 61.5,
+            "rx": 33.5,
+            "ry": 34.0
+          },
+          "match": {
+            "3": "संध्याकाळी सगळे फुटपाथवर दोरीच्या मागे उभे राहतात,"
+          }
+        },
+        {
+          "id": "parade",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "The colorful parade",
+          "region": {
+            "cx": 72.0,
+            "cy": 44.0,
+            "rx": 26.5,
+            "ry": 24.5
+          },
+          "match": {
+            "1": "संध्याकाळी रस्त्यावर मोठी मिरवणूक येते!",
+            "2": "संध्याकाळी सगळे दोरीच्या मागे उभे राहून रंगीबेरंगी मिरवणूक बघतायत.",
+            "3": "आणि रंगीबेरंगी मिरवणूक हळूहळू जवळ येते—फुलांनी सजवलेल्या गाड्या, चमचमते पोशाख, आणि हात हलवणारे नर्तक!"
+          }
+        },
+        {
+          "id": "music_band",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Drummer & trumpeter",
+          "region": {
+            "cx": 85.0,
+            "cy": 45.5,
+            "rx": 12.0,
+            "ry": 19.0
+          },
+          "match": {
+            "1": "संगीत वाजतंय,",
+            "2": "ढोल आणि ट्रम्पेटचं संगीत वाजतंय,",
+            "3": "ढोल आणि ट्रम्पेटचं संगीत सुरू होतं,"
+          }
+        },
+        {
+          "id": "kids_clap",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo clap",
+          "region": {
+            "cx": 63.0,
+            "cy": 68.5,
+            "rx": 12.0,
+            "ry": 25.0
+          },
+          "match": {
+            "3": "माया आणि लिओ टाळ्या वाजवतात,"
+          }
+        },
+        {
+          "id": "duck_dance",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck dances to the beat",
+          "region": {
+            "cx": 81.5,
+            "cy": 79.0,
+            "rx": 9.0,
+            "ry": 16.5
+          },
+          "match": {
+            "1": "आणि बदक नाचतंय!",
+            "2": "आणि बदक तालावर नाचतंय!",
+            "3": "आणि बदक शेपटी हलवत तालावर नाचतंय—पण यावेळी चक्कर न येता!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_fireworks_joy",
+      "setting": "castle_plaza",
+      "visual_summary": "Night castle plaza seen from a calm distance: red, gold and green fireworks bloom high above the generic castle. Leo holds Mom's hand, Maya hugs Meera-tai, Mami and Rohan-dada smile up at the sky — faces glowing with joy. Silly Duck wears fluffy earmuffs and gazes up peacefully. Calling Bird on Mom's shoulder in matching tiny earmuffs.",
+      "calling_bird_accessory": "Tiny fluffy earmuffs",
+      "image": "assets/scenes/scene_10.jpg",
+      "routine_word": {
+        "mr": "फटाके",
+        "translit": "Phaṭāke",
+        "phonetic": "pha-taa-kay",
+        "en": "Fireworks",
+        "audio_slug": "mr_10_phatake",
+        "vocab_card_image": "assets/vocab_cards/card_10_phatake.jpg",
+        "vocab_card_visual": "Soft blooming red, warm gold, and emerald-green watercolor fireworks bursting gently in a serene indigo night sky framed cleanly on warm cream paper border, zero faces, zero text"
+      },
+      "comedy_word": {
+        "mr": "आनंद!",
+        "translit": "Ānand!",
+        "phonetic": "aa-nand!",
+        "en": "Joy!",
+        "audio_slug": "mr_10_aanand",
+        "vocab_card_image": "assets/vocab_cards/card_10_aanand.jpg",
+        "vocab_card_visual": "A beaming smiling young child raising both arms up happily surrounded by soft warm golden watercolor glow dots on cream paper, zero fireworks, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is flying up in the night sky?",
+        "question_mr": "रात्री आकाशात काय उडतायत?",
+        "question_phonetic": "raat-ree aa-kaa-shaat kaay ud-taayt?",
+        "question_audio_slug": "q_10_fireworks",
+        "correct_sentence_mr": "वा! महालाच्या वर रंगीत फटाके उडतायत—सगळ्यांना खूप आनंद झाला!",
+        "correct_sentence_phonetic": "vaa! ma-haa-laa-chyaa var ran-geet pha-taa-kay ud-taayt—sag-lyaan-naa khoop aa-nand jhaa-laa!",
+        "correct_sentence_en": "Wow! Colorful fireworks are flying above the castle—everyone is so happy!",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "फुगे तर दुपारी घेतले होते! आकाशात रंगीत फटाके उडतायत.",
+        "comedy_sentence_phonetic": "phu-gay tar du-paa-ree gayt-lay ho-tay! aa-kaa-shaat ran-geet pha-taa-kay ud-taayt.",
+        "comedy_sentence_en": "They got balloons in the afternoon! Colorful fireworks are flying in the sky.",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "रंगीत फटाके",
+          "phonetic": "ran-geet pha-taa-kay",
+          "en": "Colorful fireworks",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "रंगीत फुगे!",
+          "phonetic": "ran-geet phu-gay!",
+          "en": "Colorful balloons!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Everyone is very happy.",
+        "target_mr": "सगळ्यांना खूप आनंद झाला.",
+        "target_phonetic": "sag-lyaan-naa khoop aa-nand jhaa-laa.",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "routine",
+        "sov_hint_en": "To whom (सगळ्यांना) + how much (खूप) + what (आनंद) + verb (झाला.) at the end!",
+        "tokens": [
+          {
+            "mr": "सगळ्यांना",
+            "phonetic": "sag-lyaan-naa",
+            "en": "to everyone",
+            "audio_slug": "sq_sagalyanna"
+          },
+          {
+            "mr": "खूप",
+            "phonetic": "khoop",
+            "en": "very",
+            "audio_slug": "sq_khoop"
+          },
+          {
+            "mr": "आनंद",
+            "phonetic": "aa-nand",
+            "en": "joy",
+            "audio_slug": "mr_10_aanand"
+          },
+          {
+            "mr": "झाला.",
+            "phonetic": "jhaa-laa",
+            "en": "happened / felt",
+            "audio_slug": "sq_jhala"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "सगळे",
+            "phonetic": "sag-lay",
+            "en": "everyone",
+            "audio_slug": "sq_sagle"
+          },
+          {
+            "mr": "झाली",
+            "phonetic": "jhaa-lee",
+            "en": "happened (f.)",
+            "audio_slug": "sq_jhali"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "रात्री महालावर रंगीत फटाके उडतायत! सगळ्यांना खूप आनंद झाला. बदकाने कान झाकलेत!",
+            "story_phonetic": "raat-ree ma-haa-laa-var ran-geet pha-taa-kay ud-taayt! sag-lyaan-naa khoop aa-nand jhaa-laa. ba-daa-kaa-nay kaan jhaak-layt!",
+            "story_en": "At night, colorful fireworks are flying up over the castle! Everyone is so happy. Duck has covered its ears!",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "रात्री महालाच्या वर आकाशात रंगीत फटाके उडतायत! माया आणि लिओ \"वा!\" म्हणतात, आणि सगळ्यांना खूप आनंद होतो. बदकाने मऊ कानटोपी घालून कान झाकलेत.",
+            "story_phonetic": "raat-ree ma-haa-laa-chyaa var aa-kaa-shaat ran-geet pha-taa-kay ud-taayt! Maya aa-ni Leo \"vaa!\" mhan-taat, aa-ni sag-lyaan-naa khoop aa-nand ho-to. ba-daa-kaa-nay ma-oo kaan-to-pee ghaa-loon kaan jhaak-layt.",
+            "story_en": "At night, colorful fireworks are flying up in the sky above the castle! Maya and Leo say “Wow!”, and everyone feels so happy. Duck has put on soft earmuffs to cover its ears.",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "रात्री दिवसभराची सहल संपताना महालाच्या वर आकाशात लाल, सोनेरी आणि हिरवे फटाके उडतायत! लिओ आईचा हात धरतो, माया मीरा-ताईला बिलगते, आणि सगळ्यांच्या चेहऱ्यावर आनंद मावत नाही. बदकाने मऊ कानटोपी घालून कान झाकलेत, आणि ते हळूच म्हणतं, \"वा, आजचा दिवस किती मोठा आणि मस्त होता!\"",
+            "story_phonetic": "raat-ree div-sa-bha-raa-chee sa-hal sam-pa-taa-naa ma-haa-laa-chyaa var aa-kaa-shaat laal, so-nay-ree aa-ni hir-vay pha-taa-kay ud-taayt! Leo aa-ee-chaa haat dhar-to, Maya Meera-taa-ee-laa bi-lag-tay, aa-ni sag-lyaan-chyaa chay-har-yaa-var aa-nand maa-vat naa-hee. ba-daa-kaa-nay ma-oo kaan-to-pee ghaa-loon kaan jhaak-layt, aa-ni tay ha-looch mhan-ta, \"vaa, aaj-chaa di-vas kit-tee mo-thaa aa-ni mast ho-taa!\"",
+            "story_en": "At night, as the day-long trip comes to an end, red, gold, and green fireworks fly up in the sky above the castle! Leo holds Mom's hand, Maya hugs Meera-tai, and everyone's faces are overflowing with joy. Duck has put on soft earmuffs to cover its ears, and it says softly, “Wow, today was such a big and wonderful day!”",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.64
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 48.0,
+          "cy": 19.0,
+          "rx": 27.5,
+          "ry": 19.0
+        },
+        "comedy": {
+          "cx": 47.0,
+          "cy": 63.5,
+          "rx": 33.5,
+          "ry": 34.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "fireworks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Fireworks over the castle",
+          "region": {
+            "cx": 48.0,
+            "cy": 19.0,
+            "rx": 27.5,
+            "ry": 19.0
+          },
+          "match": {
+            "1": "रात्री महालावर रंगीत फटाके उडतायत!",
+            "2": "रात्री महालाच्या वर आकाशात रंगीत फटाके उडतायत!",
+            "3": "रात्री दिवसभराची सहल संपताना महालाच्या वर आकाशात लाल, सोनेरी आणि हिरवे फटाके उडतायत!"
+          }
+        },
+        {
+          "id": "family_joy",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Joyful family faces",
+          "region": {
+            "cx": 47.0,
+            "cy": 63.5,
+            "rx": 33.5,
+            "ry": 34.0
+          },
+          "match": {
+            "1": "सगळ्यांना खूप आनंद झाला.",
+            "2": "माया आणि लिओ \"वा!\" म्हणतात, आणि सगळ्यांना खूप आनंद होतो.",
+            "3": "लिओ आईचा हात धरतो, माया मीरा-ताईला बिलगते, आणि सगळ्यांच्या चेहऱ्यावर आनंद मावत नाही."
+          }
+        },
+        {
+          "id": "duck_earmuffs",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck in earmuffs",
+          "region": {
+            "cx": 86.0,
+            "cy": 82.0,
+            "rx": 9.5,
+            "ry": 16.5
+          },
+          "match": {
+            "1": "बदकाने कान झाकलेत!",
+            "2": "बदकाने मऊ कानटोपी घालून कान झाकलेत.",
+            "3": "बदकाने मऊ कानटोपी घालून कान झाकलेत, आणि ते हळूच म्हणतं, \"वा, आजचा दिवस किती मोठा आणि मस्त होता!\""
+          }
+        }
+      ]
+    }
+  ]
+}

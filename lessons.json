@@ -1,5 +1,5 @@
 {
-  "app_version": "2.6.0",
+  "app_version": "2.7.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -106,13 +106,16 @@
     {
       "id": "marathi-08-disney-world",
       "book_number": 8,
-      "status": "coming_soon",
+      "status": "available",
       "title_mr": "डिस्नी वर्ल्डची सहल!",
       "title_translit": "Disney World-chee Sahal!",
       "title_en": "Trip to Disney World",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Magic castle, teacups, carousel, parade, balloons, and fireworks with older cousins!"
+      "data_path": "books/marathi-08-disney-world/book_data.json",
+      "asset_base": "books/marathi-08-disney-world/",
+      "cover_image": "books/marathi-08-disney-world/assets/scenes/cover.jpg",
+      "description": "Magic castle, golden carousel, spinning cups, calm boat ride, ice cream, pink balloons, sky elephants, parade, fireworks — and Silly Duck's upside-down map!"
     },
     {
       "id": "marathi-09-chandrachi-sobat",

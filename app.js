@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.6.0";
+  const APP_ASSET_VER = "2.7.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -51,6 +51,13 @@
     snowy_yard: "Snowy Yard · बर्फाचे अंगण",
     christmas_tree: "Christmas Tree · ख्रिसमस झाड",
     castle_plaza: "Magic Park · जादूची बाग",
+    park_gate: "Park Entrance · बागेचे दार",
+    carousel_ride: "Carousel · सोनेरी चक्र",
+    teacup_ride: "Spinning Cups · फिरते कप",
+    storybook_canal: "Boat Canal · शांत नदी",
+    park_plaza: "Shady Plaza · गार सावली",
+    elephant_ride: "Sky Elephants · उडता हत्ती",
+    parade_street: "Parade Avenue · मिरवणूक रस्ता",
   };
 
   const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
