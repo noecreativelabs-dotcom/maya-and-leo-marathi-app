@@ -10,7 +10,7 @@
   "use strict";
 
   const STORAGE_KEY = "maya_leo_marathi_progress_v1";
-  const APP_ASSET_VER = "2.5.2";
+  const APP_ASSET_VER = "2.6.0";
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -48,6 +48,7 @@
     piano_corner: "Piano Corner · पियानो",
     favorite_store: "Favorite Store · आवडते दुकान",
     night_drive: "Night Drive · रात्रीची सफर",
+    snowy_yard: "Snowy Yard · बर्फाचे अंगण",
     christmas_tree: "Christmas Tree · ख्रिसमस झाड",
     castle_plaza: "Magic Park · जादूची बाग",
   };

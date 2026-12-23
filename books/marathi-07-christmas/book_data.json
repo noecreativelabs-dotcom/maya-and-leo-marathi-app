@@ -1,0 +1,2133 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "book_number": 7,
+    "next_book_slug": "marathi-08-disney-world",
+    "next_book_title_en": "Trip to Disney World",
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-07-christmas",
+    "title_mr": "ख्रिसमसची मजा!",
+    "title_translit": "Khrismasachī Majā!",
+    "title_phonetic": "khris-mas-chee ma-jaa!",
+    "title_en": "Christmas with Cousins",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Celebrate a cozy snowy Christmas with Maya, Leo, Āī, Mama, Mami, Meera-tai, Rohan-dada, Calling Bird, and Silly Duck—knitting mufflers, welcoming cousins in the snow, decorating the tree, wrapping gifts, opening boxes, and singing carols together!",
+    "pdf_meta": {
+      "setting_labels": {
+        "window_seat": "Cozy Window Seat · खिडकीजवळ",
+        "snowy_yard": "Snowy Front Yard · बर्फाळ अंगण",
+        "christmas_tree": "By the Christmas Tree · ख्रिसमस ट्रीजवळ",
+        "living_room": "Cozy Living Room · दिवाणखाना"
+      },
+      "legend_routine": "Cozy Christmas word Maya, Leo, and their cousins discover on each spread!",
+      "legend_comedy": "Silly Duck&rsquo;s playful winter twist on every page!",
+      "welcome_tip": "<strong>Read-Aloud Tip:</strong> Cover the English words and read Maya and Leo&rsquo;s snowy Christmas adventure right from the pictures and two Marathi word cards!",
+      "dict_heading": "Christmas with Cousins Words",
+      "dict_heading_mr": "ख्रिसमसची मजा!",
+      "activity_heading": "Christmas Picture Detective Hunt!",
+      "hunt_items": [
+        "<strong>Spot Calling Bird:</strong> Find Calling Bird&rsquo;s tiny holiday accessory on every page (yarn pom-pom, red beanie, jingle bell, ribbon bow, star, Santa hat, mini muffler, nightcap)!",
+        "<strong>Four Knit Mufflers:</strong> Match each home-knit muffler color from Page 1 to who wears it on Page 9 &mdash; gray, plum, pale lavender, and amber-navy!",
+        "<strong>Silly Duck&rsquo;s Favorites:</strong> Which page shows Duck wearing antlers (<strong>शिंगे!</strong>), and which page shows Duck sitting inside an empty box (<strong>खोका!</strong>)?",
+        "<strong>Polite Duck:</strong> Find the page where Duck bows its head in a tiny red muffler and says <strong>धन्यवाद!</strong>"
+      ],
+      "answer_key": "Mufflers: Mama = gray, Mami = plum, Meera-tai = pale lavender, Rohan-dada = amber-navy &bull; Antlers = Page 6 &bull; Empty box = Page 8 &bull; Thank you = Page 9!",
+      "bonus_tip": "<strong>Family Holiday Bonus:</strong> Pick 3 Marathi words from this book (like <strong>भेट</strong>, <strong>मफलर</strong>, or <strong>धन्यवाद!</strong>) and use them during your next family celebration!",
+      "draw_heading": "Draw Your Own Silly Duck Christmas Scene!",
+      "back_heading": "<span class=\"mr-inline-h2\">ख्रिसमसची मजा!</span> &mdash; Christmas with Cousins",
+      "back_blurb": "Knitting woolly mufflers by a snowy window, welcoming Mama, Mami, Meera-tai, and Rohan-dada, decorating the twinkling tree, wrapping gifts, opening boxes, and singing carols together&mdash;with Silly Duck tangling in wool, nibbling Santa&rsquo;s carrot, and bowing with a polite धन्यवाद!",
+      "back_art": "assets/scenes/scene_10.jpg"
+    }
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_knitting_mufflers",
+      "setting": "window_seat",
+      "visual_summary": "Living-room LEFT zone: cushioned window bench, gentle snow outside, a small undecorated tree waiting in the corner. Mom and Maya knit woolly mufflers; four are nearly done in a basket — heather-gray (Mama), deep plum (Mami), pale lavender (Meera-tai), amber/navy (Rohan-dada). Leo holds a big ball of yarn. Silly Duck has spun itself into a tangle of red yarn. Calling Bird on the windowsill with a tiny yarn pom-pom on its head.",
+      "calling_bird_accessory": "Tiny fluffy yarn pom-pom",
+      "image": "assets/scenes/scene_01.jpg",
+      "routine_word": {
+        "mr": "मफलर",
+        "translit": "Maphlar",
+        "phonetic": "maf-lar",
+        "en": "Muffler / Woolly scarf",
+        "audio_slug": "mr_01_maflar",
+        "vocab_card_image": "assets/vocab_cards/card_01_maflar.jpg",
+        "vocab_card_visual": "A finished soft hand-knitted woolly muffler (warm heather-gray knit with fringe ends) neatly folded on textured cream watercolor paper, zero knitting needles, zero yarn ball, zero text"
+      },
+      "comedy_word": {
+        "mr": "लोकर!",
+        "translit": "Lokar!",
+        "phonetic": "lo-kar!",
+        "en": "Wool!",
+        "audio_slug": "mr_01_lokar",
+        "vocab_card_image": "assets/vocab_cards/card_01_lokar.jpg",
+        "vocab_card_visual": "A single fluffy round red wool yarn ball with a pair of simple wooden knitting needles tucked gently through it on warm cream watercolor paper, no finished scarf, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "Who are Mom, Maya, and Leo knitting mufflers for?",
+        "question_mr": "आई, माया आणि लिओ कोणासाठी मफलर विणतायत?",
+        "question_phonetic": "aa-ee, Maya aa-ni Leo ko-naa-saa-thee maf-lar vi-na-taayt?",
+        "question_audio_slug": "q_01_muffler",
+        "correct_sentence_mr": "हो! ख्रिसमसला मामाचं कुटुंब येणार, म्हणून त्यांच्यासाठी मफलर!",
+        "correct_sentence_phonetic": "ho! khris-mas-laa maa-maa-cha ku-tumb yay-naar, mha-noon tyaan-chyaa-saa-thee maf-lar!",
+        "correct_sentence_en": "Yes! Mama's family is coming for Christmas, so the mufflers are for them!",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "मांजर तर आपल्याकडे नाही! मफलर मामाच्या कुटुंबासाठी आहेत—आणि बदक लोकरीत अडकलंय!",
+        "comedy_sentence_phonetic": "maan-jar tar aap-lyaa-ka-day naa-hee! maf-lar maa-maa-chyaa ku-tum-baa-saa-thee aa-hayt—aa-ni ba-dak lo-ka-reet ad-ka-lay!",
+        "comedy_sentence_en": "We don't have a cat! The mufflers are for Mama's family—and Duck is stuck in the wool!",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "मामाच्या कुटुंबासाठी",
+          "phonetic": "maa-maa-chyaa ku-tum-baa-saa-thee",
+          "en": "For Mama's family",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "मांजरासाठी!",
+          "phonetic": "maan-ja-raa-saa-thee!",
+          "en": "For a cat!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is stuck in the wool.",
+        "target_mr": "बदक लोकरीत अडकलंय.",
+        "target_phonetic": "ba-dak lo-ka-reet ad-ka-lay.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (लोकरीत) + verb (अडकलंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "लोकरीत",
+            "phonetic": "lo-ka-reet",
+            "en": "in wool",
+            "audio_slug": "sq_lokarit"
+          },
+          {
+            "mr": "अडकलंय.",
+            "phonetic": "ad-ka-lay",
+            "en": "is stuck",
+            "audio_slug": "sq_adaklay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "दिवे",
+            "phonetic": "di-vay",
+            "en": "lights",
+            "audio_slug": "sq_dive"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "ख्रिसमसला मामाचं कुटुंब येणार! आई, माया आणि लिओ त्यांच्यासाठी मफलर विणतायत. बदक लोकरीत अडकलंय!",
+            "story_phonetic": "khris-mas-laa maa-maa-cha ku-tumb yay-naar! aa-ee, Maya aa-ni Leo tyaan-chyaa-saa-thee maf-lar vi-na-taayt. ba-dak lo-ka-reet ad-ka-lay!",
+            "story_en": "Mama's family is coming for Christmas! Mom, Maya, and Leo are knitting mufflers for them. Duck is stuck in the wool!",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "ख्रिसमसला मामा, मामी, मीरा-ताई आणि रोहन-दादा येणार आहेत! म्हणून आई, माया आणि लिओ त्यांच्यासाठी मऊ लोकरीचे मफलर विणतायत. लिओ लोकरीचा गोळा धरतोय, पण बदक लोकरीत अडकलंय!",
+            "story_phonetic": "khris-mas-laa maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa yay-naar aa-hayt! mha-noon aa-ee, Maya aa-ni Leo tyaan-chyaa-saa-thee ma-oo lo-ka-ree-chay maf-lar vi-na-taayt. Leo lo-ka-ree-chaa go-laa dhar-toy, pan ba-dak lo-ka-reet ad-ka-lay!",
+            "story_en": "Mama, Mami, Meera-tai, and Rohan-dada are coming for Christmas! So Mom, Maya, and Leo are knitting soft woolly mufflers for them. Leo is holding the ball of wool, but Duck is stuck in the wool!",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "ख्रिसमसला अजून चार दिवस आहेत, आणि मामा, मामी, मीरा-ताई आणि रोहन-दादा राहायला येणार आहेत! म्हणून आई आणि माया खिडकीजवळ बसून प्रत्येकासाठी एक मऊ मफलर विणतायत—मामासाठी राखाडी, मामीसाठी गडद जांभळा, मीरा-ताईसाठी फिकट जांभळा आणि रोहन-दादासाठी केशरी-निळा! लिओ लोकरीचा गोळा धरतोय, पण बदक गोल गोल फिरून लोकरीत पार गुरफटलंय!",
+            "story_phonetic": "khris-mas-laa a-joon chaar di-vas aa-hayt, aa-ni maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa raa-haay-laa yay-naar aa-hayt! mha-noon aa-ee aa-ni Maya khid-kee-ja-val ba-soon prat-yay-kaa-saa-thee ayk ma-oo maf-lar vi-na-taayt—maa-maa-saa-thee raa-khaa-dee, maa-mee-saa-thee ga-dad jaam-bhlaa, Meera-taa-ee-saa-thee phi-kat jaam-bhlaa aa-ni Rohan-daa-daa-saa-thee kay-sha-ree-ni-laa! Leo lo-ka-ree-chaa go-laa dhar-toy, pan ba-dak gol gol phi-roon lo-ka-reet paar gur-pha-ta-lay!",
+            "story_en": "Christmas is still four days away, and Mama, Mami, Meera-tai, and Rohan-dada are coming to stay! So Mom and Maya sit by the window knitting a soft muffler for each of them—gray for Mama, deep plum for Mami, pale lavender for Meera-tai, and amber-and-navy for Rohan-dada! Leo is holding the ball of wool, but Duck has spun round and round and gotten totally tangled in the wool!",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 31.5,
+          "cy": 50.0,
+          "rx": 22.5,
+          "ry": 39.0
+        },
+        "comedy": {
+          "cx": 66.0,
+          "cy": 74.5,
+          "rx": 11.0,
+          "ry": 17.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "knitting_trio",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mom, Maya & Leo knit mufflers",
+          "region": {
+            "cx": 53.5,
+            "cy": 42.0,
+            "rx": 35.5,
+            "ry": 32.0
+          },
+          "match": {
+            "1": "आई, माया आणि लिओ त्यांच्यासाठी मफलर विणतायत.",
+            "2": "म्हणून आई, माया आणि लिओ त्यांच्यासाठी मऊ लोकरीचे मफलर विणतायत.",
+            "3": "म्हणून आई आणि माया खिडकीजवळ बसून प्रत्येकासाठी एक मऊ मफलर विणतायत—"
+          }
+        },
+        {
+          "id": "muffler_basket",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Four finished mufflers",
+          "region": {
+            "cx": 21.5,
+            "cy": 74.0,
+            "rx": 11.5,
+            "ry": 16.0
+          },
+          "match": {
+            "3": "मामासाठी राखाडी, मामीसाठी गडद जांभळा, मीरा-ताईसाठी फिकट जांभळा आणि रोहन-दादासाठी केशरी-निळा!"
+          }
+        },
+        {
+          "id": "leo_yarn",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo holds the yarn ball",
+          "region": {
+            "cx": 78.5,
+            "cy": 52.0,
+            "rx": 11.5,
+            "ry": 24.0
+          },
+          "match": {
+            "2": "लिओ लोकरीचा गोळा धरतोय,",
+            "3": "लिओ लोकरीचा गोळा धरतोय,"
+          }
+        },
+        {
+          "id": "duck_wool",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck tangled in wool",
+          "region": {
+            "cx": 66.0,
+            "cy": 74.5,
+            "rx": 11.0,
+            "ry": 17.5
+          },
+          "match": {
+            "1": "बदक लोकरीत अडकलंय!",
+            "2": "पण बदक लोकरीत अडकलंय!",
+            "3": "पण बदक गोल गोल फिरून लोकरीत पार गुरफटलंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_family_arrives",
+      "setting": "snowy_yard",
+      "visual_summary": "Wide snowy front yard, Christmas Eve afternoon. Mama's SUV has just pulled into the driveway; Mama and Mami step out with bags while Meera-tai and Rohan-dada run to hug Maya and Leo; Mom waves from the wreath-trimmed front door (zero text). Beside the path stands the little snowman Maya and Leo built — but Silly Duck is wearing its oversized red knit hat, slipping over its eyes. Calling Bird on the porch railing in a tiny red knit beanie.",
+      "calling_bird_accessory": "Tiny red knit beanie",
+      "image": "assets/scenes/scene_02.jpg",
+      "routine_word": {
+        "mr": "बर्फ",
+        "translit": "Barf",
+        "phonetic": "barf",
+        "en": "Snow",
+        "audio_slug": "mr_02_barf",
+        "vocab_card_image": "assets/vocab_cards/card_02_barf.jpg",
+        "vocab_card_visual": "A serene soft snowy mound with delicate falling pale-blue and white watercolor snowflakes on cream paper, peaceful winter sky feel, zero hats, zero text"
+      },
+      "comedy_word": {
+        "mr": "टोपी!",
+        "translit": "Ṭopī!",
+        "phonetic": "to-pee!",
+        "en": "Hat!",
+        "audio_slug": "mr_02_topi",
+        "vocab_card_image": "assets/vocab_cards/card_02_topi.jpg",
+        "vocab_card_visual": "A single cozy oversized chunky bright-red knitted winter beanie hat with a fluffy cream pom-pom on top centered on warm cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What has fallen in the yard?",
+        "question_mr": "अंगणात काय पडलंय?",
+        "question_phonetic": "an-ga-naat kaay pad-lay?",
+        "question_audio_slug": "q_02_snow",
+        "correct_sentence_mr": "बरोबर! अंगणात मऊ पांढरा बर्फ पडलाय, आणि सगळे खेळतायत!",
+        "correct_sentence_phonetic": "ba-ro-bar! an-ga-naat ma-oo paandh-raa barf pad-laay, aa-ni sag-lay khay-la-taayt!",
+        "correct_sentence_en": "Right! Soft white snow has fallen in the yard, and everyone is playing!",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "टोपी पडली नाही—ती बदकाच्या डोक्यावर आहे! अंगणात पांढरा बर्फ पडलाय.",
+        "comedy_sentence_phonetic": "to-pee pad-lee naa-hee—tee ba-daa-kaa-chyaa do-kyaa-var aa-hay! an-ga-naat paandh-raa barf pad-laay.",
+        "comedy_sentence_en": "The hat didn't fall—it's on Duck's head! White snow has fallen in the yard.",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "पांढरा बर्फ",
+          "phonetic": "paandh-raa barf",
+          "en": "White snow",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "लाल टोपी!",
+          "phonetic": "laal to-pee!",
+          "en": "A red hat!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The snow is white.",
+        "target_mr": "बर्फ पांढरा आहे.",
+        "target_phonetic": "barf paandh-raa aa-hay.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (बर्फ) + describing word (पांढरा) + verb (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "बर्फ",
+            "phonetic": "barf",
+            "en": "snow",
+            "audio_slug": "mr_02_barf"
+          },
+          {
+            "mr": "पांढरा",
+            "phonetic": "paandh-raa",
+            "en": "white",
+            "audio_slug": "sq_paandhra"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "खिडकी",
+            "phonetic": "khid-kee",
+            "en": "window",
+            "audio_slug": "sq_khidki"
+          },
+          {
+            "mr": "पुस्तक",
+            "phonetic": "pus-tak",
+            "en": "book",
+            "audio_slug": "sq_pustak"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मामा, मामी, मीरा-ताई आणि रोहन-दादा आले! अंगणात पांढरा बर्फ आहे. बदकाने मोठी टोपी घातलीये!",
+            "story_phonetic": "maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa aa-lay! an-ga-naat paandh-raa barf aa-hay. ba-daa-kaa-nay mo-thee to-pee ghaat-lee-yay!",
+            "story_en": "Mama, Mami, Meera-tai, and Rohan-dada have arrived! There is white snow in the yard. Duck has put on a big hat!",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "ख्रिसमसच्या आदल्या दिवशी मामा, मामी, मीरा-ताई आणि रोहन-दादा माया आणि लिओकडे आले! अंगणात मऊ पांढरा बर्फ पडलाय, आणि बर्फाचा छोटा माणूस सगळ्यांचं स्वागत करतोय. पण बदकाने त्याची मोठी लाल टोपी घातलीये!",
+            "story_phonetic": "khris-mas-chyaa aad-lyaa div-shee maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa Maya aa-ni Leo-ka-day aa-lay! an-ga-naat ma-oo paandh-raa barf pad-laay, aa-ni bar-faa-chaa cho-taa maa-noos sag-lyaan-cha svaa-gat kar-toy. pan ba-daa-kaa-nay tyaa-chee mo-thee laal to-pee ghaat-lee-yay!",
+            "story_en": "On Christmas Eve, Mama, Mami, Meera-tai, and Rohan-dada arrived at Maya and Leo's! Soft white snow has fallen in the yard, and a little snowman is welcoming everyone. But Duck has put on the snowman's big red hat!",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "ख्रिसमसच्या आदल्या दिवशी दुपारी मामाची गाडी अंगणात येऊन थांबते, आणि मामा, मामी, मीरा-ताई आणि रोहन-दादा उतरतात! रात्रभर पडलेल्या बर्फाने अंगण पांढरंशुभ्र झालंय. माया आणि लिओ धावत जाऊन ताई-दादाला मिठी मारतात, आणि त्यांनी बनवलेला बर्फाचा छोटा माणूस सगळ्यांचं स्वागत करतोय—पण त्याची मोठी लाल टोपी बदकाने स्वतःच घातलीये, आणि ती सारखी डोळ्यांवर घसरतेय!",
+            "story_phonetic": "khris-mas-chyaa aad-lyaa div-shee du-paa-ree maa-maa-chee gaa-dee an-ga-naat yay-oon thaam-bay, aa-ni maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa u-tar-taat! raat-bhar pad-lay-lyaa bar-faa-nay an-gan paandh-ra-shoobh-ra jhaa-lay. Maya aa-ni Leo dhaa-vat jaa-oon taa-ee-daa-daa-laa mi-thee maar-taat, aa-ni tyaan-nee ba-nav-lay-laa bar-faa-chaa cho-taa maa-noos sag-lyaan-cha svaa-gat kar-toy—pan tyaa-chee mo-thee laal to-pee ba-daa-kaa-nay swa-ta-hach ghaat-lee-yay, aa-ni tee saar-khee do-lyaan-var ghas-ra-tay!",
+            "story_en": "On Christmas Eve afternoon, Mama's car pulls into the yard, and Mama, Mami, Meera-tai, and Rohan-dada step out! The snow that fell all night has turned the yard snowy white. Maya and Leo run to hug Tai and Dada, and the little snowman they built is welcoming everyone—but Duck has put the snowman's big red hat on itself, and it keeps slipping over its eyes!",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.6
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 68.5,
+          "cy": 56.5,
+          "rx": 28.5,
+          "ry": 31.0
+        },
+        "comedy": {
+          "cx": 26.5,
+          "cy": 75.5,
+          "rx": 9.5,
+          "ry": 17.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "family_arrive",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mama, Mami & cousins arrive",
+          "region": {
+            "cx": 68.5,
+            "cy": 56.5,
+            "rx": 28.5,
+            "ry": 31.0
+          },
+          "match": {
+            "1": "मामा, मामी, मीरा-ताई आणि रोहन-दादा आले!",
+            "2": "ख्रिसमसच्या आदल्या दिवशी मामा, मामी, मीरा-ताई आणि रोहन-दादा माया आणि लिओकडे आले!",
+            "3": "ख्रिसमसच्या आदल्या दिवशी दुपारी मामाची गाडी अंगणात येऊन थांबते, आणि मामा, मामी, मीरा-ताई आणि रोहन-दादा उतरतात!"
+          }
+        },
+        {
+          "id": "snow_yard",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Snowy yard",
+          "region": {
+            "cx": 50.0,
+            "cy": 82.5,
+            "rx": 46.0,
+            "ry": 15.0
+          },
+          "match": {
+            "1": "अंगणात पांढरा बर्फ आहे.",
+            "2": "अंगणात मऊ पांढरा बर्फ पडलाय,",
+            "3": "रात्रभर पडलेल्या बर्फाने अंगण पांढरंशुभ्र झालंय."
+          }
+        },
+        {
+          "id": "cousin_hugs",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo hug Tai & Dada",
+          "region": {
+            "cx": 53.0,
+            "cy": 66.0,
+            "rx": 16.0,
+            "ry": 23.5
+          },
+          "match": {
+            "3": "माया आणि लिओ धावत जाऊन ताई-दादाला मिठी मारतात,"
+          }
+        },
+        {
+          "id": "snowman",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "The welcoming snowman",
+          "region": {
+            "cx": 11.5,
+            "cy": 74.0,
+            "rx": 9.5,
+            "ry": 20.5
+          },
+          "match": {
+            "2": "आणि बर्फाचा छोटा माणूस सगळ्यांचं स्वागत करतोय.",
+            "3": "आणि त्यांनी बनवलेला बर्फाचा छोटा माणूस सगळ्यांचं स्वागत करतोय—"
+          }
+        },
+        {
+          "id": "duck_hat",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck in the snowman's hat",
+          "region": {
+            "cx": 26.5,
+            "cy": 75.5,
+            "rx": 9.5,
+            "ry": 17.5
+          },
+          "match": {
+            "1": "बदकाने मोठी टोपी घातलीये!",
+            "2": "पण बदकाने त्याची मोठी लाल टोपी घातलीये!",
+            "3": "पण त्याची मोठी लाल टोपी बदकाने स्वतःच घातलीये, आणि ती सारखी डोळ्यांवर घसरतेय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_trim_tree",
+      "setting": "christmas_tree",
+      "visual_summary": "Living-room RIGHT zone: tall green Christmas tree. Meera-tai hangs red-and-gold ornament balls, Mama lifts Leo safely to hang a little bell up high, Maya and Rohan-dada hang paper stars low. Silly Duck runs round the tree with one end of a sparkly gold tinsel garland in its beak, accidentally wrapping the tree. Calling Bird on the top branch wearing a tiny jingle bell.",
+      "calling_bird_accessory": "Tiny brass jingle bell",
+      "image": "assets/scenes/scene_03.jpg",
+      "routine_word": {
+        "mr": "सजवणे",
+        "translit": "Sajavṇe",
+        "phonetic": "saj-av-nay",
+        "en": "To Decorate",
+        "audio_slug": "mr_03_sajavane",
+        "vocab_card_image": "assets/vocab_cards/card_03_sajavane.jpg",
+        "vocab_card_visual": "Gentle child hands hanging a glossy red round Christmas ornament onto a green pine tree branch with tiny warm white fairy lights, warm cream watercolor background, zero text"
+      },
+      "comedy_word": {
+        "mr": "माळ!",
+        "translit": "Māḷ!",
+        "phonetic": "maal!",
+        "en": "Garland!",
+        "audio_slug": "mr_03_maal",
+        "vocab_card_image": "assets/vocab_cards/card_03_maal.jpg",
+        "vocab_card_visual": "A single coiled sparkly golden tinsel garland alone on warm textured cream watercolor paper, no tree, no hands, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is everyone decorating together?",
+        "question_mr": "सगळे मिळून काय सजवतायत?",
+        "question_phonetic": "sag-lay mi-loon kaay saj-av-taayt?",
+        "question_audio_slug": "q_03_decorate",
+        "correct_sentence_mr": "हो! सगळे मिळून ख्रिसमस ट्री सजवतायत, आणि बदक माळ घेऊन पळतंय!",
+        "correct_sentence_phonetic": "ho! sag-lay mi-loon khris-mas tree saj-av-taayt, aa-ni ba-dak maal gay-oon pal-tay!",
+        "correct_sentence_en": "Yes! Everyone is decorating the Christmas tree together, and Duck is running with the garland!",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "बदकाची चोच नाही—त्यात तर माळ आहे! सगळे ख्रिसमस ट्री सजवतायत.",
+        "comedy_sentence_phonetic": "ba-daa-kaa-chee choch naa-hee—tyaat tar maal aa-hay! sag-lay khris-mas tree saj-av-taayt.",
+        "comedy_sentence_en": "Not Duck's beak—that's holding the garland! Everyone is decorating the Christmas tree.",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "ख्रिसमस ट्री",
+          "phonetic": "khris-mas tree",
+          "en": "The Christmas tree",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "बदकाची चोच!",
+          "phonetic": "ba-daa-kaa-chee choch!",
+          "en": "Duck's beak!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Everyone is decorating the tree.",
+        "target_mr": "सगळे झाड सजवतायत.",
+        "target_phonetic": "sag-lay jhaad saj-av-taayt.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (सगळे) + what (झाड) + verb (सजवतायत.) at the end!",
+        "tokens": [
+          {
+            "mr": "सगळे",
+            "phonetic": "sag-lay",
+            "en": "everyone",
+            "audio_slug": "sq_sagale"
+          },
+          {
+            "mr": "झाड",
+            "phonetic": "jhaad",
+            "en": "tree",
+            "audio_slug": "sq_jhaad"
+          },
+          {
+            "mr": "सजवतायत.",
+            "phonetic": "saj-av-taayt",
+            "en": "are decorating",
+            "audio_slug": "sq_sajavtayat"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "पळतंय",
+            "phonetic": "pal-tay",
+            "en": "is running",
+            "audio_slug": "sq_paltay"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "संध्याकाळी सगळे ख्रिसमस ट्री सजवतायत. बदक चमचमती माळ घेऊन पळतंय!",
+            "story_phonetic": "sandh-yaa-kaa-lee sag-lay khris-mas tree saj-av-taayt. ba-dak cham-cham-tee maal gay-oon pal-tay!",
+            "story_en": "In the evening, everyone is decorating the Christmas tree. Duck is running with a sparkly garland!",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "संध्याकाळी मामा आणि चौघं मुलं मिळून ख्रिसमस ट्री सजवतायत. मीरा-ताई लाल गोळे लावतेय, आणि बदक चमचमती माळ चोचीत धरून झाडाभोवती पळतंय!",
+            "story_phonetic": "sandh-yaa-kaa-lee maa-maa aa-ni chau-gha mu-la mi-loon khris-mas tree saj-av-taayt. Meera-taa-ee laal go-lay laav-tay, aa-ni ba-dak cham-cham-tee maal cho-cheet dha-roon jhaa-daa-bhov-tee pal-tay!",
+            "story_en": "In the evening, Mama and the four kids are decorating the Christmas tree together. Meera-tai is hanging red ornaments, and Duck is running around the tree with a sparkly garland in its beak!",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "संध्याकाळ होताच मामा आणि चौघं मुलं मिळून ख्रिसमस ट्री सजवायला लागतात. मीरा-ताई लाल-सोनेरी गोळे लावतेय, मामा लिओला उचलून वरती घंटा लावायला मदत करतोय, आणि बदक चमचमती माळ चोचीत धरून झाडाभोवती गोल गोल पळतंय—त्यामुळे अख्खं झाड आपोआप सजतंय!",
+            "story_phonetic": "sandh-yaa-kaal ho-taach maa-maa aa-ni chau-gha mu-la mi-loon khris-mas tree saj-vaay-laa laag-taat. Meera-taa-ee laal-so-nay-ree go-lay laav-tay, maa-maa Leo-laa uch-loon var-tee ghan-taa laa-vaay-laa ma-dat kar-toy, aa-ni ba-dak cham-cham-tee maal cho-cheet dha-roon jhaa-daa-bhov-tee gol gol pal-tay—tyaa-mu-lay akh-kha jhaad aa-po-aap saj-tay!",
+            "story_en": "As soon as evening comes, Mama and the four kids start decorating the Christmas tree together. Meera-tai hangs red-and-gold ornaments, Mama lifts Leo up to help him hang a bell high up, and Duck runs round and round the tree holding a sparkly garland in its beak—so the whole tree decorates itself!",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 65.5,
+          "cy": 47.5,
+          "rx": 30.5,
+          "ry": 42.5
+        },
+        "comedy": {
+          "cx": 59.5,
+          "cy": 82.5,
+          "rx": 21.0,
+          "ry": 13.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "tree_team",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Everyone at the tree",
+          "region": {
+            "cx": 65.5,
+            "cy": 47.5,
+            "rx": 30.5,
+            "ry": 42.5
+          },
+          "match": {
+            "1": "संध्याकाळी सगळे ख्रिसमस ट्री सजवतायत.",
+            "2": "संध्याकाळी मामा आणि चौघं मुलं मिळून ख्रिसमस ट्री सजवतायत.",
+            "3": "संध्याकाळ होताच मामा आणि चौघं मुलं मिळून ख्रिसमस ट्री सजवायला लागतात."
+          }
+        },
+        {
+          "id": "meera_ornaments",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Meera-tai hangs ornaments",
+          "region": {
+            "cx": 83.0,
+            "cy": 46.0,
+            "rx": 12.0,
+            "ry": 29.5
+          },
+          "match": {
+            "2": "मीरा-ताई लाल गोळे लावतेय,",
+            "3": "मीरा-ताई लाल-सोनेरी गोळे लावतेय,"
+          }
+        },
+        {
+          "id": "mama_leo_bell",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mama lifts Leo to hang a bell",
+          "region": {
+            "cx": 46.0,
+            "cy": 38.0,
+            "rx": 13.0,
+            "ry": 32.5
+          },
+          "match": {
+            "3": "मामा लिओला उचलून वरती घंटा लावायला मदत करतोय,"
+          }
+        },
+        {
+          "id": "duck_garland",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck runs with the garland",
+          "region": {
+            "cx": 59.5,
+            "cy": 82.5,
+            "rx": 21.0,
+            "ry": 13.0
+          },
+          "match": {
+            "1": "बदक चमचमती माळ घेऊन पळतंय!",
+            "2": "आणि बदक चमचमती माळ चोचीत धरून झाडाभोवती पळतंय!",
+            "3": "आणि बदक चमचमती माळ चोचीत धरून झाडाभोवती गोल गोल पळतंय—त्यामुळे अख्खं झाड आपोआप सजतंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_wrap_gifts",
+      "setting": "living_room",
+      "visual_summary": "Living-room CENTER zone: on the cream-and-terracotta rug, Mami helps Meera-tai and Rohan-dada secretly wrap two presents in colorful (text-free) paper; Rohan-dada pulls a long red ribbon (child-safe round-tip scissors on the rug). Silly Duck has jumped in and wound ten loops of red ribbon around itself, a big bow on its head, looking exactly like a present. Calling Bird on the sofa arm with a tiny ribbon bow.",
+      "calling_bird_accessory": "Tiny red ribbon bow",
+      "image": "assets/scenes/scene_04.jpg",
+      "routine_word": {
+        "mr": "भेट",
+        "translit": "Bheṭ",
+        "phonetic": "bhayt",
+        "en": "Gift",
+        "audio_slug": "mr_04_bhet",
+        "vocab_card_image": "assets/vocab_cards/card_04_bhet.jpg",
+        "vocab_card_visual": "One neatly wrapped square Christmas gift present in soft forest-green patterned paper tied with a warm cream ribbon bow and a tiny blank tag, centered on cream paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "रिबन!",
+        "translit": "Riban!",
+        "phonetic": "ri-ban!",
+        "en": "Ribbon!",
+        "audio_slug": "mr_04_riban",
+        "vocab_card_image": "assets/vocab_cards/card_04_riban.jpg",
+        "vocab_card_visual": "A cheerful curling spool of bright red satin gift ribbon unfurling into a playful graceful loop on warm cream watercolor paper, no box, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Meera-tai and Rohan-dada wrapping?",
+        "question_mr": "मीरा-ताई आणि रोहन-दादा काय बांधतायत?",
+        "question_phonetic": "Meera-taa-ee aa-ni Rohan-daa-daa kaay baandh-taayt?",
+        "question_audio_slug": "q_04_gift",
+        "correct_sentence_mr": "हो! ते माया आणि लिओसाठी गुपचूप भेट बांधतायत!",
+        "correct_sentence_phonetic": "ho! tay Maya aa-ni Leo-saa-thee goop-choop bhayt baandh-taayt!",
+        "correct_sentence_en": "Yes! They are secretly wrapping a gift for Maya and Leo!",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "हिवाळ्यात पतंग? नाही! ते भेट बांधतायत—आणि बदक रिबनमध्ये गुंडाळलं गेलंय!",
+        "comedy_sentence_phonetic": "hi-vaa-lyaat pa-tang? naa-hee! tay bhayt baandh-taayt—aa-ni ba-dak ri-ban-madh-ay gun-daal-la gay-lay!",
+        "comedy_sentence_en": "A kite in winter? No! They are wrapping a gift—and Duck got tangled in the ribbon!",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "भेट",
+          "phonetic": "bhayt",
+          "en": "A gift",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "पतंग!",
+          "phonetic": "pa-tang!",
+          "en": "A kite!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "This is a gift for Maya.",
+        "target_mr": "ही मायासाठी भेट आहे.",
+        "target_phonetic": "hee Maa-yaa-saa-thee bhayt aa-hay.",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "routine",
+        "sov_hint_en": "This (ही) + for whom (मायासाठी) + what (भेट) + verb (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "ही",
+            "phonetic": "hee",
+            "en": "this",
+            "audio_slug": "sq_hee"
+          },
+          {
+            "mr": "मायासाठी",
+            "phonetic": "Maa-yaa-saa-thee",
+            "en": "for Maya",
+            "audio_slug": "sq_mayasathi"
+          },
+          {
+            "mr": "भेट",
+            "phonetic": "bhayt",
+            "en": "gift",
+            "audio_slug": "mr_04_bhet"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "हा",
+            "phonetic": "haa",
+            "en": "this (m.)",
+            "audio_slug": "sq_haa"
+          },
+          {
+            "mr": "झाड",
+            "phonetic": "jhaad",
+            "en": "tree",
+            "audio_slug": "sq_jhaad"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मीरा-ताई आणि रोहन-दादा माया आणि लिओसाठी भेट बांधतायत. बदक स्वतःलाच रिबन गुंडाळतंय!",
+            "story_phonetic": "Meera-taa-ee aa-ni Rohan-daa-daa Maya aa-ni Leo-saa-thee bhayt baandh-taayt. ba-dak swa-ta-haa-laach ri-ban gun-daal-tay!",
+            "story_en": "Meera-tai and Rohan-dada are wrapping a gift for Maya and Leo. Duck is wrapping ribbon around itself!",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "मामीच्या मदतीने मीरा-ताई आणि रोहन-दादा माया आणि लिओसाठी गुपचूप भेट बांधतायत. रोहन-दादा रिबन कापतोय, पण बदक स्वतःलाच लाल रिबन गुंडाळतंय!",
+            "story_phonetic": "maa-mee-chyaa ma-da-tee-nay Meera-taa-ee aa-ni Rohan-daa-daa Maya aa-ni Leo-saa-thee goop-choop bhayt baandh-taayt. Rohan-daa-daa ri-ban kaap-toy, pan ba-dak swa-ta-haa-laach laal ri-ban gun-daal-tay!",
+            "story_en": "With Mami's help, Meera-tai and Rohan-dada are secretly wrapping a gift for Maya and Leo. Rohan-dada is cutting the ribbon, but Duck is wrapping the red ribbon around itself!",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "माया आणि लिओ वरती असताना, मामीच्या मदतीने मीरा-ताई आणि रोहन-दादा त्यांच्यासाठी गुपचूप भेटी रंगीत कागदात बांधतायत. रोहन-दादा रिबन ओढतोय, तेवढ्यात बदक मध्ये उडी मारतं आणि स्वतःभोवती रिबनचे दहा वेढे घेतं—आता बदकच एखाद्या भेटीसारखं दिसतंय!",
+            "story_phonetic": "Maya aa-ni Leo var-tee as-taa-naa, maa-mee-chyaa ma-da-tee-nay Meera-taa-ee aa-ni Rohan-daa-daa tyaan-chyaa-saa-thee goop-choop bhay-tee ran-geet kaag-daat baandh-taayt. Rohan-daa-daa ri-ban odh-toy, tay-vdhyaat ba-dak madh-ay oo-dee maar-ta aa-ni swa-ta-hah-bhov-tee ri-ban-chay da-haa vay-dhay gay-ta—aa-taa ba-dak-ach ay-khaa-dyaa bhay-tee-saar-kha dis-tay!",
+            "story_en": "While Maya and Leo are upstairs, with Mami's help Meera-tai and Rohan-dada secretly wrap gifts for them in colorful paper. Rohan-dada is pulling the ribbon when Duck jumps in and winds ten loops of ribbon around itself—now Duck looks just like a present!",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 48.0,
+          "cy": 46.5,
+          "rx": 40.0,
+          "ry": 35.0
+        },
+        "comedy": {
+          "cx": 62.0,
+          "cy": 72.5,
+          "rx": 11.0,
+          "ry": 20.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "cousins_wrap",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Cousins wrap the gift with Mami",
+          "region": {
+            "cx": 48.0,
+            "cy": 46.5,
+            "rx": 40.0,
+            "ry": 35.0
+          },
+          "match": {
+            "1": "मीरा-ताई आणि रोहन-दादा माया आणि लिओसाठी भेट बांधतायत.",
+            "2": "मामीच्या मदतीने मीरा-ताई आणि रोहन-दादा माया आणि लिओसाठी गुपचूप भेट बांधतायत.",
+            "3": "मामीच्या मदतीने मीरा-ताई आणि रोहन-दादा त्यांच्यासाठी गुपचूप भेटी रंगीत कागदात बांधतायत."
+          }
+        },
+        {
+          "id": "rohan_ribbon",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Rohan-dada with the ribbon",
+          "region": {
+            "cx": 21.5,
+            "cy": 54.0,
+            "rx": 15.0,
+            "ry": 29.5
+          },
+          "match": {
+            "2": "रोहन-दादा रिबन कापतोय,",
+            "3": "रोहन-दादा रिबन ओढतोय,"
+          }
+        },
+        {
+          "id": "duck_ribbon",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck wrapped in ribbon",
+          "region": {
+            "cx": 62.0,
+            "cy": 72.5,
+            "rx": 11.0,
+            "ry": 20.0
+          },
+          "match": {
+            "1": "बदक स्वतःलाच रिबन गुंडाळतंय!",
+            "2": "पण बदक स्वतःलाच लाल रिबन गुंडाळतंय!",
+            "3": "तेवढ्यात बदक मध्ये उडी मारतं आणि स्वतःभोवती रिबनचे दहा वेढे घेतं—आता बदकच एखाद्या भेटीसारखं दिसतंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_under_tree",
+      "setting": "christmas_tree",
+      "visual_summary": "Tree zone, lamplit. Maya and Leo tiptoe and set their four wrapped muffler-gifts (gray, plum, lavender and amber papers — gift tags blank, no text) under the twinkling tree beside the cousins' presents. A brown paper gift bag nearby wiggles, Duck's single curly head feather peeking out of the top. Calling Bird on a low branch holding a tiny star.",
+      "calling_bird_accessory": "Tiny gold star in beak",
+      "image": "assets/scenes/scene_05.jpg",
+      "routine_word": {
+        "mr": "ठेवणे",
+        "translit": "Ṭhevṇe",
+        "phonetic": "thayv-nay",
+        "en": "To Place / Put",
+        "audio_slug": "mr_05_thevane",
+        "vocab_card_image": "assets/vocab_cards/card_05_thevane.jpg",
+        "vocab_card_visual": "Gentle child hands setting a wrapped gift box down smoothly onto a warm wooden floor underneath a green pine tree branch, cream watercolor background, zero text"
+      },
+      "comedy_word": {
+        "mr": "पिशवी!",
+        "translit": "Pishvī!",
+        "phonetic": "pish-vee!",
+        "en": "Bag!",
+        "audio_slug": "mr_05_pishvi",
+        "vocab_card_image": "assets/vocab_cards/card_05_pishvi.jpg",
+        "vocab_card_visual": "A single sturdy upright kraft-brown paper gift bag with neat twisted paper handles centered on warm cream watercolor paper, blank front, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "Where are Maya and Leo putting the gifts?",
+        "question_mr": "माया आणि लिओ भेटी कुठे ठेवतायत?",
+        "question_phonetic": "Maya aa-ni Leo bhay-tee ku-thay thay-v-taayt?",
+        "question_audio_slug": "q_05_under_tree",
+        "correct_sentence_mr": "बरोबर! माया आणि लिओ भेटी हळूच झाडाखाली ठेवतायत.",
+        "correct_sentence_phonetic": "ba-ro-bar! Maya aa-ni Leo bhay-tee ha-looch jhaa-daa-khaa-lee thay-v-taayt.",
+        "correct_sentence_en": "Right! Maya and Leo gently place the gifts under the tree.",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "बर्फाखाली भेटी भिजतील! त्या झाडाखाली आहेत—आणि बदक पिशवीत लपलंय!",
+        "comedy_sentence_phonetic": "bar-faa-khaa-lee bhay-tee bhij-teel! tyaa jhaa-daa-khaa-lee aa-hayt—aa-ni ba-dak pish-veet lap-lay!",
+        "comedy_sentence_en": "Gifts would get wet under the snow! They're under the tree—and Duck is hiding in a bag!",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "झाडाखाली",
+          "phonetic": "jhaa-daa-khaa-lee",
+          "en": "Under the tree",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "बर्फाखाली!",
+          "phonetic": "bar-faa-khaa-lee!",
+          "en": "Under the snow!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo is putting down the gift.",
+        "target_mr": "लिओ भेट ठेवतोय.",
+        "target_phonetic": "Leo bhayt thayv-toy.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओ) + what (भेट) + verb (ठेवतोय.) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "भेट",
+            "phonetic": "bhayt",
+            "en": "gift",
+            "audio_slug": "mr_04_bhet"
+          },
+          {
+            "mr": "ठेवतोय.",
+            "phonetic": "thayv-toy",
+            "en": "is putting",
+            "audio_slug": "sq_thevtoy"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "जेवणानंतर माया आणि लिओ झाडाखाली भेटी ठेवतायत. बदक पिशवीत लपलंय!",
+            "story_phonetic": "jay-va-naa-nan-tar Maya aa-ni Leo jhaa-daa-khaa-lee bhay-tee thay-v-taayt. ba-dak pish-veet lap-lay!",
+            "story_en": "After dinner, Maya and Leo are putting gifts under the tree. Duck is hiding in a bag!",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "जेवणानंतर माया आणि लिओ त्यांच्या भेटी हळूच झाडाखाली ठेवतायत. पण एक कागदी पिशवी हलतेय—बदक पिशवीत लपलंय!",
+            "story_phonetic": "jay-va-naa-nan-tar Maya aa-ni Leo tyaan-chyaa bhay-tee ha-looch jhaa-daa-khaa-lee thay-v-taayt. pan ayk kaag-dee pish-vee hal-tay—ba-dak pish-veet lap-lay!",
+            "story_en": "After dinner, Maya and Leo gently put their gifts under the tree. But a paper bag is wiggling—Duck is hiding in the bag!",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "जेवण झाल्यावर माया आणि लिओ पावलं न वाजवता त्यांच्या चार भेटी चमचमत्या झाडाखाली नीट ठेवतात—मामा, मामी, मीरा-ताई आणि रोहन-दादासाठी एकेक! अचानक एक कागदी पिशवी आपोआप हलते, आणि आतून बदकाचं कुरळं पीस डोकावतंय!",
+            "story_phonetic": "jay-van jhaa-lyaa-var Maya aa-ni Leo paav-la na vaa-jav-taa tyaan-chyaa chaar bhay-tee cham-cham-tyaa jhaa-daa-khaa-lee neet thayv-taat—maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa-saa-thee ay-kayk! a-chaa-nak ayk kaag-dee pish-vee aa-po-aap hal-tay, aa-ni aa-toon ba-daa-kaa-cha kur-la pees do-kaav-tay!",
+            "story_en": "After dinner, Maya and Leo tiptoe and neatly place their four gifts under the sparkling tree—one each for Mama, Mami, Meera-tai, and Rohan-dada! Suddenly a paper bag wiggles all by itself, and Duck's curly feather peeks out from inside!",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.58
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 74.0,
+          "cy": 61.5,
+          "rx": 22.5,
+          "ry": 31.5
+        },
+        "comedy": {
+          "cx": 19.0,
+          "cy": 68.0,
+          "rx": 10.0,
+          "ry": 20.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "gifts_under_tree",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo place gifts",
+          "region": {
+            "cx": 74.0,
+            "cy": 61.5,
+            "rx": 22.5,
+            "ry": 31.5
+          },
+          "match": {
+            "1": "जेवणानंतर माया आणि लिओ झाडाखाली भेटी ठेवतायत.",
+            "2": "जेवणानंतर माया आणि लिओ त्यांच्या भेटी हळूच झाडाखाली ठेवतायत.",
+            "3": "जेवण झाल्यावर माया आणि लिओ पावलं न वाजवता त्यांच्या चार भेटी चमचमत्या झाडाखाली नीट ठेवतात—"
+          }
+        },
+        {
+          "id": "gift_four",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Four wrapped muffler-gifts",
+          "region": {
+            "cx": 75.0,
+            "cy": 83.0,
+            "rx": 13.5,
+            "ry": 10.5
+          },
+          "match": {
+            "3": "मामा, मामी, मीरा-ताई आणि रोहन-दादासाठी एकेक!"
+          }
+        },
+        {
+          "id": "duck_bag",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck hides in the paper bag",
+          "region": {
+            "cx": 19.0,
+            "cy": 68.0,
+            "rx": 10.0,
+            "ry": 20.5
+          },
+          "match": {
+            "1": "बदक पिशवीत लपलंय!",
+            "2": "पण एक कागदी पिशवी हलतेय—बदक पिशवीत लपलंय!",
+            "3": "अचानक एक कागदी पिशवी आपोआप हलते, आणि आतून बदकाचं कुरळं पीस डोकावतंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_family_photo",
+      "setting": "christmas_tree",
+      "visual_summary": "Wide tree-zone shot. The whole family in cozy pajamas poses together by the glowing tree (strict height ladder): Mom, Mama, Mami at back, four cousins in front; Mama hurries back into frame after setting a camera on a small tripod at left. Right at the front, Silly Duck stands proudly in felt reindeer antlers and a round red nose. Calling Bird on Mama's shoulder in a tiny Santa hat.",
+      "calling_bird_accessory": "Tiny red-and-white Santa hat",
+      "image": "assets/scenes/scene_06.jpg",
+      "routine_word": {
+        "mr": "फोटो",
+        "translit": "Phoṭo",
+        "phonetic": "pho-to",
+        "en": "Photo",
+        "audio_slug": "mr_06_photo",
+        "vocab_card_image": "assets/vocab_cards/card_06_photo.jpg",
+        "vocab_card_visual": "A cute vintage-style compact charcoal watercolor camera resting neatly beside a blank cream instant photo frame silhouette on warm cream paper, zero letters, zero faces"
+      },
+      "comedy_word": {
+        "mr": "शिंगे!",
+        "translit": "Shiṅge!",
+        "phonetic": "shin-gay!",
+        "en": "Antlers!",
+        "audio_slug": "mr_06_shinge",
+        "vocab_card_image": "assets/vocab_cards/card_06_shinge.jpg",
+        "vocab_card_visual": "A playful felt brown reindeer antlers headband standing neatly upright on warm textured cream watercolor paper, zero duck, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is everyone taking by the tree?",
+        "question_mr": "सगळे झाडाजवळ काय काढतायत?",
+        "question_phonetic": "sag-lay jhaa-daa-ja-val kaay kaadh-taayt?",
+        "question_audio_slug": "q_06_photo",
+        "correct_sentence_mr": "हो! सगळे पायजम्यात झाडाजवळ फोटो काढतायत!",
+        "correct_sentence_phonetic": "ho! sag-lay paay-jam-yaat jhaa-daa-ja-val pho-to kaadh-taayt!",
+        "correct_sentence_en": "Yes! Everyone in pajamas is taking a photo by the tree!",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "शिंगे तर बदकाच्या डोक्यावर आहेत! सगळे फोटो काढतायत.",
+        "comedy_sentence_phonetic": "shin-gay tar ba-daa-kaa-chyaa do-kyaa-var aa-hayt! sag-lay pho-to kaadh-taayt.",
+        "comedy_sentence_en": "Antlers are on Duck's head! Everyone is taking a photo.",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "फोटो",
+          "phonetic": "pho-to",
+          "en": "A photo",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "शिंगे!",
+          "phonetic": "shin-gay!",
+          "en": "Antlers!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Mama is taking a photo.",
+        "target_mr": "मामा फोटो काढतोय.",
+        "target_phonetic": "maa-maa pho-to kaadh-toy.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (मामा) + what (फोटो) + verb (काढतोय.) at the end!",
+        "tokens": [
+          {
+            "mr": "मामा",
+            "phonetic": "maa-maa",
+            "en": "Mama",
+            "audio_slug": "sq_mama"
+          },
+          {
+            "mr": "फोटो",
+            "phonetic": "pho-to",
+            "en": "photo",
+            "audio_slug": "mr_06_photo"
+          },
+          {
+            "mr": "काढतोय.",
+            "phonetic": "kaadh-toy",
+            "en": "is taking",
+            "audio_slug": "sq_kadhtoy"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "मामी",
+            "phonetic": "maa-mee",
+            "en": "Mami",
+            "audio_slug": "sq_mami"
+          },
+          {
+            "mr": "आई",
+            "phonetic": "aa-ee",
+            "en": "Mom",
+            "audio_slug": "sq_aai"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मग सगळे झाडाजवळ फोटो काढतायत. बदकाने हरणाची शिंगे घातलीयेत!",
+            "story_phonetic": "mag sag-lay jhaa-daa-ja-val pho-to kaadh-taayt. ba-daa-kaa-nay ha-ra-naa-chee shin-gay ghaat-lee-yayt!",
+            "story_en": "Then everyone takes a photo by the tree. Duck is wearing reindeer antlers!",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "मग सगळे पायजमे घालून झाडाजवळ एकत्र फोटो काढतायत. मामा कॅमेरा लावतोय, आणि बदकाने लाल नाक आणि हरणाची शिंगे घातलीयेत!",
+            "story_phonetic": "mag sag-lay paay-ja-may ghaa-loon jhaa-daa-ja-val ayk-tra pho-to kaadh-taayt. maa-maa kay-may-raa laav-toy, aa-ni ba-daa-kaa-nay laal naak aa-ni ha-ra-naa-chee shin-gay ghaat-lee-yayt!",
+            "story_en": "Then everyone in pajamas takes a photo together by the tree. Mama is setting up the camera, and Duck is wearing a red nose and reindeer antlers!",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "मग सगळे उबदार पायजमे घालून चमचमत्या झाडाजवळ फोटोसाठी उभे राहतात. मामा कॅमेरा स्टँडवर लावून धावत येतो, सगळे हसून म्हणतात \"चीज!\"—आणि अगदी पुढे बदक लाल नाक आणि हरणाची शिंगे घालून ऐटीत उभं आहे!",
+            "story_phonetic": "mag sag-lay ub-daar paay-ja-may ghaa-loon cham-cham-tyaa jhaa-daa-ja-val pho-to-saa-thee oo-bhay raah-taat. maa-maa kay-may-raa stand-var laa-voon dhaa-vat yay-to, sag-lay ha-soon mhan-taat \"cheez!\"—aa-ni a-gdee poo-dhay ba-dak laal naak aa-ni ha-ra-naa-chee shin-gay ghaa-loon ai-teet oo-bha aa-hay!",
+            "story_en": "Then everyone puts on cozy pajamas and stands by the sparkling tree for a photo. Mama sets the camera on its stand and runs over, everyone smiles and says “Cheese!”—and right at the front, Duck stands proudly in a red nose and reindeer antlers!",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 54.0,
+          "cy": 50.0,
+          "rx": 29.0,
+          "ry": 42.0
+        },
+        "comedy": {
+          "cx": 54.0,
+          "cy": 79.0,
+          "rx": 8.0,
+          "ry": 16.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "family_photo",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Family poses for the photo",
+          "region": {
+            "cx": 54.0,
+            "cy": 50.0,
+            "rx": 29.0,
+            "ry": 42.0
+          },
+          "match": {
+            "1": "मग सगळे झाडाजवळ फोटो काढतायत.",
+            "2": "मग सगळे पायजमे घालून झाडाजवळ एकत्र फोटो काढतायत.",
+            "3": "मग सगळे उबदार पायजमे घालून चमचमत्या झाडाजवळ फोटोसाठी उभे राहतात."
+          }
+        },
+        {
+          "id": "mama_camera",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mama and the camera",
+          "region": {
+            "cx": 19.5,
+            "cy": 50.0,
+            "rx": 15.0,
+            "ry": 38.0
+          },
+          "match": {
+            "2": "मामा कॅमेरा लावतोय,",
+            "3": "मामा कॅमेरा स्टँडवर लावून धावत येतो,"
+          }
+        },
+        {
+          "id": "duck_antlers",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck in reindeer antlers",
+          "region": {
+            "cx": 54.0,
+            "cy": 79.0,
+            "rx": 8.0,
+            "ry": 16.0
+          },
+          "match": {
+            "1": "बदकाने हरणाची शिंगे घातलीयेत!",
+            "2": "आणि बदकाने लाल नाक आणि हरणाची शिंगे घातलीयेत!",
+            "3": "आणि अगदी पुढे बदक लाल नाक आणि हरणाची शिंगे घालून ऐटीत उभं आहे!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_cookies_carrot",
+      "setting": "window_seat",
+      "visual_summary": "Living-room LEFT zone at night: a small low table by the frosty window holds a glass of milk, a plate with one big round cookie, and an orange carrot. Maya and Leo, in pajamas, have just set them out and smile at each other. Behind them Silly Duck has hopped onto the low table and is happily munching the carrot. Calling Bird on the windowsill nibbling a tiny cookie crumb.",
+      "calling_bird_accessory": "Tiny red knit beanie nibbling a cookie crumb",
+      "image": "assets/scenes/scene_07.jpg",
+      "routine_word": {
+        "mr": "बिस्कीट",
+        "translit": "Biskīṭ",
+        "phonetic": "bis-keet",
+        "en": "Cookie",
+        "audio_slug": "mr_07_biskit",
+        "vocab_card_image": "assets/vocab_cards/card_07_biskit.jpg",
+        "vocab_card_visual": "One big warm golden round chocolate-chip cookie resting on a tiny pale-cream ceramic plate centered on warm cream watercolor paper, zero milk glass, zero carrot, zero text"
+      },
+      "comedy_word": {
+        "mr": "गाजर!",
+        "translit": "Gājar!",
+        "phonetic": "gaa-jar!",
+        "en": "Carrot!",
+        "audio_slug": "mr_07_gajar",
+        "vocab_card_image": "assets/vocab_cards/card_07_gajar.jpg",
+        "vocab_card_visual": "A single fresh crisp bright-orange carrot with delicate leafy green top centered cleanly on warm cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo setting out for Santa?",
+        "question_mr": "माया आणि लिओ सांतासाठी काय ठेवतायत?",
+        "question_phonetic": "Maya aa-ni Leo saan-taa-saa-thee kaay thay-v-taayt?",
+        "question_audio_slug": "q_07_cookie",
+        "correct_sentence_mr": "हो! सांतासाठी दूध आणि बिस्कीट—आणि हरणांसाठी गाजर!",
+        "correct_sentence_phonetic": "ho! saan-taa-saa-thee doodh aa-ni bis-keet—aa-ni ha-ra-naan-saa-thee gaa-jar!",
+        "correct_sentence_en": "Yes! Milk and a cookie for Santa—and a carrot for the reindeer!",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "सांताला बर्फ आणि टोपी कशाला? त्याच्यासाठी दूध आणि बिस्कीट आहे—आणि गाजर बदक खातंय!",
+        "comedy_sentence_phonetic": "saan-taa-laa barf aa-ni to-pee ka-shaa-laa? tyaa-chyaa-saa-thee doodh aa-ni bis-keet aa-hay—aa-ni gaa-jar ba-dak khaa-tay!",
+        "comedy_sentence_en": "Why would Santa want snow and a hat? Milk and a cookie are for him—and Duck is eating the carrot!",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "दूध आणि बिस्कीट",
+          "phonetic": "doodh aa-ni bis-keet",
+          "en": "Milk and a cookie",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "बर्फ आणि टोपी!",
+          "phonetic": "barf aa-ni to-pee!",
+          "en": "Snow and a hat!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is eating the carrot.",
+        "target_mr": "बदक गाजर खातंय.",
+        "target_phonetic": "ba-dak gaa-jar khaa-tay.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + what (गाजर) + verb (खातंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "गाजर",
+            "phonetic": "gaa-jar",
+            "en": "carrot",
+            "audio_slug": "mr_07_gajar"
+          },
+          {
+            "mr": "खातंय.",
+            "phonetic": "khaa-tay",
+            "en": "is eating",
+            "audio_slug": "sq_khaatay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "रोहन-दादा",
+            "phonetic": "Rohan-daa-daa",
+            "en": "Rohan-dada",
+            "audio_slug": "sq_rohandada"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया आणि लिओ सांतासाठी दूध आणि बिस्कीट ठेवतायत. बदक गाजर खातंय!",
+            "story_phonetic": "Maya aa-ni Leo saan-taa-saa-thee doodh aa-ni bis-keet thay-v-taayt. ba-dak gaa-jar khaa-tay!",
+            "story_en": "Maya and Leo are setting out milk and a cookie for Santa. Duck is eating the carrot!",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "झोपायच्या आधी माया आणि लिओ सांताबाबासाठी दूध आणि बिस्कीट ठेवतायत, आणि हरणांसाठी एक गाजर. पण बदक हळूच गाजर कुरतडतंय!",
+            "story_phonetic": "jho-paay-chyaa aa-dhee Maya aa-ni Leo saan-taa-baa-baa-saa-thee doodh aa-ni bis-keet thay-v-taayt, aa-ni ha-ra-naan-saa-thee ayk gaa-jar. pan ba-dak ha-looch gaa-jar kur-tad-tay!",
+            "story_en": "Before bed, Maya and Leo set out milk and a cookie for Santa, and a carrot for the reindeer. But Duck is quietly nibbling the carrot!",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "झोपायच्या आधी माया आणि लिओ खिडकीजवळच्या छोट्या टेबलावर सांताबाबासाठी दुधाचा ग्लास आणि गोड बिस्कीट ठेवतात, आणि त्याच्या हरणांसाठी एक केशरी गाजर. ते दोघं एकमेकांकडे बघून हसतायत, पण त्यांच्या मागे बदक हळूच टेबलावर चढून ते गाजर कुरुम कुरुम खातंय!",
+            "story_phonetic": "jho-paay-chyaa aa-dhee Maya aa-ni Leo khid-kee-ja-val-chyaa cho-tyaa tay-ba-laa-var saan-taa-baa-baa-saa-thee du-dhaa-chaa glaas aa-ni god bis-keet thayv-taat, aa-ni tyaa-chyaa ha-ra-naan-saa-thee ayk kay-sha-ree gaa-jar. tay do-gha ayk-may-kaan-ka-day ba-ghoon has-taayt, pan tyaan-chyaa maa-gay ba-dak ha-looch tay-ba-laa-var cha-dhoon tay gaa-jar ku-rum ku-rum khaa-tay!",
+            "story_en": "Before bed, Maya and Leo set a glass of milk and a sweet cookie for Santa on the little table by the window, and an orange carrot for his reindeer. The two of them smile at each other, but behind them Duck has quietly climbed onto the table and is munching the carrot, crunch crunch!",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.58
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 40.5,
+          "cy": 76.5,
+          "rx": 15.0,
+          "ry": 14.0
+        },
+        "comedy": {
+          "cx": 43.5,
+          "cy": 48.0,
+          "rx": 14.0,
+          "ry": 21.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "cookie_table",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo set out milk & cookie",
+          "region": {
+            "cx": 40.5,
+            "cy": 76.5,
+            "rx": 15.0,
+            "ry": 14.0
+          },
+          "match": {
+            "1": "माया आणि लिओ सांतासाठी दूध आणि बिस्कीट ठेवतायत.",
+            "2": "झोपायच्या आधी माया आणि लिओ सांताबाबासाठी दूध आणि बिस्कीट ठेवतायत,",
+            "3": "झोपायच्या आधी माया आणि लिओ खिडकीजवळच्या छोट्या टेबलावर सांताबाबासाठी दुधाचा ग्लास आणि गोड बिस्कीट ठेवतात,"
+          }
+        },
+        {
+          "id": "kids_smile",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo smile at each other",
+          "region": {
+            "cx": 71.0,
+            "cy": 56.0,
+            "rx": 17.5,
+            "ry": 35.0
+          },
+          "match": {
+            "3": "ते दोघं एकमेकांकडे बघून हसतायत,"
+          }
+        },
+        {
+          "id": "duck_carrot",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck munches the carrot",
+          "region": {
+            "cx": 43.5,
+            "cy": 48.0,
+            "rx": 14.0,
+            "ry": 21.0
+          },
+          "match": {
+            "1": "बदक गाजर खातंय!",
+            "2": "पण बदक हळूच गाजर कुरतडतंय!",
+            "3": "पण त्यांच्या मागे बदक हळूच टेबलावर चढून ते गाजर कुरुम कुरुम खातंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_christmas_morning",
+      "setting": "christmas_tree",
+      "visual_summary": "Bright Christmas-morning tree zone, torn (text-free) paper everywhere. Maya holds up a box of colored pencils; Leo lifts a wooden toy train overhead, jumping with joy; Meera-tai & Rohan-dada kneel beside them grinning. Silly Duck sits contentedly inside a big EMPTY cardboard box, rocking happily. Calling Bird on the box rim wearing a little gift bow.",
+      "calling_bird_accessory": "Tiny red gift bow",
+      "image": "assets/scenes/scene_08.jpg",
+      "routine_word": {
+        "mr": "उघडणे",
+        "translit": "Ughaḍṇe",
+        "phonetic": "ugh-ad-nay",
+        "en": "To Open",
+        "audio_slug": "mr_08_ughadane",
+        "vocab_card_image": "assets/vocab_cards/card_08_ughadane.jpg",
+        "vocab_card_visual": "Cheerful child hands gently lifting the ribboned lid off a colorful patterned gift box on warm cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "खोका!",
+        "translit": "Khokā!",
+        "phonetic": "kho-kaa!",
+        "en": "Box!",
+        "audio_slug": "mr_08_khoka",
+        "vocab_card_image": "assets/vocab_cards/card_08_khoka.jpg",
+        "vocab_card_visual": "A single plain open empty corrugated brown cardboard box with folded-back flaps centered alone on warm cream watercolor paper, zero hands, zero toys, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo doing?",
+        "question_mr": "माया आणि लिओ काय करतायत?",
+        "question_phonetic": "Maya aa-ni Leo kaay kar-taayt?",
+        "question_audio_slug": "q_08_open",
+        "correct_sentence_mr": "हो! माया आणि लिओ ताई-दादाने दिलेल्या भेटी उघडतायत!",
+        "correct_sentence_phonetic": "ho! Maya aa-ni Leo taa-ee-daa-daa-nay di-lay-lyaa bhay-tee ugh-ad-taayt!",
+        "correct_sentence_en": "Yes! Maya and Leo are opening the gifts Tai and Dada gave them!",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "खोक्यात तर फक्त बदक बसलंय! माया आणि लिओ भेटी उघडतायत.",
+        "comedy_sentence_phonetic": "kho-kyaat tar phakt ba-dak bas-lay! Maya aa-ni Leo bhay-tee ugh-ad-taayt.",
+        "comedy_sentence_en": "Only Duck is sitting in the box! Maya and Leo are opening gifts.",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "भेटी उघडतायत",
+          "phonetic": "bhay-tee ugh-ad-taayt",
+          "en": "Opening gifts",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "खोक्यात बसतायत!",
+          "phonetic": "kho-kyaat bas-taayt!",
+          "en": "Sitting in a box!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is sitting in the box.",
+        "target_mr": "बदक खोक्यात बसलंय.",
+        "target_phonetic": "ba-dak kho-kyaat bas-lay.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (खोक्यात) + verb (बसलंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "खोक्यात",
+            "phonetic": "kho-kyaat",
+            "en": "in the box",
+            "audio_slug": "sq_khokyat"
+          },
+          {
+            "mr": "बसलंय.",
+            "phonetic": "bas-lay",
+            "en": "is sitting",
+            "audio_slug": "sq_baslay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "मामा",
+            "phonetic": "maa-maa",
+            "en": "Mama",
+            "audio_slug": "sq_mama"
+          },
+          {
+            "mr": "मीरा-ताई",
+            "phonetic": "Meera-taa-ee",
+            "en": "Meera-tai",
+            "audio_slug": "sq_meeratai"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "ख्रिसमसची सकाळ! माया आणि लिओ भेटी उघडतायत. लिओ आनंदाने म्हणाला, \"हे माझ्यासाठी!\" बदक रिकाम्या खोक्यात बसलंय!",
+            "story_phonetic": "khris-mas-chee sa-kaal! Maya aa-ni Leo bhay-tee ugh-ad-taayt. Leo aa-nan-daa-nay mha-naa-laa, \"hay maa-jhyaa-saa-thee!\" ba-dak ri-kaa-myaa kho-kyaat bas-lay!",
+            "story_en": "Christmas morning! Maya and Leo are opening gifts. Leo said happily, “This is for me!” Duck is sitting in an empty box!",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "ख्रिसमसच्या सकाळी माया आणि लिओ ताई-दादाने दिलेल्या भेटी उघडतायत. लिओ आनंदाने म्हणाला, \"हे माझ्यासाठी!\" आणि बदक मोठ्या रिकाम्या खोक्यात आरामात बसलंय!",
+            "story_phonetic": "khris-mas-chyaa sa-kaa-lee Maya aa-ni Leo taa-ee-daa-daa-nay di-lay-lyaa bhay-tee ugh-ad-taayt. Leo aa-nan-daa-nay mha-naa-laa, \"hay maa-jhyaa-saa-thee!\" aa-ni ba-dak mo-thyaa ri-kaa-myaa kho-kyaat aa-raa-maat bas-lay!",
+            "story_en": "On Christmas morning, Maya and Leo are opening the gifts Tai and Dada gave them. Leo said happily, “This is for me!” and Duck is sitting comfortably in a big empty box!",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "ख्रिसमसच्या सकाळी चौघं पायजम्यातच झाडाभोवती जमतात. माया आणि लिओ मीरा-ताई आणि रोहन-दादाने दिलेल्या भेटी उघडतायत—मायाला रंगीत पेन्सिलींचा डबा, आणि लिओला लाकडी आगगाडी! \"हे माझ्यासाठी!\" लिओ आनंदाने म्हणाला. पण बदकाला भेटीपेक्षा रिकामा खोकाच जास्त आवडलाय—ते आत बसून आनंदाने डुलतंय!",
+            "story_phonetic": "khris-mas-chyaa sa-kaa-lee chau-gha paay-jam-yaa-tach jhaa-daa-bhov-tee ja-maa-taat. Maya aa-ni Leo Meera-taa-ee aa-ni Rohan-daa-daa-nay di-lay-lyaa bhay-tee ugh-ad-taayt—Maa-yaa-laa ran-geet pen-si-leen-chaa dab-baa, aa-ni Leo-laa laak-dee aag-gaa-dee! \"hay maa-jhyaa-saa-thee!\" Leo aa-nan-daa-nay mha-naa-laa. pan ba-daa-kaa-laa bhay-tee-pay-kshaa ri-kaa-maa kho-kaach jaast aav-ad-laay—tay aat ba-soon aa-nan-daa-nay dul-tay!",
+            "story_en": "On Christmas morning, all four gather around the tree still in their pajamas. Maya and Leo open the gifts Meera-tai and Rohan-dada gave them—a box of colored pencils for Maya, and a wooden train for Leo! “This is for me!” Leo said happily. But Duck likes the empty box more than any gift—it sits inside, happily rocking!",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 66.0,
+          "cy": 52.0,
+          "rx": 28.0,
+          "ry": 36.0
+        },
+        "comedy": {
+          "cx": 26.0,
+          "cy": 68.0,
+          "rx": 14.0,
+          "ry": 20.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "cousins_gather",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Four cousins around the tree",
+          "region": {
+            "cx": 66.0,
+            "cy": 52.0,
+            "rx": 28.0,
+            "ry": 36.0
+          },
+          "match": {
+            "3": "ख्रिसमसच्या सकाळी चौघं पायजम्यातच झाडाभोवती जमतात."
+          }
+        },
+        {
+          "id": "open_gifts",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo open gifts",
+          "region": {
+            "cx": 54.0,
+            "cy": 48.0,
+            "rx": 18.0,
+            "ry": 31.5
+          },
+          "match": {
+            "1": "माया आणि लिओ भेटी उघडतायत.",
+            "2": "ख्रिसमसच्या सकाळी माया आणि लिओ ताई-दादाने दिलेल्या भेटी उघडतायत.",
+            "3": "माया आणि लिओ मीरा-ताई आणि रोहन-दादाने दिलेल्या भेटी उघडतायत—"
+          }
+        },
+        {
+          "id": "maya_pencils",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya's colored pencils",
+          "region": {
+            "cx": 43.5,
+            "cy": 52.5,
+            "rx": 11.5,
+            "ry": 23.0
+          },
+          "match": {
+            "3": "मायाला रंगीत पेन्सिलींचा डबा,"
+          }
+        },
+        {
+          "id": "leo_train",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo's wooden train",
+          "region": {
+            "cx": 56.5,
+            "cy": 39.0,
+            "rx": 10.0,
+            "ry": 28.0
+          },
+          "match": {
+            "1": "लिओ आनंदाने म्हणाला, \"हे माझ्यासाठी!\"",
+            "2": "लिओ आनंदाने म्हणाला, \"हे माझ्यासाठी!\"",
+            "3": "आणि लिओला लाकडी आगगाडी! \"हे माझ्यासाठी!\" लिओ आनंदाने म्हणाला."
+          }
+        },
+        {
+          "id": "duck_box",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck in the empty box",
+          "region": {
+            "cx": 26.0,
+            "cy": 68.0,
+            "rx": 14.0,
+            "ry": 20.5
+          },
+          "match": {
+            "1": "बदक रिकाम्या खोक्यात बसलंय!",
+            "2": "आणि बदक मोठ्या रिकाम्या खोक्यात आरामात बसलंय!",
+            "3": "पण बदकाला भेटीपेक्षा रिकामा खोकाच जास्त आवडलाय—ते आत बसून आनंदाने डुलतंय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_muffler_gift",
+      "setting": "living_room",
+      "visual_summary": "Wide living room by the sofa, Christmas-morning light; Mom smiles nearby. Maya and Leo hand out the four home-knit mufflers: Mama wraps the heather-gray one round his neck, Mami holds up deep plum, Meera-tai pale lavender, Rohan-dada amber/navy. Maya kneels to give Silly Duck its tiny red muffler; Duck bows its head politely with a clean cream comic speech bubble above it reading \"धन्यवाद!\" (if the image model garbles Devanagari, keep a blank cream bubble / open headroom and overlay \"धन्यवाद!\" cleanly in Pillow in post). Calling Bird on the sofa back wearing a mini muffler.",
+      "calling_bird_accessory": "Tiny miniature knit muffler",
+      "image": "assets/scenes/scene_09.jpg",
+      "routine_word": {
+        "mr": "देणे",
+        "translit": "Deṇe",
+        "phonetic": "day-nay",
+        "en": "To Give",
+        "audio_slug": "mr_09_dene",
+        "vocab_card_image": "assets/vocab_cards/card_09_dene.jpg",
+        "vocab_card_visual": "One child's hands gently offering a folded soft plum muffler into another child's welcoming open hands against warm cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "धन्यवाद!",
+        "translit": "Dhanyavād!",
+        "phonetic": "dhan-ya-vaad!",
+        "en": "Thank you!",
+        "audio_slug": "mr_09_dhanyavad",
+        "vocab_card_image": "assets/vocab_cards/card_09_dhanyavad.jpg",
+        "vocab_card_visual": "A smiling child gently placing one hand over their heart in a warm polite grateful little bow on warm cream watercolor paper, zero speech bubble, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo giving everyone?",
+        "question_mr": "माया आणि लिओ सगळ्यांना काय देतायत?",
+        "question_phonetic": "Maya aa-ni Leo sag-lyaan-naa kaay day-taayt?",
+        "question_audio_slug": "q_09_give",
+        "correct_sentence_mr": "हो! घरी विणलेले मऊ मफलर—आणि सगळे म्हणतात, \"धन्यवाद!\"",
+        "correct_sentence_phonetic": "ho! gha-ree vi-nay-lay-lay ma-oo maf-lar—aa-ni sag-lay mhan-taat, \"dhan-ya-vaad!\"",
+        "correct_sentence_en": "Yes! Soft home-knit mufflers—and everyone says, “Thank you!”",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "रिकामे खोके तर बदकाला आवडतात! माया आणि लिओ मऊ मफलर देतायत.",
+        "comedy_sentence_phonetic": "ri-kaa-may kho-kay tar ba-daa-kaa-laa aa-vad-taat! Maya aa-ni Leo ma-oo maf-lar day-taayt.",
+        "comedy_sentence_en": "Only Duck likes empty boxes! Maya and Leo are giving soft mufflers.",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "मऊ मफलर",
+          "phonetic": "ma-oo maf-lar",
+          "en": "Soft mufflers",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "रिकामे खोके!",
+          "phonetic": "ri-kaa-may kho-kay!",
+          "en": "Empty boxes!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya gives a muffler.",
+        "target_mr": "माया मफलर देते.",
+        "target_phonetic": "Maya maf-lar day-tay.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (मफलर) + verb (देते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "मफलर",
+            "phonetic": "maf-lar",
+            "en": "muffler",
+            "audio_slug": "mr_01_maflar"
+          },
+          {
+            "mr": "देते.",
+            "phonetic": "day-tay",
+            "en": "gives",
+            "audio_slug": "sq_dete"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया आणि लिओ सगळ्यांना मफलर देतायत—\"हे तुमच्यासाठी!\" सगळे म्हणतात, \"धन्यवाद!\"",
+            "story_phonetic": "Maya aa-ni Leo sag-lyaan-naa maf-lar day-taayt—\"hay tu-mchyaa-saa-thee!\" sag-lay mhan-taat, \"dhan-ya-vaad!\"",
+            "story_en": "Maya and Leo give everyone mufflers—“These are for you!” Everyone says, “Thank you!”",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "त्यानंतर माया आणि लिओ मामा, मामी, मीरा-ताई आणि रोहन-दादाला घरी विणलेले मफलर देतायत. \"हे तुमच्यासाठी!\" माया हसून म्हणते. मायाने बदकालाही छोटा लाल मफलर दिलाय, आणि बदक मान वाकवून म्हणतं, \"धन्यवाद!\"",
+            "story_phonetic": "tyaa-nan-tar Maya aa-ni Leo maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa-laa gha-ree vi-nay-lay-lay maf-lar day-taayt. \"hay tu-mchyaa-saa-thee!\" Maya ha-soon mhan-tay. Maa-yaa-nay ba-daa-kaa-laa-hee cho-taa laal maf-lar di-laay, aa-ni ba-dak maan vaak-voon mhan-ta, \"dhan-ya-vaad!\"",
+            "story_en": "Then Maya and Leo give Mama, Mami, Meera-tai, and Rohan-dada the home-knit mufflers. “These are for you!” Maya says with a smile. Maya has given Duck a little red muffler too, and Duck bows its head and says, “Thank you!”",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "त्यानंतर माया आणि लिओ झाडाखालच्या चार भेटी उचलतात आणि मामा, मामी, मीरा-ताई आणि रोहन-दादाला घरी विणलेले मऊ मफलर देतात. \"मीरा-ताई, हे तुझ्यासाठी!\" माया म्हणते. मामा राखाडी मफलर गळ्याभोवती गुंडाळतो, मामी गडद जांभळा, मीरा-ताई फिकट जांभळा आणि रोहन-दादा केशरी-निळा! शेवटी माया बदकालाही छोटा लाल मफलर देते, आणि बदक मान वाकवून म्हणतं, \"क्वॅक... धन्यवाद!\"",
+            "story_phonetic": "tyaa-nan-tar Maya aa-ni Leo jhaa-daa-khaal-chyaa chaar bhay-tee uch-al-taat aa-ni maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa-laa gha-ree vi-nay-lay-lay ma-oo maf-lar day-taat. \"Meera-taa-ee, hay tu-jhyaa-saa-thee!\" Maya mhan-tay. maa-maa raa-khaa-dee maf-lar ga-lyaa-bhov-tee gun-daal-to, maa-mee ga-dad jaam-bhlaa, Meera-taa-ee phi-kat jaam-bhlaa aa-ni Rohan-daa-daa kay-sha-ree-ni-laa! shay-va-tee Maya ba-daa-kaa-laa-hee cho-taa laal maf-lar day-tay, aa-ni ba-dak maan vaak-voon mhan-ta, \"kwack... dhan-ya-vaad!\"",
+            "story_en": "Then Maya and Leo pick up the four gifts from under the tree and give Mama, Mami, Meera-tai, and Rohan-dada the soft home-knit mufflers. “Meera-tai, this one is for you!” Maya says. Mama wraps the gray muffler around his neck, Mami the deep plum, Meera-tai the pale lavender, and Rohan-dada the amber-and-navy! Finally Maya gives Duck a little red muffler too, and Duck bows its head and says, “Quack... thank you!”",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.66
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 43.0,
+          "cy": 50.0,
+          "rx": 32.0,
+          "ry": 37.5
+        },
+        "comedy": {
+          "cx": 72.5,
+          "cy": 62.0,
+          "rx": 13.5,
+          "ry": 32.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "give_mufflers",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo hand out mufflers",
+          "region": {
+            "cx": 43.0,
+            "cy": 50.0,
+            "rx": 32.0,
+            "ry": 37.5
+          },
+          "match": {
+            "1": "माया आणि लिओ सगळ्यांना मफलर देतायत—",
+            "2": "त्यानंतर माया आणि लिओ मामा, मामी, मीरा-ताई आणि रोहन-दादाला घरी विणलेले मफलर देतायत.",
+            "3": "आणि मामा, मामी, मीरा-ताई आणि रोहन-दादाला घरी विणलेले मऊ मफलर देतात."
+          }
+        },
+        {
+          "id": "family_thanks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Everyone says thank you",
+          "region": {
+            "cx": 40.0,
+            "cy": 48.0,
+            "rx": 29.5,
+            "ry": 35.5
+          },
+          "match": {
+            "1": "सगळे म्हणतात, \"धन्यवाद!\""
+          }
+        },
+        {
+          "id": "maya_meera",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya hands Meera-tai hers",
+          "region": {
+            "cx": 62.5,
+            "cy": 62.0,
+            "rx": 23.5,
+            "ry": 28.5
+          },
+          "match": {
+            "3": "\"मीरा-ताई, हे तुझ्यासाठी!\" माया म्हणते."
+          }
+        },
+        {
+          "id": "mama_muffler",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mama's gray muffler",
+          "region": {
+            "cx": 19.0,
+            "cy": 34.0,
+            "rx": 9.5,
+            "ry": 21.5
+          },
+          "match": {
+            "3": "मामा राखाडी मफलर गळ्याभोवती गुंडाळतो,"
+          }
+        },
+        {
+          "id": "mami_muffler",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mami's plum muffler",
+          "region": {
+            "cx": 35.5,
+            "cy": 34.0,
+            "rx": 9.5,
+            "ry": 22.0
+          },
+          "match": {
+            "3": "मामी गडद जांभळा,"
+          }
+        },
+        {
+          "id": "meera_muffler",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Meera-tai's lavender muffler",
+          "region": {
+            "cx": 47.5,
+            "cy": 44.0,
+            "rx": 9.0,
+            "ry": 19.5
+          },
+          "match": {
+            "3": "मीरा-ताई फिकट जांभळा"
+          }
+        },
+        {
+          "id": "rohan_muffler",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Rohan-dada's amber/navy muffler",
+          "region": {
+            "cx": 59.5,
+            "cy": 46.5,
+            "rx": 8.5,
+            "ry": 21.5
+          },
+          "match": {
+            "3": "आणि रोहन-दादा केशरी-निळा!"
+          }
+        },
+        {
+          "id": "duck_thanks",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck bows in its mini muffler",
+          "region": {
+            "cx": 72.5,
+            "cy": 62.0,
+            "rx": 13.5,
+            "ry": 32.0
+          },
+          "match": {
+            "2": "मायाने बदकालाही छोटा लाल मफलर दिलाय, आणि बदक मान वाकवून म्हणतं, \"धन्यवाद!\"",
+            "3": "शेवटी माया बदकालाही छोटा लाल मफलर देते, आणि बदक मान वाकवून म्हणतं, \"क्वॅक... धन्यवाद!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_festival_fun",
+      "setting": "living_room",
+      "visual_summary": "Wide cozy living room at night: light snow drifts past the left window; the tree glows at right. Mom, Mama, Mami and the four cousins sit together on the sofa and rug holding warm mugs, singing (mouths open, sheet-free). Mama, Mami, Meera-tai & Rohan-dada still wear their new mufflers. Silly Duck sleeps curled in Maya's lap in its little red muffler. Calling Bird dozes on the curtain rod in a tiny nightcap.",
+      "calling_bird_accessory": "Tiny pastel nightcap",
+      "image": "assets/scenes/scene_10.jpg",
+      "routine_word": {
+        "mr": "सण",
+        "translit": "Saṇ",
+        "phonetic": "san",
+        "en": "Festival",
+        "audio_slug": "mr_10_san",
+        "vocab_card_image": "assets/vocab_cards/card_10_san.jpg",
+        "vocab_card_visual": "A warm glowing miniature green Christmas tree beside delicate warm white string fairy lights and two soft paper lanterns symbolizing a joyful festival on cream paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "मजा!",
+        "translit": "Majā!",
+        "phonetic": "ma-jaa!",
+        "en": "Fun!",
+        "audio_slug": "mr_10_majaa",
+        "vocab_card_image": "assets/vocab_cards/card_10_majaa.jpg",
+        "vocab_card_visual": "Two cheerful children laughing joyfully with cozy raised arms amid tiny soft golden watercolor sparkles on warm cream paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "What did everyone celebrate together?",
+        "question_mr": "सगळ्यांनी एकत्र काय साजरा केला?",
+        "question_phonetic": "sag-lyaan-nee ayk-tra kaay saa-ja-raa kay-laa?",
+        "question_audio_slug": "q_10_festival",
+        "correct_sentence_mr": "हो! सगळ्यांनी एकत्र ख्रिसमसचा सण साजरा केला—खूप मजा आली!",
+        "correct_sentence_phonetic": "ho! sag-lyaan-nee ayk-tra khris-mas-chaa san saa-ja-raa kay-laa—khoop ma-jaa aa-lee!",
+        "correct_sentence_en": "Yes! Everyone celebrated the Christmas festival together—what fun!",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "बदकाचा वाढदिवस नाही—आज ख्रिसमसचा सण आहे! आणि बदक तर झोपलंय.",
+        "comedy_sentence_phonetic": "ba-daa-kaa-chaa vaadh-di-vas naa-hee—aaj khris-mas-chaa san aa-hay! aa-ni ba-dak tar jhop-lay.",
+        "comedy_sentence_en": "Not Duck's birthday—today is the Christmas festival! And Duck is asleep.",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "ख्रिसमसचा सण",
+          "phonetic": "khris-mas-chaa san",
+          "en": "The Christmas festival",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "बदकाचा वाढदिवस!",
+          "phonetic": "ba-daa-kaa-chaa vaadh-di-vas!",
+          "en": "Duck's birthday!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "We had so much fun.",
+        "target_mr": "खूप मजा आली.",
+        "target_phonetic": "khoop ma-jaa aa-lee.",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "How much (खूप) + what (मजा) + verb (आली.) at the end!",
+        "tokens": [
+          {
+            "mr": "खूप",
+            "phonetic": "khoop",
+            "en": "so much",
+            "audio_slug": "sq_khoop"
+          },
+          {
+            "mr": "मजा",
+            "phonetic": "ma-jaa",
+            "en": "fun",
+            "audio_slug": "mr_10_majaa"
+          },
+          {
+            "mr": "आली.",
+            "phonetic": "aa-lee",
+            "en": "came / had",
+            "audio_slug": "sq_aali"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "गाजर",
+            "phonetic": "gaa-jar",
+            "en": "carrot",
+            "audio_slug": "mr_07_gajar"
+          },
+          {
+            "mr": "सण",
+            "phonetic": "san",
+            "en": "festival",
+            "audio_slug": "mr_10_san"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "ख्रिसमसचा सण सगळ्यांनी एकत्र साजरा केला. खूप मजा आली! बदक मफलर घालून झोपलंय.",
+            "story_phonetic": "khris-mas-chaa san sag-lyaan-nee ayk-tra saa-ja-raa kay-laa. khoop ma-jaa aa-lee! ba-dak maf-lar ghaa-loon jhop-lay.",
+            "story_en": "Everyone celebrated the Christmas festival together. It was so much fun! Duck is asleep in its muffler.",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "ख्रिसमसच्या रात्री बाहेर पुन्हा बर्फ पडतोय, आणि आत सगळे झाडाजवळ बसून गाणी म्हणतायत. ख्रिसमसचा सण एकत्र साजरा करताना खूप मजा आली! बदक छोटा लाल मफलर घालून गाढ झोपलंय.",
+            "story_phonetic": "khris-mas-chyaa raat-ree baa-hayr pun-haa barf pad-toy, aa-ni aat sag-lay jhaa-daa-ja-val ba-soon gaa-nee mhan-taayt. khris-mas-chaa san ayk-tra saa-ja-raa kar-taa-naa khoop ma-jaa aa-lee! ba-dak cho-taa laal maf-lar ghaa-loon gaadh jhop-lay.",
+            "story_en": "On Christmas night, snow is falling outside again, and inside everyone sits by the tree singing songs. Celebrating Christmas together was so much fun! Duck is fast asleep in its little red muffler.",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "ख्रिसमसच्या रात्री खिडकीबाहेर पुन्हा हलका बर्फ भुरभुरतोय, आणि आत चमचमत्या झाडाजवळ आई, मामा, मामी आणि चौघं मुलं गरम कोको पीत गाणी म्हणतायत. मामा, मामी, मीरा-ताई आणि रोहन-दादा अजूनही त्यांचे नवे मफलर घालून बसलेत. एकत्र साजरा केलेला हा सण सगळ्यांना खूप आवडला—किती मजा आली! आणि बदक? ते आपला छोटा लाल मफलर गुंडाळून मायाच्या मांडीवर गाढ झोपलंय.",
+            "story_phonetic": "khris-mas-chyaa raat-ree khid-kee-baa-hayr pun-haa hal-kaa barf bhur-bhur-toy, aa-ni aat cham-cham-tyaa jhaa-daa-ja-val aa-ee, maa-maa, maa-mee aa-ni chau-gha mu-la ga-ram ko-ko peet gaa-nee mhan-taayt. maa-maa, maa-mee, Meera-taa-ee aa-ni Rohan-daa-daa a-joon-hee tyaan-chay na-vay maf-lar ghaa-loon bas-layt. ayk-tra saa-ja-raa kay-lay-laa haa san sag-lyaan-naa khoop aav-ad-laa—kit-tee ma-jaa aa-lee! aa-ni ba-dak? tay aap-laa cho-taa laal maf-lar gun-daa-loon Maa-yaa-chyaa maan-dee-var gaadh jhop-lay.",
+            "story_en": "On Christmas night, light snow is drifting down outside the window again, and inside by the sparkling tree, Mom, Mama, Mami, and the four kids sip warm cocoa and sing songs. Mama, Mami, Meera-tai, and Rohan-dada are still wearing their new mufflers. Everyone loved this festival they celebrated together—what fun it was! And Duck? It's fast asleep in Maya's lap, wrapped in its little red muffler.",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.68
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50.0,
+          "cy": 56.0,
+          "rx": 32.5,
+          "ry": 34.5
+        },
+        "comedy": {
+          "cx": 71.5,
+          "cy": 81.0,
+          "rx": 10.5,
+          "ry": 13.0
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "snow_window",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Snow outside the window",
+          "region": {
+            "cx": 11.0,
+            "cy": 28.0,
+            "rx": 10.0,
+            "ry": 25.0
+          },
+          "match": {
+            "2": "ख्रिसमसच्या रात्री बाहेर पुन्हा बर्फ पडतोय,",
+            "3": "ख्रिसमसच्या रात्री खिडकीबाहेर पुन्हा हलका बर्फ भुरभुरतोय,"
+          }
+        },
+        {
+          "id": "family_song",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Whole family together",
+          "region": {
+            "cx": 50.0,
+            "cy": 56.0,
+            "rx": 32.5,
+            "ry": 34.5
+          },
+          "match": {
+            "1": "ख्रिसमसचा सण सगळ्यांनी एकत्र साजरा केला.",
+            "2": "आणि आत सगळे झाडाजवळ बसून गाणी म्हणतायत.",
+            "3": "आणि आत चमचमत्या झाडाजवळ आई, मामा, मामी आणि चौघं मुलं गरम कोको पीत गाणी म्हणतायत."
+          }
+        },
+        {
+          "id": "family_mufflers",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Everyone still in their mufflers",
+          "region": {
+            "cx": 49.0,
+            "cy": 44.0,
+            "rx": 25.5,
+            "ry": 25.5
+          },
+          "match": {
+            "3": "मामा, मामी, मीरा-ताई आणि रोहन-दादा अजूनही त्यांचे नवे मफलर घालून बसलेत."
+          }
+        },
+        {
+          "id": "kids_fun",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Happy cousins' faces",
+          "region": {
+            "cx": 51.0,
+            "cy": 72.0,
+            "rx": 28.5,
+            "ry": 21.5
+          },
+          "match": {
+            "1": "खूप मजा आली!",
+            "2": "ख्रिसमसचा सण एकत्र साजरा करताना खूप मजा आली!",
+            "3": "एकत्र साजरा केलेला हा सण सगळ्यांना खूप आवडला—किती मजा आली!"
+          }
+        },
+        {
+          "id": "duck_sleep",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck asleep in Maya's lap",
+          "region": {
+            "cx": 71.5,
+            "cy": 81.0,
+            "rx": 10.5,
+            "ry": 13.0
+          },
+          "match": {
+            "1": "बदक मफलर घालून झोपलंय.",
+            "2": "बदक छोटा लाल मफलर घालून गाढ झोपलंय.",
+            "3": "आणि बदक? ते आपला छोटा लाल मफलर गुंडाळून मायाच्या मांडीवर गाढ झोपलंय."
+          }
+        }
+      ]
+    }
+  ]
+}

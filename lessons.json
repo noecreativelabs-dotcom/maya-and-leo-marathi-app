@@ -1,5 +1,5 @@
 {
-  "app_version": "2.5.2",
+  "app_version": "2.6.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -92,13 +92,16 @@
     {
       "id": "marathi-07-christmas",
       "book_number": 7,
-      "status": "coming_soon",
+      "status": "available",
       "title_mr": "ख्रिसमसची मजा!",
       "title_translit": "Christmas-chee Majaa!",
       "title_en": "Christmas with Cousins",
       "word_count": 20,
       "spread_count": 10,
-      "description": "Christmas tree decorations, hand-knitted scarves, wrapped presents, cookies & milk, and Silly Duck getting wrapped in ribbon!"
+      "data_path": "books/marathi-07-christmas/book_data.json",
+      "asset_base": "books/marathi-07-christmas/",
+      "cover_image": "books/marathi-07-christmas/assets/scenes/cover.jpg",
+      "description": "Knitting woolly mufflers, snowy cousin arrivals, decorating the tree, wrapping gifts, cookies & carrot, and Silly Duck tangled in yarn and ribbon!"
     },
     {
       "id": "marathi-08-disney-world",
