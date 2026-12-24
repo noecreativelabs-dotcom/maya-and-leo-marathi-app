@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "2.9.0"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "2.9.1"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -641,6 +641,9 @@
     if (viewName !== "readaloud" && state.readaloudFullscreen) {
       exitReadaloudFullscreen();
     }
+    if (window.MayaLeoJourney && typeof window.MayaLeoJourney.closePostcardModal === "function") {
+      window.MayaLeoJourney.closePostcardModal();
+    }
     state.readaloudAuto = false;
     stopPractice("all");
     stopAudio();
@@ -827,6 +830,10 @@
         lessonsRegistry: state.lessonsRegistry,
         scriptData: state.scriptData,
         appVer: APP_ASSET_VER,
+        getDisplayPrefs: () => ({
+          showPhonetic: state.showPhonetic,
+          showEnglish: state.showEnglish,
+        }),
         onProfileChange: (nextProf) => {
           state.progress = nextProf || makeEmptyFallbackProgress();
           syncPrefsFromProfile(state.progress);
@@ -3118,15 +3125,16 @@
 
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.recordModeComplete === "function") {
       if (!isRerender) {
+        const includeBookId = !isScriptOnly || (mode === "script-build" && state.scriptOrigin === "book");
         state.lastCompleteJourneyRes = window.MayaLeoJourney.recordModeComplete({
           mode,
-          bookId: !isScriptOnly && meta ? meta.id : "",
+          bookId: includeBookId && meta ? meta.id : "",
           storyLevel: state.storyLevel,
           scriptId: mode === "quiz-3" || mode === "script-build" ? (sl ? sl.id : state.activeScriptId) : "",
         });
       }
       if (typeof window.MayaLeoJourney.renderCompleteBanner === "function") {
-        window.MayaLeoJourney.renderCompleteBanner(state.lastCompleteJourneyRes);
+        window.MayaLeoJourney.renderCompleteBanner(state.lastCompleteJourneyRes, { isRerender });
       }
     }
 
@@ -3936,6 +3944,9 @@
     else if (state.view === "story") renderStoryPage();
     else if (state.view === "readaloud") renderReadaloudPage(false);
     else if (state.view === "complete") renderComplete({ ...(state.lastCompleteSummary || {}), isRerender: true });
+    if (window.MayaLeoJourney && typeof window.MayaLeoJourney.refreshDisplayPrefs === "function") {
+      window.MayaLeoJourney.refreshDisplayPrefs();
+    }
   }
 
   init();

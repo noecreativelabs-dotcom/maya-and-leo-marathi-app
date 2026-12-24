@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (Wave 1 · v2.9.0)
+   Maya and Leo Learn Marathi — My Journey Engine (Wave 1 · v2.9.1)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
@@ -7,7 +7,7 @@
    - Storybook Passport (inline SVG watercolor stamps + L1→L2→L3 rings)
    - Script (Akshargat) seals & Days in the Treehouse leaf strip
    - Wave 1 Treehouse & Postcard live-tracked previews (Wave 2 art/TTS ready)
-   - Completion-screen ink-stamp banner & unread terracotta dot
+   - Option 1: inline completion 4-stamp strip + centered Postcard reveal modal
    ========================================================================== */
 
 (function () {
@@ -20,13 +20,17 @@
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "2.9.0",
+    appVer: "2.9.1",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
     activeSubTab: "passport", // passport | treehouse | postcards
     onProfileChange: null,
     onJump: null,
+    getDisplayPrefs: null,
+    pcQueue: [],
+    pcIndex: 0,
+    pcIsNew: true,
     modalBound: false,
     pendingResetId: null,
     editingProfileId: null,
@@ -639,28 +643,45 @@
     `;
   }
 
+  function readDisplayPrefs() {
+    if (typeof ctx.getDisplayPrefs === "function") {
+      const p = ctx.getDisplayPrefs() || {};
+      return {
+        showPhonetic: p.showPhonetic !== false,
+        showEnglish: p.showEnglish !== false,
+      };
+    }
+    const phBtn = document.getElementById("toggle-phonetic");
+    const enBtn = document.getElementById("toggle-english");
+    return {
+      showPhonetic: !phBtn || phBtn.getAttribute("aria-pressed") !== "false",
+      showEnglish: !enBtn || enBtn.getAttribute("aria-pressed") !== "false",
+    };
+  }
+
   function renderPostcardsPane(profile) {
     const all = (ctx.data && ctx.data.milestones) || [];
     const um = profile.unlockedMilestones || {};
     const unlocked = all.filter((m) => Boolean(um[m.id]));
     const lockedCount = all.length - unlocked.length;
+    const prefs = readDisplayPrefs();
 
     const cardsHtml = unlocked
       .map((m) => {
         const meta = um[m.id];
         const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
         return `
-          <article class="jp-pc-card">
-            <div class="jp-pc-top">
+          <button type="button" class="jp-pc-card jp-pc-trigger" data-open-pc="${escapeHtml(m.id)}" aria-label="Open postcard: ${escapeHtml(m.title_en)}">
+            <span class="jp-pc-top">
               <span class="jp-pc-cast">${escapeHtml(castLabel)}</span>
               <span class="jp-pc-date">${escapeHtml(formatShortDate(meta.unlockedAt))}</span>
-            </div>
-            <h4 class="jp-pc-title">${escapeHtml(m.title_en)}</h4>
-            <p class="jp-pc-mr">${escapeHtml(m.caption_mr)}</p>
-            <p class="jp-pc-translit">${escapeHtml(m.caption_translit)}</p>
-            <p class="jp-pc-en">${escapeHtml(m.caption_en)}</p>
-            <span class="jp-pc-pill">Watercolor postcard &amp; voice arriving in Wave 2</span>
-          </article>
+            </span>
+            <span class="jp-pc-title">${escapeHtml(m.title_en)}</span>
+            <span class="jp-pc-mr">${escapeHtml(m.caption_mr)}</span>
+            ${prefs.showPhonetic ? `<span class="jp-pc-translit">${escapeHtml(m.caption_translit)}</span>` : ""}
+            ${prefs.showEnglish ? `<span class="jp-pc-en">${escapeHtml(m.caption_en)}</span>` : ""}
+            <span class="jp-pc-pill">${m.art_file ? "Tap to view postcard" : "Tap to open · Art & voice in Wave 2"}</span>
+          </button>
         `;
       })
       .join("");
@@ -749,6 +770,14 @@
             scriptId: btn.dataset.scriptId || "",
           });
         }
+      });
+    });
+
+    panel.querySelectorAll("[data-open-pc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const all = (ctx.data && ctx.data.milestones) || [];
+        const match = all.find((m) => m.id === btn.dataset.openPc);
+        if (match) openPostcardReveal([match], { isNew: false });
       });
     });
   }
@@ -1128,9 +1157,20 @@
     if (closeBtn) closeBtn.addEventListener("click", closeProfileModal);
     if (backdrop) backdrop.addEventListener("click", closeProfileModal);
 
+    const pcClose = document.getElementById("pc-close");
+    const pcBackdrop = document.getElementById("pc-backdrop");
+    if (pcClose) pcClose.addEventListener("click", closePostcardModal);
+    if (pcBackdrop) pcBackdrop.addEventListener("click", closePostcardModal);
+
     document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      const pcModal = document.getElementById("postcard-modal");
+      if (pcModal && !pcModal.classList.contains("hidden")) {
+        closePostcardModal();
+        return;
+      }
       const modal = document.getElementById("profile-modal");
-      if (ev.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+      if (modal && !modal.classList.contains("hidden")) {
         closeProfileModal();
       }
     });
@@ -1140,9 +1180,10 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "2.9.0";
+    ctx.appVer = (opts && opts.appVer) || "2.9.1";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
+    ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;
 
     const bundle = window.__STANDALONE_BUNDLE__;
     if (bundle && bundle.journeyData) {
@@ -1313,6 +1354,10 @@
     updateUnreadDot();
 
     return {
+      mode,
+      bookId: bookId || "",
+      scriptId: scriptId || "",
+      storyLevel: ["1", "2", "3"].includes(String(storyLevel)) ? String(storyLevel) : "1",
       stampLabel,
       newlyStamped,
       treehouseHint,
@@ -1320,7 +1365,107 @@
     };
   }
 
-  function renderCompleteBanner(result) {
+  function postageIconForTrack(track) {
+    if (track === "words") return "marigold";
+    if (track === "rhythm") return "leaf";
+    if (track === "script" || track === "all_script") return "moon";
+    return "star";
+  }
+
+  function markOneMilestoneOpened(milestoneId) {
+    if (!milestoneId) return;
+    const p = getActiveProfile();
+    p.unlockedMilestones = p.unlockedMilestones || {};
+    const entry = p.unlockedMilestones[milestoneId];
+    if (entry && (!entry.opened || !entry.announced)) {
+      entry.opened = true;
+      entry.announced = true;
+      saveStore();
+      updateUnreadDot();
+    }
+  }
+
+  function closePostcardModal() {
+    const modal = document.getElementById("postcard-modal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  function renderPostcardModal() {
+    const body = document.getElementById("pc-modal-body");
+    if (!body || !ctx.pcQueue || !ctx.pcQueue.length) return;
+    const m = ctx.pcQueue[ctx.pcIndex] || ctx.pcQueue[0];
+    const total = ctx.pcQueue.length;
+    const hasNext = ctx.pcIndex < total - 1;
+    const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
+    const prefs = readDisplayPrefs();
+    const stampIcon = postageIconForTrack(m.track);
+    const kickerText = `${ctx.pcIsNew ? "&#10022; NEW POSTCARD" : "MY POSTCARD"}${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
+    const ctaText = hasNext ? "Next Postcard &rarr;" : ctx.pcIsNew ? "Keep in My Postcards &#10003;" : "Done";
+
+    body.innerHTML = `
+      <div class="pc-card-frame">
+        <div class="pc-top-row">
+          <div class="pc-top-left">
+            <p class="pc-kicker">${kickerText}</p>
+            <p class="pc-from">From ${escapeHtml(castLabel)}</p>
+          </div>
+          <div class="pc-postage-stamp" aria-hidden="true">${iconSvg(stampIcon, 24)}</div>
+        </div>
+        ${
+          m.art_file
+            ? `<div class="pc-art-wrap"><img class="pc-front-art" src="${escapeHtml(m.art_file)}" alt="${escapeHtml(m.title_en)}" /></div>`
+            : ""
+        }
+        <div class="pc-rule"></div>
+        <h2 id="pc-modal-title" class="pc-modal-title">${escapeHtml(m.title_en)}</h2>
+        <p class="pc-modal-mr">${escapeHtml(m.caption_mr)}</p>
+        ${prefs.showPhonetic ? `<p class="pc-modal-translit">${escapeHtml(m.caption_translit)}</p>` : ""}
+        ${prefs.showEnglish ? `<p class="pc-modal-en">${escapeHtml(m.caption_en)}</p>` : ""}
+        ${
+          m.audio_file
+            ? `<button type="button" class="speak-btn pc-listen-btn" id="pc-btn-listen"><span aria-hidden="true">&#128266;</span> Listen</button>`
+            : `<span class="pc-wave-pill">Art &amp; voice arriving in Wave 2</span>`
+        }
+      </div>
+      <button type="button" class="pc-cta-btn" id="pc-btn-cta">${ctaText}</button>
+    `;
+
+    const ctaBtn = document.getElementById("pc-btn-cta");
+    if (ctaBtn) {
+      ctaBtn.addEventListener("click", () => {
+        if (hasNext) {
+          ctx.pcIndex += 1;
+          const nextM = ctx.pcQueue[ctx.pcIndex];
+          if (nextM) markOneMilestoneOpened(nextM.id);
+          renderPostcardModal();
+        } else {
+          closePostcardModal();
+          if (typeof renderJourneyPanel === "function") renderJourneyPanel();
+        }
+      });
+    }
+  }
+
+  function openPostcardReveal(milestonesList, opts) {
+    const modal = document.getElementById("postcard-modal");
+    if (!modal || !Array.isArray(milestonesList) || milestonesList.length === 0) return;
+    ctx.pcQueue = milestonesList.slice();
+    ctx.pcIndex = 0;
+    ctx.pcIsNew = !(opts && opts.isNew === false);
+    markOneMilestoneOpened(ctx.pcQueue[0].id);
+    renderPostcardModal();
+    modal.classList.remove("hidden");
+  }
+
+  function getActiveSlotForMode(mode) {
+    if (mode === "vocab") return "words";
+    if (mode === "readaloud") return "story";
+    if (mode === "quiz-1" || mode === "quiz-2" || mode === "quiz-3") return "quiz";
+    if (mode === "script-build") return "script";
+    return "";
+  }
+
+  function renderCompleteBanner(result, opts) {
     const el = document.getElementById("complete-journey-banner");
     if (!el) return;
     if (!result) {
@@ -1329,38 +1474,122 @@
       return;
     }
 
-    const milestonesHtml = (result.newMilestones || [])
-      .map(
-        (m) => `
-        <div class="cj-milestone-card">
-          <p class="cj-ms-kicker">NEW MILESTONE POSTCARD UNLOCKED</p>
-          <h3 class="cj-ms-title">${escapeHtml(m.title_en)}</h3>
-          <p class="cj-ms-mr">${escapeHtml(m.caption_mr)}</p>
-          <button type="button" class="cj-ms-btn" data-cj-open="postcards">See in My Journey &rarr;</button>
-        </div>
-      `
-      )
-      .join("");
+    const isRerender = Boolean(opts && opts.isRerender);
+    const profile = getActiveProfile();
+    let stripHtml = "";
 
-    el.innerHTML = `
-      <div class="cj-stamp-pill${result.newlyStamped ? " is-fresh" : ""}">
-        <span class="cj-stamp-icon">${stampSvg("quiz", "on")}</span>
-        <span class="cj-stamp-text">${escapeHtml(result.stampLabel || "Passport Stamped!")}</span>
-      </div>
-      ${result.treehouseHint ? `<p class="cj-th-hint">${escapeHtml(result.treehouseHint)}</p>` : ""}
-      ${milestonesHtml}
-    `;
+    if (result.bookId) {
+      const bookMeta = getAvailableBooks().find((b) => b.id === result.bookId);
+      const bm = profile.completedModes[result.bookId] || {};
+      const wordsDone = Boolean(bm.words);
+      const storyMax = getMaxStoryLevel(profile, result.bookId);
+      const storyStatus = storyMax === 3 ? "l3" : storyMax === 2 ? "l2" : storyMax === 1 ? "l1" : "off";
+      const quizObj = bm.quiz || {};
+      const quizLevels = ["1", "2", "3"].filter((lv) => Boolean(quizObj[lv]));
+      const quizDone = quizLevels.length > 0;
+      const pairedScriptId = pickPairedScriptId(result.bookId);
+      const scriptDone = isScriptFinished(profile, pairedScriptId);
+      const seenCnt = Object.keys(profile.seenWords[result.bookId] || {}).length;
+      const activeSlot = getActiveSlotForMode(result.mode);
+      const headLabel = bookMeta ? `BOOK ${bookMeta.book_number} &middot; ${escapeHtml(bookMeta.title_mr)}` : "BOOK PROGRESS";
+      const countBadge = bookMeta && seenCnt > 0 ? `<span class="cj-strip-badge">${seenCnt}/${bookMeta.word_count} words</span>` : "";
+
+      const slotHtml = (slotKey, label, kind, status, levelTag) => {
+        const isJust = activeSlot === slotKey;
+        const cls = [
+          "cj-stamp-item",
+          status !== "off" ? "is-done" : "",
+          isJust && !isRerender ? "is-just-stamped" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        const badge = isJust
+          ? `<span class="cj-new-tag">${result.newlyStamped ? "&#10003; New!" : "&#10003; Stamped"}</span>`
+          : "";
+        return `<div class="${cls}">${stampSvg(kind, status, levelTag)}<span class="cj-stamp-lbl">${label}</span>${badge}</div>`;
+      };
+
+      stripHtml = `
+        <div class="cj-book-strip">
+          <div class="cj-strip-head">
+            <span class="cj-strip-title">${headLabel}</span>
+            ${countBadge}
+          </div>
+          <div class="cj-stamp-row">
+            ${slotHtml("words", "Words", "words", wordsDone ? "on" : "off", "")}
+            ${slotHtml("story", "Story", "story", storyStatus, storyMax > 0 ? `L${storyMax}` : "")}
+            ${slotHtml("quiz", "Quiz", "quiz", quizDone ? "on" : "off", quizDone ? `L${quizLevels[quizLevels.length - 1]}` : "")}
+            ${slotHtml("script", "Script", "script", scriptDone ? "on" : "off", "")}
+          </div>
+          ${result.treehouseHint ? `<p class="cj-th-hint">${escapeHtml(result.treehouseHint)}</p>` : ""}
+        </div>
+      `;
+    } else if (result.scriptId) {
+      const sl = getAvailableScripts().find((s) => s.id === result.scriptId);
+      const sc = profile.completedScripts[result.scriptId] || {};
+      const done = Boolean(sc.build || sc.quiz);
+      const letter = (sl && sl.summary_letters && sl.summary_letters[0]) || (sl ? String(sl.lesson_number) : "अ");
+      const subMark = sc.build && sc.quiz ? "Build + Quiz" : sc.build ? "Built" : sc.quiz ? "Quiz" : "Script";
+      const lessonLbl = sl ? `Lesson ${sl.lesson_number} &middot; ${escapeHtml(subMark)}` : escapeHtml(subMark);
+      stripHtml = `
+        <div class="cj-script-strip">
+          <div class="cj-script-seal-wrap${!isRerender ? " is-just-stamped" : ""}">
+            <span class="jp-seal-circle cj-seal-lg${done ? " is-done" : ""}">${escapeHtml(letter)}</span>
+            <div class="cj-script-seal-info">
+              <span class="cj-strip-title">${lessonLbl}</span>
+              <span class="cj-new-tag">${result.newlyStamped ? "&#10003; Sealed!" : "&#10003; Script Sealed"}</span>
+            </div>
+          </div>
+          ${result.treehouseHint ? `<p class="cj-th-hint">${escapeHtml(result.treehouseHint)}</p>` : ""}
+        </div>
+      `;
+    } else {
+      stripHtml = `
+        <div class="cj-stamp-pill${result.newlyStamped && !isRerender ? " is-fresh" : ""}">
+          <span class="cj-stamp-icon">${stampSvg("quiz", "on")}</span>
+          <span class="cj-stamp-text">${escapeHtml(result.stampLabel || "Passport Stamped!")}</span>
+        </div>
+        ${result.treehouseHint ? `<p class="cj-th-hint">${escapeHtml(result.treehouseHint)}</p>` : ""}
+      `;
+    }
+
+    const newMs = Array.isArray(result.newMilestones) ? result.newMilestones : [];
+    const reopenBtnHtml =
+      newMs.length > 0
+        ? `<button type="button" class="cj-reopen-pc-btn" id="cj-reopen-pc">&#9993; View Postcard${newMs.length > 1 ? "s" : ""} Again</button>`
+        : "";
+
+    el.innerHTML = `${stripHtml}${reopenBtnHtml}`;
     el.classList.remove("hidden");
 
-    el.querySelectorAll("[data-cj-open]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ctx.activeSubTab = btn.dataset.cjOpen || "postcards";
-        if (ctx.activeSubTab === "postcards") markMilestonesSeen();
-        if (typeof ctx.onJump === "function") {
-          ctx.onJump({ action: "journey", subTab: ctx.activeSubTab });
-        }
+    const reopenBtn = document.getElementById("cj-reopen-pc");
+    if (reopenBtn) {
+      reopenBtn.addEventListener("click", () => {
+        openPostcardReveal(newMs, { isNew: false });
       });
-    });
+    }
+
+    // Option 1: auto-open centered Postcard reveal right over the completion screen!
+    if (newMs.length > 0) {
+      if (!isRerender) {
+        openPostcardReveal(newMs, { isNew: true });
+      } else {
+        const pcModal = document.getElementById("postcard-modal");
+        if (pcModal && !pcModal.classList.contains("hidden")) {
+          renderPostcardModal();
+        }
+      }
+    }
+  }
+
+  function refreshDisplayPrefs() {
+    const pcModal = document.getElementById("postcard-modal");
+    if (pcModal && !pcModal.classList.contains("hidden")) {
+      renderPostcardModal();
+    }
+    if (ctx.activeSubTab === "postcards") {
+      renderJourneyPanel();
+    }
   }
 
   function markMilestonesSeen() {
@@ -1398,6 +1627,9 @@
     recordScriptStep,
     recordModeComplete,
     renderCompleteBanner,
+    refreshDisplayPrefs,
+    openPostcardReveal,
+    closePostcardModal,
     markMilestonesSeen,
     render: renderJourneyPanel,
     openSubTab,

@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=2.9.0" />
+  <link rel="stylesheet" href="styles.css?v=2.9.1" />
 </head>
 <body>
   <div class="paper-shell">
@@ -562,12 +562,21 @@
       </div>
     </div>
 
+    <!-- Calm Centered Milestone Postcard Reveal Modal (Option 1) -->
+    <div id="postcard-modal" class="level-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pc-modal-title">
+      <div class="level-modal-backdrop" id="pc-backdrop"></div>
+      <div class="level-modal-card pc-reveal-card">
+        <button id="pc-close" class="practice-close-btn lp-close-btn" type="button" aria-label="Close postcard">&times;</button>
+        <div id="pc-modal-body" class="pc-modal-body"></div>
+      </div>
+    </div>
+
     <footer class="app-footer">
       <span>By Sukhada Fadnavis &middot; Created with Antigravity</span>
     </footer>
   </div>
 
-  <script src="journey.js?v=2.9.0"></script>
-  <script src="app.js?v=2.9.0"></script>
+  <script src="journey.js?v=2.9.1"></script>
+  <script src="app.js?v=2.9.1"></script>
 </body>
 </html>
