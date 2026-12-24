@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "2.9.1"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.0.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -345,7 +345,7 @@
     }
   });
 
-  function stopAudio() {
+  function stopAppAudioOnly() {
     clearReadaloudTimer();
     if (state.activeAudio) {
       const prev = state.activeAudio;
@@ -361,6 +361,13 @@
     }
     document.querySelectorAll(".speaking").forEach((el) => el.classList.remove("speaking"));
     syncWakeLock();
+  }
+
+  function stopAudio() {
+    stopAppAudioOnly();
+    if (window.MayaLeoJourney && typeof window.MayaLeoJourney.stopAudio === "function") {
+      window.MayaLeoJourney.stopAudio();
+    }
   }
 
   function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, onProgressCallback) {
@@ -830,6 +837,8 @@
         lessonsRegistry: state.lessonsRegistry,
         scriptData: state.scriptData,
         appVer: APP_ASSET_VER,
+        stopAppAudio: stopAppAudioOnly,
+        isVoiceOn: () => state.voiceOn,
         getDisplayPrefs: () => ({
           showPhonetic: state.showPhonetic,
           showEnglish: state.showEnglish,
@@ -3285,10 +3294,17 @@
       });
     }
 
-    if (mode === "quiz-3" || mode === "script-build") {
-      playScriptAudio("ui_shabbas", "शाब्बास!", null);
-    } else {
-      playMarathiAudio("ui_shabbas", "शाब्बास!", null);
+    const postcardOpen = Boolean(
+      window.MayaLeoJourney &&
+      typeof window.MayaLeoJourney.hasOpenPostcard === "function" &&
+      window.MayaLeoJourney.hasOpenPostcard()
+    );
+    if (!postcardOpen) {
+      if (mode === "quiz-3" || mode === "script-build") {
+        playScriptAudio("ui_shabbas", "शाब्बास!", null);
+      } else {
+        playMarathiAudio("ui_shabbas", "शाब्बास!", null);
+      }
     }
   }
 

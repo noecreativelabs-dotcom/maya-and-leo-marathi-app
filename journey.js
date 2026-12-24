@@ -1,12 +1,13 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (Wave 1 · v2.9.1)
+   Maya and Leo Learn Marathi — My Journey Engine (Wave 2 · v3.0.0)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
    - Up to 3 local profiles + UTF-8 safe Backup/Restore (code & JSON file)
+   - Live interactive watercolor Treehouse (default tab: Duck, Keepsakes, Lanterns, Marigolds, Birds)
    - Storybook Passport (inline SVG watercolor stamps + L1→L2→L3 rings)
-   - Script (Akshargat) seals & Days in the Treehouse leaf strip
-   - Wave 1 Treehouse & Postcard live-tracked previews (Wave 2 art/TTS ready)
+   - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15)
+   - Single-instance calm Marathi audio manager synced with app.js
    - Option 1: inline completion 4-stamp strip + centered Postcard reveal modal
    ========================================================================== */
 
@@ -15,19 +16,25 @@
 
   const FALLBACK_STORAGE_KEY = "maya_leo_marathi_journey_v2";
   const MAX_PROFILES_FALLBACK = 3;
+  const DEFAULT_TH_CAPTION = "Tap Silly Duck or any keepsake in your Treehouse to hear Marathi!";
 
   const ctx = {
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "2.9.1",
+    appVer: "3.0.0",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
-    activeSubTab: "passport", // passport | treehouse | postcards
+    activeSubTab: "treehouse", // treehouse | passport | postcards
     onProfileChange: null,
     onJump: null,
     getDisplayPrefs: null,
+    stopAppAudio: null,
+    isVoiceOn: null,
+    activeAudio: null,
+    activeAudioBtn: null,
+    thCaptionHtml: "",
     pcQueue: [],
     pcIndex: 0,
     pcIsNew: true,
@@ -47,6 +54,115 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function withVer(url) {
+    if (!url || /^(data:|blob:)/i.test(url)) return url;
+    const sep = String(url).includes("?") ? "&" : "?";
+    return `${url}${sep}v=${ctx.appVer}`;
+  }
+
+  function resolveJourneyAsset(relPath) {
+    if (!relPath) return "";
+    const bundle = window.__STANDALONE_BUNDLE__;
+    if (bundle && bundle.journeyAssets && bundle.journeyAssets[relPath]) {
+      return bundle.journeyAssets[relPath];
+    }
+    return withVer(relPath);
+  }
+
+  function resolveBookAudio(bookId, audioRel) {
+    if (!bookId || !audioRel) return "";
+    const bundle = window.__STANDALONE_BUNDLE__;
+    if (bundle && bundle.assets) {
+      const key = `${bookId}::${audioRel}`;
+      if (bundle.assets[key]) return bundle.assets[key];
+      if (bundle.assets[audioRel]) return bundle.assets[audioRel];
+    }
+    const lessons = (ctx.lessonsRegistry && ctx.lessonsRegistry.lessons) || [];
+    const meta = lessons.find((l) => l.id === bookId);
+    const base = meta && meta.asset_base ? meta.asset_base : `../projects/${bookId}/`;
+    return withVer(base + audioRel);
+  }
+
+  function resolveScriptAudio(audioSlug) {
+    if (!audioSlug) return "";
+    const relPath = `script_assets/audio/${audioSlug}.mp3`;
+    const bundle = window.__STANDALONE_BUNDLE__;
+    if (bundle && bundle.scriptAssets && bundle.scriptAssets[relPath]) {
+      return bundle.scriptAssets[relPath];
+    }
+    return withVer(relPath);
+  }
+
+  function stopJourneyAudio() {
+    if (ctx.activeAudio) {
+      const prev = ctx.activeAudio;
+      ctx.activeAudio = null;
+      try {
+        prev.pause();
+      } catch (_) {}
+    }
+    if (ctx.activeAudioBtn) {
+      ctx.activeAudioBtn.classList.remove("is-speaking");
+      ctx.activeAudioBtn = null;
+    }
+    document.querySelectorAll(".is-speaking").forEach((el) => el.classList.remove("is-speaking"));
+  }
+
+  function playJourneyAudio(srcUrl, triggerBtn) {
+    stopJourneyAudio();
+    if (typeof ctx.stopAppAudio === "function") {
+      ctx.stopAppAudio();
+    }
+    const voiceEnabled = typeof ctx.isVoiceOn === "function" ? ctx.isVoiceOn() : true;
+    if (!voiceEnabled || !srcUrl) return;
+    const audio = new Audio(srcUrl);
+    ctx.activeAudio = audio;
+    ctx.activeAudioBtn = triggerBtn || null;
+    if (triggerBtn) triggerBtn.classList.add("is-speaking");
+    const clearIfCurrent = () => {
+      if (ctx.activeAudio !== audio) return;
+      ctx.activeAudio = null;
+      if (ctx.activeAudioBtn) {
+        ctx.activeAudioBtn.classList.remove("is-speaking");
+        ctx.activeAudioBtn = null;
+      }
+      if (triggerBtn) triggerBtn.classList.remove("is-speaking");
+    };
+    audio.addEventListener("ended", clearIfCurrent);
+    audio.addEventListener("error", clearIfCurrent);
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => clearIfCurrent());
+    }
+  }
+
+  function getLanternSlot(th, idx, total) {
+    const arr = (th && Array.isArray(th.lanterns) && th.lanterns) || [];
+    if (idx < arr.length && total <= arr.length) return arr[idx];
+    const t = total > 1 ? idx / (total - 1) : 0.5;
+    return {
+      index: idx + 1,
+      file: "lantern_blank.png",
+      x: Number((37.6 + t * 16.0).toFixed(2)),
+      y: Number((35.3 + 3.7 * (1 - Math.pow(2 * t - 1, 2))).toFixed(2)),
+      w: Number(Math.max(1.85, Math.min(2.35, 16.0 / Math.max(total, 7))).toFixed(2)),
+    };
+  }
+
+  function formatThCaption(mrText, enText) {
+    if (mrText && enText) {
+      return `<span class="th-cap-line"><span class="th-cap-mr">${escapeHtml(mrText)}</span></span><span class="th-cap-line"><span class="th-cap-en">${escapeHtml(enText)}</span></span>`;
+    }
+    if (mrText) return `<span class="th-cap-line"><span class="th-cap-mr">${escapeHtml(mrText)}</span></span>`;
+    return `<span class="th-cap-line"><span class="th-cap-en">${escapeHtml(enText || DEFAULT_TH_CAPTION)}</span></span>`;
+  }
+
+  function setThCaption(htmlStr) {
+    ctx.thCaptionHtml = htmlStr;
+    const bar = document.getElementById("th-caption-bar");
+    if (bar) bar.innerHTML = htmlStr;
   }
 
   function localDateStr(dateObj) {
@@ -574,10 +690,101 @@
     const availBooks = getAvailableBooks();
     const availScripts = getAvailableScripts();
     const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
+    const th = (ctx.data && ctx.data.treehouse) || null;
     const wordsCount = getWordsExploredCount(profile);
-    const marigolds = getMarigoldClusters(profile);
-    const birds = getBirdCount(profile);
+    const marigoldCount = getMarigoldClusters(profile);
+    const birdCount = getBirdCount(profile);
     const duck = getDuckStage(profile);
+    const earnedScriptsCount = availScripts.filter((s) => isScriptFinished(profile, s.id)).length;
+
+    const thBaseDir = "journey_assets/treehouse/";
+    let sceneHtml = "";
+    if (th && th.base_image) {
+      const marigoldBtns = (th.marigolds || [])
+        .slice(0, marigoldCount)
+        .map(
+          (mg) => `
+          <button type="button" class="th-item-btn th-layer-marigold" data-th-tap="marigold"
+            style="left:${mg.x}%;top:${mg.y}%;width:${mg.w}%;"
+            aria-label="Tap marigold flowers">
+            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + mg.file))}" alt="" draggable="false" />
+          </button>`
+        )
+        .join("");
+
+      const keepsakeBtns = (th.keepsakes || [])
+        .filter((k) => isBookFinished(profile, k.book_id))
+        .map((k) => {
+          const bookMeta = availBooks.find((b) => b.id === k.book_id);
+          const bookNum = bookMeta ? bookMeta.book_number : "";
+          const ks = keepsakes[k.book_id] || {};
+          const lbl = `Book ${bookNum} · ${ks.keepsake_en || k.book_id}`;
+          return `
+          <button type="button" class="th-item-btn th-layer-prop" data-th-tap="keepsake" data-book-id="${escapeHtml(k.book_id)}"
+            style="left:${k.x}%;top:${k.y}%;width:${k.w}%;"
+            aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
+            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + k.file))}" alt="" draggable="false" />
+          </button>`;
+        })
+        .join("");
+
+      const lanternBtns = availScripts
+        .map((s, idx) => {
+          if (!isScriptFinished(profile, s.id)) return "";
+          const slot = getLanternSlot(th, idx, availScripts.length);
+          const firstLetter = (s.letters && s.letters[0]) || {};
+          const glyph = (s.summary_letters && s.summary_letters[0]) || firstLetter.char || String(s.lesson_number);
+          const slug = firstLetter.audio_slug || "";
+          const lbl = `Lesson ${s.lesson_number} · ${glyph}`;
+          return `
+          <button type="button" class="th-item-btn th-layer-lantern" data-th-tap="lantern"
+            data-script-num="${escapeHtml(s.lesson_number)}"
+            data-glyph="${escapeHtml(glyph)}"
+            data-audio-slug="${escapeHtml(slug)}"
+            style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;"
+            aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
+            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + (slot.file || "lantern_blank.png")))}" alt="" draggable="false" />
+            <span class="th-lantern-glyph" aria-hidden="true">${escapeHtml(glyph)}</span>
+          </button>`;
+        })
+        .join("");
+
+      const birdBtns = (th.birds || [])
+        .slice(0, birdCount)
+        .map(
+          (bd) => `
+          <button type="button" class="th-item-btn th-layer-prop" data-th-tap="bird"
+            style="left:${bd.x}%;top:${bd.y}%;width:${bd.w}%;"
+            aria-label="Tap singing bird">
+            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + bd.file))}" alt="" draggable="false"${bd.flipX ? ' style="transform:scaleX(-1);"' : ""} />
+          </button>`
+        )
+        .join("");
+
+      const duckMeta = th.duck || {};
+      const duckFiles = Array.isArray(duckMeta.files) ? duckMeta.files : ["duck_1.png", "duck_2.png", "duck_3.png", "duck_4.png"];
+      const duckFile = duckFiles[Math.min(duckFiles.length - 1, Math.max(0, duck.stage - 1))];
+      const duckBtn = `
+        <button type="button" class="th-item-btn th-layer-duck" data-th-tap="duck"
+          style="left:${duckMeta.x || 42.0}%;top:${duckMeta.y || 75.5}%;width:${duckMeta.w || 6.4}%;"
+          aria-label="Tap Silly Duck — Stage ${duck.stage}">
+          <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + duckFile))}" alt="Silly Duck" draggable="false" />
+        </button>`;
+
+      sceneHtml = `
+        <div class="th-stage-card">
+          <div class="th-scene-stage" role="region" aria-label="Maya and Leo's interactive watercolor Treehouse">
+            <img class="th-base-img" src="${escapeHtml(resolveJourneyAsset(th.base_image))}" loading="lazy" alt="Maya and Leo's Treehouse" draggable="false" />
+            ${marigoldBtns}
+            ${keepsakeBtns}
+            ${lanternBtns}
+            ${birdBtns}
+            ${duckBtn}
+          </div>
+          <div id="th-caption-bar" class="th-caption-bar" aria-live="polite">${ctx.thCaptionHtml || escapeHtml(DEFAULT_TH_CAPTION)}</div>
+        </div>
+      `;
+    }
 
     const keepsakeItems = availBooks
       .map((b) => {
@@ -599,11 +806,7 @@
       .join("");
 
     return `
-      <div class="jp-wave-banner">
-        <p class="jp-wave-kicker">WAVE 1 PREVIEW · LIVE TRACKING ON</p>
-        <h3 class="jp-wave-title">Maya &amp; Leo&rsquo;s watercolor Treehouse arrives in Wave 2</h3>
-        <p class="jp-wave-desc">Every book, word, script lesson, and &ldquo;Say It&rdquo; try you finish now is already saved and will bloom inside the illustrated Treehouse automatically.</p>
-      </div>
+      ${sceneHtml}
 
       <div class="jp-th-grid">
         <div class="jp-th-card">
@@ -616,21 +819,21 @@
         <div class="jp-th-card">
           <div class="jp-th-card-head">
             <span class="jp-th-card-title">Garden Marigolds</span>
-            <span class="jp-th-badge">${marigolds} / 9 clusters</span>
+            <span class="jp-th-badge">${marigoldCount} / 9 clusters</span>
           </div>
           <p class="jp-th-note">${wordsCount} words explored (1 cluster every 20 words)</p>
         </div>
         <div class="jp-th-card">
           <div class="jp-th-card-head">
             <span class="jp-th-card-title">Calling Birds</span>
-            <span class="jp-th-badge">${birds} / 4 birds</span>
+            <span class="jp-th-badge">${birdCount} / 4 birds</span>
           </div>
           <p class="jp-th-note">${profile.sayItCount || 0} &ldquo;Say It&rdquo; tries (birds arrive at 1, 5, 15, 30)</p>
         </div>
         <div class="jp-th-card">
           <div class="jp-th-card-head">
             <span class="jp-th-card-title">Letter Lanterns</span>
-            <span class="jp-th-badge">${availScripts.filter((s) => isScriptFinished(profile, s.id)).length} / ${availScripts.length}</span>
+            <span class="jp-th-badge">${earnedScriptsCount} / ${availScripts.length}</span>
           </div>
           <div class="jp-lantern-row">${lanternItems}</div>
         </div>
@@ -670,8 +873,12 @@
       .map((m) => {
         const meta = um[m.id];
         const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
+        const thumbHtml = m.art_file
+          ? `<span class="jp-pc-thumb-wrap"><img class="jp-pc-thumb" src="${escapeHtml(resolveJourneyAsset(m.art_file))}" loading="lazy" alt="${escapeHtml(m.title_en)}" /></span>`
+          : "";
         return `
           <button type="button" class="jp-pc-card jp-pc-trigger" data-open-pc="${escapeHtml(m.id)}" aria-label="Open postcard: ${escapeHtml(m.title_en)}">
+            ${thumbHtml}
             <span class="jp-pc-top">
               <span class="jp-pc-cast">${escapeHtml(castLabel)}</span>
               <span class="jp-pc-date">${escapeHtml(formatShortDate(meta.unlockedAt))}</span>
@@ -680,7 +887,7 @@
             <span class="jp-pc-mr">${escapeHtml(m.caption_mr)}</span>
             ${prefs.showPhonetic ? `<span class="jp-pc-translit">${escapeHtml(m.caption_translit)}</span>` : ""}
             ${prefs.showEnglish ? `<span class="jp-pc-en">${escapeHtml(m.caption_en)}</span>` : ""}
-            <span class="jp-pc-pill">${m.art_file ? "Tap to view postcard" : "Tap to open · Art & voice in Wave 2"}</span>
+            <span class="jp-pc-pill">Tap to open &amp; listen</span>
           </button>
         `;
       })
@@ -706,6 +913,49 @@
     `;
   }
 
+  function bindTreehouseInteractions(panel) {
+    const th = (ctx.data && ctx.data.treehouse) || {};
+    const tapAudio = th.tap_audio || {};
+    const tapCaptions = th.tap_captions || {};
+    const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
+    const availBooks = getAvailableBooks();
+
+    panel.querySelectorAll("[data-th-tap]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.thTap;
+        if (kind === "duck" || kind === "bird" || kind === "marigold") {
+          const cap = tapCaptions[kind] || {};
+          setThCaption(formatThCaption(cap.mr, cap.en));
+          playJourneyAudio(resolveJourneyAsset(tapAudio[kind]), btn);
+        } else if (kind === "keepsake") {
+          const bookId = btn.dataset.bookId || "";
+          const ks = keepsakes[bookId] || {};
+          const bookMeta = availBooks.find((b) => b.id === bookId);
+          const bookNum = bookMeta ? bookMeta.book_number : "";
+          const prefix = `Book ${bookNum} · ${ks.keepsake_en || ""}`;
+          const mrWord = ks.word_mr || ks.keepsake_mr || "";
+          const enWord = ks.word_en ? ` (${ks.word_en})` : "";
+          setThCaption(
+            `<span class="th-cap-en">${escapeHtml(prefix)} &middot; </span><span class="th-cap-mr">${escapeHtml(mrWord)}</span><span class="th-cap-en">${escapeHtml(enWord)}</span>`
+          );
+          if (ks.audio_rel) {
+            playJourneyAudio(resolveBookAudio(bookId, ks.audio_rel), btn);
+          }
+        } else if (kind === "lantern") {
+          const sNum = btn.dataset.scriptNum || "";
+          const glyph = btn.dataset.glyph || "";
+          const slug = btn.dataset.audioSlug || "";
+          setThCaption(
+            `<span class="th-cap-en">Lesson ${escapeHtml(sNum)} &middot; </span><span class="th-cap-mr">${escapeHtml(glyph)}</span>`
+          );
+          if (slug) {
+            playJourneyAudio(resolveScriptAudio(slug), btn);
+          }
+        }
+      });
+    });
+  }
+
   function renderJourneyPanel() {
     const panel = document.getElementById("home-panel-journey");
     if (!panel || !ctx.initialized) return;
@@ -717,12 +967,13 @@
     const unread = getUnreadCount(profile);
 
     let bodyHtml = "";
-    if (ctx.activeSubTab === "treehouse") {
-      bodyHtml = renderTreehousePane(profile);
+    if (ctx.activeSubTab === "passport") {
+      bodyHtml = renderPassportPane(profile);
     } else if (ctx.activeSubTab === "postcards") {
       bodyHtml = renderPostcardsPane(profile);
     } else {
-      bodyHtml = renderPassportPane(profile);
+      ctx.activeSubTab = "treehouse";
+      bodyHtml = renderTreehousePane(profile);
     }
 
     panel.innerHTML = `
@@ -732,15 +983,15 @@
             <div class="jp-reader-title">
               <span class="jp-reader-avatar">${iconSvg(profile.icon, 24)}</span>
               <div>
-                <h2 class="jp-title">${escapeHtml(profile.name)}&rsquo;s Marathi Passport</h2>
+                <h2 class="jp-title">${escapeHtml(profile.name)}&rsquo;s Marathi Journey</h2>
                 <p class="jp-sub-stats">${wordsCount} words &middot; ${booksCount} ${booksCount === 1 ? "book" : "books"} &middot; ${scriptsCount} script &middot; ${daysCount} ${daysCount === 1 ? "day" : "days"}</p>
               </div>
             </div>
             <button type="button" class="jp-switch-btn" id="jp-btn-open-profiles">Switch Reader / Backup</button>
           </div>
           <div class="jp-subtabs" role="tablist" aria-label="Journey sections">
-            <button type="button" class="jp-subtab${ctx.activeSubTab === "passport" ? " active" : ""}" data-jp-tab="passport" role="tab" aria-selected="${ctx.activeSubTab === "passport"}">Passport</button>
             <button type="button" class="jp-subtab${ctx.activeSubTab === "treehouse" ? " active" : ""}" data-jp-tab="treehouse" role="tab" aria-selected="${ctx.activeSubTab === "treehouse"}">Treehouse</button>
+            <button type="button" class="jp-subtab${ctx.activeSubTab === "passport" ? " active" : ""}" data-jp-tab="passport" role="tab" aria-selected="${ctx.activeSubTab === "passport"}">Passport</button>
             <button type="button" class="jp-subtab${ctx.activeSubTab === "postcards" ? " active" : ""}" data-jp-tab="postcards" role="tab" aria-selected="${ctx.activeSubTab === "postcards"}">Postcards${unread > 0 ? `<span class="jp-subtab-dot" aria-hidden="true"></span>` : ""}</button>
           </div>
         </header>
@@ -753,13 +1004,18 @@
 
     panel.querySelectorAll(".jp-subtab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        ctx.activeSubTab = btn.dataset.jpTab || "passport";
+        stopJourneyAudio();
+        ctx.activeSubTab = btn.dataset.jpTab || "treehouse";
         if (ctx.activeSubTab === "postcards") {
           markMilestonesSeen();
         }
         renderJourneyPanel();
       });
     });
+
+    if (ctx.activeSubTab === "treehouse") {
+      bindTreehouseInteractions(panel);
+    }
 
     panel.querySelectorAll("[data-jump]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -865,6 +1121,8 @@
 
   function switchProfile(profileId) {
     if (!ctx.store.profiles.some((p) => p.id === profileId)) return;
+    stopJourneyAudio();
+    ctx.thCaptionHtml = "";
     ctx.store.activeProfileId = profileId;
     saveStore();
     notifyProfileChange();
@@ -1180,10 +1438,12 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "2.9.1";
+    ctx.appVer = (opts && opts.appVer) || "3.0.0";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;
+    ctx.stopAppAudio = (opts && opts.stopAppAudio) || null;
+    ctx.isVoiceOn = (opts && opts.isVoiceOn) || null;
 
     const bundle = window.__STANDALONE_BUNDLE__;
     if (bundle && bundle.journeyData) {
@@ -1385,9 +1645,61 @@
     }
   }
 
+  function hasOpenPostcard() {
+    const modal = document.getElementById("postcard-modal");
+    return Boolean(modal && !modal.classList.contains("hidden"));
+  }
+
   function closePostcardModal() {
+    stopJourneyAudio();
     const modal = document.getElementById("postcard-modal");
     if (modal) modal.classList.add("hidden");
+  }
+
+  function printPostcard(m) {
+    const sheet = document.getElementById("postcard-print-sheet");
+    if (!sheet || !m) return;
+    const profile = getActiveProfile();
+    const unlockedMeta = (profile.unlockedMilestones && profile.unlockedMilestones[m.id]) || {};
+    const dateStr = formatShortDate(unlockedMeta.unlockedAt) || formatShortDate(localDateStr());
+    const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
+    const stampIcon = postageIconForTrack(m.track);
+    const artSrc = m.art_file ? resolveJourneyAsset(m.art_file) : "";
+
+    sheet.innerHTML = `
+      <div class="pps-card">
+        <div class="pps-top">
+          <div>
+            <p class="pps-kicker">MY JOURNEY POSTCARD &middot; ${escapeHtml(castLabel)}</p>
+            <h1 class="pps-title">${escapeHtml(m.title_en)}</h1>
+          </div>
+          <div class="pps-stamp" aria-hidden="true">${iconSvg(stampIcon, 28)}</div>
+        </div>
+        ${artSrc ? `<div class="pps-art-wrap"><img class="pps-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(m.title_en)}" /></div>` : ""}
+        <div class="pps-body">
+          <p class="pps-mr">${escapeHtml(m.caption_mr)}</p>
+          <p class="pps-translit">${escapeHtml(m.caption_translit)}</p>
+          <p class="pps-en">${escapeHtml(m.caption_en)}</p>
+        </div>
+        <div class="pps-footer">
+          <span class="pps-reader">For <strong>${escapeHtml(profile.name)}</strong> &middot; ${escapeHtml(dateStr)}</span>
+          <span class="pps-credit">By Sukhada Fadnavis &middot; Maya and Leo Learn Marathi</span>
+        </div>
+      </div>
+    `;
+
+    const img = sheet.querySelector("img");
+    const firePrint = () => {
+      try {
+        window.print();
+      } catch (_) {}
+    };
+    if (img && !img.complete) {
+      img.addEventListener("load", firePrint, { once: true });
+      img.addEventListener("error", firePrint, { once: true });
+    } else {
+      setTimeout(firePrint, 60);
+    }
   }
 
   function renderPostcardModal() {
@@ -1401,6 +1713,8 @@
     const stampIcon = postageIconForTrack(m.track);
     const kickerText = `${ctx.pcIsNew ? "&#10022; NEW POSTCARD" : "MY POSTCARD"}${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
     const ctaText = hasNext ? "Next Postcard &rarr;" : ctx.pcIsNew ? "Keep in My Postcards &#10003;" : "Done";
+    const artSrc = m.art_file ? resolveJourneyAsset(m.art_file) : "";
+    const audioSrc = m.audio_file ? resolveJourneyAsset(m.audio_file) : "";
 
     body.innerHTML = `
       <div class="pc-card-frame">
@@ -1409,11 +1723,11 @@
             <p class="pc-kicker">${kickerText}</p>
             <p class="pc-from">From ${escapeHtml(castLabel)}</p>
           </div>
-          <div class="pc-postage-stamp" aria-hidden="true">${iconSvg(stampIcon, 24)}</div>
+          <div class="pc-postage-stamp" aria-hidden="true">${iconSvg(stampIcon, 22)}</div>
         </div>
         ${
-          m.art_file
-            ? `<div class="pc-art-wrap"><img class="pc-front-art" src="${escapeHtml(m.art_file)}" alt="${escapeHtml(m.title_en)}" /></div>`
+          artSrc
+            ? `<div class="pc-art-wrap"><img class="pc-front-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(m.title_en)}" /></div>`
             : ""
         }
         <div class="pc-rule"></div>
@@ -1421,18 +1735,36 @@
         <p class="pc-modal-mr">${escapeHtml(m.caption_mr)}</p>
         ${prefs.showPhonetic ? `<p class="pc-modal-translit">${escapeHtml(m.caption_translit)}</p>` : ""}
         ${prefs.showEnglish ? `<p class="pc-modal-en">${escapeHtml(m.caption_en)}</p>` : ""}
-        ${
-          m.audio_file
-            ? `<button type="button" class="speak-btn pc-listen-btn" id="pc-btn-listen"><span aria-hidden="true">&#128266;</span> Listen</button>`
-            : `<span class="pc-wave-pill">Art &amp; voice arriving in Wave 2</span>`
-        }
+        <div class="pc-actions-row">
+          ${
+            audioSrc
+              ? `<button type="button" class="speak-btn pc-listen-btn" id="pc-btn-listen"><span aria-hidden="true">&#128266;</span> Listen</button>`
+              : ""
+          }
+          <button type="button" class="pc-print-btn" id="pc-btn-print"><span aria-hidden="true">&#128424;</span> Print</button>
+        </div>
       </div>
       <button type="button" class="pc-cta-btn" id="pc-btn-cta">${ctaText}</button>
     `;
 
+    const listenBtn = document.getElementById("pc-btn-listen");
+    if (listenBtn && audioSrc) {
+      listenBtn.addEventListener("click", () => {
+        playJourneyAudio(audioSrc, listenBtn);
+      });
+    }
+
+    const printBtn = document.getElementById("pc-btn-print");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => {
+        printPostcard(m);
+      });
+    }
+
     const ctaBtn = document.getElementById("pc-btn-cta");
     if (ctaBtn) {
       ctaBtn.addEventListener("click", () => {
+        stopJourneyAudio();
         if (hasNext) {
           ctx.pcIndex += 1;
           const nextM = ctx.pcQueue[ctx.pcIndex];
@@ -1449,6 +1781,7 @@
   function openPostcardReveal(milestonesList, opts) {
     const modal = document.getElementById("postcard-modal");
     if (!modal || !Array.isArray(milestonesList) || milestonesList.length === 0) return;
+    stopJourneyAudio();
     ctx.pcQueue = milestonesList.slice();
     ctx.pcIndex = 0;
     ctx.pcIsNew = !(opts && opts.isNew === false);
@@ -1630,6 +1963,8 @@
     refreshDisplayPrefs,
     openPostcardReveal,
     closePostcardModal,
+    hasOpenPostcard,
+    stopAudio: stopJourneyAudio,
     markMilestonesSeen,
     render: renderJourneyPanel,
     openSubTab,
