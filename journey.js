@@ -24,7 +24,7 @@
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.1.0",
+    appVer: "3.1.1",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -1503,7 +1503,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.1.0";
+    ctx.appVer = (opts && opts.appVer) || "3.1.1";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;

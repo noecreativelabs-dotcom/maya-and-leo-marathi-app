@@ -579,9 +579,9 @@
         "correct_sentence_phonetic": "Leo paa-nyaa-nay tond dhoo-to.",
         "correct_sentence_en": "Leo washes his face with water.",
         "correct_audio_slug": "ans_03_correct",
-        "comedy_sentence_mr": "अरेरे! पक्षी ओला झाला!",
-        "comedy_sentence_phonetic": "a-re-re! pak-shee o-laa jhaa-laa!",
-        "comedy_sentence_en": "Oh no! Calling Bird got soaking wet!",
+        "comedy_sentence_mr": "नळातून दूध नाही—पाणी येतं! आणि अरेरे, पक्षी ओला झाला!",
+        "comedy_sentence_phonetic": "na-laa-toon doodh naa-hee—paa-nee yay-ta! aa-ni a-ray-ray, pak-shee o-laa jhaa-laa!",
+        "comedy_sentence_en": "Not milk from the tap—water comes out! And oh no, Bird got wet!",
         "comedy_audio_slug": "ans_03_comedy",
         "routine_choice": {
           "mr": "पाणी",
@@ -590,9 +590,9 @@
           "audio_slug": "qz_03_a"
         },
         "comedy_choice": {
-          "mr": "ओला पंख!",
-          "phonetic": "o-laa pankh!",
-          "en": "Wet wing!",
+          "mr": "दूध!",
+          "phonetic": "doodh!",
+          "en": "Milk!",
           "audio_slug": "qz_03_b"
         }
       },
@@ -707,7 +707,7 @@
         "prompt_en": "The bird got wet!",
         "target_mr": "पक्षी ओला झाला!",
         "target_phonetic": "Pak-shee o-laa jhaa-laa!",
-        "audio_slug": "ans_03_comedy",
+        "audio_slug": "sq_sent_03",
         "spotlight_type": "comedy",
         "sov_hint_en": "Put who (पक्षी), then how (ओला), and the action (झाला) last!",
         "tokens": [
@@ -781,9 +781,9 @@
         "correct_sentence_phonetic": "Maya aa-ni Leo kap-day ghaal-taat.",
         "correct_sentence_en": "Maya and Leo put on clothes.",
         "correct_audio_slug": "ans_04_correct",
-        "comedy_sentence_mr": "बदकाने लिओचा मोजा घातला!",
-        "comedy_sentence_phonetic": "ba-da-kaa-nay Leo-chaa mo-jaa ghaat-laa!",
-        "comedy_sentence_en": "The duck put on Leo's sock!",
+        "comedy_sentence_mr": "सकाळी पजामा नाही—ते कपडे घालतात, आणि बदकाने तर लिओचा मोजाच घातलाय!",
+        "comedy_sentence_phonetic": "sa-kaa-lee pa-jaa-maa naa-hee—tay kap-day ghaal-taat, aa-ni bad-kaa-nay tar Leo-chaa mo-jaach ghaat-laay!",
+        "comedy_sentence_en": "Not pajamas in the morning—they put on clothes, and Duck even put on Leo's sock!",
         "comedy_audio_slug": "ans_04_comedy",
         "routine_choice": {
           "mr": "कपडे",
@@ -792,9 +792,9 @@
           "audio_slug": "qz_04_a"
         },
         "comedy_choice": {
-          "mr": "मोजा!",
-          "phonetic": "mo-jaa!",
-          "en": "Sock!",
+          "mr": "पजामा!",
+          "phonetic": "pa-jaa-maa!",
+          "en": "Pajamas!",
           "audio_slug": "qz_04_b"
         }
       },
@@ -1095,7 +1095,7 @@
         "prompt_en": "Mom is combing Maya's hair.",
         "target_mr": "आई मायाचे केस विंचरतेय.",
         "target_phonetic": "Aa-ee Maya-che kes vin-char-tey.",
-        "audio_slug": "ans_05_correct",
+        "audio_slug": "sq_sent_05",
         "spotlight_type": "routine",
         "sov_hint_en": "Start with आई (Mom), then मायाचे केस (Maya's hair), and विंचरतेय (combs) last!",
         "tokens": [
@@ -1175,9 +1175,9 @@
         "correct_sentence_phonetic": "aa-ee ga-ram po-hay de-tay.",
         "correct_sentence_en": "Mom serves warm pohe.",
         "correct_audio_slug": "ans_06_correct",
-        "comedy_sentence_mr": "बदकाने चमच्याने पोहे उडवले!",
-        "comedy_sentence_phonetic": "ba-da-kaa-nay cham-chyaa-nay po-hay oo-dav-lay!",
-        "comedy_sentence_en": "The duck launched pohe with a spoon!",
+        "comedy_sentence_mr": "नाश्त्याला गरम पोहे आहेत, आइस्क्रीम नाही—आणि बदकाने चमच्याने पोहे उडवले!",
+        "comedy_sentence_phonetic": "naash-tyaa-laa ga-ram po-hay aa-hayt, aa-is-kreem naa-hee—aa-ni bad-kaa-nay cham-chyaa-nay po-hay oo-dav-lay!",
+        "comedy_sentence_en": "It's warm poha for breakfast, not ice cream—and Duck flipped poha with a spoon!",
         "comedy_audio_slug": "ans_06_comedy",
         "routine_choice": {
           "mr": "पोहे",
@@ -1186,9 +1186,9 @@
           "audio_slug": "qz_06_a"
         },
         "comedy_choice": {
-          "mr": "चमचा!",
-          "phonetic": "cham-chaa!",
-          "en": "Spoon!",
+          "mr": "आइस्क्रीम!",
+          "phonetic": "aa-is-kreem!",
+          "en": "Ice cream!",
           "audio_slug": "qz_06_b"
         }
       },
@@ -1370,17 +1370,17 @@
       },
       "visual_summary": "Maya and Leo cheerfully sip warm milk from ceramic mugs at the table. Silly Duck leans way too far into a mug with a bendy straw, tipping it over in a splash of spilled milk that gives Calling Bird a frothy milk mustache.",
       "interactive_quiz": {
-        "question_en": "While drinking milk, what funny mess happens with Duck?",
-        "question_mr": "दूध पिताना बदकाकडून नेमकं कोणतं गोंधळ काम घडतं?",
-        "question_phonetic": "doodh pi-taa-naa bad-kaa-ka-doon naym-ka kon-ta gon-dhal kaam ghad-ta?",
+        "question_en": "At the breakfast table, what are Maya and Leo doing?",
+        "question_mr": "नाश्त्याच्या टेबलावर माया आणि लिओ काय करतायत?",
+        "question_phonetic": "naash-tyaa-chyaa tay-blaa-var Maya aa-ni Leo kaay kar-taa-yat?",
         "question_audio_slug": "q_07_milk",
         "correct_sentence_mr": "माया आणि लिओ दूध पितात.",
         "correct_sentence_phonetic": "Maya aa-ni Leo doodh pi-taat.",
         "correct_sentence_en": "Maya and Leo drink milk.",
         "correct_audio_slug": "ans_07_correct",
-        "comedy_sentence_mr": "अरेरे, दूध सांडलं!",
-        "comedy_sentence_phonetic": "a-ray-ray, doodh saand-la!",
-        "comedy_sentence_en": "Oh no! The duck spilled the milk!",
+        "comedy_sentence_mr": "माया आणि लिओ नाही—बदकाकडून दूध सांडलं! अरेरे!",
+        "comedy_sentence_phonetic": "Maya aa-ni Leo naa-hee—bad-kaa-ka-doon doodh saand-la! a-ray-ray!",
+        "comedy_sentence_en": "Not Maya and Leo—Duck spilled the milk! Oh no!",
         "comedy_audio_slug": "ans_07_comedy",
         "routine_choice": {
           "mr": "दूध पितायत",
@@ -1389,8 +1389,8 @@
           "audio_slug": "qz_07_a"
         },
         "comedy_choice": {
-          "mr": "दूध सांडतंय!",
-          "phonetic": "doodh saand-tay!",
+          "mr": "दूध सांडतायत!",
+          "phonetic": "doodh saand-taa-yat!",
           "en": "Spilling milk!",
           "audio_slug": "qz_07_b"
         }
@@ -1582,9 +1582,9 @@
       },
       "visual_summary": "On the sunny entryway bench, Maya and Leo tie their sneakers. Trying to walk with ONE giant sneaker strapped to its webbed foot, Silly Duck topples right over onto its back with webbed feet pointing skyward.",
       "interactive_quiz": {
-        "question_en": "Sitting by the door, how do Maya-Leo and Duck look?",
-        "question_mr": "दाराजवळ बसून माया-लिओ आणि बदक कसे दिसतात?",
-        "question_phonetic": "daa-raa-ja-val ba-soon Maya-Leo aa-ni ba-dak ka-say dis-taat?",
+        "question_en": "Sitting by the door, what are Maya and Leo doing?",
+        "question_mr": "दाराजवळ बसून माया आणि लिओ काय करतायत?",
+        "question_phonetic": "daa-raa-ja-val ba-soon Maya aa-ni Leo kaay kar-taa-yat?",
         "question_audio_slug": "q_08_shoes",
         "correct_sentence_mr": "माया आणि लिओ बूट घालतात.",
         "correct_sentence_phonetic": "Maya aa-ni Leo boot ghaal-taat.",
@@ -1797,9 +1797,9 @@
       },
       "visual_summary": "Maya wears her neat school bag while Leo looks puzzled at his open backpack on the floor — Silly Duck has tucked itself right inside with only its orange beak, eyes, and curly feather peeking out as Calling Bird points straight at it.",
       "interactive_quiz": {
-        "question_en": "Heading to school, what do Maya and Duck do with the backpack?",
-        "question_mr": "शाळेला जाताना माया आणि बदक दप्तराशी कसे वागतात?",
-        "question_phonetic": "shaa-lay-laa jaa-taa-naa Maya aa-ni ba-dak dap-ta-raa-shee ka-say vaag-taat?",
+        "question_en": "Heading to school, what is Maya doing?",
+        "question_mr": "शाळेला जाताना माया काय करतेय?",
+        "question_phonetic": "shaa-lay-laa jaa-taa-naa Maya kaay kar-tay?",
         "question_audio_slug": "q_09_daptar",
         "correct_sentence_mr": "माया आपले दप्तर घेते.",
         "correct_sentence_phonetic": "Maya aap-lay dap-tar ghe-tay.",
@@ -1816,7 +1816,7 @@
           "audio_slug": "qz_09_a"
         },
         "comedy_choice": {
-          "mr": "आत लपतंय!",
+          "mr": "आत लपतेय!",
           "phonetic": "aat lap-tay!",
           "en": "Hiding inside!",
           "audio_slug": "qz_09_b"
@@ -1933,7 +1933,7 @@
         "prompt_en": "Inside, the duck is hiding!",
         "target_mr": "आत बदक लपलंय!",
         "target_phonetic": "Aat ba-dak lap-lay!",
-        "audio_slug": "ans_09_comedy",
+        "audio_slug": "sq_sent_09",
         "spotlight_type": "comedy",
         "sov_hint_en": "Where (आत) + who (बदक) + action (लपलंय!) at the end!",
         "tokens": [
@@ -2007,9 +2007,9 @@
         "correct_sentence_phonetic": "Maya aa-ni Leo mha-naa-lay, \"cha-laa!\"",
         "correct_sentence_en": "Maya and Leo said, \"Let's go!\"",
         "correct_audio_slug": "ans_10_correct",
-        "comedy_sentence_mr": "बदक ओरडले, \"थांबा!\"",
-        "comedy_sentence_phonetic": "ba-dak o-rad-lay, \"thaam-baa!\"",
-        "comedy_sentence_en": "The duck shouted, \"Wait!\"",
+        "comedy_sentence_mr": "बदक म्हणालं, \"थांबा!\"",
+        "comedy_sentence_phonetic": "ba-dak mha-naa-la, \"thaam-baa!\"",
+        "comedy_sentence_en": "Duck said, \"Wait!\"",
         "comedy_audio_slug": "ans_10_comedy",
         "routine_choice": {
           "mr": "चला!",

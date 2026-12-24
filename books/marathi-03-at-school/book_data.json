@@ -95,9 +95,9 @@
         "correct_sentence_phonetic": "Maya aa-ni Leo var-gaat aa-lay.",
         "correct_sentence_en": "Maya and Leo came into the classroom.",
         "correct_audio_slug": "ans_01_correct",
-        "comedy_sentence_mr": "बदक शिक्षकाच्या खुर्चीवर चढलं!",
-        "comedy_sentence_phonetic": "ba-dak shik-sha-kaa-chyaa khoor-chee-var chadh-la!",
-        "comedy_sentence_en": "Silly Duck climbed onto the teacher's chair!",
+        "comedy_sentence_mr": "घरी नाही—माया आणि लिओ वर्गात आले, आणि बदक शिक्षकाच्या खुर्चीवर चढलं!",
+        "comedy_sentence_phonetic": "gha-ree naa-hee—Maya aa-ni Leo var-gaat aa-lay, aa-ni ba-dak shik-sha-kaa-chyaa khoor-chee-var chadh-la!",
+        "comedy_sentence_en": "Not home—Maya and Leo came into the classroom, and Duck climbed onto the teacher's chair!",
         "comedy_audio_slug": "ans_01_comedy",
         "routine_choice": {
           "mr": "वर्गात",
@@ -106,9 +106,9 @@
           "audio_slug": "qz_01_a"
         },
         "comedy_choice": {
-          "mr": "खुर्चीवर!",
-          "phonetic": "khoor-chee-var!",
-          "en": "On the chair!",
+          "mr": "घरी!",
+          "phonetic": "gha-ree!",
+          "en": "Home!",
           "audio_slug": "qz_01_b"
         }
       },
@@ -307,9 +307,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly head feather) looking very serious while holding an open picture book completely upside down"
       },
       "interactive_quiz": {
-        "question_en": "What are Maya and Duck holding in their hands?",
-        "question_mr": "माया आणि बदक हातात काय धरतात?",
-        "question_phonetic": "Maya aa-ni ba-dak haa-taat kaay dhar-taat?",
+        "question_en": "How is Maya reading the book?",
+        "question_mr": "माया कसं पुस्तक वाचतेय?",
+        "question_phonetic": "Maya ka-sa poos-tak vaach-tay?",
         "question_audio_slug": "q_02_book",
         "correct_sentence_mr": "माया छान पुस्तक वाचतेय.",
         "correct_sentence_phonetic": "Maya chhaan poos-tak vaach-tay.",
@@ -697,9 +697,9 @@
         "correct_sentence_phonetic": "Maya aa-ni Leo chi-tra kaadh-taa-yat.",
         "correct_sentence_en": "Maya and Leo are drawing a picture.",
         "correct_audio_slug": "ans_04_correct",
-        "comedy_sentence_mr": "बदकाच्या चोचीला निळा रंग लागला!",
-        "comedy_sentence_phonetic": "ba-da-kaa-chyaa cho-chee-laa ni-laa ran-ga laag-laa!",
-        "comedy_sentence_en": "Blue paint got on Silly Duck's beak!",
+        "comedy_sentence_mr": "फोटो नाही—ते चित्र काढतायत, आणि बदकाच्या चोचीला निळा रंग लागलाय!",
+        "comedy_sentence_phonetic": "photo naa-hee—tay chi-tra kaadh-taa-yat, aa-ni bad-kaa-chyaa cho-chee-laa ni-laa ran-ga laag-laay!",
+        "comedy_sentence_en": "Not a photo—they are painting a picture, and Duck got blue paint on its beak!",
         "comedy_audio_slug": "ans_04_comedy",
         "routine_choice": {
           "mr": "चित्र",
@@ -708,9 +708,9 @@
           "audio_slug": "qz_04_a"
         },
         "comedy_choice": {
-          "mr": "रंग!",
-          "phonetic": "rang!",
-          "en": "Paint!",
+          "mr": "फोटो!",
+          "phonetic": "photo!",
+          "en": "Photo!",
           "audio_slug": "qz_04_b"
         }
       },
@@ -886,9 +886,9 @@
         "vocab_card_visual": "A comically tall, slightly leaning tower of 9 colorful wooden blocks with chubby cream-white Silly Duck looking way up at the top in amazement"
       },
       "interactive_quiz": {
-        "question_en": "What is stacked in front of Maya-Leo and Duck on the table?",
-        "question_mr": "टेबलावर माया-लिओ आणि बदकासमोर काय ठेवलंय?",
-        "question_phonetic": "tayb-laa-var Maya-Leo aa-ni bad-kaa-sa-mor kaay thayv-lay?",
+        "question_en": "What is in front of Maya and Leo on the table?",
+        "question_mr": "टेबलावर माया आणि लिओसमोर काय आहे?",
+        "question_phonetic": "tay-blaa-var Maya aa-ni Leo-sa-mor kaay aa-hay?",
         "question_audio_slug": "q_05_blocks",
         "correct_sentence_mr": "माया आणि लिओ ठोकळे मोजतायत.",
         "correct_sentence_phonetic": "Maya aa-ni Leo thok-lay moj-taa-yat.",
@@ -1076,9 +1076,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly head feather) standing joyfully on top of a big round warm-wood classroom drum tapping it with both webbed feet"
       },
       "interactive_quiz": {
-        "question_en": "What are Maya and Leo singing together?",
-        "question_mr": "माया आणि लिओ काय गातायत?",
-        "question_phonetic": "Maya aa-ni Leo kaay gaa-taa-yat?",
+        "question_en": "In music class, what are Maya and Leo doing?",
+        "question_mr": "संगीताच्या तासाला माया आणि लिओ काय करतायत?",
+        "question_phonetic": "san-gee-taa-chyaa taa-saa-laa Maya aa-ni Leo kaay kar-taa-yat?",
         "question_audio_slug": "q_06_song",
         "correct_sentence_mr": "माया आणि लिओ गाणे गातायत.",
         "correct_sentence_phonetic": "Maya aa-ni Leo gaa-nay gaa-taa-yat.",
@@ -1089,15 +1089,15 @@
         "comedy_sentence_en": "Silly Duck is dancing on the big drum to play it!",
         "comedy_audio_slug": "ans_06_comedy",
         "routine_choice": {
-          "mr": "गाणे",
-          "phonetic": "gaa-nay",
-          "en": "Song",
+          "mr": "गाणे गातायत",
+          "phonetic": "gaa-nay gaa-taa-yat",
+          "en": "Singing a song",
           "audio_slug": "qz_06_a"
         },
         "comedy_choice": {
-          "mr": "ढोल!",
-          "phonetic": "dhol!",
-          "en": "Drum!",
+          "mr": "ढोल वाजवतायत!",
+          "phonetic": "dhol vaaj-va-taa-yat!",
+          "en": "Playing a drum!",
           "audio_slug": "qz_06_b"
         }
       },
@@ -1280,17 +1280,17 @@
         "vocab_card_visual": "A big round golden-yellow Indian sweet besan ladoo on a tiny saucer with chubby Silly Duck peeking happily behind it"
       },
       "interactive_quiz": {
-        "question_en": "At snack time, what does Maya open and what does Duck grab?",
-        "question_mr": "मधल्या सुट्टीत माया काय उघडते आणि बदक काय घेतो?",
-        "question_phonetic": "madh-lyaa soot-teet Maya kaay oo-ghad-tay aa-ni ba-dak kaay ghay-to?",
+        "question_en": "At snack time, what does Maya open?",
+        "question_mr": "मधल्या सुट्टीत माया काय उघडते?",
+        "question_phonetic": "madh-lyaa soot-teet Maya kaay oo-ghad-tay?",
         "question_audio_slug": "q_07_lunchbox",
         "correct_sentence_mr": "मायाने आपला डबा उघडला.",
         "correct_sentence_phonetic": "Maya-nay aap-laa da-baa oo-ghad-laa.",
         "correct_sentence_en": "Maya opened her lunchbox.",
         "correct_audio_slug": "ans_07_correct",
-        "comedy_sentence_mr": "बदकाने एक मोठा लाडू घेतलाय!",
-        "comedy_sentence_phonetic": "ba-da-kaa-nay ayk mo-thaa laa-doo ghet-laay!",
-        "comedy_sentence_en": "Silly Duck grabbed a big golden ladoo!",
+        "comedy_sentence_mr": "सुट्टीत छत्री कशाला? मायाने डबा उघडला—आणि बदकाने एक मोठा लाडू घेतलाय!",
+        "comedy_sentence_phonetic": "soot-teet chha-tree ka-shaa-laa? Maya-nay da-baa oo-ghad-laa—aa-ni bad-kaa-nay ayk mo-thaa laa-doo ghayt-laay!",
+        "comedy_sentence_en": "Why an umbrella at snack time? Maya opened her lunchbox—and Duck grabbed a big ladoo!",
         "comedy_audio_slug": "ans_07_comedy",
         "routine_choice": {
           "mr": "डबा",
@@ -1299,9 +1299,9 @@
           "audio_slug": "qz_07_a"
         },
         "comedy_choice": {
-          "mr": "लाडू!",
-          "phonetic": "laa-doo!",
-          "en": "Ladoo!",
+          "mr": "छत्री!",
+          "phonetic": "chha-tree!",
+          "en": "Umbrella!",
           "audio_slug": "qz_07_b"
         }
       },

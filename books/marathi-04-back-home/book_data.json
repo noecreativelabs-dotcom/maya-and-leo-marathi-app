@@ -512,9 +512,9 @@
         "correct_sentence_phonetic": "aa-ee-nay table-aa-var aam-baa thayv-laa.",
         "correct_sentence_en": "Mom put mango on the table.",
         "correct_audio_slug": "ans_03_correct",
-        "comedy_sentence_mr": "बदक टेबलाच्या खालून वर डोकावतंय!",
-        "comedy_sentence_phonetic": "ba-dak table-aa-chyaa khaa-loon var do-kaa-va-tay!",
-        "comedy_sentence_en": "Silly Duck is peeking up from under the table!",
+        "comedy_sentence_mr": "ताटात चेंडू नाही—गोड आंबा आहे, आणि बदक टेबलाच्या खालून वर डोकावतंय!",
+        "comedy_sentence_phonetic": "taa-taat chayn-doo naa-hee—god aam-baa aa-hay, aa-ni ba-dak tay-blaa-chyaa khaa-loon var do-kaav-tay!",
+        "comedy_sentence_en": "Not a ball on the plate—it's a sweet mango, and Duck is peeking up from under the table!",
         "comedy_audio_slug": "ans_03_comedy",
         "routine_choice": {
           "mr": "आंबा",
@@ -523,9 +523,9 @@
           "audio_slug": "qz_03_a"
         },
         "comedy_choice": {
-          "mr": "टेबल!",
-          "phonetic": "tay-bal!",
-          "en": "Table!",
+          "mr": "चेंडू!",
+          "phonetic": "chayn-doo!",
+          "en": "Ball!",
           "audio_slug": "qz_03_b"
         }
       },
@@ -712,9 +712,9 @@
         "correct_sentence_phonetic": "Maya ab-hyaas kar-tay.",
         "correct_sentence_en": "Maya is studying.",
         "correct_audio_slug": "ans_04_correct",
-        "comedy_sentence_mr": "बदक टेबलाखाली बसून पेन्सिलशी खेळतंय!",
-        "comedy_sentence_phonetic": "ba-dak table-aa-khaa-lee ba-soon pencil-shee khayl-tay!",
-        "comedy_sentence_en": "Silly Duck is sitting under the table playing with a pencil!",
+        "comedy_sentence_mr": "माया आणि लिओ अभ्यास करतायत—मस्ती तर टेबलाखाली बसून बदक करतंय!",
+        "comedy_sentence_phonetic": "Maya aa-ni Leo abh-yaas kar-taa-yat—mas-tee tar tay-blaa-khaa-lee ba-soon ba-dak kar-tay!",
+        "comedy_sentence_en": "Maya and Leo are doing homework—it's Duck goofing around under the table!",
         "comedy_audio_slug": "ans_04_comedy",
         "routine_choice": {
           "mr": "अभ्यास",
@@ -723,9 +723,9 @@
           "audio_slug": "qz_04_a"
         },
         "comedy_choice": {
-          "mr": "खेळणी!",
-          "phonetic": "khayl-nee!",
-          "en": "Toys!",
+          "mr": "मस्ती!",
+          "phonetic": "mas-tee!",
+          "en": "Goofing around!",
           "audio_slug": "qz_04_b"
         }
       },
@@ -938,7 +938,7 @@
         "prompt_en": "Duck is hiding behind the curtain!",
         "target_mr": "बदक पडद्यामागे लपलंय!",
         "target_phonetic": "Ba-dak pad-dyaa-maa-ge lap-lay!",
-        "audio_slug": "ans_05_comedy",
+        "audio_slug": "sq_sent_05",
         "spotlight_type": "comedy",
         "sov_hint_en": "Who (बदक) + behind where (पडद्यामागे) + state (लपलंय!) at the end!",
         "tokens": [
@@ -1102,9 +1102,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) sitting deadpan under a big fluffy cream sofa pillow balanced on its head and back"
       },
       "interactive_quiz": {
-        "question_en": "Where is Leo looking behind for Silly Duck?",
-        "question_mr": "लिओ कशामागे बघतोय?",
-        "question_phonetic": "Leo ka-shaa-maa-gay bagh-toy?",
+        "question_en": "Where is Leo looking for Duck?",
+        "question_mr": "लिओ बदकाला कुठे शोधतोय?",
+        "question_phonetic": "Leo bad-kaa-laa koo-thay shodh-toy?",
         "question_audio_slug": "q_06_sofa",
         "correct_sentence_mr": "लिओ सोफ्यामागे बघतोय.",
         "correct_sentence_phonetic": "Leo sofa-yaa-maa-gay bagh-toy.",
@@ -1927,9 +1927,9 @@
         "vocab_card_visual": "Chubby cream-white Silly Duck (curly top feather) spreading both fluffy wings wide with eyes happily closed in a giant loving hug"
       },
       "interactive_quiz": {
-        "question_en": "Where has everyone come for the evening?",
-        "question_mr": "सगळे घरात कुठे आलेत?",
-        "question_phonetic": "sag-lay gha-raat koo-thay aa-layt?",
+        "question_en": "In the evening, where has everyone come?",
+        "question_mr": "संध्याकाळी सगळे कुठे आलेत?",
+        "question_phonetic": "san-dhyaa-kaa-lee sag-lay koo-thay aa-layt?",
         "question_audio_slug": "q_10_inside",
         "correct_sentence_mr": "सगळे घरात आत आलेत.",
         "correct_sentence_phonetic": "sag-lay gha-raat aat aa-layt.",

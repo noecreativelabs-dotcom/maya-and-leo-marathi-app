@@ -681,9 +681,9 @@
         "correct_sentence_phonetic": "Meera-taa-ee Maya-chyaa kay-saan-chee soon-dar vay-nee ghaal-tey!",
         "correct_sentence_en": "Meera-tai is braiding a lovely braid in Maya's hair!",
         "correct_audio_slug": "ans_04_correct",
-        "comedy_sentence_mr": "आरसा तर खाली बसलेल्या बदकाच्या हातात आहे! मीरा-ताई मायाची वेणी घालतेय.",
-        "comedy_sentence_phonetic": "aar-saa tar khaa-lee bas-lay-lyaa bad-kaa-chyaa haa-taat aa-hay! Meera-taa-ee Maya-chee vay-nee ghaal-tey.",
-        "comedy_sentence_en": "The mirror is in Silly Duck's hands down on the rug! Meera-tai is braiding Maya's hair.",
+        "comedy_sentence_mr": "फुलांची माळ नाही—मीरा-ताई मायाची वेणी घालतेय, आणि बदक आरशात बघतंय!",
+        "comedy_sentence_phonetic": "phoo-laan-chee maal naa-hee—Meera-tai Maya-chee vay-nee ghaal-tay, aa-ni ba-dak aar-shaat bagh-tay!",
+        "comedy_sentence_en": "Not a flower garland—Meera-tai is braiding Maya's hair, and Duck is looking in the mirror!",
         "comedy_audio_slug": "ans_04_comedy",
         "routine_choice": {
           "mr": "वेणी",
@@ -692,9 +692,9 @@
           "audio_slug": "qz_04_a"
         },
         "comedy_choice": {
-          "mr": "आरसा!",
-          "phonetic": "aar-saa!",
-          "en": "Mirror!",
+          "mr": "माळ!",
+          "phonetic": "maal!",
+          "en": "Garland!",
           "audio_slug": "qz_04_b"
         }
       },
@@ -872,9 +872,9 @@
         "correct_sentence_phonetic": "Meera-taa-ee aa-ni Maya baa-kaa-var ba-soon chaan piano vaaj-va-taayt!",
         "correct_sentence_en": "Meera-tai and Maya are sitting on the bench playing a lovely piano!",
         "correct_audio_slug": "ans_05_correct",
-        "comedy_sentence_mr": "स्टूलावर तर बदक उभं आहे—आणि चोचीने पियानोचं बटण दाबतंय!",
-        "comedy_sentence_phonetic": "stool-aa-var tar ba-dak oo-bha aa-hay—aa-ni cho-chee-nay piano-cha ba-tan daab-tay!",
-        "comedy_sentence_en": "Duck is standing on the footstool—tapping a piano key right with its beak!",
+        "comedy_sentence_mr": "ढोल नाही—त्या पियानो वाजवतायत, आणि बदक स्टूलावर उभं राहून चोचीने बटण दाबतंय!",
+        "comedy_sentence_phonetic": "dhol naa-hee—tyaa piano vaaj-va-taa-yat, aa-ni ba-dak stoo-laa-var oo-bha raa-hoon cho-chee-nay ba-tan daab-tay!",
+        "comedy_sentence_en": "Not a drum—they are playing the piano, and Duck is standing on the stool tapping a key with its beak!",
         "comedy_audio_slug": "ans_05_comedy",
         "routine_choice": {
           "mr": "पियानो",
@@ -883,9 +883,9 @@
           "audio_slug": "qz_05_a"
         },
         "comedy_choice": {
-          "mr": "स्टूल!",
-          "phonetic": "stool!",
-          "en": "Footstool!",
+          "mr": "ढोल!",
+          "phonetic": "dhol!",
+          "en": "Drum!",
           "audio_slug": "qz_05_b"
         }
       },
@@ -1426,9 +1426,9 @@
         "correct_sentence_phonetic": "sva-yam-paak-gha-raat maa-mee aa-ni sag-lee moo-la ay-ka-tra god cake ba-nav-taayt!",
         "correct_sentence_en": "In the kitchen, Mami and all the kids are making a sweet cake together!",
         "correct_audio_slug": "ans_08_correct",
-        "comedy_sentence_mr": "ते गोड केक बनवतायत—पण वाटीत बघताना बदकाच्या चोचीला पांढरं पीठ लागलंय!",
-        "comedy_sentence_phonetic": "tay god cake ba-nav-taayt—pan vaa-teet bagh-taa-naa bad-kaa-chyaa cho-chee-laa paandh-ra peeth laag-lay!",
-        "comedy_sentence_en": "They are making a sweet cake—but while peeking into a bowl, Duck got white flour onto its beak!",
+        "comedy_sentence_mr": "पोहे नाही—ते गोड केक बनवतायत, आणि वाटीत बघताना बदकाच्या चोचीला पीठ लागलंय!",
+        "comedy_sentence_phonetic": "po-hay naa-hee—tay god cake ba-nav-taa-yat, aa-ni vaa-teet bagh-taa-naa bad-kaa-chyaa cho-chee-laa peeth laag-lay!",
+        "comedy_sentence_en": "Not poha—they are making a sweet cake, and Duck got flour on its beak peeking into the bowl!",
         "comedy_audio_slug": "ans_08_comedy",
         "routine_choice": {
           "mr": "केक",
@@ -1437,9 +1437,9 @@
           "audio_slug": "qz_08_a"
         },
         "comedy_choice": {
-          "mr": "पीठ!",
-          "phonetic": "peeth!",
-          "en": "Flour!",
+          "mr": "पोहे!",
+          "phonetic": "po-hay!",
+          "en": "Poha!",
           "audio_slug": "qz_08_b"
         }
       },
