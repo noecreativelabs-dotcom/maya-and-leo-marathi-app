@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (Wave 2 · v3.0.0)
+   Maya and Leo Learn Marathi — My Journey Engine (Wave 2.1 · v3.1.0)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
    - Up to 3 local profiles + UTF-8 safe Backup/Restore (code & JSON file)
    - Live interactive watercolor Treehouse (default tab: Duck, Keepsakes, Lanterns, Marigolds, Birds)
-   - Storybook Passport (inline SVG watercolor stamps + L1→L2→L3 rings)
-   - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15)
+   - Storybook Passport (watercolor stamp PNGs + crimson Devanagari seals + L1→L2→L3)
+   - Effort-gated floating garden toast (`effortKeys`, zero passive-Next farming)
+   - Option A "Just Earned!" reveal modal over blurred active last card/page
+   - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15) with sealed envelope 3D flip
    - Single-instance calm Marathi audio manager synced with app.js
-   - Option 1: inline completion 4-stamp strip + centered Postcard reveal modal
    ========================================================================== */
 
 (function () {
@@ -17,12 +18,13 @@
   const FALLBACK_STORAGE_KEY = "maya_leo_marathi_journey_v2";
   const MAX_PROFILES_FALLBACK = 3;
   const DEFAULT_TH_CAPTION = "Tap Silly Duck or any keepsake in your Treehouse to hear Marathi!";
+  const DEFAULT_MARIGOLD_THRESHOLDS = [5, 15, 25, 35, 45, 55, 65, 75, 90];
 
   const ctx = {
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.0.0",
+    appVer: "3.1.0",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -35,9 +37,13 @@
     activeAudio: null,
     activeAudioBtn: null,
     thCaptionHtml: "",
+    toastTimer: null,
     pcQueue: [],
     pcIndex: 0,
     pcIsNew: true,
+    pcFlipped: false,
+    pcOnDone: null,
+    emOnContinue: null,
     modalBound: false,
     pendingResetId: null,
     editingProfileId: null,
@@ -224,6 +230,7 @@
       completedModes: {},
       completedScripts: {},
       sayItCount: 0,
+      effortKeys: {},
       activeDays: [],
       unlockedMilestones: {},
     };
@@ -256,6 +263,7 @@
       completedModes: p.completedModes && typeof p.completedModes === "object" ? p.completedModes : {},
       completedScripts: p.completedScripts && typeof p.completedScripts === "object" ? p.completedScripts : {},
       sayItCount: Number.isFinite(Number(p.sayItCount)) && Number(p.sayItCount) >= 0 ? Math.floor(Number(p.sayItCount)) : 0,
+      effortKeys: p.effortKeys && typeof p.effortKeys === "object" && !Array.isArray(p.effortKeys) ? p.effortKeys : {},
       activeDays: Array.isArray(p.activeDays)
         ? Array.from(new Set(p.activeDays.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x))))).sort()
         : [],
@@ -414,8 +422,18 @@
     return [1, 5, 15, 30].filter((t) => c >= t).length;
   }
 
+  function getEffortCount(profile) {
+    return Object.keys((profile && profile.effortKeys) || {}).length;
+  }
+
+  function getMarigoldThresholds() {
+    const arr = ctx.data && Array.isArray(ctx.data.marigold_thresholds) ? ctx.data.marigold_thresholds : null;
+    return arr && arr.length ? arr : DEFAULT_MARIGOLD_THRESHOLDS;
+  }
+
   function getMarigoldClusters(profile) {
-    return Math.min(9, Math.floor(getWordsExploredCount(profile) / 20));
+    const c = getEffortCount(profile);
+    return Math.min(9, getMarigoldThresholds().filter((t) => c >= t).length);
   }
 
   // ---------- Milestone Evaluation ----------
@@ -549,6 +567,43 @@
     </svg>`;
   }
 
+  function getStampAssetPath(key, fallback) {
+    const stamps = (ctx.data && ctx.data.stamps) || {};
+    return stamps[key] || fallback || "";
+  }
+
+  function stampArtKey(kind, status) {
+    if (kind === "words") return "words";
+    if (kind === "story") {
+      if (status === "l3") return "story_l3";
+      if (status === "l2") return "story_l2";
+      return "story_l1";
+    }
+    if (kind === "quiz") return "quiz";
+    return "script";
+  }
+
+  function stampArtHtml(kind, status, levelTag) {
+    const active = status !== "off";
+    const key = stampArtKey(kind, status);
+    const src = resolveJourneyAsset(getStampAssetPath(key, `journey_assets/stamps/stamp_${key}.png`));
+    const tagCls = status === "l3" ? "jp-stamp-level is-l3" : "jp-stamp-level";
+    const tagHtml = levelTag ? `<span class="${tagCls}">${escapeHtml(levelTag)}</span>` : "";
+    return `<span class="jp-stamp-medallion${active ? " is-stamped" : " is-unstamped"}">
+      <img class="jp-stamp-img${active ? "" : " is-unstamped"}" src="${escapeHtml(src)}" alt="" draggable="false" />
+      ${tagHtml}
+    </span>`;
+  }
+
+  function scriptSealHtml(letter, isDone, extraClass) {
+    const bgSrc = resolveJourneyAsset(getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"));
+    const cls = ["jp-seal-watercolor", isDone ? "is-done" : "is-unstamped", extraClass || ""].filter(Boolean).join(" ");
+    return `<span class="${cls}">
+      <img class="jp-seal-bg-img" src="${escapeHtml(bgSrc)}" alt="" draggable="false" />
+      <span class="jp-seal-letter">${escapeHtml(letter)}</span>
+    </span>`;
+  }
+
   // ---------- Profile Pill & Unread Dot ----------
   function renderProfilePill() {
     const btn = document.getElementById("btn-profile-pill");
@@ -598,19 +653,19 @@
             </div>
             <div class="jp-stamp-row">
               <button type="button" class="jp-stamp-btn${wordsDone ? " is-done" : ""}" data-jump="vocab" data-book-id="${escapeHtml(book.id)}" aria-label="Book ${book.book_number} Words${wordsDone ? " completed" : " — start"}">
-                ${stampSvg("words", wordsDone ? "on" : "off")}
+                ${stampArtHtml("words", wordsDone ? "on" : "off")}
                 <span class="jp-stamp-lbl">Words</span>
               </button>
               <button type="button" class="jp-stamp-btn${storyMax > 0 ? " is-done" : ""}" data-jump="story" data-book-id="${escapeHtml(book.id)}" aria-label="Book ${book.book_number} Story${storyMax ? ` level ${storyMax}` : " — start"}">
-                ${stampSvg("story", storyStatus, storyMax > 0 ? `L${storyMax}` : "")}
+                ${stampArtHtml("story", storyStatus, storyMax > 0 ? `L${storyMax}` : "")}
                 <span class="jp-stamp-lbl">Story</span>
               </button>
               <button type="button" class="jp-stamp-btn${quizDone ? " is-done" : ""}" data-jump="quiz" data-book-id="${escapeHtml(book.id)}" aria-label="Book ${book.book_number} Quiz${quizDone ? ` levels ${quizLevels.join(",")}` : " — start"}">
-                ${stampSvg("quiz", quizDone ? "on" : "off", quizDone ? `L${quizLevels[quizLevels.length - 1]}` : "")}
+                ${stampArtHtml("quiz", quizDone ? "on" : "off", quizDone ? `L${quizLevels[quizLevels.length - 1]}` : "")}
                 <span class="jp-stamp-lbl">Quiz</span>
               </button>
               <button type="button" class="jp-stamp-btn${scriptDone ? " is-done" : ""}" data-jump="book-script" data-book-id="${escapeHtml(book.id)}" data-script-id="${escapeHtml(pairedScriptId)}" aria-label="Book ${book.book_number} Script${scriptDone ? " completed" : " — start"}">
-                ${stampSvg("script", scriptDone ? "on" : "off")}
+                ${stampArtHtml("script", scriptDone ? "on" : "off")}
                 <span class="jp-stamp-lbl">Script</span>
               </button>
             </div>
@@ -628,7 +683,7 @@
           sc.build && sc.quiz ? "Build + Quiz" : sc.build ? "Built" : sc.quiz ? "Quiz" : `Lesson ${sl.lesson_number}`;
         return `
           <button type="button" class="jp-script-seal${done ? " is-done" : ""}" data-jump="script" data-script-id="${escapeHtml(sl.id)}" aria-label="Script Lesson ${sl.lesson_number}: ${escapeHtml(sl.title_en)}${done ? " completed" : ""}">
-            <span class="jp-seal-circle">${escapeHtml(letter)}</span>
+            ${scriptSealHtml(letter, done)}
             <span class="jp-seal-meta">${escapeHtml(subMark)}</span>
           </button>
         `;
@@ -657,9 +712,9 @@
     const totalDays = (profile.activeDays || []).length;
     return `
       <div class="jp-legend-row">
-        <span class="jp-legend-item">${stampSvg("story", "l1", "L1")}<span>L1 Ink</span></span>
-        <span class="jp-legend-item">${stampSvg("story", "l2", "L2")}<span>L2 Leaf Ring</span></span>
-        <span class="jp-legend-item">${stampSvg("story", "l3", "L3")}<span>L3 Marigold</span></span>
+        <span class="jp-legend-item">${stampArtHtml("story", "l1", "L1")}<span>L1 Ink</span></span>
+        <span class="jp-legend-item">${stampArtHtml("story", "l2", "L2")}<span>L2 Leaf Ring</span></span>
+        <span class="jp-legend-item">${stampArtHtml("story", "l3", "L3")}<span>L3 Marigold</span></span>
       </div>
 
       <section class="jp-section">
@@ -821,7 +876,7 @@
             <span class="jp-th-card-title">Garden Marigolds</span>
             <span class="jp-th-badge">${marigoldCount} / 9 clusters</span>
           </div>
-          <p class="jp-th-note">${wordsCount} words explored (1 cluster every 20 words)</p>
+          <p class="jp-th-note">${getEffortCount(profile)} active ${getEffortCount(profile) === 1 ? "try" : "tries"} (blooms at 5, 15, 25&hellip;)</p>
         </div>
         <div class="jp-th-card">
           <div class="jp-th-card-head">
@@ -1415,6 +1470,11 @@
     if (closeBtn) closeBtn.addEventListener("click", closeProfileModal);
     if (backdrop) backdrop.addEventListener("click", closeProfileModal);
 
+    const emClose = document.getElementById("em-close");
+    const emBackdrop = document.getElementById("em-backdrop");
+    if (emClose) emClose.addEventListener("click", closeEarnedModal);
+    if (emBackdrop) emBackdrop.addEventListener("click", closeEarnedModal);
+
     const pcClose = document.getElementById("pc-close");
     const pcBackdrop = document.getElementById("pc-backdrop");
     if (pcClose) pcClose.addEventListener("click", closePostcardModal);
@@ -1422,6 +1482,11 @@
 
     document.addEventListener("keydown", (ev) => {
       if (ev.key !== "Escape") return;
+      const emModal = document.getElementById("earned-modal");
+      if (emModal && !emModal.classList.contains("hidden")) {
+        closeEarnedModal();
+        return;
+      }
       const pcModal = document.getElementById("postcard-modal");
       if (pcModal && !pcModal.classList.contains("hidden")) {
         closePostcardModal();
@@ -1438,7 +1503,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.0.0";
+    ctx.appVer = (opts && opts.appVer) || "3.1.0";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;
@@ -1507,14 +1572,117 @@
     if (isNew || dayAdded) saveStore();
   }
 
-  function recordSayIt() {
+  function dismissGardenToast() {
+    if (ctx.toastTimer) {
+      clearTimeout(ctx.toastTimer);
+      ctx.toastTimer = null;
+    }
+    const toast = document.getElementById("journey-garden-toast");
+    if (!toast) return;
+    toast.classList.remove("is-visible");
+    toast.classList.add("hidden");
+  }
+
+  function showGardenToast({ img, title, sub, actionLabel, onAction }) {
+    const toast = document.getElementById("journey-garden-toast");
+    if (!toast) return;
+    if (ctx.toastTimer) {
+      clearTimeout(ctx.toastTimer);
+      ctx.toastTimer = null;
+    }
+    const actionHtml = actionLabel
+      ? `<button type="button" class="jgt-action" id="jgt-action-btn">${escapeHtml(actionLabel)}</button>`
+      : "";
+    toast.innerHTML = `
+      ${img ? `<img class="jgt-img" src="${escapeHtml(img)}" alt="" />` : ""}
+      <div class="jgt-text">
+        <p class="jgt-title">${escapeHtml(title || "")}</p>
+        ${sub ? `<p class="jgt-sub">${escapeHtml(sub)}</p>` : ""}
+      </div>
+      ${actionHtml}
+    `;
+    toast.classList.remove("hidden");
+    void toast.offsetWidth;
+    toast.classList.add("is-visible");
+
+    toast.onclick = (ev) => {
+      if (ev.target && ev.target.closest && ev.target.closest("#jgt-action-btn")) return;
+      dismissGardenToast();
+    };
+
+    const actBtn = document.getElementById("jgt-action-btn");
+    if (actBtn && typeof onAction === "function") {
+      actBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        dismissGardenToast();
+        onAction();
+      });
+    }
+
+    ctx.toastTimer = setTimeout(() => {
+      dismissGardenToast();
+    }, 4000);
+  }
+
+  function recordEffort(effortKey) {
+    if (!effortKey) return false;
     const p = getActiveProfile();
-    p.sayItCount = (p.sayItCount || 0) + 1;
+    p.effortKeys = p.effortKeys || {};
+    if (p.effortKeys[effortKey]) return false;
+    const beforeMarigolds = getMarigoldClusters(p);
+    p.effortKeys[effortKey] = true;
     touchActiveDay(p);
-    const unlocked = evaluateMilestones(p);
+    evaluateMilestones(p);
     saveStore();
     updateUnreadDot();
-    return unlocked;
+    const afterMarigolds = getMarigoldClusters(p);
+    if (afterMarigolds > beforeMarigolds) {
+      showGardenToast({
+        img: resolveJourneyAsset("journey_assets/treehouse/marigold_1.png"),
+        title: "A Marigold bloomed!",
+        sub: `${afterMarigolds} / 9 in your Treehouse`,
+      });
+    }
+    return true;
+  }
+
+  function recordSayIt(effortKey) {
+    const p = getActiveProfile();
+    const beforeBirds = getBirdCount(p);
+    const beforeMarigolds = getMarigoldClusters(p);
+    p.sayItCount = (p.sayItCount || 0) + 1;
+    p.effortKeys = p.effortKeys || {};
+    if (effortKey && !p.effortKeys[effortKey]) {
+      p.effortKeys[effortKey] = true;
+    }
+    touchActiveDay(p);
+    const newlyUnlocked = evaluateMilestones(p);
+    saveStore();
+    updateUnreadDot();
+    const afterBirds = getBirdCount(p);
+    const afterMarigolds = getMarigoldClusters(p);
+    if (newlyUnlocked.length > 0) {
+      showGardenToast({
+        img: resolveJourneyAsset(getStampAssetPath("envelope", "journey_assets/stamps/envelope_sealed.png")),
+        title: "New Postcard from Silly Duck & Bird!",
+        sub: newlyUnlocked[0].title_en,
+        actionLabel: "Open \u2709",
+        onAction: () => openPostcardReveal(newlyUnlocked, { isNew: true }),
+      });
+    } else if (afterBirds > beforeBirds) {
+      showGardenToast({
+        img: resolveJourneyAsset("journey_assets/treehouse/bird_1.png"),
+        title: "A Calling Bird arrived!",
+        sub: `${afterBirds} / 4 in your Treehouse`,
+      });
+    } else if (afterMarigolds > beforeMarigolds) {
+      showGardenToast({
+        img: resolveJourneyAsset("journey_assets/treehouse/marigold_1.png"),
+        title: "A Marigold bloomed!",
+        sub: `${afterMarigolds} / 9 in your Treehouse`,
+      });
+    }
+    return newlyUnlocked;
   }
 
   function recordScriptStep(scriptId, stepName) {
@@ -1533,22 +1701,35 @@
   function recordModeComplete({ mode, bookId, storyLevel, scriptId }) {
     const p = getActiveProfile();
     let stampLabel = "Passport Stamped!";
+    let stampKey = "quiz";
     let newlyStamped = false;
     let treehouseHint = "";
+    let earnedKeepsake = null;
+    let earnedLantern = null;
     const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
+    const thKeepsakes = (ctx.data && ctx.data.treehouse && Array.isArray(ctx.data.treehouse.keepsakes)
+      ? ctx.data.treehouse.keepsakes
+      : []);
     const bookMeta = getAvailableBooks().find((b) => b.id === bookId);
     const bookNumLabel = bookMeta ? `Book ${bookMeta.book_number}` : "Book";
 
     if (mode === "vocab" && bookId) {
+      stampKey = "words";
       p.completedModes[bookId] = p.completedModes[bookId] || {};
       newlyStamped = !p.completedModes[bookId].words;
       p.completedModes[bookId].words = true;
       stampLabel = newlyStamped ? `Passport Stamped · ${bookNumLabel} Words` : `${bookNumLabel} Words Stamp Earned`;
-      const wc = getWordsExploredCount(p);
-      const rem = 20 - (wc % 20);
-      treehouseHint = rem === 20 ? "A new marigold cluster bloomed in your Treehouse!" : `${rem} more words to bloom the next marigold cluster.`;
+      const ec = getEffortCount(p);
+      const nextTh = getMarigoldThresholds().find((t) => t > ec);
+      if (typeof nextTh === "number") {
+        const rem = nextTh - ec;
+        treehouseHint = `${rem} more active ${rem === 1 ? "try" : "tries"} to bloom the next marigold!`;
+      } else {
+        treehouseHint = "";
+      }
     } else if (mode === "readaloud" && bookId) {
       const lv = ["1", "2", "3"].includes(String(storyLevel)) ? String(storyLevel) : "1";
+      stampKey = lv === "3" ? "story_l3" : lv === "2" ? "story_l2" : "story_l1";
       const wasBookDone = isBookFinished(p, bookId);
       p.completedModes[bookId] = p.completedModes[bookId] || {};
       p.completedModes[bookId].story = p.completedModes[bookId].story || {};
@@ -1559,6 +1740,12 @@
         : `${bookNumLabel} Story L${lv} Stamp Earned`;
       const ks = keepsakes[bookId];
       if (!wasBookDone && ks) {
+        const thKs = thKeepsakes.find((k) => k.book_id === bookId);
+        earnedKeepsake = {
+          ...ks,
+          bookNumber: bookMeta ? bookMeta.book_number : "",
+          imgPath: thKs && thKs.file ? `journey_assets/treehouse/${thKs.file}` : "",
+        };
         treehouseHint = `Earned for your Treehouse: ${ks.keepsake_en}!`;
       } else if (newlyStamped && lv === "2") {
         treehouseHint = "Your Story stamp grew a leafy Level 2 ring!";
@@ -1566,6 +1753,7 @@
         treehouseHint = "Your Story stamp bloomed a golden Level 3 marigold ring!";
       }
     } else if ((mode === "quiz-1" || mode === "quiz-2") && bookId) {
+      stampKey = "quiz";
       const lv = mode === "quiz-2" ? "2" : "1";
       p.completedModes[bookId] = p.completedModes[bookId] || {};
       p.completedModes[bookId].quiz = p.completedModes[bookId].quiz || {};
@@ -1575,6 +1763,7 @@
         ? `Passport Stamped · ${bookNumLabel} Quiz L${lv}`
         : `${bookNumLabel} Quiz L${lv} Stamp Earned`;
     } else if (mode === "script-build" && scriptId) {
+      stampKey = "script";
       const wasDone = isScriptFinished(p, scriptId);
       p.completedScripts[scriptId] = p.completedScripts[scriptId] || {};
       newlyStamped = !p.completedScripts[scriptId].build;
@@ -1582,8 +1771,19 @@
       const sl = getAvailableScripts().find((s) => s.id === scriptId);
       const ln = sl ? `Lesson ${sl.lesson_number}` : "Script";
       stampLabel = newlyStamped ? `Script Sealed · ${ln} Built` : `${ln} Script Seal Earned`;
-      if (!wasDone) treehouseHint = "A new Letter Lantern lit up in your Treehouse!";
+      if (!wasDone) {
+        const firstLetter = (sl && sl.letters && sl.letters[0]) || {};
+        const glyph = (sl && sl.summary_letters && sl.summary_letters[0]) || firstLetter.char || (sl ? String(sl.lesson_number) : "अ");
+        earnedLantern = {
+          scriptId,
+          lessonNumber: sl ? sl.lesson_number : "",
+          letter: glyph,
+          imgPath: "journey_assets/treehouse/lantern_blank.png",
+        };
+        treehouseHint = "A new Letter Lantern lit up in your Treehouse!";
+      }
     } else if (mode === "quiz-3" && scriptId) {
+      stampKey = "script";
       const wasDone = isScriptFinished(p, scriptId);
       p.completedScripts[scriptId] = p.completedScripts[scriptId] || {};
       newlyStamped = !p.completedScripts[scriptId].quiz;
@@ -1596,7 +1796,17 @@
       const sl = getAvailableScripts().find((s) => s.id === scriptId);
       const ln = sl ? `Lesson ${sl.lesson_number}` : "Script";
       stampLabel = newlyStamped ? `Script Sealed · ${ln} Quiz` : `${ln} Script Seal Earned`;
-      if (!wasDone) treehouseHint = "A new Letter Lantern lit up in your Treehouse!";
+      if (!wasDone) {
+        const firstLetter = (sl && sl.letters && sl.letters[0]) || {};
+        const glyph = (sl && sl.summary_letters && sl.summary_letters[0]) || firstLetter.char || (sl ? String(sl.lesson_number) : "अ");
+        earnedLantern = {
+          scriptId,
+          lessonNumber: sl ? sl.lesson_number : "",
+          letter: glyph,
+          imgPath: "journey_assets/treehouse/lantern_blank.png",
+        };
+        treehouseHint = "A new Letter Lantern lit up in your Treehouse!";
+      }
     }
 
     touchActiveDay(p);
@@ -1618,9 +1828,12 @@
       bookId: bookId || "",
       scriptId: scriptId || "",
       storyLevel: ["1", "2", "3"].includes(String(storyLevel)) ? String(storyLevel) : "1",
+      stampKey,
       stampLabel,
       newlyStamped,
       treehouseHint,
+      earnedKeepsake,
+      earnedLantern,
       newMilestones,
     };
   }
@@ -1650,10 +1863,97 @@
     return Boolean(modal && !modal.classList.contains("hidden"));
   }
 
+  function hasOpenModal() {
+    const em = document.getElementById("earned-modal");
+    return Boolean((em && !em.classList.contains("hidden")) || hasOpenPostcard());
+  }
+
+  function finishEarnedModal(triggerPostcards) {
+    const modal = document.getElementById("earned-modal");
+    if (modal) modal.classList.add("hidden");
+    const cb = ctx.emOnContinue;
+    ctx.emOnContinue = null;
+    if (Array.isArray(triggerPostcards) && triggerPostcards.length > 0) {
+      openPostcardReveal(triggerPostcards, { isNew: true, onDone: cb });
+      return;
+    }
+    if (typeof cb === "function") cb();
+  }
+
+  function closeEarnedModal() {
+    finishEarnedModal(null);
+  }
+
+  function openEarnedReveal(res, onContinue) {
+    const modal = document.getElementById("earned-modal");
+    const body = document.getElementById("em-modal-body");
+    if (!modal || !body || !res) {
+      if (typeof onContinue === "function") onContinue();
+      return;
+    }
+    stopJourneyAudio();
+    dismissGardenToast();
+    ctx.emOnContinue = typeof onContinue === "function" ? onContinue : null;
+
+    let heroHtml = "";
+    let kicker = "PASSPORT STAMP";
+    let title = res.stampLabel || "Passport Stamped!";
+    let sub = res.treehouseHint || "Checked off in your Marathi Passport!";
+    let pill = "";
+
+    if (res.earnedKeepsake && res.earnedKeepsake.imgPath) {
+      const ks = res.earnedKeepsake;
+      kicker = "TREEHOUSE KEEPSAKE";
+      title = "Added to Your Treehouse!";
+      sub = `${ks.keepsake_en || ""}${ks.bookNumber ? ` \u00b7 Book ${ks.bookNumber}` : ""}`;
+      pill = `<span class="em-quiet-pill">\u2713 Checked off in Passport</span>`;
+      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img" src="${escapeHtml(resolveJourneyAsset(ks.imgPath))}" alt="${escapeHtml(ks.keepsake_en || "")}" /></div>`;
+    } else if (res.earnedLantern) {
+      const lt = res.earnedLantern;
+      kicker = "TREEHOUSE LANTERN";
+      title = "New Letter Lantern!";
+      sub = `Lesson ${lt.lessonNumber} lit up in your Treehouse`;
+      pill = `<span class="em-quiet-pill">\u2713 Sealed in Passport</span>`;
+      heroHtml = `<div class="em-hero-wrap em-lantern-hero"><img class="em-hero-img em-lantern-img" src="${escapeHtml(resolveJourneyAsset(lt.imgPath))}" alt="" /><span class="em-lantern-letter">${escapeHtml(lt.letter)}</span></div>`;
+    } else {
+      const sk = res.stampKey || "quiz";
+      const stampPath = getStampAssetPath(sk, `journey_assets/stamps/stamp_${sk}.png`);
+      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" src="${escapeHtml(resolveJourneyAsset(stampPath))}" alt="" /></div>`;
+    }
+
+    const newMs = Array.isArray(res.newMilestones) ? res.newMilestones : [];
+    const hasMs = newMs.length > 0;
+    const ctaText = hasMs
+      ? `Open New Postcard${newMs.length > 1 ? "s" : ""}! &#9993; &rarr;`
+      : "Continue &rarr;";
+
+    body.innerHTML = `
+      <p class="em-kicker">${kicker}</p>
+      ${heroHtml}
+      <h2 id="em-title" class="em-title">${escapeHtml(title)}</h2>
+      <p class="em-sub">${escapeHtml(sub)}</p>
+      ${pill}
+      <button type="button" class="pc-cta-btn em-cta-btn" id="em-btn-cta">${ctaText}</button>
+    `;
+
+    const ctaBtn = document.getElementById("em-btn-cta");
+    if (ctaBtn) {
+      ctaBtn.addEventListener("click", () => {
+        if (hasMs) finishEarnedModal(newMs);
+        else finishEarnedModal(null);
+      });
+    }
+
+    modal.classList.remove("hidden");
+  }
+
   function closePostcardModal() {
     stopJourneyAudio();
     const modal = document.getElementById("postcard-modal");
     if (modal) modal.classList.add("hidden");
+    const cb = ctx.pcOnDone;
+    ctx.pcOnDone = null;
+    if (typeof cb === "function") cb();
   }
 
   function printPostcard(m) {
@@ -1702,50 +2002,107 @@
     }
   }
 
+  function applyPostcardFlipState(flipped) {
+    ctx.pcFlipped = Boolean(flipped);
+    const inner = document.getElementById("pc-flip-inner");
+    if (!inner) return;
+    inner.classList.toggle("is-flipped", ctx.pcFlipped);
+    const front = inner.querySelector(".pc-flip-face-front");
+    const back = inner.querySelector(".pc-flip-face-back");
+    if (front) front.setAttribute("aria-hidden", String(ctx.pcFlipped));
+    if (back) back.setAttribute("aria-hidden", String(!ctx.pcFlipped));
+  }
+
   function renderPostcardModal() {
     const body = document.getElementById("pc-modal-body");
     if (!body || !ctx.pcQueue || !ctx.pcQueue.length) return;
     const m = ctx.pcQueue[ctx.pcIndex] || ctx.pcQueue[0];
+    const profile = getActiveProfile();
     const total = ctx.pcQueue.length;
     const hasNext = ctx.pcIndex < total - 1;
     const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
     const prefs = readDisplayPrefs();
-    const stampIcon = postageIconForTrack(m.track);
+    const envSrc = resolveJourneyAsset(getStampAssetPath("envelope", "journey_assets/stamps/envelope_sealed.png"));
+    const postageSrc = resolveJourneyAsset(getStampAssetPath("postage", "journey_assets/stamps/postage_stamp.png"));
+    const envKicker = `&#10022; NEW MAIL${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
     const kickerText = `${ctx.pcIsNew ? "&#10022; NEW POSTCARD" : "MY POSTCARD"}${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
     const ctaText = hasNext ? "Next Postcard &rarr;" : ctx.pcIsNew ? "Keep in My Postcards &#10003;" : "Done";
     const artSrc = m.art_file ? resolveJourneyAsset(m.art_file) : "";
     const audioSrc = m.audio_file ? resolveJourneyAsset(m.audio_file) : "";
 
     body.innerHTML = `
-      <div class="pc-card-frame">
-        <div class="pc-top-row">
-          <div class="pc-top-left">
-            <p class="pc-kicker">${kickerText}</p>
-            <p class="pc-from">From ${escapeHtml(castLabel)}</p>
+      <div class="pc-flip-scene">
+        <div class="pc-flip-inner${ctx.pcFlipped ? " is-flipped" : ""}" id="pc-flip-inner">
+          <div class="pc-flip-face pc-flip-face-front" aria-hidden="${ctx.pcFlipped ? "true" : "false"}">
+            <div class="pc-envelope-card" id="pc-envelope-trigger" role="button" tabindex="0" aria-label="Tap to open envelope from ${escapeHtml(castLabel)}">
+              <div class="pc-env-art-box">
+                <img class="pc-env-img" src="${escapeHtml(envSrc)}" alt="" draggable="false" />
+                <img class="pc-env-postage" src="${escapeHtml(postageSrc)}" alt="" draggable="false" />
+              </div>
+              <div class="pc-env-overlay">
+                <span class="pc-env-kicker">${envKicker}</span>
+                <div class="pc-env-address">
+                  <p class="pc-env-line"><span class="pc-env-lbl">To:</span> <strong>${escapeHtml(profile.name)}</strong></p>
+                  <p class="pc-env-line"><span class="pc-env-lbl">From:</span> ${escapeHtml(castLabel)}</p>
+                </div>
+              </div>
+              <span class="pc-env-open-pill">Tap to open envelope &#9993;</span>
+            </div>
           </div>
-          <div class="pc-postage-stamp" aria-hidden="true">${iconSvg(stampIcon, 22)}</div>
-        </div>
-        ${
-          artSrc
-            ? `<div class="pc-art-wrap"><img class="pc-front-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(m.title_en)}" /></div>`
-            : ""
-        }
-        <div class="pc-rule"></div>
-        <h2 id="pc-modal-title" class="pc-modal-title">${escapeHtml(m.title_en)}</h2>
-        <p class="pc-modal-mr">${escapeHtml(m.caption_mr)}</p>
-        ${prefs.showPhonetic ? `<p class="pc-modal-translit">${escapeHtml(m.caption_translit)}</p>` : ""}
-        ${prefs.showEnglish ? `<p class="pc-modal-en">${escapeHtml(m.caption_en)}</p>` : ""}
-        <div class="pc-actions-row">
-          ${
-            audioSrc
-              ? `<button type="button" class="speak-btn pc-listen-btn" id="pc-btn-listen"><span aria-hidden="true">&#128266;</span> Listen</button>`
-              : ""
-          }
-          <button type="button" class="pc-print-btn" id="pc-btn-print"><span aria-hidden="true">&#128424;</span> Print</button>
+          <div class="pc-flip-face pc-flip-face-back" aria-hidden="${ctx.pcFlipped ? "false" : "true"}">
+            <div class="pc-card-frame">
+              <div class="pc-top-row">
+                <div class="pc-top-left">
+                  <p class="pc-kicker">${kickerText}</p>
+                  <p class="pc-from">From ${escapeHtml(castLabel)}</p>
+                </div>
+                <img class="pc-postage-img" src="${escapeHtml(postageSrc)}" alt="" draggable="false" />
+              </div>
+              ${
+                artSrc
+                  ? `<div class="pc-art-wrap"><img class="pc-front-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(m.title_en)}" /></div>`
+                  : ""
+              }
+              <div class="pc-rule"></div>
+              <h2 id="pc-modal-title" class="pc-modal-title">${escapeHtml(m.title_en)}</h2>
+              <p class="pc-modal-mr">${escapeHtml(m.caption_mr)}</p>
+              ${prefs.showPhonetic ? `<p class="pc-modal-translit">${escapeHtml(m.caption_translit)}</p>` : ""}
+              ${prefs.showEnglish ? `<p class="pc-modal-en">${escapeHtml(m.caption_en)}</p>` : ""}
+              <div class="pc-actions-row">
+                ${
+                  audioSrc
+                    ? `<button type="button" class="speak-btn pc-listen-btn" id="pc-btn-listen"><span aria-hidden="true">&#128266;</span> Listen</button>`
+                    : ""
+                }
+                <button type="button" class="pc-print-btn" id="pc-btn-print"><span aria-hidden="true">&#128424;</span> Print</button>
+                <button type="button" class="pc-print-btn pc-flip-btn" id="pc-btn-flip"><span aria-hidden="true">&#8634;</span> Flip</button>
+              </div>
+            </div>
+            <button type="button" class="pc-cta-btn" id="pc-btn-cta">${ctaText}</button>
+          </div>
         </div>
       </div>
-      <button type="button" class="pc-cta-btn" id="pc-btn-cta">${ctaText}</button>
     `;
+
+    const envTrigger = document.getElementById("pc-envelope-trigger");
+    if (envTrigger) {
+      const openFlip = () => applyPostcardFlipState(true);
+      envTrigger.addEventListener("click", openFlip);
+      envTrigger.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openFlip();
+        }
+      });
+    }
+
+    const flipBtn = document.getElementById("pc-btn-flip");
+    if (flipBtn) {
+      flipBtn.addEventListener("click", () => {
+        stopJourneyAudio();
+        applyPostcardFlipState(!ctx.pcFlipped);
+      });
+    }
 
     const listenBtn = document.getElementById("pc-btn-listen");
     if (listenBtn && audioSrc) {
@@ -1767,6 +2124,7 @@
         stopJourneyAudio();
         if (hasNext) {
           ctx.pcIndex += 1;
+          ctx.pcFlipped = !ctx.pcIsNew;
           const nextM = ctx.pcQueue[ctx.pcIndex];
           if (nextM) markOneMilestoneOpened(nextM.id);
           renderPostcardModal();
@@ -1780,11 +2138,17 @@
 
   function openPostcardReveal(milestonesList, opts) {
     const modal = document.getElementById("postcard-modal");
-    if (!modal || !Array.isArray(milestonesList) || milestonesList.length === 0) return;
+    if (!modal || !Array.isArray(milestonesList) || milestonesList.length === 0) {
+      if (opts && typeof opts.onDone === "function") opts.onDone();
+      return;
+    }
     stopJourneyAudio();
+    dismissGardenToast();
     ctx.pcQueue = milestonesList.slice();
     ctx.pcIndex = 0;
     ctx.pcIsNew = !(opts && opts.isNew === false);
+    ctx.pcFlipped = !ctx.pcIsNew;
+    ctx.pcOnDone = opts && typeof opts.onDone === "function" ? opts.onDone : null;
     markOneMilestoneOpened(ctx.pcQueue[0].id);
     renderPostcardModal();
     modal.classList.remove("hidden");
@@ -1808,6 +2172,7 @@
     }
 
     const isRerender = Boolean(opts && opts.isRerender);
+    const skipModal = Boolean(opts && opts.skipModal);
     const profile = getActiveProfile();
     let stripHtml = "";
 
@@ -1839,7 +2204,7 @@
         const badge = isJust
           ? `<span class="cj-new-tag">${result.newlyStamped ? "&#10003; New!" : "&#10003; Stamped"}</span>`
           : "";
-        return `<div class="${cls}">${stampSvg(kind, status, levelTag)}<span class="cj-stamp-lbl">${label}</span>${badge}</div>`;
+        return `<div class="${cls}">${stampArtHtml(kind, status, levelTag)}<span class="cj-stamp-lbl">${label}</span>${badge}</div>`;
       };
 
       stripHtml = `
@@ -1867,7 +2232,7 @@
       stripHtml = `
         <div class="cj-script-strip">
           <div class="cj-script-seal-wrap${!isRerender ? " is-just-stamped" : ""}">
-            <span class="jp-seal-circle cj-seal-lg${done ? " is-done" : ""}">${escapeHtml(letter)}</span>
+            ${scriptSealHtml(letter, done, "cj-seal-lg")}
             <div class="cj-script-seal-info">
               <span class="cj-strip-title">${lessonLbl}</span>
               <span class="cj-new-tag">${result.newlyStamped ? "&#10003; Sealed!" : "&#10003; Script Sealed"}</span>
@@ -1879,7 +2244,7 @@
     } else {
       stripHtml = `
         <div class="cj-stamp-pill${result.newlyStamped && !isRerender ? " is-fresh" : ""}">
-          <span class="cj-stamp-icon">${stampSvg("quiz", "on")}</span>
+          <span class="cj-stamp-icon">${stampArtHtml("quiz", "on")}</span>
           <span class="cj-stamp-text">${escapeHtml(result.stampLabel || "Passport Stamped!")}</span>
         </div>
         ${result.treehouseHint ? `<p class="cj-th-hint">${escapeHtml(result.treehouseHint)}</p>` : ""}
@@ -1902,8 +2267,7 @@
       });
     }
 
-    // Option 1: auto-open centered Postcard reveal right over the completion screen!
-    if (newMs.length > 0) {
+    if (newMs.length > 0 && !skipModal) {
       if (!isRerender) {
         openPostcardReveal(newMs, { isNew: true });
       } else {
@@ -1956,14 +2320,18 @@
     saveActivePrefs,
     recordWordSeen,
     recordPageDone,
+    recordEffort,
     recordSayIt,
     recordScriptStep,
     recordModeComplete,
     renderCompleteBanner,
     refreshDisplayPrefs,
+    openEarnedReveal,
+    closeEarnedModal,
     openPostcardReveal,
     closePostcardModal,
     hasOpenPostcard,
+    hasOpenModal,
     stopAudio: stopJourneyAudio,
     markMilestonesSeen,
     render: renderJourneyPanel,

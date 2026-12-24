@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=3.0.0" />
+  <link rel="stylesheet" href="styles.css?v=3.1.0" />
 </head>
 <body>
   <div class="paper-shell">
@@ -562,7 +562,16 @@
       </div>
     </div>
 
-    <!-- Calm Centered Milestone Postcard Reveal Modal (Option 1) -->
+    <!-- Option A: Calm "Just Earned!" Reveal Modal Over Blurred Active Last Card -->
+    <div id="earned-modal" class="level-modal hidden" role="dialog" aria-modal="true" aria-labelledby="em-title">
+      <div class="level-modal-backdrop" id="em-backdrop"></div>
+      <div class="level-modal-card em-modal-card">
+        <button id="em-close" class="practice-close-btn lp-close-btn" type="button" aria-label="Close reward">&times;</button>
+        <div id="em-modal-body" class="em-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Calm Centered Milestone Postcard Reveal Modal (Sealed Envelope → Flip) -->
     <div id="postcard-modal" class="level-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pc-modal-title">
       <div class="level-modal-backdrop" id="pc-backdrop"></div>
       <div class="level-modal-card pc-reveal-card">
@@ -570,6 +579,9 @@
         <div id="pc-modal-body" class="pc-modal-body"></div>
       </div>
     </div>
+
+    <!-- Mid-Activity Effort-Gated Floating Garden Toast -->
+    <div id="journey-garden-toast" class="journey-garden-toast hidden" role="status" aria-live="polite"></div>
 
     <footer class="app-footer">
       <span>By Sukhada Fadnavis &middot; Created with Antigravity</span>
@@ -579,7 +591,7 @@
   <!-- Dedicated printable keepsake postcard surface (hidden on screen, sole output in @media print) -->
   <div id="postcard-print-sheet" class="postcard-print-sheet" aria-hidden="true"></div>
 
-  <script src="journey.js?v=3.0.0"></script>
-  <script src="app.js?v=3.0.0"></script>
+  <script src="journey.js?v=3.1.0"></script>
+  <script src="app.js?v=3.1.0"></script>
 </body>
 </html>

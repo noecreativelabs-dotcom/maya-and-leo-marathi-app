@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.0.0"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.1.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -1359,6 +1359,9 @@
         state.progress.completedPages[lessonId][sp.id] = true;
         saveProgress();
       }
+      if (window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
+        window.MayaLeoJourney.recordEffort(`q2:${lessonId}:${sp.id}`);
+      }
       renderSentenceQuiz(sp);
       if (state.voiceOn) {
         playMarathiAudio("ui_shabbas", "शाब्बास!", null);
@@ -1710,6 +1713,9 @@
         const isFull = picked.length === w.parts.length;
         const exact = isFull && picked.every((it, idx) => it && it.mr === w.parts[idx].mr);
         bSt.solved = exact;
+        if (exact && window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
+          window.MayaLeoJourney.recordEffort(`sb:${sl.id}:${w.mr}`);
+        }
         renderScriptBuild(sl, false);
         if (exact) {
           playScriptAudio(w.audio_slug, w.mr, document.getElementById("btn-build-hear"));
@@ -1803,6 +1809,9 @@
       `;
       btn.addEventListener("click", () => {
         state.scriptQuizPicked = opt.mr;
+        if (opt.mr === q.target_mr && window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
+          window.MayaLeoJourney.recordEffort(`q3:${sl.id}:${state.scriptQuizIndex}`);
+        }
         renderScriptQuiz();
         playScriptAudio(opt.audio_slug, opt.mr, null);
       });
@@ -2095,6 +2104,9 @@
       state.progress.completedPages[lessonId] = state.progress.completedPages[lessonId] || {};
       state.progress.completedPages[lessonId][sp.id] = true;
       saveProgress();
+    }
+    if (choiceType === "routine" && window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
+      window.MayaLeoJourney.recordEffort(`q1:${lessonId}:${sp.id}`);
     }
 
     // Update highlight states + inline status badges cleanly without abrupt flashes
@@ -2396,8 +2408,7 @@
               } else {
                 state.readaloudAuto = false;
                 syncAutoplayBtn();
-                setView("complete");
-                renderComplete({ mode: "readaloud" });
+                finishActivityWithReveal({ mode: "readaloud" });
               }
             }, 1400);
           }
@@ -2740,7 +2751,8 @@
     state.activePracticeSession = null;
 
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.recordSayIt === "function") {
-      window.MayaLeoJourney.recordSayIt();
+      const saySlug = target && target.audio_slug ? target.audio_slug : state.vocabIndex;
+      window.MayaLeoJourney.recordSayIt(`say:${ctx}:${saySlug}`);
     }
 
     const targetPh = target.phonetic || devanagariToPhonetic(target.mr);
@@ -3113,10 +3125,40 @@
   }
 
   // ---------- View 4: Context-Aware Completion (Bounded + Optional "Do More") ----------
+  function finishActivityWithReveal(summary) {
+    const cleanSummary = summary ? { ...summary } : { mode: "story" };
+    const mode = cleanSummary.mode || "story";
+    const isScriptOnly = mode === "script-build" || (mode === "quiz-3" && state.scriptOrigin === "home");
+    const meta = state.activeLessonMeta;
+    const sl = getActiveScriptLesson();
+    let res = null;
+    if (window.MayaLeoJourney && typeof window.MayaLeoJourney.recordModeComplete === "function") {
+      const includeBookId = !isScriptOnly || (mode === "script-build" && state.scriptOrigin === "book");
+      res = window.MayaLeoJourney.recordModeComplete({
+        mode,
+        bookId: includeBookId && meta ? meta.id : "",
+        storyLevel: state.storyLevel,
+        scriptId: mode === "quiz-3" || mode === "script-build" ? (sl ? sl.id : state.activeScriptId) : "",
+      });
+    }
+    const goComplete = () => {
+      setView("complete");
+      renderComplete({ ...cleanSummary, preRecordedRes: res });
+    };
+    if (res && window.MayaLeoJourney && typeof window.MayaLeoJourney.openEarnedReveal === "function") {
+      window.MayaLeoJourney.openEarnedReveal(res, goComplete);
+    } else {
+      goComplete();
+    }
+  }
+
   function renderComplete(summary) {
     const isRerender = Boolean(summary && summary.isRerender);
+    const hasPreRecorded = Boolean(summary && Object.prototype.hasOwnProperty.call(summary, "preRecordedRes"));
+    const preRes = hasPreRecorded ? summary.preRecordedRes : null;
     const cleanSummary = summary ? { ...summary } : { mode: "story" };
     delete cleanSummary.isRerender;
+    delete cleanSummary.preRecordedRes;
     state.lastCompleteSummary = cleanSummary;
     const mode = cleanSummary.mode || "story";
     const isScriptOnly = mode === "script-build" || (mode === "quiz-3" && state.scriptOrigin === "home");
@@ -3133,7 +3175,9 @@
     const sl = getActiveScriptLesson();
 
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.recordModeComplete === "function") {
-      if (!isRerender) {
+      if (hasPreRecorded) {
+        state.lastCompleteJourneyRes = preRes;
+      } else if (!isRerender) {
         const includeBookId = !isScriptOnly || (mode === "script-build" && state.scriptOrigin === "book");
         state.lastCompleteJourneyRes = window.MayaLeoJourney.recordModeComplete({
           mode,
@@ -3143,7 +3187,10 @@
         });
       }
       if (typeof window.MayaLeoJourney.renderCompleteBanner === "function") {
-        window.MayaLeoJourney.renderCompleteBanner(state.lastCompleteJourneyRes, { isRerender });
+        window.MayaLeoJourney.renderCompleteBanner(state.lastCompleteJourneyRes, {
+          isRerender,
+          skipModal: hasPreRecorded || isRerender,
+        });
       }
     }
 
@@ -3294,12 +3341,12 @@
       });
     }
 
-    const postcardOpen = Boolean(
+    const modalOpen = Boolean(
       window.MayaLeoJourney &&
-      typeof window.MayaLeoJourney.hasOpenPostcard === "function" &&
-      window.MayaLeoJourney.hasOpenPostcard()
+      ((typeof window.MayaLeoJourney.hasOpenModal === "function" && window.MayaLeoJourney.hasOpenModal()) ||
+        (typeof window.MayaLeoJourney.hasOpenPostcard === "function" && window.MayaLeoJourney.hasOpenPostcard()))
     );
-    if (!postcardOpen) {
+    if (!modalOpen) {
       if (mode === "quiz-3" || mode === "script-build") {
         playScriptAudio("ui_shabbas", "शाब्बास!", null);
       } else {
@@ -3446,8 +3493,7 @@
           state.scriptBuildState = null;
           renderScriptView(true);
         } else {
-          setView("complete");
-          renderComplete({ mode: "script-build" });
+          finishActivityWithReveal({ mode: "script-build" });
         }
       });
     }
@@ -3505,7 +3551,12 @@
 
     const speakVocab = () => {
       const card = state.vocabCards[state.vocabIndex];
-      if (card) playMarathiAudio(card.audio_slug, card.mr, document.getElementById("btn-vocab-speak"));
+      if (card) {
+        playMarathiAudio(card.audio_slug, card.mr, document.getElementById("btn-vocab-speak"));
+        if (state.activeLessonMeta && window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
+          window.MayaLeoJourney.recordEffort(`vw:${state.activeLessonMeta.id}:${card.audio_slug}`);
+        }
+      }
     };
     document.getElementById("vocab-art-trigger").addEventListener("click", speakVocab);
     document.getElementById("btn-vocab-speak").addEventListener("click", speakVocab);
@@ -3522,8 +3573,7 @@
         state.vocabIndex += 1;
         renderVocabCard(true);
       } else {
-        setView("complete");
-        renderComplete({ mode: "vocab" });
+        finishActivityWithReveal({ mode: "vocab" });
       }
     });
 
@@ -3636,8 +3686,7 @@
           state.scriptQuizPicked = null;
           renderScriptQuiz();
         } else {
-          setView("complete");
-          renderComplete({ mode: "quiz-3" });
+          finishActivityWithReveal({ mode: "quiz-3" });
         }
         return;
       }
@@ -3647,8 +3696,7 @@
         state.sqState = null;
         renderStoryPage();
       } else {
-        setView("complete");
-        renderComplete({ mode: `quiz-${state.quizLevel || "1"}` });
+        finishActivityWithReveal({ mode: `quiz-${state.quizLevel || "1"}` });
       }
     });
 
@@ -3820,8 +3868,7 @@
         renderReadaloudPage(state.readaloudAuto);
       } else {
         state.readaloudAuto = false;
-        setView("complete");
-        renderComplete({ mode: "readaloud" });
+        finishActivityWithReveal({ mode: "readaloud" });
       }
     };
 
@@ -3939,6 +3986,13 @@
       }
       if (ev.key === "Escape" && state.readaloudFullscreen) {
         exitReadaloudFullscreen();
+        return;
+      }
+      if (
+        window.MayaLeoJourney &&
+        typeof window.MayaLeoJourney.hasOpenModal === "function" &&
+        window.MayaLeoJourney.hasOpenModal()
+      ) {
         return;
       }
       if (state.view === "vocab") {

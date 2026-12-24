@@ -5001,6 +5001,569 @@ body.story-fullscreen #btn-ra-fullscreen {
   object-position: center;
 }
 
+/* ==========================================================================
+   Wave 2.1 · Watercolor Stamps, Crimson Seals, Garden Toast, Option A Modal
+   & Sealed Addressed Envelope 3D Flip (`v3.1.0`)
+   ========================================================================== */
+
+/* Watercolor Passport Stamp Medallions */
+.jp-stamp-medallion {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.jp-stamp-medallion.is-unstamped {
+  border: 1.5px dashed rgba(155, 134, 108, 0.55);
+  background: rgba(250, 245, 235, 0.55);
+}
+
+.jp-stamp-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 220ms var(--ease-calm), transform 220ms var(--ease-calm);
+}
+
+.jp-stamp-img.is-unstamped {
+  filter: grayscale(0.88) opacity(0.26);
+  transform: scale(0.86);
+}
+
+.jp-stamp-level {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  min-width: 20px;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--green-deep);
+  color: #FEFBF3;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
+  border: 1px solid #FEFBF3;
+  box-shadow: 0 1px 4px rgba(42, 33, 25, 0.16);
+}
+
+.jp-stamp-level.is-l3 {
+  background: #B47A18;
+}
+
+.jp-legend-item .jp-stamp-medallion {
+  width: 30px;
+  height: 30px;
+}
+
+.jp-legend-item .jp-stamp-level {
+  min-width: 16px;
+  height: 12px;
+  font-size: 0.5rem;
+  line-height: 12px;
+  padding: 0 3px;
+  right: -4px;
+  bottom: -2px;
+}
+
+.cj-stamp-item .jp-stamp-medallion {
+  width: 48px;
+  height: 48px;
+}
+
+.cj-stamp-item.is-just-stamped .jp-stamp-medallion {
+  animation: calmStampPress 500ms var(--ease-calm);
+}
+
+.cj-stamp-icon .jp-stamp-medallion {
+  width: 34px;
+  height: 34px;
+}
+
+/* Watercolor Crimson Devanagari Script Seals */
+.jp-seal-watercolor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.jp-seal-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 220ms var(--ease-calm);
+}
+
+.jp-seal-watercolor.is-unstamped .jp-seal-bg-img {
+  filter: grayscale(0.88) opacity(0.32);
+}
+
+.jp-seal-letter {
+  position: relative;
+  z-index: 1;
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1;
+  padding-top: 1px;
+  color: var(--ink-muted);
+}
+
+.jp-seal-watercolor.is-done .jp-seal-letter {
+  color: var(--red-deep);
+}
+
+.jp-seal-watercolor.cj-seal-lg {
+  width: 56px;
+  height: 56px;
+}
+
+.jp-seal-watercolor.cj-seal-lg .jp-seal-letter {
+  font-size: 1.52rem;
+}
+
+.cj-script-seal-wrap.is-just-stamped .jp-seal-watercolor {
+  animation: calmStampPress 500ms var(--ease-calm);
+}
+
+/* Mid-Activity Effort-Gated Floating Garden Toast */
+.journey-garden-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  z-index: 940;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(360px, calc(100vw - 24px));
+  padding: 9px 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--gold);
+  background: #FEFBF3;
+  box-shadow: 0 10px 28px rgba(42, 33, 25, 0.16);
+  cursor: pointer;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  transition: transform 280ms var(--ease-calm), opacity 280ms var(--ease-calm);
+}
+
+.journey-garden-toast.hidden {
+  display: none;
+}
+
+.journey-garden-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.jgt-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.jgt-text {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.jgt-title {
+  font-family: 'Fraunces', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.22;
+}
+
+.jgt-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1.25;
+  margin-top: 1px;
+}
+
+.jgt-action {
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-pill);
+  background: #FBF3E2;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jgt-action:hover {
+  background: #F4E4C0;
+}
+
+/* Option A: "Just Earned!" Pop-Up Over Blurred Last Card */
+.em-modal-card {
+  max-width: 360px;
+  padding: 26px 20px 20px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF5EB 100%);
+  border: 1.5px solid var(--gold);
+  animation: calmStampPress 320ms var(--ease-calm);
+}
+
+.em-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.em-hero-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFDF8 38%, rgba(244, 232, 204, 0.55) 100%);
+  border: 1px solid rgba(212, 161, 67, 0.35);
+}
+
+.em-hero-img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.em-stamp-hero {
+  width: 104px;
+  height: 104px;
+}
+
+.em-lantern-hero .em-lantern-img {
+  width: 90px;
+  height: 104px;
+}
+
+.em-lantern-letter {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--red-deep);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.em-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 5px;
+}
+
+.em-sub {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1.38;
+  margin-bottom: 8px;
+}
+
+.em-quiet-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  background: var(--green-tint);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  margin-bottom: 6px;
+}
+
+.em-cta-btn {
+  margin-top: 12px;
+}
+
+/* Sealed Addressed Watercolor Envelope -> Smooth Calm 3D Flip */
+#postcard-modal {
+  padding: 10px;
+}
+
+#postcard-modal .pc-reveal-card {
+  max-width: 412px;
+  padding: 36px 12px 12px;
+  background: #FEFBF3;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#postcard-modal #pc-close {
+  top: 4px;
+  right: 8px;
+}
+
+.pc-flip-scene {
+  perspective: 1100px;
+  -webkit-perspective: 1100px;
+  width: 100%;
+}
+
+.pc-flip-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 550ms var(--ease-calm);
+}
+
+.pc-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+.pc-flip-face {
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pc-flip-face-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.pc-flip-inner.is-flipped .pc-flip-face-front {
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pc-flip-face-back {
+  position: relative;
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pc-flip-inner.is-flipped .pc-flip-face-back {
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.pc-envelope-card {
+  width: 100%;
+  border-radius: 16px;
+  border: 1.5px dashed var(--gold-line);
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF2E1 100%);
+  padding: 18px 14px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: transform 180ms var(--ease-calm), border-color 180ms var(--ease-calm);
+}
+
+.pc-envelope-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.pc-envelope-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.pc-env-art-box {
+  position: relative;
+  width: 100%;
+  max-width: 316px;
+  aspect-ratio: 420 / 301;
+}
+
+.pc-env-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(58, 50, 44, 0.1));
+}
+
+.pc-env-postage {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  width: 15.5%;
+  height: auto;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 2px 4px rgba(58, 50, 44, 0.12));
+  pointer-events: none;
+}
+
+.pc-env-overlay {
+  width: 100%;
+  max-width: 316px;
+  background: #FFFDF8;
+  border: 1px solid rgba(200, 146, 50, 0.42);
+  border-radius: 12px;
+  padding: 9px 14px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(58, 50, 44, 0.05);
+}
+
+.pc-env-kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.pc-env-address {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pc-env-line {
+  font-family: 'Fraunces', serif;
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.24;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-env-lbl {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 3px;
+}
+
+.pc-env-open-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: #FEFBF3;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 10px 20px;
+  box-shadow: 0 4px 12px rgba(47, 99, 71, 0.18);
+}
+
+.pc-postage-img {
+  flex-shrink: 0;
+  width: 38px;
+  height: auto;
+  transform: rotate(3deg);
+  filter: drop-shadow(0 2px 4px rgba(58, 50, 44, 0.12));
+}
+
+.pc-flip-face-back .pc-card-frame {
+  padding: 10px 12px 11px;
+}
+
+.pc-flip-face-back .pc-front-art {
+  max-height: 185px;
+}
+
+.pc-flip-face-back .pc-rule {
+  margin: 8px 0;
+}
+
+.pc-flip-face-back .pc-modal-title {
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+}
+
+.pc-flip-face-back .pc-modal-mr {
+  font-size: 0.96rem;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+.pc-flip-face-back .pc-modal-translit {
+  font-size: 0.76rem;
+  margin-bottom: 3px;
+}
+
+.pc-flip-face-back .pc-modal-en {
+  font-size: 0.81rem;
+}
+
+.pc-flip-face-back .pc-actions-row {
+  margin-top: 8px;
+  gap: 6px;
+}
+
+.pc-flip-face-back .pc-listen-btn,
+.pc-flip-face-back .pc-print-btn {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+}
+
+.pc-flip-face-back .pc-cta-btn {
+  margin-top: 9px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .pc-flip-face-back .pc-front-art {
+    max-height: 205px;
+  }
+}
+
 /* Dedicated Printable Keepsake Postcard Surface */
 .postcard-print-sheet {
   display: none;

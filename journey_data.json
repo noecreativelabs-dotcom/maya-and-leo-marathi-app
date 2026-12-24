@@ -9,6 +9,18 @@
     "moon",
     "star"
   ],
+  "stamps": {
+    "words": "journey_assets/stamps/stamp_words.png",
+    "story_l1": "journey_assets/stamps/stamp_story_l1.png",
+    "story_l2": "journey_assets/stamps/stamp_story_l2.png",
+    "story_l3": "journey_assets/stamps/stamp_story_l3.png",
+    "quiz": "journey_assets/stamps/stamp_quiz.png",
+    "script": "journey_assets/stamps/stamp_script.png",
+    "seal_bg": "journey_assets/stamps/seal_crimson_bg.png",
+    "envelope": "journey_assets/stamps/envelope_sealed.png",
+    "postage": "journey_assets/stamps/postage_stamp.png"
+  },
+  "marigold_thresholds": [5, 15, 25, 35, 45, 55, 65, 75, 90],
   "default_profiles": [
     {
       "id": "p1",
