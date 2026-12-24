@@ -2669,11 +2669,12 @@ body.story-fullscreen #btn-ra-fullscreen {
   }
 }
 
-/* ---------------- Home Tabs (Story Books | Learn Script) ---------------- */
+/* ---------------- Home Tabs (Story Books | Learn Script | My Journey) ---------------- */
 .home-tab-bar {
   display: inline-grid;
-  grid-template-columns: repeat(2, minmax(126px, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 100%;
   margin-top: 12px;
   padding: 4px;
   background: rgba(255, 253, 248, 0.9);
@@ -2683,22 +2684,49 @@ body.story-fullscreen #btn-ra-fullscreen {
 }
 
 .home-tab-btn {
+  position: relative;
   border: none;
   background: transparent;
   color: var(--ink-muted);
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 800;
-  padding: 7px 16px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   white-space: nowrap;
   transition: background 200ms var(--ease-calm), color 200ms var(--ease-calm);
 }
 
+@media (max-width: 440px) {
+  .home-tab-bar {
+    width: 100%;
+  }
+  .home-tab-btn {
+    font-size: 0.78rem;
+    padding: 7px 8px;
+  }
+}
+
 .home-tab-btn.active {
   background: var(--green);
   color: #FEFBF3;
+}
+
+.journey-tab-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 5px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 1.5px rgba(255, 253, 248, 0.95);
+}
+
+.home-tab-btn.active .journey-tab-dot {
+  background: #F6CF7A;
+  box-shadow: 0 0 0 1.5px rgba(47, 99, 71, 0.9);
 }
 
 /* ---------------- Dedicated Script Shelf Cards ---------------- */
@@ -3375,6 +3403,1060 @@ body.story-fullscreen #btn-ra-fullscreen {
   padding: 6px 12px;
   display: inline-block;
 }
+
+/* ==========================================================================
+   Wave 1 · My Journey (Reader Pill, Passport Stamps, Days, Profile & Backup)
+   ========================================================================== */
+
+.hero-reader-row {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.reader-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-soft);
+  background: rgba(255, 253, 248, 0.78);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm), color 180ms var(--ease-calm);
+}
+
+.reader-pill:hover {
+  background: #FBF3E2;
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.reader-pill.is-test {
+  background: var(--green-tint);
+  border-color: var(--green-border);
+  color: var(--green-deep);
+}
+
+.rp-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rp-caret {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+/* Journey Panel Shell */
+.jp-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 6px;
+  margin-bottom: 24px;
+}
+
+.jp-header-card {
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.jp-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jp-reader-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.jp-reader-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #F7EFE0;
+  border: 1px solid var(--gold-line);
+  flex-shrink: 0;
+}
+
+.jp-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.jp-sub-stats {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.jp-switch-btn {
+  border: 1px solid var(--gold-line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm);
+}
+
+.jp-switch-btn:hover {
+  background: #FBF3E2;
+  border-color: var(--gold);
+}
+
+.jp-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: #F5EEE0;
+  border: 1px solid var(--gold-soft);
+}
+
+.jp-subtab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 180ms var(--ease-calm), color 180ms var(--ease-calm);
+}
+
+.jp-subtab.active {
+  background: var(--surface);
+  color: var(--green-deep);
+  box-shadow: 0 2px 6px rgba(58, 50, 44, 0.08);
+}
+
+.jp-subtab-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 5px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* Passport Pane */
+.jp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jp-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px dashed var(--gold-line);
+  border-radius: var(--radius-md);
+}
+
+.jp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.jp-legend-item .jp-stamp-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.jp-section {
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.jp-section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-section-hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 2px 0 12px;
+}
+
+.jp-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.jp-book-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jp-book-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jp-book-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.jp-book-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.jp-book-mr {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-book-en {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.jp-book-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  background: rgba(238, 246, 240, 0.9);
+  border: 1px solid rgba(140, 179, 154, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.jp-stamp-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jp-stamp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 62px;
+  padding: 5px 2px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 160ms var(--ease-calm), border-color 160ms var(--ease-calm), transform 160ms var(--ease-calm);
+}
+
+.jp-stamp-btn:hover {
+  background: #FBF3E2;
+  border-color: var(--gold-soft);
+  transform: translateY(-1px);
+}
+
+.jp-stamp-svg {
+  display: block;
+}
+
+.jp-stamp-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.jp-stamp-btn.is-done .jp-stamp-lbl {
+  color: var(--green-deep);
+}
+
+/* Script Seals */
+.jp-script-seals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.jp-script-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 72px;
+  padding: 8px 6px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--gold-line);
+  background: var(--surface-soft);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 160ms var(--ease-calm), background 160ms var(--ease-calm);
+}
+
+.jp-script-seal:hover {
+  background: #FBF3E2;
+  transform: translateY(-1px);
+}
+
+.jp-script-seal.is-done {
+  border-style: solid;
+  border-color: var(--red-border);
+  background: var(--red-tint);
+}
+
+.jp-seal-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  border: 1.5px dashed #C0B09D;
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.jp-script-seal.is-done .jp-seal-circle {
+  border-style: solid;
+  border-color: var(--red);
+  color: var(--red-deep);
+  background: #FFF7F5;
+}
+
+.jp-seal-meta {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.jp-script-seal.is-done .jp-seal-meta {
+  color: var(--red-deep);
+}
+
+/* Days in the Treehouse */
+.jp-days-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jp-days-total {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  background: var(--green-tint);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.jp-days-strip {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 4px;
+}
+
+@media (max-width: 520px) {
+  .jp-days-strip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+}
+
+.jp-day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.jp-day-leaf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #F4EEE1;
+  border: 1px solid rgba(185, 170, 152, 0.45);
+}
+
+.jp-day-cell.is-active .jp-day-leaf {
+  background: var(--green-tint);
+  border-color: var(--green-border);
+}
+
+.jp-day-cell.is-today .jp-day-leaf {
+  box-shadow: 0 0 0 2px rgba(200, 146, 50, 0.55);
+}
+
+.jp-day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #CFC2B1;
+}
+
+.jp-day-lbl {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+/* Treehouse & Postcards Wave 1 Previews */
+.jp-wave-banner {
+  background: linear-gradient(135deg, #FEFBF3 0%, #F3EAD7 100%);
+  border: 1.5px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+
+.jp-wave-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.jp-wave-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0 6px;
+}
+
+.jp-wave-desc {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.42;
+}
+
+.jp-th-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.jp-th-card {
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.jp-th-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.jp-th-card-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.jp-th-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: #F4ECDC;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.jp-th-note {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.jp-lantern-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.jp-lantern-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px dashed #C0B09D;
+  background: #FAF5EB;
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.jp-lantern-chip.is-earned {
+  border-style: solid;
+  border-color: var(--gold);
+  background: #FCEEC8;
+  color: #7D510B;
+}
+
+.jp-ks-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.jp-ks-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid rgba(185, 170, 152, 0.35);
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+
+.jp-ks-item.is-earned {
+  background: var(--green-tint);
+  border-color: var(--green-border);
+  color: var(--green-deep);
+}
+
+.jp-ks-mark {
+  font-weight: 800;
+}
+
+.jp-ks-text small {
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.jp-pc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.jp-pc-card {
+  background: var(--surface);
+  border: 1.5px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jp-pc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.jp-pc-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.jp-pc-mr {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--red-deep);
+  line-height: 1.45;
+}
+
+.jp-pc-translit {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.jp-pc-en {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.jp-pc-pill {
+  margin-top: 4px;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: #F4ECDC;
+  color: var(--ink-muted);
+}
+
+.jp-empty-card {
+  background: var(--surface);
+  border: 1.5px dashed var(--gold-line);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.jp-empty-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.jp-empty-desc {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.jp-pc-waiting {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 10px 14px;
+  background: rgba(255, 253, 248, 0.7);
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--gold-soft);
+}
+
+.jp-pc-waiting.is-all {
+  color: var(--green-deep);
+  background: var(--green-tint);
+  border-style: solid;
+  border-color: var(--green-border);
+}
+
+/* Completion Screen Stamp Banner */
+.complete-journey-banner {
+  margin: 12px auto 6px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes calmStampPress {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cj-stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--green-tint);
+  border: 1.5px solid var(--green-border);
+  color: var(--green-deep);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.cj-stamp-pill.is-fresh {
+  animation: calmStampPress 450ms var(--ease-calm);
+}
+
+.cj-stamp-icon .jp-stamp-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.cj-th-hint {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.cj-milestone-card {
+  width: 100%;
+  background: linear-gradient(135deg, #FEFBF3 0%, #F7EFE0 100%);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  text-align: center;
+  animation: calmStampPress 500ms var(--ease-calm);
+}
+
+.cj-ms-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.cj-ms-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin: 2px 0 4px;
+}
+
+.cj-ms-mr {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--red-deep);
+  margin-bottom: 8px;
+}
+
+.cj-ms-btn {
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #FEFBF3;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+/* Profile Switcher & Parent Backup Modal */
+.pm-modal-card {
+  max-height: 88vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.pm-modal-card .quiet-kicker,
+.pm-modal-card .lp-title {
+  text-align: center;
+}
+
+.pm-profiles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pm-profile-card {
+  border: 1.5px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  background: #FFFDF8;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pm-profile-card.is-current {
+  background: #EDF7F0;
+  border-color: var(--green);
+}
+
+.pm-profile-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pm-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #F6EFE0;
+  border: 1px solid var(--gold-soft);
+  flex-shrink: 0;
+}
+
+.pm-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.pm-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pm-stats {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.pm-row-tools {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.pm-mini-btn {
+  border: 1px solid var(--gold-soft);
+  background: #FAF5EB;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.pm-mini-btn.is-danger {
+  background: var(--red-tint);
+  border-color: var(--red-border);
+  color: var(--red-deep);
+}
+
+.pm-input {
+  width: 100%;
+  border: 1.5px solid var(--gold-line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #FFFDF8;
+}
+
+.pm-icon-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pm-icon-choice {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-soft);
+  background: #FAF5EB;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pm-icon-choice.active {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.pm-inline-actions,
+.pm-add-row,
+.pm-backup-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pm-add-row {
+  margin-top: 10px;
+  flex-wrap: nowrap;
+}
+
+.pm-btn-primary,
+.pm-btn-secondary,
+.pm-btn-ghost {
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pm-btn-primary {
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #FEFBF3;
+}
+
+.pm-btn-secondary {
+  background: #FBF3E2;
+  border: 1px solid var(--gold);
+  color: var(--ink);
+}
+
+.pm-btn-ghost {
+  background: transparent;
+  border: 1px solid var(--gold-soft);
+  color: var(--ink-muted);
+}
+
+.pm-file-lbl {
+  display: inline-block;
+}
+
+.pm-cap-note {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.pm-divider {
+  height: 1px;
+  background: var(--gold-soft);
+  margin: 14px 0 10px;
+}
+
+.pm-backup-summary {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.pm-backup-hint {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 6px 0 8px;
+}
+
+.pm-restore-area {
+  width: 100%;
+  margin: 8px 0;
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  background: #FFFDF8;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.pm-status {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.pm-status.is-ok {
+  background: var(--green-tint);
+  color: var(--green-deep);
+  border: 1px solid var(--green-border);
+}
+
+.pm-status.is-err {
+  background: var(--red-tint);
+  color: var(--red-deep);
+  border: 1px solid var(--red-border);
+}
+
 
 
 

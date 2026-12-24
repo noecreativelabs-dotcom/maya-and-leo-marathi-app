@@ -1,0 +1,316 @@
+{
+  "schema_version": 2,
+  "storage_key": "maya_leo_marathi_journey_v2",
+  "lang": "mr",
+  "max_profiles": 3,
+  "profile_icons": ["marigold", "leaf", "moon", "star"],
+  "default_profiles": [
+    {
+      "id": "p1",
+      "name": "Reader 1",
+      "icon": "marigold",
+      "isTest": false
+    },
+    {
+      "id": "p2",
+      "name": "Mom (Test)",
+      "icon": "leaf",
+      "isTest": true
+    }
+  ],
+  "book_keepsakes": {
+    "marathi-01-morning-routine": {
+      "id": "marathi-01-morning-routine",
+      "title_en": "Morning",
+      "title_mr": "सकाळ झाली!",
+      "keepsake_en": "Toothbrush Cup",
+      "keepsake_mr": "टूथब्रश कप",
+      "icon_key": "cup"
+    },
+    "marathi-02-journey-to-school": {
+      "id": "marathi-02-journey-to-school",
+      "title_en": "Way to School",
+      "title_mr": "शाळेचा रस्ता",
+      "keepsake_en": "Little School Bus",
+      "keepsake_mr": "शाळेची बस",
+      "icon_key": "bus"
+    },
+    "marathi-03-at-school": {
+      "id": "marathi-03-at-school",
+      "title_en": "School",
+      "title_mr": "शाळा",
+      "keepsake_en": "Chalkboard & Gold Star",
+      "keepsake_mr": "फळा आणि तारा",
+      "icon_key": "chalkboard"
+    },
+    "marathi-04-back-home": {
+      "id": "marathi-04-back-home",
+      "title_en": "Evening at Home",
+      "title_mr": "संध्याकाळ",
+      "keepsake_en": "Golden Mango",
+      "keepsake_mr": "गोड आंबा",
+      "icon_key": "mango"
+    },
+    "marathi-05-night-routine": {
+      "id": "marathi-05-night-routine",
+      "title_en": "Bedtime",
+      "title_mr": "शुभरात्री!",
+      "keepsake_en": "Starry Pillow",
+      "keepsake_mr": "चांदण्यांची उशी",
+      "icon_key": "pillow"
+    },
+    "marathi-06-visiting-cousins": {
+      "id": "marathi-06-visiting-cousins",
+      "title_en": "At Mama's House",
+      "title_mr": "मामाच्या घरी!",
+      "keepsake_en": "Little Toy Train",
+      "keepsake_mr": "छोटी आगगाडी",
+      "icon_key": "train"
+    },
+    "marathi-07-christmas": {
+      "id": "marathi-07-christmas",
+      "title_en": "Christmas with Cousins",
+      "title_mr": "ख्रिसमसची मजा!",
+      "keepsake_en": "Woolly Muffler & Wreath",
+      "keepsake_mr": "लोकरी मफलर",
+      "icon_key": "muffler"
+    },
+    "marathi-08-disney-world": {
+      "id": "marathi-08-disney-world",
+      "title_en": "Trip to Disney World",
+      "title_mr": "डिस्नी वर्ल्डची सहल!",
+      "keepsake_en": "Pink Balloon",
+      "keepsake_mr": "गुलाबी फुगा",
+      "icon_key": "balloon"
+    },
+    "marathi-09-chandrachi-sobat": {
+      "id": "marathi-09-chandrachi-sobat",
+      "title_en": "The Moon's Company",
+      "title_mr": "चंद्राची सोबत!",
+      "keepsake_en": "Glowing Crescent Moon",
+      "keepsake_mr": "चमकणारा चंद्र",
+      "icon_key": "moon"
+    }
+  },
+  "milestones": [
+    {
+      "id": "pc-01-first-words",
+      "order": 1,
+      "track": "words",
+      "cast": "duck_bird",
+      "title_en": "10 Marathi Words",
+      "title_mr": "दहा मराठी शब्द",
+      "trigger": { "type": "words_count", "threshold": 10 },
+      "caption_mr": "शाब्बास! तुझे दहा मराठी शब्द झाले! बघ, बदक कार्डं सांभाळतंय!",
+      "caption_translit": "Shaabbaas! Tujhe dahaa Maraathee shabda jhaale! Bagha, badak carda saambhaaltay!",
+      "caption_en": "Well done! You explored ten Marathi words! Look, Silly Duck is balancing the cards!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-02-first-book",
+      "order": 2,
+      "track": "stories",
+      "cast": "duck_bird",
+      "title_en": "First Book Finished",
+      "title_mr": "पहिलं पुस्तक पूर्ण",
+      "trigger": { "type": "books_finished", "threshold": 1 },
+      "caption_mr": "मस्त! तुझं पहिलं पुस्तक पूर्ण झालं! बदकाच्या डोक्यावर कागदाचा मुकुट आहे!",
+      "caption_translit": "Masta! Tujha pahila pustak poorna jhaala! Badakaachyaa dokyaavar kaagadaachaa mukut aahe!",
+      "caption_en": "Wonderful! Your first book is complete! Silly Duck has a paper crown on its head!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-03-brave-voice",
+      "order": 3,
+      "track": "voice",
+      "cast": "duck_bird",
+      "title_en": "Brave Voice (3 Tries)",
+      "title_mr": "छान मराठी आवाज",
+      "trigger": { "type": "say_it_count", "threshold": 3 },
+      "caption_mr": "तुझा मराठी आवाज खूप छान आहे! पक्षी गातोय आणि बदक आनंदाने ऐकतंय!",
+      "caption_translit": "Tujhaa Maraathee aavaaj khoop chhaan aahe! Pakshee gaatoy aani badak aanandaane aiktay!",
+      "caption_en": "Your Marathi voice sounds wonderful! Bird is singing and Silly Duck is happily listening!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-04-first-script",
+      "order": 4,
+      "track": "script",
+      "cast": "duck_bird",
+      "title_en": "First Script Lesson",
+      "title_mr": "पहिला अक्षरगट",
+      "trigger": { "type": "scripts_finished", "threshold": 1 },
+      "caption_mr": "वाह! पहिला अक्षरगट पूर्ण झाला! बदक अजून पाटी उलटी धरतंय!",
+      "caption_translit": "Vaah! Pahilaa akshargat poorna jhaalaa! Badak ajoon paatee ultee dhartay!",
+      "caption_en": "Wow! Your first Script lesson is complete! Silly Duck is still holding its slate upside down!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-05-three-days",
+      "order": 5,
+      "track": "rhythm",
+      "cast": "duck_bird",
+      "title_en": "3 Days in the Treehouse",
+      "title_mr": "तीन दिवस झाडावरच्या घरात",
+      "trigger": { "type": "active_days", "threshold": 3 },
+      "caption_mr": "तीन दिवस झाडावरच्या घरात! बघ, झेंडूची छान फुलं उमलली आहेत!",
+      "caption_translit": "Teen divas jhaadaavarchyaa gharaat! Bagha, jhendoochee chhaan fula umallee aahet!",
+      "caption_en": "Three days in the Treehouse! Look, lovely marigolds have bloomed!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-06-three-books",
+      "order": 6,
+      "track": "stories",
+      "cast": "ensemble",
+      "title_en": "3 Books Finished",
+      "title_mr": "तीन पुस्तकं पूर्ण",
+      "trigger": { "type": "books_finished", "threshold": 3 },
+      "caption_mr": "तीन पुस्तकं पूर्ण झाली! माया आणि लिओ तुझ्यासोबत खूप खूश आहेत!",
+      "caption_translit": "Teen pustaka poorna jhaalee! Maya aani Leo tujhyaasobat khoop khoosh aahet!",
+      "caption_en": "Three books complete! Maya and Leo are so happy reading with you!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-07-level-2",
+      "order": 7,
+      "track": "depth",
+      "cast": "duck_bird",
+      "title_en": "First Level 2 Story",
+      "title_mr": "पहिली लेव्हल २ गोष्ट",
+      "trigger": { "type": "story_level", "level": "2", "threshold": 1 },
+      "caption_mr": "शाब्बास! आता मोठी गोष्टही वाचता येते! बदकाने मोठा चष्मा घातलाय!",
+      "caption_translit": "Shaabbaas! Aataa mothee goshtahee vaachataa yete! Badakaane mothaa chashmaa ghaatlaay!",
+      "caption_en": "Well done! Now you can read longer stories too! Silly Duck put on big glasses!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-08-fifty-words",
+      "order": 8,
+      "track": "words",
+      "cast": "duck_bird",
+      "title_en": "50 Marathi Words",
+      "title_mr": "पन्नास मराठी शब्द",
+      "trigger": { "type": "words_count", "threshold": 50 },
+      "caption_mr": "पन्नास मराठी शब्द! तुझ्या शब्दांची टोपली छान भरत चाललीय!",
+      "caption_translit": "Pannaas Maraathee shabda! Tujhyaa shabdaanchee toplee chhaan bharat chaalleey!",
+      "caption_en": "Fifty Marathi words! Your word basket is filling up so nicely!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-09-script-halfway",
+      "order": 9,
+      "track": "script",
+      "cast": "ensemble",
+      "title_en": "3 Script Lessons",
+      "title_mr": "तीन अक्षरगट पूर्ण",
+      "trigger": { "type": "scripts_finished", "threshold": 3 },
+      "caption_mr": "तीन अक्षरगट पूर्ण! बघ, झाडावरच्या घरात नवीन दिवे लागलेत!",
+      "caption_translit": "Teen akshargat poorna! Bagha, jhaadaavarchyaa gharaat naveen dive laaglet!",
+      "caption_en": "Three Script lessons complete! Look, new lanterns are glowing in the Treehouse!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-10-full-day-arc",
+      "order": 10,
+      "track": "stories",
+      "cast": "ensemble",
+      "title_en": "Full Day Arc (Books 1–5)",
+      "title_mr": "सकाळ ते रात्र (पुस्तके १–५)",
+      "trigger": {
+        "type": "book_set",
+        "book_ids": [
+          "marathi-01-morning-routine",
+          "marathi-02-journey-to-school",
+          "marathi-03-at-school",
+          "marathi-04-back-home",
+          "marathi-05-night-routine"
+        ]
+      },
+      "caption_mr": "सकाळपासून रात्रीपर्यंत सगळ्या गोष्टी झाल्या! बदक आता शांत झोपलंय!",
+      "caption_translit": "Sakaalpaasoon raatreeparyant saglyaa goshtee jhaalyaa! Badak aataa shaanta jhoplay!",
+      "caption_en": "From morning to bedtime, all five stories are done! Silly Duck is peacefully asleep now!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-11-hundred-words",
+      "order": 11,
+      "track": "words",
+      "cast": "duck_bird",
+      "title_en": "100 Marathi Words",
+      "title_mr": "शंभर मराठी शब्द",
+      "trigger": { "type": "words_count", "threshold": 100 },
+      "caption_mr": "शंभर मराठी शब्द! पक्षी गार्ड झालाय आणि बदक गाडीत बसलंय!",
+      "caption_translit": "Shambhar Maraathee shabda! Pakshee guard jhaalaay aani badak gaadeet baslay!",
+      "caption_en": "One hundred Marathi words! Bird is the conductor and Silly Duck is riding the train!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-12-level-3",
+      "order": 12,
+      "track": "depth",
+      "cast": "ensemble",
+      "title_en": "First Level 3 Story",
+      "title_mr": "पहिली लेव्हल ३ गोष्ट",
+      "trigger": { "type": "story_level", "level": "3", "threshold": 1 },
+      "caption_mr": "अप्रतिम! ही मोठी गोष्ट पूर्ण झाली! सगळे जण आनंदाने गोष्ट ऐकतायत!",
+      "caption_translit": "Apratim! Hee mothee goshta poorna jhaalee! Sagle jan aanandaane goshta aiktaayat!",
+      "caption_en": "Amazing! This rich story is complete! Everyone is happily listening along!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-13-ten-days",
+      "order": 13,
+      "track": "rhythm",
+      "cast": "duck_bird",
+      "title_en": "10 Days in the Treehouse",
+      "title_mr": "दहा दिवस माया आणि लिओसोबत",
+      "trigger": { "type": "active_days", "threshold": 10 },
+      "caption_mr": "दहा दिवस माया आणि लिओसोबत! बदक आणि पक्षी लाडू खाऊन आनंद साजरा करतायत!",
+      "caption_translit": "Dahaa divas Maya aani Leo-sobat! Badak aani pakshee laadoo khaaoon aanand saajraa kartaayat!",
+      "caption_en": "Ten days with Maya and Leo! Silly Duck and Bird are celebrating with ladoos!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-14-all-books-series",
+      "order": 14,
+      "track": "stories",
+      "cast": "ensemble",
+      "title_en": "All 9 Books Finished",
+      "title_mr": "सगळी नऊ पुस्तकं पूर्ण",
+      "trigger": { "type": "all_available_books" },
+      "caption_mr": "खूप खूप शाब्बास! सगळी नऊ पुस्तकं पूर्ण झाली! झाडावरचं घर फुलांनी सजलंय!",
+      "caption_translit": "Khoop khoop shaabbaas! Saglee nau pustaka poorna jhaalee! Jhaadaavarcha ghar fulaannee sajlay!",
+      "caption_en": "Huge congratulations! All nine books are complete! The Treehouse is blooming with flowers!",
+      "art_file": null,
+      "audio_file": null
+    },
+    {
+      "id": "pc-15-all-script",
+      "order": 15,
+      "track": "script",
+      "cast": "ensemble",
+      "title_en": "All Script Lessons",
+      "title_mr": "सगळे अक्षरगट पूर्ण",
+      "trigger": { "type": "all_available_scripts" },
+      "caption_mr": "शाब्बास! सगळे अक्षरगट पूर्ण झाले! आता तुला मराठी वाचता येतं!",
+      "caption_translit": "Shaabbaas! Sagle akshargat poorna jhaale! Aataa tulaa Maraathee vaachataa yeta!",
+      "caption_en": "Well done! All Script lessons are complete! Now you can read Marathi!",
+      "art_file": null,
+      "audio_file": null
+    }
+  ]
+}

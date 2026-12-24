@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=2.8.1" />
+  <link rel="stylesheet" href="styles.css?v=2.9.0" />
 </head>
 <body>
   <div class="paper-shell">
@@ -64,10 +64,14 @@
             <span class="mr-serif">माया आणि लिओ मराठी शिकतात</span>
           </h1>
           <p class="hero-sub">Maya &amp; Leo Learn Marathi</p>
+          <div class="hero-reader-row">
+            <button id="btn-profile-pill" class="reader-pill" type="button" aria-label="Switch reader profile"></button>
+          </div>
 
           <div id="home-tab-bar" class="home-tab-bar" role="tablist" aria-label="Choose section">
             <button class="home-tab-btn active" data-home-tab="books" type="button" role="tab" aria-selected="true">Story Books</button>
             <button class="home-tab-btn" data-home-tab="script" type="button" role="tab" aria-selected="false">Learn Script</button>
+            <button class="home-tab-btn" data-home-tab="journey" type="button" role="tab" aria-selected="false">My Journey<span id="journey-tab-dot" class="journey-tab-dot hidden" aria-hidden="true"></span></button>
           </div>
         </div>
 
@@ -96,6 +100,9 @@
             <div id="script-upcoming-shelf" class="upcoming-grid"></div>
           </div>
         </div>
+
+        <!-- Home Tab C: My Journey (Passport, Treehouse & Postcards) -->
+        <div id="home-panel-journey" class="hidden"></div>
       </section>
 
       <!-- ==================== VIEW 1B: BOOK OPTIONS HUB ==================== -->
@@ -518,6 +525,7 @@
             <span class="mr-serif">शाब्बास!</span> &middot; Well Done!
           </h2>
           <p id="complete-sub" class="complete-sub">Tap any word below to hear it again.</p>
+          <div id="complete-journey-banner" class="complete-journey-banner hidden" aria-live="polite"></div>
 
           <div id="complete-art-wrap" class="complete-art-wrap">
             <img id="complete-img" class="complete-img" src="" alt="Storybook finale illustration" />
@@ -543,11 +551,23 @@
       </div>
     </div>
 
+    <!-- Local Reader Profiles & Parent Backup Modal -->
+    <div id="profile-modal" class="level-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <div class="level-modal-backdrop" id="pm-backdrop"></div>
+      <div class="level-modal-card pm-modal-card">
+        <button id="pm-close" class="practice-close-btn lp-close-btn" type="button" aria-label="Close reader profiles">&times;</button>
+        <p class="quiet-kicker">READER PROFILES</p>
+        <h2 id="pm-title" class="lp-title">Who Is Reading?</h2>
+        <div id="pm-body" class="pm-body"></div>
+      </div>
+    </div>
+
     <footer class="app-footer">
       <span>By Sukhada Fadnavis &middot; Created with Antigravity</span>
     </footer>
   </div>
 
-  <script src="app.js?v=2.8.1"></script>
+  <script src="journey.js?v=2.9.0"></script>
+  <script src="app.js?v=2.9.0"></script>
 </body>
 </html>
