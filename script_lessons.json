@@ -3213,14 +3213,694 @@
       "lesson_number": 7,
       "paired_book_id": "marathi-07-christmas",
       "paired_book_label": "Book 7 · Christmas with Cousins",
-      "status": "coming_soon",
-      "title_mr": "अक्षरगट ७ · काना-मात्रा (ो / ौ)",
-      "title_en": "'o' Sound (लिओ, झोप, मोजा, पोहे)",
+      "status": "available",
+      "title_mr": "अक्षरगट ७ · काना-मात्रा (ो)",
+      "title_en": "'o' Sound (लिओ, झोप, टोपी, पोहे, शाळा)",
       "summary_letters": [
-        "ळ",
-        "श",
+        "ओ",
         "झ",
-        "ो"
+        "श",
+        "ळ"
+      ],
+      "new_matra": {
+        "sign": "ो",
+        "name_mr": "काना-मात्रा",
+        "name_en": "kaanaa-maatraa ('o' as in Leo / coat)",
+        "example": "झ + ो + प = झोप"
+      },
+      "letters": [
+        {
+          "char": "ओ",
+          "phonetic": "o",
+          "hint_en": "'o' as in Leo (li-o)",
+          "audio_slug": "let_o",
+          "kind": "vowel",
+          "sample_word_mr": "लिओ",
+          "sample_word_en": "Leo",
+          "image": "script_assets/images/w_leo.jpg"
+        },
+        {
+          "char": "◌ो",
+          "phonetic": "o",
+          "hint_en": "side bar + slant above (kaanaa-maatraa), adds 'o' as in to-pee",
+          "audio_slug": "let_matra_o",
+          "kind": "matra",
+          "sample_word_mr": "टोपी",
+          "sample_word_en": "Hat",
+          "image": "script_assets/images/w_topi.jpg"
+        },
+        {
+          "char": "झ",
+          "phonetic": "jha",
+          "hint_en": "breathy 'jh' as in jhop (sleep)",
+          "audio_slug": "let_jha",
+          "kind": "consonant",
+          "sample_word_mr": "झोप",
+          "sample_word_en": "Sleep",
+          "image": "script_assets/images/w_jhop.jpg"
+        },
+        {
+          "char": "श",
+          "phonetic": "sha",
+          "hint_en": "soft 'sh' as in shaa-llaa (school)",
+          "audio_slug": "let_sha",
+          "kind": "consonant",
+          "sample_word_mr": "शाळा",
+          "sample_word_en": "School",
+          "image": "script_assets/images/w_shala.jpg"
+        },
+        {
+          "char": "ळ",
+          "phonetic": "lla",
+          "hint_en": "classic Marathi curled-tongue 'l' as in maal (garland) & shaa-llaa",
+          "audio_slug": "let_lla",
+          "kind": "consonant",
+          "sample_word_mr": "माळ",
+          "sample_word_en": "Garland",
+          "image": "script_assets/images/w_maal.jpg"
+        }
+      ],
+      "mixer": {
+        "consonants": [
+          {
+            "base": "ल",
+            "phonetic": "l"
+          },
+          {
+            "base": "प",
+            "phonetic": "p"
+          },
+          {
+            "base": "ट",
+            "phonetic": "t"
+          },
+          {
+            "base": "झ",
+            "phonetic": "jh"
+          },
+          {
+            "base": "श",
+            "phonetic": "sh"
+          },
+          {
+            "base": "ळ",
+            "phonetic": "ll"
+          }
+        ],
+        "matras": [
+          {
+            "id": "a",
+            "label": "अ",
+            "sign": "",
+            "sound": "a",
+            "desc": "plain"
+          },
+          {
+            "id": "aa",
+            "label": "आ (ा)",
+            "sign": "ा",
+            "sound": "aa",
+            "desc": "काना"
+          },
+          {
+            "id": "i",
+            "label": "इ (ि)",
+            "sign": "ि",
+            "sound": "i",
+            "desc": "पहिली वेलांटी"
+          },
+          {
+            "id": "ee",
+            "label": "ई (ी)",
+            "sign": "ी",
+            "sound": "ee",
+            "desc": "दुसरी वेलांटी"
+          },
+          {
+            "id": "u",
+            "label": "उ (ु)",
+            "sign": "ु",
+            "sound": "oo",
+            "desc": "पहिला उकार"
+          },
+          {
+            "id": "uu",
+            "label": "ऊ (ू)",
+            "sign": "ू",
+            "sound": "oo",
+            "desc": "दुसरा उकार"
+          },
+          {
+            "id": "e",
+            "label": "ए (े)",
+            "sign": "े",
+            "sound": "ay",
+            "desc": "एक मात्रा"
+          },
+          {
+            "id": "o",
+            "label": "ओ (ो)",
+            "sign": "ो",
+            "sound": "o",
+            "desc": "काना-मात्रा"
+          }
+        ],
+        "forms": {
+          "ल+a": {
+            "text": "ल",
+            "phonetic": "la",
+            "audio_slug": "let_la"
+          },
+          "ल+aa": {
+            "text": "ला",
+            "phonetic": "laa",
+            "audio_slug": "syl_laa"
+          },
+          "ल+i": {
+            "text": "लि",
+            "phonetic": "li",
+            "audio_slug": "syl_li"
+          },
+          "ल+ee": {
+            "text": "ली",
+            "phonetic": "lee",
+            "audio_slug": "syl_lee"
+          },
+          "ल+u": {
+            "text": "लु",
+            "phonetic": "loo",
+            "audio_slug": "syl_lu"
+          },
+          "ल+uu": {
+            "text": "लू",
+            "phonetic": "loo",
+            "audio_slug": "syl_luu"
+          },
+          "ल+e": {
+            "text": "ले",
+            "phonetic": "lay",
+            "audio_slug": "syl_le"
+          },
+          "ल+o": {
+            "text": "लो",
+            "phonetic": "lo",
+            "audio_slug": "syl_lo"
+          },
+          "प+a": {
+            "text": "प",
+            "phonetic": "pa",
+            "audio_slug": "let_pa"
+          },
+          "प+aa": {
+            "text": "पा",
+            "phonetic": "paa",
+            "audio_slug": "syl_paa"
+          },
+          "प+i": {
+            "text": "पि",
+            "phonetic": "pi",
+            "audio_slug": "syl_pi"
+          },
+          "प+ee": {
+            "text": "पी",
+            "phonetic": "pee",
+            "audio_slug": "syl_pee"
+          },
+          "प+u": {
+            "text": "पु",
+            "phonetic": "poo",
+            "audio_slug": "syl_pu"
+          },
+          "प+uu": {
+            "text": "पू",
+            "phonetic": "poo",
+            "audio_slug": "syl_puu"
+          },
+          "प+e": {
+            "text": "पे",
+            "phonetic": "pay",
+            "audio_slug": "syl_pe"
+          },
+          "प+o": {
+            "text": "पो",
+            "phonetic": "po",
+            "audio_slug": "syl_po"
+          },
+          "ट+a": {
+            "text": "ट",
+            "phonetic": "ta",
+            "audio_slug": "let_tta"
+          },
+          "ट+aa": {
+            "text": "टा",
+            "phonetic": "taa",
+            "audio_slug": "syl_ttaa"
+          },
+          "ट+i": {
+            "text": "टि",
+            "phonetic": "ti",
+            "audio_slug": "syl_tti"
+          },
+          "ट+ee": {
+            "text": "टी",
+            "phonetic": "tee",
+            "audio_slug": "syl_ttee"
+          },
+          "ट+u": {
+            "text": "टु",
+            "phonetic": "too",
+            "audio_slug": "syl_ttu"
+          },
+          "ट+uu": {
+            "text": "टू",
+            "phonetic": "too",
+            "audio_slug": "syl_ttuu"
+          },
+          "ट+e": {
+            "text": "टे",
+            "phonetic": "tay",
+            "audio_slug": "syl_tte"
+          },
+          "ट+o": {
+            "text": "टो",
+            "phonetic": "to",
+            "audio_slug": "syl_tto"
+          },
+          "झ+a": {
+            "text": "झ",
+            "phonetic": "jha",
+            "audio_slug": "let_jha"
+          },
+          "झ+aa": {
+            "text": "झा",
+            "phonetic": "jhaa",
+            "audio_slug": "syl_jhaa"
+          },
+          "झ+i": {
+            "text": "झि",
+            "phonetic": "jhi",
+            "audio_slug": "syl_jhi"
+          },
+          "झ+ee": {
+            "text": "झी",
+            "phonetic": "jhee",
+            "audio_slug": "syl_jhee"
+          },
+          "झ+u": {
+            "text": "झु",
+            "phonetic": "jhoo",
+            "audio_slug": "syl_jhu"
+          },
+          "झ+uu": {
+            "text": "झू",
+            "phonetic": "jhoo",
+            "audio_slug": "syl_jhuu"
+          },
+          "झ+e": {
+            "text": "झे",
+            "phonetic": "jhay",
+            "audio_slug": "syl_jhe"
+          },
+          "झ+o": {
+            "text": "झो",
+            "phonetic": "jho",
+            "audio_slug": "syl_jho"
+          },
+          "श+a": {
+            "text": "श",
+            "phonetic": "sha",
+            "audio_slug": "let_sha"
+          },
+          "श+aa": {
+            "text": "शा",
+            "phonetic": "shaa",
+            "audio_slug": "syl_shaa"
+          },
+          "श+i": {
+            "text": "शि",
+            "phonetic": "shi",
+            "audio_slug": "syl_shi"
+          },
+          "श+ee": {
+            "text": "शी",
+            "phonetic": "shee",
+            "audio_slug": "syl_shee"
+          },
+          "श+u": {
+            "text": "शु",
+            "phonetic": "shoo",
+            "audio_slug": "syl_shu"
+          },
+          "श+uu": {
+            "text": "शू",
+            "phonetic": "shoo",
+            "audio_slug": "syl_shuu"
+          },
+          "श+e": {
+            "text": "शे",
+            "phonetic": "shay",
+            "audio_slug": "syl_she"
+          },
+          "श+o": {
+            "text": "शो",
+            "phonetic": "sho",
+            "audio_slug": "syl_sho"
+          },
+          "ळ+a": {
+            "text": "ळ",
+            "phonetic": "lla",
+            "audio_slug": "let_lla"
+          },
+          "ळ+aa": {
+            "text": "ळा",
+            "phonetic": "llaa",
+            "audio_slug": "syl_llaa"
+          },
+          "ळ+i": {
+            "text": "ळि",
+            "phonetic": "lli",
+            "audio_slug": "syl_lli"
+          },
+          "ळ+ee": {
+            "text": "ळी",
+            "phonetic": "llee",
+            "audio_slug": "syl_llee"
+          },
+          "ळ+u": {
+            "text": "ळु",
+            "phonetic": "lloo",
+            "audio_slug": "syl_llu"
+          },
+          "ळ+uu": {
+            "text": "ळू",
+            "phonetic": "lloo",
+            "audio_slug": "syl_lluu"
+          },
+          "ळ+e": {
+            "text": "ळे",
+            "phonetic": "llay",
+            "audio_slug": "syl_lle"
+          },
+          "ळ+o": {
+            "text": "ळो",
+            "phonetic": "llo",
+            "audio_slug": "syl_llo"
+          }
+        }
+      },
+      "words": [
+        {
+          "mr": "लिओ",
+          "phonetic": "li-o",
+          "en": "Leo",
+          "audio_slug": "w_leo",
+          "image": "script_assets/images/w_leo.jpg",
+          "parts": [
+            {
+              "mr": "लि",
+              "phonetic": "li",
+              "audio_slug": "syl_li"
+            },
+            {
+              "mr": "ओ",
+              "phonetic": "o",
+              "audio_slug": "let_o"
+            }
+          ],
+          "distractors": [
+            {
+              "mr": "लो",
+              "phonetic": "lo",
+              "audio_slug": "syl_lo"
+            },
+            {
+              "mr": "आ",
+              "phonetic": "aa",
+              "audio_slug": "let_aa"
+            }
+          ]
+        },
+        {
+          "mr": "झोप",
+          "phonetic": "jhop",
+          "en": "Sleep",
+          "audio_slug": "w_jhop",
+          "image": "script_assets/images/w_jhop.jpg",
+          "parts": [
+            {
+              "mr": "झो",
+              "phonetic": "jho",
+              "audio_slug": "syl_jho"
+            },
+            {
+              "mr": "प",
+              "phonetic": "pa",
+              "audio_slug": "let_pa"
+            }
+          ],
+          "distractors": [
+            {
+              "mr": "झा",
+              "phonetic": "jhaa",
+              "audio_slug": "syl_jhaa"
+            },
+            {
+              "mr": "पो",
+              "phonetic": "po",
+              "audio_slug": "syl_po"
+            }
+          ]
+        },
+        {
+          "mr": "टोपी",
+          "phonetic": "to-pee",
+          "en": "Hat",
+          "audio_slug": "w_topi",
+          "image": "script_assets/images/w_topi.jpg",
+          "parts": [
+            {
+              "mr": "टो",
+              "phonetic": "to",
+              "audio_slug": "syl_tto"
+            },
+            {
+              "mr": "पी",
+              "phonetic": "pee",
+              "audio_slug": "syl_pee"
+            }
+          ],
+          "distractors": [
+            {
+              "mr": "टा",
+              "phonetic": "taa",
+              "audio_slug": "syl_ttaa"
+            },
+            {
+              "mr": "पि",
+              "phonetic": "pi",
+              "audio_slug": "syl_pi"
+            }
+          ]
+        },
+        {
+          "mr": "पोहे",
+          "phonetic": "po-hay",
+          "en": "Pohe",
+          "audio_slug": "w_pohe",
+          "image": "script_assets/images/w_pohe.jpg",
+          "parts": [
+            {
+              "mr": "पो",
+              "phonetic": "po",
+              "audio_slug": "syl_po"
+            },
+            {
+              "mr": "हे",
+              "phonetic": "hay",
+              "audio_slug": "syl_he"
+            }
+          ],
+          "distractors": [
+            {
+              "mr": "पा",
+              "phonetic": "paa",
+              "audio_slug": "syl_paa"
+            },
+            {
+              "mr": "हा",
+              "phonetic": "haa",
+              "audio_slug": "syl_haa"
+            }
+          ]
+        },
+        {
+          "mr": "शाळा",
+          "phonetic": "shaa-llaa",
+          "en": "School",
+          "audio_slug": "w_shala",
+          "image": "script_assets/images/w_shala.jpg",
+          "parts": [
+            {
+              "mr": "शा",
+              "phonetic": "shaa",
+              "audio_slug": "syl_shaa"
+            },
+            {
+              "mr": "ळा",
+              "phonetic": "llaa",
+              "audio_slug": "syl_llaa"
+            }
+          ],
+          "distractors": [
+            {
+              "mr": "शो",
+              "phonetic": "sho",
+              "audio_slug": "syl_sho"
+            },
+            {
+              "mr": "ला",
+              "phonetic": "laa",
+              "audio_slug": "syl_laa"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "prompt_en": "Which word says Leo?",
+          "target_mr": "लिओ",
+          "target_phonetic": "li-o",
+          "target_audio_slug": "w_leo",
+          "image": "script_assets/images/w_leo.jpg",
+          "options": [
+            {
+              "mr": "लिओ",
+              "phonetic": "li-o",
+              "en": "Leo",
+              "audio_slug": "w_leo"
+            },
+            {
+              "mr": "टोपी",
+              "phonetic": "to-pee",
+              "en": "Hat",
+              "audio_slug": "w_topi"
+            },
+            {
+              "mr": "पोहे",
+              "phonetic": "po-hay",
+              "en": "Pohe",
+              "audio_slug": "w_pohe"
+            }
+          ]
+        },
+        {
+          "prompt_en": "Which word says Sleep?",
+          "target_mr": "झोप",
+          "target_phonetic": "jhop",
+          "target_audio_slug": "w_jhop",
+          "image": "script_assets/images/w_jhop.jpg",
+          "options": [
+            {
+              "mr": "शाळा",
+              "phonetic": "shaa-llaa",
+              "en": "School",
+              "audio_slug": "w_shala"
+            },
+            {
+              "mr": "झोप",
+              "phonetic": "jhop",
+              "en": "Sleep",
+              "audio_slug": "w_jhop"
+            },
+            {
+              "mr": "लिओ",
+              "phonetic": "li-o",
+              "en": "Leo",
+              "audio_slug": "w_leo"
+            }
+          ]
+        },
+        {
+          "prompt_en": "Which word says Hat?",
+          "target_mr": "टोपी",
+          "target_phonetic": "to-pee",
+          "target_audio_slug": "w_topi",
+          "image": "script_assets/images/w_topi.jpg",
+          "options": [
+            {
+              "mr": "पोहे",
+              "phonetic": "po-hay",
+              "en": "Pohe",
+              "audio_slug": "w_pohe"
+            },
+            {
+              "mr": "झोप",
+              "phonetic": "jhop",
+              "en": "Sleep",
+              "audio_slug": "w_jhop"
+            },
+            {
+              "mr": "टोपी",
+              "phonetic": "to-pee",
+              "en": "Hat",
+              "audio_slug": "w_topi"
+            }
+          ]
+        },
+        {
+          "prompt_en": "Which word says Pohe?",
+          "target_mr": "पोहे",
+          "target_phonetic": "po-hay",
+          "target_audio_slug": "w_pohe",
+          "image": "script_assets/images/w_pohe.jpg",
+          "options": [
+            {
+              "mr": "पोहे",
+              "phonetic": "po-hay",
+              "en": "Pohe",
+              "audio_slug": "w_pohe"
+            },
+            {
+              "mr": "शाळा",
+              "phonetic": "shaa-llaa",
+              "en": "School",
+              "audio_slug": "w_shala"
+            },
+            {
+              "mr": "टोपी",
+              "phonetic": "to-pee",
+              "en": "Hat",
+              "audio_slug": "w_topi"
+            }
+          ]
+        },
+        {
+          "prompt_en": "Which word says School?",
+          "target_mr": "शाळा",
+          "target_phonetic": "shaa-llaa",
+          "target_audio_slug": "w_shala",
+          "image": "script_assets/images/w_shala.jpg",
+          "options": [
+            {
+              "mr": "लिओ",
+              "phonetic": "li-o",
+              "en": "Leo",
+              "audio_slug": "w_leo"
+            },
+            {
+              "mr": "शाळा",
+              "phonetic": "shaa-llaa",
+              "en": "School",
+              "audio_slug": "w_shala"
+            },
+            {
+              "mr": "झोप",
+              "phonetic": "jhop",
+              "en": "Sleep",
+              "audio_slug": "w_jhop"
+            }
+          ]
+        }
       ]
     }
   ]
