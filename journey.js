@@ -24,7 +24,7 @@
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.2.0",
+    appVer: "3.2.1",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -1318,7 +1318,7 @@
 
     body.innerHTML = `
       <div class="pm-profiles-list">${listHtml}</div>
-      <p class="pm-pace-note">Calm Pace waits for words to finish before Next activates. Full Calm adds a 5-second breathing pause on rapid taps.</p>
+      <p class="pm-pace-note">Calm Pace waits for words to finish before Next activates. Full Calm adds a calm breathing pause on rapid taps.</p>
       ${addHtml}
 
       <div class="pm-divider"></div>
@@ -1538,7 +1538,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.2.0";
+    ctx.appVer = (opts && opts.appVer) || "3.2.1";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;

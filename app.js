@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.2.0"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.2.1"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -127,6 +127,7 @@
     calmCurtainCooldownUntil: 0,
     calmCurtainTimer: null,
     calmCurtainFadeTimer: null,
+    calmCurtainFallbackTimer: null,
     calmCurtainAudio: null,
     calmCurtainBound: false,
     // Calm speaking practice state (Option A MediaRecorder + Option B SpeechRecognition)
@@ -687,6 +688,10 @@
       clearTimeout(state.calmCurtainFadeTimer);
       state.calmCurtainFadeTimer = null;
     }
+    if (state.calmCurtainFallbackTimer) {
+      clearTimeout(state.calmCurtainFallbackTimer);
+      state.calmCurtainFallbackTimer = null;
+    }
     stopCalmCurtainAudio();
     const curtain = document.getElementById("calm-breath-curtain");
     if (curtain) {
@@ -735,28 +740,55 @@
     void curtain.offsetWidth;
     curtain.classList.add("is-active");
 
+    let closeScheduled = false;
+    const scheduleCurtainClose = (delayMs) => {
+      if (!state.calmCurtainActive || closeScheduled) return;
+      closeScheduled = true;
+      if (state.calmCurtainFallbackTimer) {
+        clearTimeout(state.calmCurtainFallbackTimer);
+        state.calmCurtainFallbackTimer = null;
+      }
+      state.calmCurtainTimer = setTimeout(() => {
+        state.calmCurtainTimer = null;
+        curtain.classList.add("is-fading");
+        state.calmCurtainFadeTimer = setTimeout(() => {
+          state.calmCurtainFadeTimer = null;
+          closeCalmCurtainImmediate();
+          state.calmCurtainCooldownUntil = Date.now() + 15000;
+          state.rapidTaps = [];
+          if (state.view === originView && typeof replayFn === "function") {
+            replayFn();
+          }
+        }, 450);
+      }, delayMs);
+    };
+
     if (state.voiceOn) {
       try {
         const audio = new Audio(resolveJourneyAsset("journey_assets/audio/calm_breath.mp3"));
         state.calmCurtainAudio = audio;
+        audio.addEventListener("ended", () => {
+          if (state.calmCurtainAudio === audio) scheduleCurtainClose(5000);
+        });
+        audio.addEventListener("error", () => {
+          if (state.calmCurtainAudio === audio) scheduleCurtainClose(5000);
+        });
+        state.calmCurtainFallbackTimer = setTimeout(() => {
+          state.calmCurtainFallbackTimer = null;
+          scheduleCurtainClose(0);
+        }, 11500);
         const p = audio.play();
-        if (p && p.catch) p.catch(() => {});
-      } catch (_) {}
-    }
-
-    state.calmCurtainTimer = setTimeout(() => {
-      state.calmCurtainTimer = null;
-      curtain.classList.add("is-fading");
-      state.calmCurtainFadeTimer = setTimeout(() => {
-        state.calmCurtainFadeTimer = null;
-        closeCalmCurtainImmediate();
-        state.calmCurtainCooldownUntil = Date.now() + 15000;
-        state.rapidTaps = [];
-        if (state.view === originView && typeof replayFn === "function") {
-          replayFn();
+        if (p && p.catch) {
+          p.catch(() => {
+            if (state.calmCurtainAudio === audio) scheduleCurtainClose(5000);
+          });
         }
-      }, 450);
-    }, 5000);
+      } catch (_) {
+        scheduleCurtainClose(5000);
+      }
+    } else {
+      scheduleCurtainClose(5000);
+    }
   }
 
   function markVocabWordHeard(lessonId, audioSlug) {

@@ -5896,7 +5896,7 @@ body.story-fullscreen #btn-ra-fullscreen {
 }
 
 .calm-curtain.is-active {
-  animation: calmCurtainVeil 5s cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
+  animation: calmCurtainVeil 850ms var(--ease-calm) forwards;
 }
 
 .calm-curtain.is-fading {
@@ -5909,27 +5909,24 @@ body.story-fullscreen #btn-ra-fullscreen {
   0% {
     opacity: 0;
   }
-  16% {
-    opacity: 1;
-  }
   100% {
     opacity: 1;
   }
 }
 
 .calm-curtain.is-active .calm-curtain-inner {
-  animation: calmCurtainGlide 5s cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
+  animation: calmCurtainGlide 8.8s cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
 }
 
 @keyframes calmCurtainGlide {
   0% {
     transform: translateY(-22%);
   }
-  20% {
+  12% {
     transform: translateY(-8px);
   }
   100% {
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
 }
 
@@ -5972,7 +5969,7 @@ body.story-fullscreen #btn-ra-fullscreen {
 }
 
 .calm-curtain.is-active .calm-breath-halo {
-  animation: calmBreathHalo 5s ease-in-out forwards;
+  animation: calmBreathHalo 5s ease-in-out infinite;
 }
 
 @keyframes calmBreathHalo {
@@ -6045,7 +6042,7 @@ body.story-fullscreen #btn-ra-fullscreen {
   }
 
   .calm-curtain.is-active {
-    animation: calmCurtainFadeOnly 5s ease forwards;
+    animation: calmCurtainVeil 450ms ease forwards;
   }
 
   .calm-curtain.is-active .calm-breath-halo,
