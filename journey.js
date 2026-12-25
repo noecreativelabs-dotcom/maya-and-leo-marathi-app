@@ -24,7 +24,7 @@
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.1.1",
+    appVer: "3.2.0",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -214,6 +214,7 @@
       quizLevel: "1",
       showStoryText: true,
       highlightPrefs: { "1": true, "2": false, "3": false },
+      calmPace: "off",
     };
   }
 
@@ -257,6 +258,7 @@
           "2": typeof hp["2"] === "boolean" ? hp["2"] : false,
           "3": typeof hp["3"] === "boolean" ? hp["3"] : false,
         },
+        calmPace: ["off", "gentle", "full"].includes(String(rawPrefs.calmPace)) ? String(rawPrefs.calmPace) : "off",
       },
       seenWords: p.seenWords && typeof p.seenWords === "object" ? p.seenWords : {},
       completedPages: p.completedPages && typeof p.completedPages === "object" ? p.completedPages : {},
@@ -1219,6 +1221,18 @@
     notifyProfileChange();
   }
 
+  function setProfileCalmPace(profileId, pace) {
+    const valid = ["off", "gentle", "full"].includes(String(pace)) ? String(pace) : "off";
+    const p = ctx.store.profiles.find((x) => x.id === profileId);
+    if (!p) return;
+    p.prefs = p.prefs || defaultPrefs();
+    p.prefs.calmPace = valid;
+    saveStore();
+    if (p.id === ctx.store.activeProfileId && typeof ctx.onProfileChange === "function") {
+      ctx.onProfileChange(getActiveProfile());
+    }
+  }
+
   function renderProfileModal() {
     const body = document.getElementById("pm-body");
     if (!body) return;
@@ -1253,6 +1267,10 @@
           `;
         }
 
+        const curPace = (p.prefs && ["off", "gentle", "full"].includes(String(p.prefs.calmPace)) ? String(p.prefs.calmPace) : "off");
+        const paceBtn = (val, lbl) =>
+          `<button type="button" class="pm-pace-pill${curPace === val ? " active" : ""}" data-set-pace="${escapeHtml(p.id)}" data-pace="${val}" aria-pressed="${curPace === val}">${lbl}</button>`;
+
         return `
           <div class="pm-profile-card${isCurrent ? " is-current" : ""}">
             <button type="button" class="pm-profile-main" data-switch-profile="${escapeHtml(p.id)}">
@@ -1263,6 +1281,14 @@
               </span>
               ${isCurrent ? '<span class="lp-opt-tag">Active</span>' : ""}
             </button>
+            <div class="pm-pace-row" role="group" aria-label="Calm Pace for ${escapeHtml(p.name)}">
+              <span class="pm-pace-label">Calm Pace</span>
+              <div class="pm-pace-pills">
+                ${paceBtn("off", "Off")}
+                ${paceBtn("gentle", "Gentle")}
+                ${paceBtn("full", "Full Calm")}
+              </div>
+            </div>
             <div class="pm-row-tools">
               <button type="button" class="pm-mini-btn" data-start-edit="${escapeHtml(p.id)}">Rename</button>
               ${
@@ -1292,6 +1318,7 @@
 
     body.innerHTML = `
       <div class="pm-profiles-list">${listHtml}</div>
+      <p class="pm-pace-note">Calm Pace waits for words to finish before Next activates. Full Calm adds a 5-second breathing pause on rapid taps.</p>
       ${addHtml}
 
       <div class="pm-divider"></div>
@@ -1316,6 +1343,14 @@
     body.querySelectorAll("[data-switch-profile]").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchProfile(btn.dataset.switchProfile);
+        renderProfileModal();
+      });
+    });
+
+    body.querySelectorAll("[data-set-pace]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        setProfileCalmPace(btn.dataset.setPace, btn.dataset.pace);
         renderProfileModal();
       });
     });
@@ -1503,7 +1538,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.1.1";
+    ctx.appVer = (opts && opts.appVer) || "3.2.0";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;
@@ -1544,6 +1579,7 @@
         prefs.highlightPrefs && typeof prefs.highlightPrefs === "object"
           ? { ...p.prefs.highlightPrefs, ...prefs.highlightPrefs }
           : { ...p.prefs.highlightPrefs },
+      calmPace: ["off", "gentle", "full"].includes(String(prefs.calmPace)) ? String(prefs.calmPace) : (p.prefs.calmPace || "off"),
     };
     saveStore();
   }
@@ -2318,6 +2354,7 @@
     init,
     getActiveProfile,
     saveActivePrefs,
+    setProfileCalmPace,
     recordWordSeen,
     recordPageDone,
     recordEffort,

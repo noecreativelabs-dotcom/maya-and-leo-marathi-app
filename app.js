@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.1.1"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.2.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -73,10 +73,14 @@
     showEnglish: true,
     showStoryText: true,
     highlightPrefs: { "1": true, "2": false, "3": false },
+    calmPace: "off", // off | gentle | full (per-profile)
     voiceOn: true,
     vocabFilter: "all", // all | routine | comedy
     vocabCards: [],
     vocabIndex: 0,
+    vocabAuto: false,
+    vocabAutoTimer: null,
+    vocabHeardTimer: null,
     storyIndex: 0,
     storyPickedType: null, // null | 'routine' | 'comedy'
     quizLevel: "1", // "1" Word Choice | "2" Build a Sentence | "3" Marathi Script
@@ -102,6 +106,29 @@
     readaloudTimer: null,
     readaloudRenderSeq: 0,
     activeAudio: null,
+    activeAudioKey: null,
+    // Recipe 3: Soft Audio-Gate, Hold-the-Encore & Full Calm 5s Breath Curtain
+    calmGate: {
+      active: false,
+      mode: null, // null | 'short' | 'story' | 'soft'
+      token: 0,
+      startedAt: 0,
+      durationMs: 0,
+      targetIds: [],
+      dotsContainerId: null,
+      rafId: null,
+      echoTimerId: null,
+      fallbackTimerId: null,
+      replayFn: null,
+      audioProgress: 0,
+    },
+    rapidTaps: [],
+    calmCurtainActive: false,
+    calmCurtainCooldownUntil: 0,
+    calmCurtainTimer: null,
+    calmCurtainFadeTimer: null,
+    calmCurtainAudio: null,
+    calmCurtainBound: false,
     // Calm speaking practice state (Option A MediaRecorder + Option B SpeechRecognition)
     mediaRecorder: null,
     mediaStream: null,
@@ -125,6 +152,7 @@
         quizLevel: "1",
         showStoryText: true,
         highlightPrefs: { "1": true, "2": false, "3": false },
+        calmPace: "off",
       },
     };
   }
@@ -142,6 +170,8 @@
         }
       });
     }
+    state.calmPace = ["off", "gentle", "full"].includes(String(prefs.calmPace)) ? String(prefs.calmPace) : "off";
+    syncCalmPaceBodyClass();
   }
 
   function saveProgress() {
@@ -151,6 +181,7 @@
         quizLevel: state.quizLevel,
         showStoryText: state.showStoryText,
         highlightPrefs: { ...state.highlightPrefs },
+        calmPace: state.calmPace,
       });
     }
   }
@@ -179,6 +210,15 @@
     const bundle = window.__STANDALONE_BUNDLE__;
     if (bundle && bundle.scriptAssets && bundle.scriptAssets[relPath]) {
       return bundle.scriptAssets[relPath];
+    }
+    return withVer(relPath);
+  }
+
+  function resolveJourneyAsset(relPath) {
+    if (!relPath) return "";
+    const bundle = window.__STANDALONE_BUNDLE__;
+    if (bundle && bundle.journeyAssets && bundle.journeyAssets[relPath]) {
+      return bundle.journeyAssets[relPath];
     }
     return withVer(relPath);
   }
@@ -333,8 +373,9 @@
 
   function syncWakeLock() {
     const keepAwake =
-      state.view === "readaloud" &&
-      (state.readaloudAuto || state.readaloudFullscreen || Boolean(state.activeAudio));
+      (state.view === "readaloud" &&
+        (state.readaloudAuto || state.readaloudFullscreen || Boolean(state.activeAudio))) ||
+      (state.view === "vocab" && state.vocabAuto);
     if (keepAwake) acquireWakeLock();
     else releaseWakeLock();
   }
@@ -345,8 +386,548 @@
     }
   });
 
+  // ---------- Recipe 3: Calm Pace, Hold-the-Encore, 5s Breath Curtain & Words Auto-Listen ----------
+  function isCalmPaceOn() {
+    return state.calmPace === "gentle" || state.calmPace === "full";
+  }
+
+  function isAudioPlaying() {
+    return Boolean(
+      state.activeAudio &&
+        !state.activeAudio.paused &&
+        !state.activeAudio.ended &&
+        !state.activeAudio._cancelled
+    );
+  }
+
+  let calmImgPreloaded = false;
+  function syncCalmPaceBodyClass() {
+    document.body.classList.toggle("calm-pace-on", isCalmPaceOn());
+    if (state.calmPace === "full" && !calmImgPreloaded) {
+      calmImgPreloaded = true;
+      const pre = new Image();
+      pre.src = resolveJourneyAsset("journey_assets/calm_breath.jpg");
+    }
+  }
+
+  function anyOverlayModalOpen() {
+    return ["level-picker-modal", "profile-modal", "earned-modal", "postcard-modal"].some((id) => {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.classList.contains("hidden"));
+    });
+  }
+
+  function pulseCalmRipple(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove("calm-ripple");
+    void el.offsetWidth;
+    el.classList.add("calm-ripple");
+    setTimeout(() => el.classList.remove("calm-ripple"), 360);
+  }
+
+  function triggerCalmCardEnter(elOrId) {
+    if (!isCalmPaceOn()) return;
+    const el = typeof elOrId === "string" ? document.getElementById(elOrId) : elOrId;
+    if (!el) return;
+    el.classList.remove("calm-card-enter");
+    void el.offsetWidth;
+    el.classList.add("calm-card-enter");
+  }
+
+  function setCalmGateProgress(frac) {
+    const clamped = Math.max(0, Math.min(1, Number(frac) || 0));
+    state.calmGate.audioProgress = clamped;
+    (state.calmGate.targetIds || []).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.setProperty("--calm-progress", clamped.toFixed(3));
+    });
+  }
+
+  function clearCalmGate(opts) {
+    const bloom = Boolean(opts && opts.bloom);
+    const keepReplay = Boolean(opts && opts.keepReplay);
+    const g = state.calmGate;
+    g.token += 1;
+    if (g.rafId) {
+      cancelAnimationFrame(g.rafId);
+      g.rafId = null;
+    }
+    if (g.echoTimerId) {
+      clearTimeout(g.echoTimerId);
+      g.echoTimerId = null;
+    }
+    if (g.fallbackTimerId) {
+      clearTimeout(g.fallbackTimerId);
+      g.fallbackTimerId = null;
+    }
+    const prevIds = (g.targetIds || []).slice();
+    prevIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("calm-gating");
+      el.style.removeProperty("--calm-progress");
+      if (!el.disabled) el.removeAttribute("aria-disabled");
+    });
+    if (bloom && prevIds.length > 0) {
+      const nextBtn = document.getElementById(prevIds[0]);
+      if (nextBtn && !nextBtn.disabled) {
+        nextBtn.classList.remove("calm-bloom");
+        void nextBtn.offsetWidth;
+        nextBtn.classList.add("calm-bloom");
+        setTimeout(() => nextBtn.classList.remove("calm-bloom"), 460);
+      }
+    }
+    if (g.dotsContainerId) {
+      const dots = document.getElementById(g.dotsContainerId);
+      if (dots) dots.classList.remove("calm-gating-dots");
+    }
+    g.active = false;
+    g.mode = null;
+    g.targetIds = [];
+    g.dotsContainerId = null;
+    g.audioProgress = 0;
+    if (!keepReplay) g.replayFn = null;
+  }
+
+  function completeCalmAudioGate(immediate) {
+    const g = state.calmGate;
+    if (!g.active || (g.mode !== "short" && g.mode !== "story")) return;
+    if (g.echoTimerId) return; // already finishing echo beat
+    if (g.rafId) {
+      cancelAnimationFrame(g.rafId);
+      g.rafId = null;
+    }
+    if (g.fallbackTimerId) {
+      clearTimeout(g.fallbackTimerId);
+      g.fallbackTimerId = null;
+    }
+    const tok = g.token;
+    const elapsed = performance.now() - g.startedAt;
+    const echoMs = immediate || g.mode !== "short" ? 300 : Math.max(300, 1400 - elapsed);
+    const startProg = g.audioProgress;
+    const echoStart = performance.now();
+    const tickEcho = (now) => {
+      if (state.calmGate.token !== tok || !state.calmGate.active) return;
+      const t = Math.min(1, (now - echoStart) / echoMs);
+      setCalmGateProgress(startProg + (1 - startProg) * t);
+      if (t < 1) {
+        g.rafId = requestAnimationFrame(tickEcho);
+      } else {
+        g.rafId = null;
+      }
+    };
+    g.rafId = requestAnimationFrame(tickEcho);
+    g.echoTimerId = setTimeout(() => {
+      if (state.calmGate.token !== tok) return;
+      state.calmGate.echoTimerId = null;
+      clearCalmGate({ bloom: true, keepReplay: true });
+    }, echoMs);
+  }
+
+  function updateCalmGateFromAudio(frac) {
+    const g = state.calmGate;
+    if (!g.active || g.mode !== "short" || g.echoTimerId) return;
+    const mapped = 0.12 + Math.max(0, Math.min(1, Number(frac) || 0)) * 0.76;
+    if (mapped > g.audioProgress) {
+      setCalmGateProgress(mapped);
+    }
+  }
+
+  function armCalmGate({ kind, buttonIds, dotsContainerId, replayFn }) {
+    clearCalmGate({ bloom: false });
+    const g = state.calmGate;
+    g.replayFn = typeof replayFn === "function" ? replayFn : null;
+    if (!isCalmPaceOn()) return;
+
+    const effectiveKind = !state.voiceOn ? "soft" : kind || "short";
+    const activeIds = (buttonIds || []).filter((id) => {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.disabled);
+    });
+    if (!activeIds.length && !dotsContainerId) return;
+
+    g.active = true;
+    g.mode = effectiveKind;
+    g.startedAt = performance.now();
+    g.targetIds = activeIds;
+    g.dotsContainerId = dotsContainerId || null;
+    const tok = g.token;
+
+    activeIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("calm-gating");
+      el.style.setProperty("--calm-progress", "0");
+      el.setAttribute("aria-disabled", "true");
+    });
+    if (dotsContainerId) {
+      const dots = document.getElementById(dotsContainerId);
+      if (dots) dots.classList.add("calm-gating-dots");
+    }
+
+    if (effectiveKind === "soft" || effectiveKind === "story") {
+      const dur = effectiveKind === "story" ? 2500 : 1200;
+      g.durationMs = dur;
+      const tick = (now) => {
+        if (state.calmGate.token !== tok || !state.calmGate.active) return;
+        const frac = Math.min(1, (now - g.startedAt) / dur);
+        setCalmGateProgress(frac);
+        if (frac >= 1) {
+          clearCalmGate({ bloom: true, keepReplay: true });
+        } else {
+          g.rafId = requestAnimationFrame(tick);
+        }
+      };
+      g.rafId = requestAnimationFrame(tick);
+      g.fallbackTimerId = setTimeout(() => {
+        if (state.calmGate.token !== tok) return;
+        clearCalmGate({ bloom: true, keepReplay: true });
+      }, dur + 700);
+      return;
+    }
+
+    // Short clip mode: gentle initial buffering sweep + audio timeupdate tracking + safety cap
+    const ramp = (now) => {
+      if (state.calmGate.token !== tok || !state.calmGate.active || state.calmGate.echoTimerId) return;
+      const elapsed = now - g.startedAt;
+      if (elapsed < 500) {
+        const frac = (elapsed / 500) * 0.14;
+        if (frac > g.audioProgress) setCalmGateProgress(frac);
+        g.rafId = requestAnimationFrame(ramp);
+      } else {
+        g.rafId = null;
+      }
+    };
+    g.rafId = requestAnimationFrame(ramp);
+    g.fallbackTimerId = setTimeout(() => {
+      if (state.calmGate.token !== tok) return;
+      completeCalmAudioGate(true);
+    }, 6500);
+  }
+
+  function handleCalmGateTap(targetEl) {
+    if (state.calmCurtainActive) return true;
+    if (!isCalmPaceOn() || !state.calmGate.active) return false;
+    pulseCalmRipple(targetEl);
+    recordCalmTap();
+    return true;
+  }
+
+  function buildDefaultReplayForCurrentView() {
+    if (state.view === "vocab") {
+      const card = state.vocabCards[state.vocabIndex];
+      return card ? () => speakVocabCard(card, true) : null;
+    }
+    if (state.view === "script") {
+      const sl = getActiveScriptLesson();
+      if (!sl) return null;
+      if (state.scriptStep === "letters") {
+        const item = sl.letters && sl.letters[state.scriptLetterIndex];
+        return item ? () => playScriptWithGate(item.audio_slug, item.char, document.getElementById("btn-script-letter-speak"), ["btn-script-let-next", "btn-script-let-prev"]) : null;
+      }
+      if (state.scriptStep === "mixer") {
+        const form = sl.mixer && sl.mixer.forms && sl.mixer.forms[`${state.mixerConsonant}+${state.mixerMatra}`];
+        return form ? () => playScriptWithGate(form.audio_slug, form.text, document.getElementById("btn-mixer-result"), ["btn-mixer-next", "btn-mixer-back"]) : null;
+      }
+      if (state.scriptStep === "build") {
+        const w = sl.words && sl.words[state.scriptBuildIndex];
+        return w ? () => playScriptWithGate(w.audio_slug, w.mr, document.getElementById("btn-build-hear"), ["btn-build-next", "btn-build-prev", "btn-build-to-quiz"]) : null;
+      }
+    }
+    if (state.view === "story") {
+      if (state.quizLevel === "3") {
+        const sl = getActiveScriptLesson();
+        const q = sl && sl.quiz && sl.quiz[state.scriptQuizIndex];
+        return q ? () => playQuizScriptWithGate(q.target_audio_slug, q.target_mr, document.getElementById("btn-scrq-speak")) : null;
+      }
+      const sp = state.bookData && state.bookData.spreads && state.bookData.spreads[state.storyIndex];
+      if (!sp) return null;
+      if (state.quizLevel === "2" && sp.sentence_quiz) {
+        return () => playQuizMarathiWithGate(sp.sentence_quiz.audio_slug || "ui_shabbas", sp.sentence_quiz.target_mr, document.getElementById("btn-sq-hear"));
+      }
+      return () => playQuizMarathiWithGate(sp.interactive_quiz.question_audio_slug, sp.interactive_quiz.question_mr, document.getElementById("btn-question-speak"));
+    }
+    if (state.view === "readaloud") {
+      return () => playCurrentReadaloudPage(false);
+    }
+    return null;
+  }
+
+  function recordCalmTap() {
+    if (state.calmPace !== "full") return;
+    if (state.calmCurtainActive) return;
+    if (Date.now() < state.calmCurtainCooldownUntil) return;
+    if (!["vocab", "script", "story", "readaloud"].includes(state.view)) return;
+    if (anyOverlayModalOpen()) return;
+
+    const now = Date.now();
+    state.rapidTaps = state.rapidTaps.filter((t) => now - t <= 2500);
+    state.rapidTaps.push(now);
+    if (state.rapidTaps.length >= 4) {
+      state.rapidTaps = [];
+      triggerCalmBreathCurtain();
+    }
+  }
+
+  function stopCalmCurtainAudio() {
+    if (state.calmCurtainAudio) {
+      try {
+        state.calmCurtainAudio.pause();
+      } catch (_) {}
+      state.calmCurtainAudio = null;
+    }
+  }
+
+  function closeCalmCurtainImmediate() {
+    if (state.calmCurtainTimer) {
+      clearTimeout(state.calmCurtainTimer);
+      state.calmCurtainTimer = null;
+    }
+    if (state.calmCurtainFadeTimer) {
+      clearTimeout(state.calmCurtainFadeTimer);
+      state.calmCurtainFadeTimer = null;
+    }
+    stopCalmCurtainAudio();
+    const curtain = document.getElementById("calm-breath-curtain");
+    if (curtain) {
+      curtain.classList.remove("is-active", "is-fading");
+      curtain.classList.add("hidden");
+    }
+    state.calmCurtainActive = false;
+  }
+
+  function bindCalmCurtainAbsorption() {
+    if (state.calmCurtainBound) return;
+    const curtain = document.getElementById("calm-breath-curtain");
+    if (!curtain) return;
+    state.calmCurtainBound = true;
+    const absorb = (ev) => {
+      if (!state.calmCurtainActive) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+    };
+    ["click", "pointerdown", "touchstart", "touchend"].forEach((evt) => {
+      curtain.addEventListener(evt, absorb, { passive: false });
+    });
+  }
+
+  function triggerCalmBreathCurtain() {
+    const curtain = document.getElementById("calm-breath-curtain");
+    if (!curtain || state.calmCurtainActive) return;
+    bindCalmCurtainAbsorption();
+
+    const originView = state.view;
+    const replayFn = state.calmGate.replayFn || buildDefaultReplayForCurrentView();
+
+    stopVocabAutoplay(true);
+    clearCalmGate({ bloom: false });
+    stopAudio();
+    state.calmCurtainActive = true;
+
+    const imgEl = document.getElementById("calm-breath-img");
+    if (imgEl) imgEl.src = resolveJourneyAsset("journey_assets/calm_breath.jpg");
+    const phEl = document.getElementById("calm-caption-ph");
+    const enEl = document.getElementById("calm-caption-en");
+    if (phEl) phEl.classList.toggle("hidden", !state.showPhonetic);
+    if (enEl) enEl.classList.toggle("hidden", !state.showEnglish);
+
+    curtain.classList.remove("hidden", "is-active", "is-fading");
+    void curtain.offsetWidth;
+    curtain.classList.add("is-active");
+
+    if (state.voiceOn) {
+      try {
+        const audio = new Audio(resolveJourneyAsset("journey_assets/audio/calm_breath.mp3"));
+        state.calmCurtainAudio = audio;
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => {});
+      } catch (_) {}
+    }
+
+    state.calmCurtainTimer = setTimeout(() => {
+      state.calmCurtainTimer = null;
+      curtain.classList.add("is-fading");
+      state.calmCurtainFadeTimer = setTimeout(() => {
+        state.calmCurtainFadeTimer = null;
+        closeCalmCurtainImmediate();
+        state.calmCurtainCooldownUntil = Date.now() + 15000;
+        state.rapidTaps = [];
+        if (state.view === originView && typeof replayFn === "function") {
+          replayFn();
+        }
+      }, 450);
+    }, 5000);
+  }
+
+  function markVocabWordHeard(lessonId, audioSlug) {
+    if (!lessonId || !audioSlug) return;
+    if (window.MayaLeoJourney && typeof window.MayaLeoJourney.recordWordSeen === "function") {
+      window.MayaLeoJourney.recordWordSeen(lessonId, audioSlug);
+    } else {
+      state.progress.seenWords[lessonId] = state.progress.seenWords[lessonId] || {};
+      state.progress.seenWords[lessonId][audioSlug] = true;
+      saveProgress();
+    }
+  }
+
+  function syncVocabAutoBtn() {
+    const btn = document.getElementById("btn-vocab-autoplay");
+    if (!btn) return;
+    btn.classList.toggle("is-playing", state.vocabAuto);
+    btn.setAttribute("aria-pressed", String(state.vocabAuto));
+    btn.innerHTML = state.vocabAuto
+      ? '<span aria-hidden="true">&#10074;&#10074;</span> Pause'
+      : '<span aria-hidden="true">&#9654;</span> Auto-Listen';
+    const cardEl = document.getElementById("vocab-card");
+    if (cardEl && !state.vocabAuto) cardEl.classList.remove("is-echo-pause");
+    syncWakeLock();
+  }
+
+  function stopVocabAutoplay(silent) {
+    if (state.vocabAutoTimer) {
+      clearTimeout(state.vocabAutoTimer);
+      state.vocabAutoTimer = null;
+    }
+    const cardEl = document.getElementById("vocab-card");
+    if (cardEl) cardEl.classList.remove("is-echo-pause");
+    if (state.vocabAuto) {
+      state.vocabAuto = false;
+      syncVocabAutoBtn();
+    } else if (!silent) {
+      syncVocabAutoBtn();
+    }
+  }
+
+  function playVocabAutoStep() {
+    if (!state.vocabAuto || state.view !== "vocab") return;
+    const card = state.vocabCards[state.vocabIndex];
+    if (!card) {
+      stopVocabAutoplay();
+      return;
+    }
+    const lessonId = state.activeLessonMeta && state.activeLessonMeta.id;
+    const cardEl = document.getElementById("vocab-card");
+    if (cardEl) cardEl.classList.remove("is-echo-pause");
+    const stepIdx = state.vocabIndex;
+    state.onAudioPlayBlocked = () => {
+      if (state.vocabAuto) stopVocabAutoplay();
+    };
+    playMarathiAudio(
+      card.audio_slug,
+      card.mr,
+      document.getElementById("btn-vocab-speak"),
+      () => {
+        if (!state.vocabAuto || state.view !== "vocab" || state.vocabIndex !== stepIdx) return;
+        markVocabWordHeard(lessonId, card.audio_slug);
+        if (cardEl) cardEl.classList.add("is-echo-pause");
+        if (state.vocabAutoTimer) clearTimeout(state.vocabAutoTimer);
+        state.vocabAutoTimer = setTimeout(() => {
+          state.vocabAutoTimer = null;
+          if (cardEl) cardEl.classList.remove("is-echo-pause");
+          if (!state.vocabAuto || state.view !== "vocab") return;
+          if (state.vocabIndex < state.vocabCards.length - 1) {
+            state.vocabIndex += 1;
+            renderVocabCard(false, true);
+            playVocabAutoStep();
+          } else {
+            stopVocabAutoplay();
+            finishActivityWithReveal({ mode: "vocab" });
+          }
+        }, 1600);
+      },
+      null,
+      { forceRestart: true }
+    );
+  }
+
+  function toggleVocabAutoplay() {
+    if (state.vocabAuto) {
+      stopVocabAutoplay();
+      stopAudio();
+      return;
+    }
+    stopPractice("vocab");
+    if (!state.voiceOn) {
+      state.voiceOn = true;
+      const toggleSound = document.getElementById("toggle-sound");
+      if (toggleSound) {
+        toggleSound.classList.add("active");
+        toggleSound.setAttribute("aria-pressed", "true");
+        toggleSound.innerHTML = '<span class="icon-vol" aria-hidden="true">&#128266;</span><span class="lbl-full"> Voice</span>';
+      }
+    }
+    clearCalmGate({ bloom: false });
+    state.vocabAuto = true;
+    syncVocabAutoBtn();
+    playVocabAutoStep();
+  }
+
+  function speakVocabCard(card, forceRestart) {
+    if (!card) return;
+    const lessonId = state.activeLessonMeta && state.activeLessonMeta.id;
+    const speakBtn = document.getElementById("btn-vocab-speak");
+    const started = playMarathiAudio(
+      card.audio_slug,
+      card.mr,
+      speakBtn,
+      () => {
+        if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
+          markVocabWordHeard(lessonId, card.audio_slug);
+        }
+      },
+      null,
+      { forceRestart: Boolean(forceRestart) }
+    );
+    if (started) {
+      armCalmGate({
+        kind: "short",
+        buttonIds: ["btn-vocab-next", "btn-vocab-prev"],
+        replayFn: () => speakVocabCard(card, true),
+      });
+    }
+  }
+
+  function playScriptWithGate(audioSlug, text, triggerEl, buttonIds) {
+    const started = playScriptAudio(audioSlug, text, triggerEl);
+    if (started) {
+      armCalmGate({
+        kind: "short",
+        buttonIds,
+        replayFn: () => playScriptAudio(audioSlug, text, triggerEl, null, { forceRestart: true }),
+      });
+    }
+    return started;
+  }
+
+  function playQuizMarathiWithGate(audioSlug, text, triggerEl) {
+    const started = playMarathiAudio(audioSlug, text, triggerEl);
+    if (started) {
+      armCalmGate({
+        kind: "short",
+        buttonIds: ["btn-story-next", "btn-story-prev"],
+        dotsContainerId: "story-dots",
+        replayFn: () => playQuizMarathiWithGate(audioSlug, text, triggerEl),
+      });
+    }
+    return started;
+  }
+
+  function playQuizScriptWithGate(audioSlug, text, triggerEl) {
+    const started = playScriptAudio(audioSlug, text, triggerEl);
+    if (started) {
+      armCalmGate({
+        kind: "short",
+        buttonIds: ["btn-story-next", "btn-story-prev"],
+        dotsContainerId: "story-dots",
+        replayFn: () => playQuizScriptWithGate(audioSlug, text, triggerEl),
+      });
+    }
+    return started;
+  }
+
   function stopAppAudioOnly() {
     clearReadaloudTimer();
+    state.activeAudioKey = null;
     if (state.activeAudio) {
       const prev = state.activeAudio;
       prev._cancelled = true;
@@ -370,11 +951,19 @@
     }
   }
 
-  function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, onProgressCallback) {
+  function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, onProgressCallback, opts) {
+    const audioKey = `mr:${audioSlug}`;
+    const forceRestart = Boolean(opts && opts.forceRestart);
+    if (!forceRestart && isCalmPaceOn() && isAudioPlaying() && state.activeAudioKey === audioKey) {
+      pulseCalmRipple(triggerEl);
+      recordCalmTap();
+      return false;
+    }
+
     stopAudio();
     if (!state.voiceOn) {
       if (onEndedCallback) onEndedCallback();
-      return;
+      return false;
     }
 
     const relPath = `assets/audio/${audioSlug}.mp3`;
@@ -383,6 +972,7 @@
     audio._cancelled = false;
     audio._progressTimer = null;
     state.activeAudio = audio;
+    state.activeAudioKey = audioKey;
     syncWakeLock();
 
     if (triggerEl) triggerEl.classList.add("speaking");
@@ -392,28 +982,33 @@
         audio._progressTimer = null;
       }
       if (triggerEl) triggerEl.classList.remove("speaking");
-      if (state.activeAudio === audio) state.activeAudio = null;
+      if (state.activeAudio === audio) {
+        state.activeAudio = null;
+        state.activeAudioKey = null;
+      }
       syncWakeLock();
     };
 
-    if (onProgressCallback) {
-      const emitProgress = () => {
-        if (audio._cancelled || state.activeAudio !== audio || audio.ended || audio.paused) return;
-        if (audio.duration && isFinite(audio.duration) && audio.duration > 0) {
-          onProgressCallback(audio.currentTime / audio.duration);
-        }
-      };
-      audio.addEventListener("timeupdate", emitProgress);
-      audio._progressTimer = setInterval(emitProgress, 65);
-    }
+    const emitProgress = () => {
+      if (audio._cancelled || state.activeAudio !== audio || audio.ended || audio.paused) return;
+      if (audio.duration && isFinite(audio.duration) && audio.duration > 0) {
+        const frac = audio.currentTime / audio.duration;
+        updateCalmGateFromAudio(frac);
+        if (onProgressCallback) onProgressCallback(frac);
+      }
+    };
+    audio.addEventListener("timeupdate", emitProgress);
+    audio._progressTimer = setInterval(emitProgress, onProgressCallback ? 65 : 100);
 
     audio.addEventListener("ended", () => {
       if (audio._cancelled) return;
+      if (state.activeAudio === audio) completeCalmAudioGate();
       clearRing();
       if (onEndedCallback) onEndedCallback();
     });
     audio.addEventListener("error", () => {
       if (audio._cancelled) return;
+      const isCurrent = state.activeAudio === audio;
       clearRing();
       if ("speechSynthesis" in window && fallbackMrText) {
         try {
@@ -421,13 +1016,18 @@
           const u = new SpeechSynthesisUtterance(fallbackMrText);
           u.lang = "mr-IN";
           u.rate = 0.88;
-          if (onEndedCallback) u.onend = onEndedCallback;
+          u.onend = () => {
+            if (isCurrent) completeCalmAudioGate(true);
+            if (onEndedCallback) onEndedCallback();
+          };
           window.speechSynthesis.speak(u);
         } catch (_) {
+          if (isCurrent) completeCalmAudioGate(true);
           if (onEndedCallback) onEndedCallback();
         }
-      } else if (onEndedCallback) {
-        onEndedCallback();
+      } else {
+        if (isCurrent) completeCalmAudioGate(true);
+        if (onEndedCallback) onEndedCallback();
       }
     });
     audio.play().then(
@@ -435,6 +1035,7 @@
         if (state.activeAudio === audio) state.onAudioPlayBlocked = null;
       },
       () => {
+        if (state.activeAudio === audio) completeCalmAudioGate(true);
         clearRing();
         if (typeof state.onAudioPlayBlocked === "function") {
           const onBlocked = state.onAudioPlayBlocked;
@@ -443,30 +1044,59 @@
         }
       }
     );
+    return true;
   }
 
-  function playScriptAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback) {
+  function playScriptAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, opts) {
+    const audioKey = `sc:${audioSlug}`;
+    const forceRestart = Boolean(opts && opts.forceRestart);
+    if (!forceRestart && isCalmPaceOn() && isAudioPlaying() && state.activeAudioKey === audioKey) {
+      pulseCalmRipple(triggerEl);
+      recordCalmTap();
+      return false;
+    }
+
     stopAudio();
     if (!state.voiceOn) {
       if (onEndedCallback) onEndedCallback();
-      return;
+      return false;
     }
     const src = resolveScriptAsset(`script_assets/audio/${audioSlug}.mp3`);
     const audio = new Audio(src);
     audio._cancelled = false;
+    audio._progressTimer = null;
     state.activeAudio = audio;
+    state.activeAudioKey = audioKey;
     if (triggerEl) triggerEl.classList.add("speaking");
     const clearRing = () => {
+      if (audio._progressTimer) {
+        clearInterval(audio._progressTimer);
+        audio._progressTimer = null;
+      }
       if (triggerEl) triggerEl.classList.remove("speaking");
-      if (state.activeAudio === audio) state.activeAudio = null;
+      if (state.activeAudio === audio) {
+        state.activeAudio = null;
+        state.activeAudioKey = null;
+      }
     };
+    const emitGate = () => {
+      if (audio._cancelled || state.activeAudio !== audio || audio.ended || audio.paused) return;
+      if (audio.duration && isFinite(audio.duration) && audio.duration > 0) {
+        updateCalmGateFromAudio(audio.currentTime / audio.duration);
+      }
+    };
+    audio.addEventListener("timeupdate", emitGate);
+    audio._progressTimer = setInterval(emitGate, 100);
+
     audio.addEventListener("ended", () => {
       if (audio._cancelled) return;
+      if (state.activeAudio === audio) completeCalmAudioGate();
       clearRing();
       if (onEndedCallback) onEndedCallback();
     });
     audio.addEventListener("error", () => {
       if (audio._cancelled) return;
+      const isCurrent = state.activeAudio === audio;
       clearRing();
       if ("speechSynthesis" in window && fallbackMrText) {
         try {
@@ -474,16 +1104,25 @@
           const u = new SpeechSynthesisUtterance(fallbackMrText);
           u.lang = "mr-IN";
           u.rate = 0.85;
-          if (onEndedCallback) u.onend = onEndedCallback;
+          u.onend = () => {
+            if (isCurrent) completeCalmAudioGate(true);
+            if (onEndedCallback) onEndedCallback();
+          };
           window.speechSynthesis.speak(u);
         } catch (_) {
+          if (isCurrent) completeCalmAudioGate(true);
           if (onEndedCallback) onEndedCallback();
         }
-      } else if (onEndedCallback) {
-        onEndedCallback();
+      } else {
+        if (isCurrent) completeCalmAudioGate(true);
+        if (onEndedCallback) onEndedCallback();
       }
     });
-    audio.play().catch(clearRing);
+    audio.play().catch(() => {
+      if (state.activeAudio === audio) completeCalmAudioGate(true);
+      clearRing();
+    });
+    return true;
   }
 
   function getAvailableScriptLessons() {
@@ -651,6 +1290,14 @@
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.closePostcardModal === "function") {
       window.MayaLeoJourney.closePostcardModal();
     }
+    if (state.vocabHeardTimer) {
+      clearTimeout(state.vocabHeardTimer);
+      state.vocabHeardTimer = null;
+    }
+    stopVocabAutoplay();
+    closeCalmCurtainImmediate();
+    clearCalmGate({ bloom: false });
+    state.rapidTaps = [];
     state.readaloudAuto = false;
     stopPractice("all");
     stopAudio();
@@ -846,6 +1493,11 @@
         onProfileChange: (nextProf) => {
           state.progress = nextProf || makeEmptyFallbackProgress();
           syncPrefsFromProfile(state.progress);
+          if (state.calmPace === "off") {
+            clearCalmGate({ bloom: false });
+            closeCalmCurtainImmediate();
+            state.rapidTaps = [];
+          }
           syncLevelButtons();
           syncStoryTextToggle();
           syncHighlightsToggle();
@@ -1113,18 +1765,18 @@
     });
   }
 
-  function renderVocabCard(autoSpeak) {
+  function renderVocabCard(autoSpeak, fromAutoListen) {
     const card = state.vocabCards[state.vocabIndex];
     if (!card) return;
     stopPractice("vocab");
+    if (state.vocabHeardTimer) {
+      clearTimeout(state.vocabHeardTimer);
+      state.vocabHeardTimer = null;
+    }
 
     const lessonId = state.activeLessonMeta.id;
-    if (window.MayaLeoJourney && typeof window.MayaLeoJourney.recordWordSeen === "function") {
-      window.MayaLeoJourney.recordWordSeen(lessonId, card.audio_slug);
-    } else {
-      state.progress.seenWords[lessonId] = state.progress.seenWords[lessonId] || {};
-      state.progress.seenWords[lessonId][card.audio_slug] = true;
-      saveProgress();
+    if (state.calmPace === "off" && !fromAutoListen) {
+      markVocabWordHeard(lessonId, card.audio_slug);
     }
 
     const badge = document.getElementById("vocab-badge");
@@ -1155,8 +1807,38 @@
     const nextBtn = document.getElementById("btn-vocab-next");
     nextBtn.textContent = isLast ? "Finish Words →" : "Next →";
 
+    if (fromAutoListen || isCalmPaceOn()) {
+      triggerCalmCardEnter("vocab-card");
+    }
+    syncVocabAutoBtn();
+
     if (autoSpeak) {
-      playMarathiAudio(card.audio_slug, card.mr, document.getElementById("btn-vocab-speak"));
+      if (state.voiceOn) {
+        speakVocabCard(card, true);
+      } else {
+        if (isCalmPaceOn()) {
+          armCalmGate({
+            kind: "soft",
+            buttonIds: ["btn-vocab-next", "btn-vocab-prev"],
+            replayFn: () => speakVocabCard(card, true),
+          });
+          state.vocabHeardTimer = setTimeout(() => {
+            state.vocabHeardTimer = null;
+            if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
+              markVocabWordHeard(lessonId, card.audio_slug);
+            }
+          }, 1500);
+        } else {
+          markVocabWordHeard(lessonId, card.audio_slug);
+        }
+      }
+    } else if (!fromAutoListen && isCalmPaceOn()) {
+      state.vocabHeardTimer = setTimeout(() => {
+        state.vocabHeardTimer = null;
+        if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
+          markVocabWordHeard(lessonId, card.audio_slug);
+        }
+      }, 1500);
     }
   }
 
@@ -1290,7 +1972,7 @@
           renderSentenceQuiz(sp);
           if (state.voiceOn) {
             if (item.audio_slug) {
-              playMarathiAudio(item.audio_slug, item.mr, null);
+              playQuizMarathiWithGate(item.audio_slug, item.mr, null);
             } else if ("speechSynthesis" in window && item.mr) {
               try {
                 window.speechSynthesis.cancel();
@@ -1326,7 +2008,7 @@
       const hearBtn = document.getElementById("btn-sq-hear");
       if (hearBtn) {
         hearBtn.addEventListener("click", () => {
-          playMarathiAudio(sq.audio_slug || "ui_shabbas", sq.target_mr, hearBtn);
+          playQuizMarathiWithGate(sq.audio_slug || "ui_shabbas", sq.target_mr, hearBtn);
         });
       }
     } else if (sqSt.status === "duck") {
@@ -1364,7 +2046,7 @@
       }
       renderSentenceQuiz(sp);
       if (state.voiceOn) {
-        playMarathiAudio("ui_shabbas", "शाब्बास!", null);
+        playQuizMarathiWithGate("ui_shabbas", "शाब्बास!", null);
       }
       const fbEl = document.getElementById("sentence-feedback");
       if (fbEl && fbEl.scrollIntoView) {
@@ -1407,7 +2089,7 @@
     sqSt.status = null;
     sqSt.slotHints = newPicked.map(() => "ok");
     if (nextItem.audio_slug && state.voiceOn) {
-      playMarathiAudio(nextItem.audio_slug, nextItem.mr, null);
+      playQuizMarathiWithGate(nextItem.audio_slug, nextItem.mr, null);
     }
     renderSentenceQuiz(sp);
   }
@@ -1564,8 +2246,20 @@
     const isLast = state.scriptLetterIndex === letters.length - 1;
     document.getElementById("btn-script-let-next").textContent = isLast ? "Sound Mixer →" : "Next →";
 
+    if (isCalmPaceOn()) {
+      triggerCalmCardEnter("script-pane-letters");
+    }
+
     if (autoSpeak) {
-      playScriptAudio(item.audio_slug, item.char, document.getElementById("btn-script-letter-speak"));
+      if (state.voiceOn) {
+        playScriptWithGate(item.audio_slug, item.char, document.getElementById("btn-script-letter-speak"), ["btn-script-let-next", "btn-script-let-prev"]);
+      } else if (isCalmPaceOn()) {
+        armCalmGate({
+          kind: "soft",
+          buttonIds: ["btn-script-let-next", "btn-script-let-prev"],
+          replayFn: () => playScriptWithGate(item.audio_slug, item.char, document.getElementById("btn-script-letter-speak"), ["btn-script-let-next", "btn-script-let-prev"]),
+        });
+      }
     }
   }
 
@@ -1601,6 +2295,9 @@
       btn.className = `mixer-tile${c.base === state.mixerConsonant ? " active" : ""}`;
       btn.textContent = c.base;
       btn.addEventListener("click", () => {
+        if (isCalmPaceOn() && isAudioPlaying() && c.base !== state.mixerConsonant) {
+          if (handleCalmGateTap(btn)) return;
+        }
         state.mixerConsonant = c.base;
         renderScriptMixer(sl, true);
       });
@@ -1615,6 +2312,9 @@
       btn.className = `mixer-tile matra-tile${m.id === state.mixerMatra ? " active" : ""}`;
       btn.textContent = `${m.label}${m.desc ? " · " + m.desc : ""}`;
       btn.addEventListener("click", () => {
+        if (isCalmPaceOn() && isAudioPlaying() && m.id !== state.mixerMatra) {
+          if (handleCalmGateTap(btn)) return;
+        }
         state.mixerMatra = m.id;
         renderScriptMixer(sl, true);
       });
@@ -1622,7 +2322,7 @@
     });
 
     if (autoSpeak && form.audio_slug) {
-      playScriptAudio(form.audio_slug, form.text, document.getElementById("btn-mixer-result"));
+      playScriptWithGate(form.audio_slug, form.text, document.getElementById("btn-mixer-result"), ["btn-mixer-next", "btn-mixer-back"]);
     }
   }
 
@@ -1718,9 +2418,9 @@
         }
         renderScriptBuild(sl, false);
         if (exact) {
-          playScriptAudio(w.audio_slug, w.mr, document.getElementById("btn-build-hear"));
+          playScriptWithGate(w.audio_slug, w.mr, document.getElementById("btn-build-hear"), ["btn-build-next", "btn-build-prev", "btn-build-to-quiz"]);
         } else if (item.audio_slug) {
-          playScriptAudio(item.audio_slug, item.mr, null);
+          playScriptWithGate(item.audio_slug, item.mr, null, ["btn-build-next", "btn-build-prev", "btn-build-to-quiz"]);
         }
       });
       trayEl.appendChild(tile);
@@ -1750,7 +2450,16 @@
     document.getElementById("btn-build-next").textContent = isLast ? "Finish Script →" : "Next →";
 
     if (autoSpeak) {
-      playScriptAudio(w.audio_slug, w.mr, document.getElementById("btn-build-hear"));
+      triggerCalmCardEnter("script-pane-build");
+      if (state.voiceOn) {
+        playScriptWithGate(w.audio_slug, w.mr, document.getElementById("btn-build-hear"), ["btn-build-next", "btn-build-prev", "btn-build-to-quiz"]);
+      } else if (isCalmPaceOn()) {
+        armCalmGate({
+          kind: "soft",
+          buttonIds: ["btn-build-next", "btn-build-prev", "btn-build-to-quiz"],
+          replayFn: () => playScriptWithGate(w.audio_slug, w.mr, document.getElementById("btn-build-hear"), ["btn-build-next", "btn-build-prev", "btn-build-to-quiz"]),
+        });
+      }
     }
   }
 
@@ -1813,7 +2522,7 @@
           window.MayaLeoJourney.recordEffort(`q3:${sl.id}:${state.scriptQuizIndex}`);
         }
         renderScriptQuiz();
-        playScriptAudio(opt.audio_slug, opt.mr, null);
+        playQuizScriptWithGate(opt.audio_slug, opt.mr, null);
       });
       optsWrap.appendChild(btn);
     });
@@ -1850,10 +2559,14 @@
       if (idx < state.scriptQuizIndex) dot.classList.add("done");
       if (idx === state.scriptQuizIndex) dot.classList.add("current");
       dot.addEventListener("click", () => {
+        if (handleCalmGateTap(dot)) return;
         stopAudio();
         state.scriptQuizIndex = idx;
         state.scriptQuizPicked = null;
         renderScriptQuiz();
+        if (isCalmPaceOn()) {
+          armCalmGate({ kind: "soft", buttonIds: ["btn-story-next", "btn-story-prev"], dotsContainerId: "story-dots", replayFn: buildDefaultReplayForCurrentView() });
+        }
       });
       dotsWrap.appendChild(dot);
     });
@@ -1965,7 +2678,7 @@
         const soundBtn = card.querySelector(".choice-sound-btn");
         soundBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
-          playMarathiAudio(choice.word.audio_slug, choice.word.mr, soundBtn);
+          playQuizMarathiWithGate(choice.word.audio_slug, choice.word.mr, soundBtn);
         });
 
         const handlePick = () => selectStoryChoice(choice.type);
@@ -2000,11 +2713,15 @@
       if (idx === state.storyIndex) dot.classList.add("current");
       dot.addEventListener("click", () => {
         if (idx === state.storyIndex) return;
+        if (handleCalmGateTap(dot)) return;
         stopAudio();
         state.storyIndex = idx;
         state.storyPickedType = null;
         state.sqState = null;
         renderStoryPage();
+        if (isCalmPaceOn()) {
+          armCalmGate({ kind: "soft", buttonIds: ["btn-story-next", "btn-story-prev"], dotsContainerId: "story-dots", replayFn: buildDefaultReplayForCurrentView() });
+        }
       });
       dotsWrap.appendChild(dot);
     });
@@ -2132,9 +2849,9 @@
 
     const replayBtn = document.getElementById("btn-outcome-replay");
     if (choiceType === "routine") {
-      playMarathiAudio(qz.correct_audio_slug, qz.correct_sentence_mr, replayBtn);
+      playQuizMarathiWithGate(qz.correct_audio_slug, qz.correct_sentence_mr, replayBtn);
     } else {
-      playMarathiAudio(qz.comedy_audio_slug, qz.comedy_sentence_mr, replayBtn);
+      playQuizMarathiWithGate(qz.comedy_audio_slug, qz.comedy_sentence_mr, replayBtn);
     }
   }
 
@@ -2388,7 +3105,7 @@
       setReadaloudBeat(sp, beats[0]);
     }
 
-    playMarathiAudio(
+    const started = playMarathiAudio(
       lvl.story_audio_slug,
       lvl.story_mr,
       hearBtn,
@@ -2440,6 +3157,14 @@
         }
       }
     );
+    if (started) {
+      armCalmGate({
+        kind: "story",
+        buttonIds: ["btn-ra-next", "btn-ra-prev"],
+        dotsContainerId: "readaloud-dots",
+        replayFn: () => playCurrentReadaloudPage(state.readaloudAuto),
+      });
+    }
   }
 
   function renderReadaloudPage(autoSpeak) {
@@ -2536,10 +3261,14 @@
         if (idx === state.readaloudIndex) dot.classList.add("current");
         dot.addEventListener("click", () => {
           if (idx === state.readaloudIndex) return;
+          if (handleCalmGateTap(dot)) return;
           stopAudio();
           state.readaloudIndex = idx;
           state.readaloudBeat = null;
           renderReadaloudPage(state.readaloudAuto);
+          if (!state.readaloudAuto && isCalmPaceOn()) {
+            armCalmGate({ kind: "soft", buttonIds: ["btn-ra-next", "btn-ra-prev"], dotsContainerId: "readaloud-dots", replayFn: () => playCurrentReadaloudPage(false) });
+          }
         });
         dotsWrap.appendChild(dot);
       });
@@ -3408,7 +4137,9 @@
     const speakActiveLetter = () => {
       const sl = getActiveScriptLesson();
       const item = sl && sl.letters && sl.letters[state.scriptLetterIndex];
-      if (item) playScriptAudio(item.audio_slug, item.char, document.getElementById("btn-script-letter-speak"));
+      if (item) {
+        playScriptWithGate(item.audio_slug, item.char, document.getElementById("btn-script-letter-speak"), ["btn-script-let-next", "btn-script-let-prev"]);
+      }
     };
     const bigLetBtn = document.getElementById("btn-script-letter-big");
     const letSpkBtn = document.getElementById("btn-script-letter-speak");
@@ -3419,6 +4150,7 @@
     const letNext = document.getElementById("btn-script-let-next");
     if (letPrev) {
       letPrev.addEventListener("click", () => {
+        if (handleCalmGateTap(letPrev)) return;
         if (state.scriptLetterIndex > 0) {
           state.scriptLetterIndex -= 1;
           renderScriptView(true);
@@ -3427,6 +4159,7 @@
     }
     if (letNext) {
       letNext.addEventListener("click", () => {
+        if (handleCalmGateTap(letNext)) return;
         const sl = getActiveScriptLesson();
         if (!sl) return;
         if (state.scriptLetterIndex < sl.letters.length - 1) {
@@ -3444,19 +4177,23 @@
       mixResBtn.addEventListener("click", () => {
         const sl = getActiveScriptLesson();
         const form = sl && sl.mixer && sl.mixer.forms[`${state.mixerConsonant}+${state.mixerMatra}`];
-        if (form) playScriptAudio(form.audio_slug, form.text, mixResBtn);
+        if (form) {
+          playScriptWithGate(form.audio_slug, form.text, mixResBtn, ["btn-mixer-next", "btn-mixer-back"]);
+        }
       });
     }
     const mixBack = document.getElementById("btn-mixer-back");
     const mixNext = document.getElementById("btn-mixer-next");
     if (mixBack) {
       mixBack.addEventListener("click", () => {
+        if (handleCalmGateTap(mixBack)) return;
         state.scriptStep = "letters";
         renderScriptView(false);
       });
     }
     if (mixNext) {
       mixNext.addEventListener("click", () => {
+        if (handleCalmGateTap(mixNext)) return;
         state.scriptStep = "build";
         state.scriptBuildIndex = 0;
         state.scriptBuildState = null;
@@ -3469,7 +4206,9 @@
       buildHear.addEventListener("click", () => {
         const sl = getActiveScriptLesson();
         const w = sl && sl.words && sl.words[state.scriptBuildIndex];
-        if (w) playScriptAudio(w.audio_slug, w.mr, buildHear);
+        if (w) {
+          playScriptWithGate(w.audio_slug, w.mr, buildHear, ["btn-build-next", "btn-build-prev", "btn-build-to-quiz"]);
+        }
       });
     }
     const buildPrev = document.getElementById("btn-build-prev");
@@ -3477,6 +4216,7 @@
     const buildToQuiz = document.getElementById("btn-build-to-quiz");
     if (buildPrev) {
       buildPrev.addEventListener("click", () => {
+        if (handleCalmGateTap(buildPrev)) return;
         if (state.scriptBuildIndex > 0) {
           state.scriptBuildIndex -= 1;
           state.scriptBuildState = null;
@@ -3486,6 +4226,7 @@
     }
     if (buildNext) {
       buildNext.addEventListener("click", () => {
+        if (handleCalmGateTap(buildNext)) return;
         const sl = getActiveScriptLesson();
         if (!sl) return;
         if (state.scriptBuildIndex < sl.words.length - 1) {
@@ -3499,6 +4240,7 @@
     }
     if (buildToQuiz) {
       buildToQuiz.addEventListener("click", () => {
+        if (handleCalmGateTap(buildToQuiz)) return;
         state.quizLevel = "3";
         state.scriptQuizIndex = 0;
         state.scriptQuizPicked = null;
@@ -3529,6 +4271,7 @@
       if (!state.voiceOn) {
         state.readaloudAuto = false;
         syncAutoplayBtn();
+        stopVocabAutoplay();
         stopAudio();
       }
       toggleSound.classList.toggle("active", state.voiceOn);
@@ -3539,8 +4282,15 @@
     });
 
     // Stage 1 controls
+    const vocabAutoBtn = document.getElementById("btn-vocab-autoplay");
+    if (vocabAutoBtn) {
+      vocabAutoBtn.addEventListener("click", toggleVocabAutoplay);
+    }
+
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        stopVocabAutoplay();
+        clearCalmGate({ bloom: false });
         state.vocabFilter = btn.dataset.filter;
         state.vocabIndex = 0;
         buildVocabDeck();
@@ -3550,9 +4300,10 @@
     });
 
     const speakVocab = () => {
+      stopVocabAutoplay();
       const card = state.vocabCards[state.vocabIndex];
       if (card) {
-        playMarathiAudio(card.audio_slug, card.mr, document.getElementById("btn-vocab-speak"));
+        speakVocabCard(card, false);
         if (state.activeLessonMeta && window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
           window.MayaLeoJourney.recordEffort(`vw:${state.activeLessonMeta.id}:${card.audio_slug}`);
         }
@@ -3561,14 +4312,20 @@
     document.getElementById("vocab-art-trigger").addEventListener("click", speakVocab);
     document.getElementById("btn-vocab-speak").addEventListener("click", speakVocab);
 
-    document.getElementById("btn-vocab-prev").addEventListener("click", () => {
+    const vocabPrevBtn = document.getElementById("btn-vocab-prev");
+    vocabPrevBtn.addEventListener("click", () => {
+      if (handleCalmGateTap(vocabPrevBtn)) return;
+      stopVocabAutoplay();
       if (state.vocabIndex > 0) {
         state.vocabIndex -= 1;
         renderVocabCard(true);
       }
     });
 
-    document.getElementById("btn-vocab-next").addEventListener("click", () => {
+    const vocabNextBtn = document.getElementById("btn-vocab-next");
+    vocabNextBtn.addEventListener("click", () => {
+      if (handleCalmGateTap(vocabNextBtn)) return;
+      stopVocabAutoplay();
       if (state.vocabIndex < state.vocabCards.length - 1) {
         state.vocabIndex += 1;
         renderVocabCard(true);
@@ -3590,6 +4347,7 @@
     // Stage 2 controls (Level 1 Word Quiz + Level 2 Build a Sentence)
     document.querySelectorAll(".quiz-level-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        clearCalmGate({ bloom: false });
         stopAudio();
         state.quizLevel = btn.dataset.quizLevel;
         saveProgress();
@@ -3629,7 +4387,7 @@
     document.getElementById("btn-question-speak").addEventListener("click", () => {
       const sp = state.bookData.spreads[state.storyIndex];
       if (sp) {
-        playMarathiAudio(
+        playQuizMarathiWithGate(
           sp.interactive_quiz.question_audio_slug,
           sp.interactive_quiz.question_mr,
           document.getElementById("btn-question-speak")
@@ -3643,9 +4401,9 @@
       const qz = sp.interactive_quiz;
       const btn = document.getElementById("btn-outcome-replay");
       if (state.storyPickedType === "routine") {
-        playMarathiAudio(qz.correct_audio_slug, qz.correct_sentence_mr, btn);
+        playQuizMarathiWithGate(qz.correct_audio_slug, qz.correct_sentence_mr, btn);
       } else {
-        playMarathiAudio(qz.comedy_audio_slug, qz.comedy_sentence_mr, btn);
+        playQuizMarathiWithGate(qz.comedy_audio_slug, qz.comedy_sentence_mr, btn);
       }
     });
 
@@ -3654,17 +4412,22 @@
       scrqSpeak.addEventListener("click", () => {
         const sl = getActiveScriptLesson();
         const q = sl && sl.quiz && sl.quiz[state.scriptQuizIndex];
-        if (q) playScriptAudio(q.target_audio_slug, q.target_mr, scrqSpeak);
+        if (q) playQuizScriptWithGate(q.target_audio_slug, q.target_mr, scrqSpeak);
       });
     }
 
-    document.getElementById("btn-story-prev").addEventListener("click", () => {
+    const storyPrevBtn = document.getElementById("btn-story-prev");
+    storyPrevBtn.addEventListener("click", () => {
+      if (handleCalmGateTap(storyPrevBtn)) return;
       if (state.quizLevel === "3") {
         if (state.scriptQuizIndex > 0) {
           stopAudio();
           state.scriptQuizIndex -= 1;
           state.scriptQuizPicked = null;
           renderScriptQuiz();
+          if (isCalmPaceOn()) {
+            armCalmGate({ kind: "soft", buttonIds: ["btn-story-next", "btn-story-prev"], dotsContainerId: "story-dots", replayFn: buildDefaultReplayForCurrentView() });
+          }
         }
         return;
       }
@@ -3673,10 +4436,15 @@
         state.storyPickedType = null;
         state.sqState = null;
         renderStoryPage();
+        if (isCalmPaceOn()) {
+          armCalmGate({ kind: "soft", buttonIds: ["btn-story-next", "btn-story-prev"], dotsContainerId: "story-dots", replayFn: buildDefaultReplayForCurrentView() });
+        }
       }
     });
 
-    document.getElementById("btn-story-next").addEventListener("click", () => {
+    const storyNextBtn = document.getElementById("btn-story-next");
+    storyNextBtn.addEventListener("click", () => {
+      if (handleCalmGateTap(storyNextBtn)) return;
       if (state.quizLevel === "3") {
         const sl = getActiveScriptLesson();
         if (!sl || !sl.quiz) return;
@@ -3685,6 +4453,9 @@
           state.scriptQuizIndex += 1;
           state.scriptQuizPicked = null;
           renderScriptQuiz();
+          if (isCalmPaceOn()) {
+            armCalmGate({ kind: "soft", buttonIds: ["btn-story-next", "btn-story-prev"], dotsContainerId: "story-dots", replayFn: buildDefaultReplayForCurrentView() });
+          }
         } else {
           finishActivityWithReveal({ mode: "quiz-3" });
         }
@@ -3695,6 +4466,9 @@
         state.storyPickedType = null;
         state.sqState = null;
         renderStoryPage();
+        if (isCalmPaceOn()) {
+          armCalmGate({ kind: "soft", buttonIds: ["btn-story-next", "btn-story-prev"], dotsContainerId: "story-dots", replayFn: buildDefaultReplayForCurrentView() });
+        }
       } else {
         finishActivityWithReveal({ mode: `quiz-${state.quizLevel || "1"}` });
       }
@@ -3749,7 +4523,10 @@
           const beats = getResolvedBeats(sp);
           const firstRoutine = beats.find((b) => b.type === "routine") || "routine";
           setReadaloudBeat(sp, firstRoutine);
-          playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, raRoutinePill);
+          const started = playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, raRoutinePill);
+          if (started) {
+            armCalmGate({ kind: "short", buttonIds: ["btn-ra-next", "btn-ra-prev"], dotsContainerId: "readaloud-dots", replayFn: () => playMarathiAudio(sp.routine_word.audio_slug, sp.routine_word.mr, raRoutinePill, null, null, { forceRestart: true }) });
+          }
         }
       });
     }
@@ -3764,7 +4541,10 @@
           const beats = getResolvedBeats(sp);
           const firstComedy = beats.find((b) => b.type === "comedy") || "comedy";
           setReadaloudBeat(sp, firstComedy);
-          playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, raComedyPill);
+          const started = playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, raComedyPill);
+          if (started) {
+            armCalmGate({ kind: "short", buttonIds: ["btn-ra-next", "btn-ra-prev"], dotsContainerId: "readaloud-dots", replayFn: () => playMarathiAudio(sp.comedy_word.audio_slug, sp.comedy_word.mr, raComedyPill, null, null, { forceRestart: true }) });
+          }
         }
       });
     }
@@ -3852,20 +4632,30 @@
       }
     });
 
-    const goRaPrev = () => {
+    const goRaPrev = (ev) => {
+      const targetBtn = (ev && ev.currentTarget && ev.currentTarget.classList) ? ev.currentTarget : document.getElementById("btn-ra-prev");
+      if (handleCalmGateTap(targetBtn)) return;
       if (state.readaloudIndex > 0) {
         stopAudio();
         state.readaloudIndex -= 1;
         state.readaloudBeat = null;
         renderReadaloudPage(state.readaloudAuto);
+        if (!state.readaloudAuto && isCalmPaceOn()) {
+          armCalmGate({ kind: "soft", buttonIds: ["btn-ra-next", "btn-ra-prev"], dotsContainerId: "readaloud-dots", replayFn: () => playCurrentReadaloudPage(false) });
+        }
       }
     };
-    const goRaNext = () => {
+    const goRaNext = (ev) => {
+      const targetBtn = (ev && ev.currentTarget && ev.currentTarget.classList) ? ev.currentTarget : document.getElementById("btn-ra-next");
+      if (handleCalmGateTap(targetBtn)) return;
       stopAudio();
       if (state.readaloudIndex < state.bookData.spreads.length - 1) {
         state.readaloudIndex += 1;
         state.readaloudBeat = null;
         renderReadaloudPage(state.readaloudAuto);
+        if (!state.readaloudAuto && isCalmPaceOn()) {
+          armCalmGate({ kind: "soft", buttonIds: ["btn-ra-next", "btn-ra-prev"], dotsContainerId: "readaloud-dots", replayFn: () => playCurrentReadaloudPage(false) });
+        }
       } else {
         state.readaloudAuto = false;
         finishActivityWithReveal({ mode: "readaloud" });
@@ -3912,6 +4702,7 @@
 
     // Unified Calm Speaking Practice bindings (Record + Check + Compare Me -> Narrator)
     document.getElementById("btn-vocab-practice").addEventListener("click", () => {
+      stopVocabAutoplay();
       const card = state.vocabCards[state.vocabIndex];
       if (!card) return;
       toggleUnifiedPractice("vocab", {
@@ -3979,6 +4770,10 @@
 
     // Calm keyboard navigation
     document.addEventListener("keydown", (ev) => {
+      if (state.calmCurtainActive) {
+        ev.preventDefault();
+        return;
+      }
       const lpModal = document.getElementById("level-picker-modal");
       if (ev.key === "Escape" && lpModal && !lpModal.classList.contains("hidden")) {
         closeLevelPicker();

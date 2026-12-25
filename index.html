@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=3.1.1" />
+  <link rel="stylesheet" href="styles.css?v=3.2.0" />
 </head>
 <body>
   <div class="paper-shell">
@@ -151,7 +151,12 @@
               <button class="filter-btn" data-filter="routine" type="button" role="tab" aria-selected="false">Routine</button>
               <button class="filter-btn" data-filter="comedy" type="button" role="tab" aria-selected="false">Silly Duck</button>
             </div>
-            <span id="vocab-counter" class="quiet-counter">1 / 20</span>
+            <div class="vocab-top-right">
+              <button id="btn-vocab-autoplay" class="autoplay-pill vocab-auto-pill" type="button" aria-label="Auto-listen through words" aria-pressed="false">
+                <span aria-hidden="true">&#9654;</span> Auto-Listen
+              </button>
+              <span id="vocab-counter" class="quiet-counter">1 / 20</span>
+            </div>
           </div>
 
           <article id="vocab-card" class="vocab-card" aria-live="polite">
@@ -583,6 +588,21 @@
     <!-- Mid-Activity Effort-Gated Floating Garden Toast -->
     <div id="journey-garden-toast" class="journey-garden-toast hidden" role="status" aria-live="polite"></div>
 
+    <!-- Recipe 3: Full Calm 5-Second Slow-Scroll Meditation Curtain -->
+    <div id="calm-breath-curtain" class="calm-curtain hidden" role="dialog" aria-modal="true" aria-label="Calm breathing pause" aria-live="polite">
+      <div class="calm-curtain-inner">
+        <div class="calm-breath-stage">
+          <div class="calm-breath-halo" aria-hidden="true"></div>
+          <img id="calm-breath-img" class="calm-breath-img" src="" alt="Maya and Leo taking a calm breath together" draggable="false" />
+        </div>
+        <div class="calm-curtain-caption">
+          <p id="calm-caption-mr" class="calm-caption-mr mr-serif">हळू हळू… एक शांत श्वास घेऊया.</p>
+          <p id="calm-caption-ph" class="calm-caption-ph">Haḷū haḷū… ēk śānt śvās ghēūyā.</p>
+          <p id="calm-caption-en" class="calm-caption-en">Slowly… let&rsquo;s take a calm breath.</p>
+        </div>
+      </div>
+    </div>
+
     <footer class="app-footer">
       <span>By Sukhada Fadnavis &middot; Created with Antigravity</span>
     </footer>
@@ -591,7 +611,7 @@
   <!-- Dedicated printable keepsake postcard surface (hidden on screen, sole output in @media print) -->
   <div id="postcard-print-sheet" class="postcard-print-sheet" aria-hidden="true"></div>
 
-  <script src="journey.js?v=3.1.1"></script>
-  <script src="app.js?v=3.1.1"></script>
+  <script src="journey.js?v=3.2.0"></script>
+  <script src="app.js?v=3.2.0"></script>
 </body>
 </html>
