@@ -1,5 +1,5 @@
 {
-  "app_version": "3.2.1",
+  "app_version": "3.3.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -130,6 +130,20 @@
       "asset_base": "books/marathi-09-chandrachi-sobat/",
       "cover_image": "books/marathi-09-chandrachi-sobat/assets/scenes/cover.jpg",
       "description": "Walk across the moonlit backyard with Maya, Leo, and Mom to discover why the distant moon keeps coming along everywhere!"
+    },
+    {
+      "id": "marathi-10-badkache-moje",
+      "book_number": 10,
+      "status": "available",
+      "title_mr": "बदकाचे मोजे",
+      "title_translit": "Badkaachay Mojay",
+      "title_en": "Duck's Socks",
+      "word_count": 22,
+      "spread_count": 11,
+      "data_path": "books/marathi-10-badkache-moje/book_data.json",
+      "asset_base": "books/marathi-10-badkache-moje/",
+      "cover_image": "books/marathi-10-badkache-moje/assets/scenes/cover.jpg",
+      "description": "Join Maya, Leo, Aai, Bird, and Silly Duck on a cozy chilly-day hunt for Duck's flower woolen socks—learning 22 everyday Marathi action verbs!"
     }
   ]
 }

@@ -1,0 +1,2052 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "book_number": 10,
+    "next_book_slug": null,
+    "next_book_title_en": null,
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-10-badkache-moje",
+    "title_mr": "बदकाचे मोजे",
+    "title_translit": "Badakāche Moje",
+    "title_phonetic": "bad-kaa-chay mo-jay",
+    "title_en": "Duck's Socks",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Read the story right from the pictures! Join Maya, Leo, Āī, Calling Bird, and Silly Duck on a chilly-day hunt for Duck’s beloved 3-D flower woolen socks—crawling, walking, climbing, peeking, and flapping through the house to learn 22 everyday Marathi action verbs, two words on every page."
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_cold_torn_sock",
+      "setting": "living_room",
+      "visual_summary": "Cozy living-room braided rug beside a cool window with autumn leaves blowing outside. Maya sits on the left pulling thick pine-green woolen socks onto her feet; Leo sits beside her pulling on cranberry-mustard striped woolen socks. On the right, Silly Duck wears its old faded blue-gray socks and stares down in comical disbelief at a neat round torn hole at the front where one bright orange webbed toe pokes straight out! Calling Bird hops right beside the poking toe wearing a tiny burgundy knit earflap beanie and examining the hole through a miniature brass magnifying glass. Zero text.",
+      "calling_bird_accessory": "tiny burgundy knit earflap beanie + brass detective magnifying glass",
+      "image": "assets/scenes/page_01.jpg",
+      "routine_word": {
+        "mr": "घालणे",
+        "translit": "Ghālaṇe",
+        "phonetic": "ghaal-nay",
+        "en": "To Wear / Put On",
+        "audio_slug": "mr_01_ghalane",
+        "vocab_card_image": "assets/vocab_cards/card_01_ghalane.jpg",
+        "vocab_card_visual": "Close-up hands pulling a cozy thick knitted pine-green woolen sock onto a foot on warm cream paper, no text"
+      },
+      "comedy_word": {
+        "mr": "फाटणे",
+        "translit": "Phāṭaṇe",
+        "phonetic": "phaat-nay",
+        "en": "To Tear / Rip",
+        "audio_slug": "mr_01_phatane",
+        "vocab_card_image": "assets/vocab_cards/card_01_phatane.jpg",
+        "vocab_card_visual": "A faded blue-gray knitted sock with a neat round torn hole at the front toe and a bright orange duck toe poking comically right out, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "When it gets cold, what are Maya and Leo doing with their woolen socks?",
+        "question_mr": "थंडी आल्यावर माया आणि लिओ लोकरीचे मोजे काय करतायत?",
+        "question_phonetic": "than-dee aa-lyaa-var Maya aa-ni Leo lo-ka-ree-chay mo-jay kaay kar-taayt?",
+        "question_audio_slug": "q_01_socks_wear",
+        "correct_sentence_mr": "बरोबर! थंडीपासून वाचायला माया आणि लिओ गरम लोकरीचे मोजे घालतायत.",
+        "correct_sentence_phonetic": "ba-ro-bar! than-dee-paa-soon vaa-chaay-laa Maya aa-ni Leo ga-ram lo-ka-ree-chay mo-jay ghaal-taayt.",
+        "correct_sentence_en": "Correct! To stay warm from the cold, Maya and Leo are putting on woolen socks.",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "अरेच्चा, मुलं मोजे फाडत नाहीत—बदकाचा जुना मोजा आधीच फाटलाय! माया आणि लिओ तर गरम मोजे घालतायत.",
+        "comedy_sentence_phonetic": "a-ray-chaa, mu-la mo-jay phaa-dat naa-heet—ba-da-kaa-chaa ju-naa mo-jaa aa-dheech phaat-laay! Maya aa-ni Leo tar ga-ram mo-jay ghaal-taayt.",
+        "comedy_sentence_en": "Oh my, the kids aren't tearing socks—Duck's old sock already tore! Maya and Leo are putting on warm socks.",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "घालतायत",
+          "phonetic": "ghaal-taayt",
+          "en": "Putting them on",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "फाडतायत!",
+          "phonetic": "phaad-taayt!",
+          "en": "Tearing them!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya is putting on socks.",
+        "target_mr": "माया मोजे घालतेय.",
+        "target_phonetic": "Maya mo-jay ghaal-tay.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (मोजे) + verb (घालतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "मोजे",
+            "phonetic": "mo-jay",
+            "en": "socks",
+            "audio_slug": "sq_moje"
+          },
+          {
+            "mr": "घालतेय.",
+            "phonetic": "ghaal-tay",
+            "en": "is putting on",
+            "audio_slug": "sq_ghaltey"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "फाटला",
+            "phonetic": "phaat-laa",
+            "en": "tore",
+            "audio_slug": "sq_phaatla"
+          },
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "थंडी आली. माया लोकरीचे मोजे घालतेय. लिओ घालतोय. बदकाचा मोजा फाटला! त्याला भोक पडलंय!",
+            "story_phonetic": "than-dee aa-lee. Maya lo-ka-ree-chay mo-jay ghaal-tay. Leo ghaal-toy. ba-da-kaa-chaa mo-jaa phaat-laa! tyaa-laa bhok pad-lay!",
+            "story_en": "It has started to get cold. Maya is putting on woolen socks. Leo is putting them on. Duck’s sock tore! It has a hole in it!",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "हळूहळू थंडी पडू लागली. माया आणि लिओ गरम लोकरीचे मोजे घालतायत. पण अरेरे, बदकाचा जुना मोजा पुढून फाटला—त्याला मोठं भोक पडलंय आणि बोट बाहेर आलंय!",
+            "story_phonetic": "ha-loo-ha-loo than-dee pa-doo laag-lee. Maya aa-ni Leo ga-ram lo-ka-ree-chay mo-jay ghaal-taayt. pan a-ray-ray, ba-da-kaa-chaa ju-naa mo-jaa pu-dhoon phaat-laa—tyaa-laa mo-tha bhok pad-lay aa-ni bot baa-hayr aa-lay!",
+            "story_en": "Slowly it started to get chilly. Maya and Leo are putting on warm woolen socks. Oh no, Duck’s old sock tore at the front—it has a big hole and a toe is poking right out!",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "बाहेर गार वारा सुटलाय आणि थंडी सुरू झालीये. माया आणि लिओ गालिच्यावर बसून मऊ लोकरीचे मोजे घालतायत. पण बिचाऱ्या बदकाचा जुना निळा मोजा पुढून चांगलाच फाटलाय—त्या मोठ्या भोकातून नारंगी बोट थेट बाहेर आलंय, आणि पक्षी भिंगातून ते नीट बघतोय!",
+            "story_phonetic": "baa-hayr gaar vaa-raa sut-laay aa-ni than-dee su-roo jhaa-lee-yay. Maya aa-ni Leo gaa-li-chyaa-var ba-soon ma-oo lo-ka-ree-chay mo-jay ghaal-taayt. pan bi-chaa-ryaa ba-da-kaa-chaa ju-naa ni-laa mo-jaa pu-dhoon chaang-laach phaat-laay—tyaa mo-thyaa bho-kaa-toon naa-ran-gee bot thayt baa-hayr aa-lay, aa-ni pak-shee bhin-gaa-toon tay neet bagh-toy!",
+            "story_en": "A chilly breeze is blowing outside and winter cold has begun. Maya and Leo sit on the rug putting on soft woolen socks. Poor Duck’s old blue sock has torn right open at the front—an orange toe pokes straight out of the big hole, and Bird is closely inspecting it through a magnifying glass!",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 36,
+          "cy": 58,
+          "rx": 18,
+          "ry": 26
+        },
+        "comedy": {
+          "cx": 74,
+          "cy": 72,
+          "rx": 20,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "maya_socks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya puts on woolen socks",
+          "region": {
+            "cx": 31,
+            "cy": 57,
+            "rx": 13,
+            "ry": 26
+          },
+          "match": {
+            "1": "माया लोकरीचे मोजे घालतेय."
+          }
+        },
+        {
+          "id": "leo_socks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo puts on woolen socks",
+          "region": {
+            "cx": 46,
+            "cy": 58,
+            "rx": 9,
+            "ry": 20
+          },
+          "match": {
+            "1": "लिओ घालतोय."
+          }
+        },
+        {
+          "id": "kids_socks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo put on warm woolen socks",
+          "region": {
+            "cx": 36,
+            "cy": 58,
+            "rx": 18,
+            "ry": 26
+          },
+          "match": {
+            "2": "माया आणि लिओ गरम लोकरीचे मोजे घालतायत.",
+            "3": "माया आणि लिओ गालिच्यावर बसून मऊ लोकरीचे मोजे घालतायत."
+          }
+        },
+        {
+          "id": "duck_torn_sock",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck stares at torn sock with toe poking out",
+          "region": {
+            "cx": 74,
+            "cy": 61,
+            "rx": 21,
+            "ry": 31
+          },
+          "match": {
+            "1": "बदकाचा मोजा फाटला! त्याला भोक पडलंय!",
+            "2": "पण अरेरे, बदकाचा जुना मोजा पुढून फाटला—त्याला मोठं भोक पडलंय आणि बोट बाहेर आलंय!",
+            "3": "पण बिचाऱ्या बदकाचा जुना निळा मोजा पुढून चांगलाच फाटलाय—त्या मोठ्या भोकातून नारंगी बोट थेट बाहेर आलंय, आणि पक्षी भिंगातून ते नीट बघतोय!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_sock_shopping",
+      "setting": "sock_shop",
+      "visual_summary": "Warm neighborhood woolen sock shop interior with honey-wood shelves and woven baskets filled with plain striped, dotted, and solid socks (zero signs or text anywhere). Mom, Maya, and Leo walk happily inside wearing outdoor winter coats and boots. At the low center basket, Silly Duck holds its old frayed blue-gray sock in one wing to compare while joyfully choosing a pair of butter-cream knitted woolen socks decorated with plump raised 3-D marigold-yellow, soft coral-pink, and sky-blue yarn flowers. Calling Bird perches on the basket rim wearing a tiny plaid winter scarf. Zero text.",
+      "calling_bird_accessory": "tiny plaid winter scarf",
+      "image": "assets/scenes/page_02.jpg",
+      "routine_word": {
+        "mr": "जाणे",
+        "translit": "Jāṇe",
+        "phonetic": "jaa-nay",
+        "en": "To Go",
+        "audio_slug": "mr_02_jaane",
+        "vocab_card_image": "assets/vocab_cards/card_02_jaane.jpg",
+        "vocab_card_visual": "Maya and Leo in cozy winter coats and outdoor boots walking cheerfully forward together along a warm wooden shop walkway, no text"
+      },
+      "comedy_word": {
+        "mr": "निवडणे",
+        "translit": "Nivaḍaṇe",
+        "phonetic": "ni-vad-nay",
+        "en": "To Choose / Pick Out",
+        "audio_slug": "mr_02_nivadane",
+        "vocab_card_image": "assets/vocab_cards/card_02_nivadane.jpg",
+        "vocab_card_visual": "Silly Duck happily picking up a pair of butter-cream woolen socks covered in plump 3-D pink, marigold, and blue yarn flowers from a basket of plain socks, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "To buy new socks, what are Maya and Leo doing with Mom toward the shop?",
+        "question_mr": "नवे मोजे घ्यायला माया आणि लिओ आईसोबत दुकानाकडे काय करतायत?",
+        "question_phonetic": "na-vay mo-jay ghyaay-laa Maya aa-ni Leo aa-ee-so-bat du-kaa-naa-ka-day kaay kar-taayt?",
+        "question_audio_slug": "q_02_shop_go",
+        "correct_sentence_mr": "बरोबर! सगळे बदकासाठी नवे मोजे घ्यायला दुकानाकडे जातायत.",
+        "correct_sentence_phonetic": "ba-ro-bar! sag-lay ba-da-kaa-saa-thee na-vay mo-jay ghyaay-laa du-kaa-naa-ka-day jaa-taayt.",
+        "correct_sentence_en": "Correct! Everyone is heading to the shop to get new socks for Duck.",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "अजून मोजे घेतलेच नाहीत, मग परततील कसे? सगळे दुकानात जातात—आणि तिथे बदक फुलांचे मोजे निवडतं!",
+        "comedy_sentence_phonetic": "a-joon mo-jay ghayt-laych naa-heet, mag pa-rat-teel ka-say? sag-lay du-kaa-naat jaa-taat—aa-ni ti-thay ba-dak phu-laan-chay mo-jay ni-vad-ta!",
+        "comedy_sentence_en": "They haven't bought the socks yet, so how could they head back? Everyone goes to the shop—and Duck chooses the flower socks!",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "जातायत",
+          "phonetic": "jaa-taayt",
+          "en": "Going",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "परततायत!",
+          "phonetic": "pa-rat-taayt!",
+          "en": "Heading back!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck chooses the flower socks.",
+        "target_mr": "बदक फुलांचे मोजे निवडतं.",
+        "target_phonetic": "ba-dak phu-laan-chay mo-jay ni-vad-ta.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + which (फुलांचे) + what (मोजे) + verb (निवडतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "फुलांचे",
+            "phonetic": "phu-laan-chay",
+            "en": "flower",
+            "audio_slug": "sq_phulaanche"
+          },
+          {
+            "mr": "मोजे",
+            "phonetic": "mo-jay",
+            "en": "socks",
+            "audio_slug": "sq_moje"
+          },
+          {
+            "mr": "निवडतं.",
+            "phonetic": "ni-vad-ta",
+            "en": "chooses",
+            "audio_slug": "sq_nivadta"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "जातेय",
+            "phonetic": "jaa-tay",
+            "en": "is going (f.)",
+            "audio_slug": "sq_jaatey"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "सगळे मोज्यांच्या दुकानात जातात. तिथे खूप मोजे आहेत! बदक फुलांचे मोजे निवडतं.",
+            "story_phonetic": "sag-lay mo-jyaan-chyaa du-kaa-naat jaa-taat. ti-thay khoop mo-jay aa-hayt! ba-dak phu-laan-chay mo-jay ni-vad-ta.",
+            "story_en": "Everyone goes to the sock shop. There are so many socks there! Duck chooses the flower socks.",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "त्यानंतर आई, माया, लिओ, बदक आणि पक्षी मोज्यांच्या दुकानात जातात. बदक साधे मोजे सोडून छान फुलांचे मोजे निवडतं!",
+            "story_phonetic": "tyaa-nan-tar aa-ee, Maya, Leo, ba-dak aa-ni pak-shee mo-jyaan-chyaa du-kaa-naat jaa-taat. ba-dak saa-dhay mo-jay so-doon chhaan phu-laan-chay mo-jay ni-vad-ta!",
+            "story_en": "Afterward Mom, Maya, Leo, Duck, and Bird go to the sock shop. Duck skips the plain socks and chooses pretty flower socks!",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "त्यानंतर आई, माया, लिओ, बदक आणि पक्षी जवळच्या मोज्यांच्या दुकानात जातात. तिथे रंगीबेरंगी मोज्यांच्या रांगा आहेत! पण बदक सगळे साधे मोजे सोडून उठावदार लोकरीच्या फुलांचे मोजे आनंदाने निवडतं!",
+            "story_phonetic": "tyaa-nan-tar aa-ee, Maya, Leo, ba-dak aa-ni pak-shee ja-val-chyaa mo-jyaan-chyaa du-kaa-naat jaa-taat. ti-thay ran-gee-bay-ran-gee mo-jyaan-chyaa raan-gaa aa-hayt! pan ba-dak sag-lay saa-dhay mo-jay so-doon oo-thaav-daar lo-ka-ree-chyaa phu-laan-chay mo-jay aa-nan-daa-nay ni-vad-ta!",
+            "story_en": "Afterward Mom, Maya, Leo, Duck, and Bird go to the neighborhood sock shop. There are rows of colorful socks! But Duck leaves all the plain socks behind and happily chooses woolen socks with bouncy 3-D flowers!",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.68
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 27,
+          "cy": 52,
+          "rx": 22,
+          "ry": 42
+        },
+        "comedy": {
+          "cx": 66,
+          "cy": 61,
+          "rx": 17,
+          "ry": 30
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "family_shop",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Family goes to the sock shop",
+          "region": {
+            "cx": 27,
+            "cy": 52,
+            "rx": 22,
+            "ry": 42
+          },
+          "match": {
+            "1": "सगळे मोज्यांच्या दुकानात जातात.",
+            "2": "त्यानंतर आई, माया, लिओ, बदक आणि पक्षी मोज्यांच्या दुकानात जातात.",
+            "3": "त्यानंतर आई, माया, लिओ, बदक आणि पक्षी जवळच्या मोज्यांच्या दुकानात जातात."
+          }
+        },
+        {
+          "id": "sock_rows",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Shelves and baskets full of socks",
+          "region": {
+            "cx": 90,
+            "cy": 47,
+            "rx": 10,
+            "ry": 35
+          },
+          "match": {
+            "1": "तिथे खूप मोजे आहेत!",
+            "3": "तिथे रंगीबेरंगी मोज्यांच्या रांगा आहेत!"
+          }
+        },
+        {
+          "id": "duck_chooses",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck chooses 3-D flower socks",
+          "region": {
+            "cx": 71,
+            "cy": 61,
+            "rx": 22,
+            "ry": 31
+          },
+          "match": {
+            "1": "बदक फुलांचे मोजे निवडतं.",
+            "2": "बदक साधे मोजे सोडून छान फुलांचे मोजे निवडतं!",
+            "3": "पण बदक सगळे साधे मोजे सोडून उठावदार लोकरीच्या फुलांचे मोजे आनंदाने निवडतं!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_loves_shows_socks",
+      "setting": "living_room",
+      "visual_summary": "Warm living-room braided rug. Back home from the shop, Silly Duck is wearing its new butter-cream 3-D flower woolen socks on both feet! Duck balances proudly on one foot and lifts the other flowered foot high toward Mom, Maya, and Leo, beaming with joy. Mom (oatmeal cardigan over ochre top), Maya, and Leo clap gently with delighted smiles. Calling Bird perches on the sofa arm admiring the socks in a tiny artist beret. Zero text.",
+      "calling_bird_accessory": "tiny artist beret",
+      "image": "assets/scenes/page_03.jpg",
+      "routine_word": {
+        "mr": "दाखवणे",
+        "translit": "Dākhavaṇe",
+        "phonetic": "daa-khav-nay",
+        "en": "To Show",
+        "audio_slug": "mr_03_dakhavane",
+        "vocab_card_image": "assets/vocab_cards/card_03_dakhavane.jpg",
+        "vocab_card_visual": "Silly Duck standing proudly on one webbed foot lifting its other foot high to show off a butter-cream woolen sock with 3-D yarn flowers, no text"
+      },
+      "comedy_word": {
+        "mr": "आवडणे",
+        "translit": "Āvaḍaṇe",
+        "phonetic": "aa-vad-nay",
+        "en": "To Like / Love",
+        "audio_slug": "mr_03_aavadane",
+        "vocab_card_image": "assets/vocab_cards/card_03_aavadane.jpg",
+        "vocab_card_visual": "Silly Duck hugging its plump 3-D flower woolen socks close to its chest with blissful closed smiling eyes and soft golden sparkles, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Wearing its new socks every day, what is Duck doing to everyone?",
+        "question_mr": "रोज नवे मोजे घालून बदक सगळ्यांना काय करतंय?",
+        "question_phonetic": "roj na-vay mo-jay ghaa-loon ba-dak sag-lyaan-naa kaay kar-tay?",
+        "question_audio_slug": "q_03_duck_show",
+        "correct_sentence_mr": "हो! बदकाला नवे मोजे खूप आवडतात, म्हणून ते रोज सगळ्यांना दाखवतंय.",
+        "correct_sentence_phonetic": "ho! ba-da-kaa-laa na-vay mo-jay khoop aa-vad-taat, mha-noon tay roj sag-lyaan-naa daa-khav-tay.",
+        "correct_sentence_en": "Yes! Duck loves the new socks so much, so it shows them off to everyone every day.",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "लपवतंय कुठे! बदकाला नवे फुलांचे मोजे इतके आवडतात की ते रोज अभिमानाने सगळ्यांना दाखवतंय!",
+        "comedy_sentence_phonetic": "la-pav-tay ku-thay! ba-da-kaa-laa na-vay phu-laan-chay mo-jay it-kay aa-vad-taat kee tay roj a-bhi-maa-naa-nay sag-lyaan-naa daa-khav-tay!",
+        "comedy_sentence_en": "Hiding them? No way! Duck loves its new flower socks so much that it proudly shows them off to everyone every day!",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "दाखवतंय",
+          "phonetic": "daa-khav-tay",
+          "en": "Showing them off",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "लपवतंय!",
+          "phonetic": "la-pav-tay!",
+          "en": "Hiding them!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck shows the new socks.",
+        "target_mr": "बदक नवे मोजे दाखवतं.",
+        "target_phonetic": "ba-dak na-vay mo-jay daa-khav-ta.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (बदक) + which (नवे) + what (मोजे) + verb (दाखवतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "नवे",
+            "phonetic": "na-vay",
+            "en": "new",
+            "audio_slug": "sq_nave"
+          },
+          {
+            "mr": "मोजे",
+            "phonetic": "mo-jay",
+            "en": "socks",
+            "audio_slug": "sq_moje"
+          },
+          {
+            "mr": "दाखवतं.",
+            "phonetic": "daa-khav-ta",
+            "en": "shows",
+            "audio_slug": "sq_daakhavta"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "आवडतात",
+            "phonetic": "aa-vad-taat",
+            "en": "likes / loves",
+            "audio_slug": "sq_aavadtaat"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदकाला नवे मोजे खूप आवडतात! ते मोजे रोज घालतं. सगळ्यांना अभिमानाने दाखवतं!",
+            "story_phonetic": "ba-da-kaa-laa na-vay mo-jay khoop aa-vad-taat! tay mo-jay roj ghaal-ta. sag-lyaan-naa a-bhi-maa-naa-nay daa-khav-ta!",
+            "story_en": "Duck loves the new socks so much! It wears them every day. It proudly shows them to everyone!",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "घरी आल्यावर बदकाला नवे फुलांचे मोजे खूप आवडतात! ते रोज तेच मोजे घालतं आणि माया, लिओ व आईला अभिमानाने दाखवतं.",
+            "story_phonetic": "gha-ree aa-lyaa-var ba-da-kaa-laa na-vay phu-laan-chay mo-jay khoop aa-vad-taat! tay roj taych mo-jay ghaal-ta aa-ni Maya, Leo va aa-ee-laa a-bhi-maa-naa-nay daa-khav-ta.",
+            "story_en": "Back home, Duck loves the new flower socks so much! It wears the same socks every day and proudly shows them to Maya, Leo, and Mom.",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "घरी आल्यापासून बदकाला हे नवे फुलांचे मोजे इतके आवडतात की ते रोज तेच मोजे घालतं! गालिच्यावर पाय उंच करून ते आई, माया, लिओ आणि पक्ष्याला आपली टपोरी फुलं अभिमानाने दाखवतं!",
+            "story_phonetic": "gha-ree aa-lyaa-paa-soon ba-da-kaa-laa hay na-vay phu-laan-chay mo-jay it-kay aa-vad-taat kee tay roj taych mo-jay ghaal-ta! gaa-li-chyaa-var paay oon-cha ka-roon tay aa-ee, Maya, Leo aa-ni pak-shyaa-laa aap-lee ta-po-ree phu-la a-bhi-maa-naa-nay daa-khav-ta!",
+            "story_en": "Ever since coming home, Duck loves these new flower socks so much that it wears them every single day! Lifting a foot high on the rug, it proudly shows off the plump yarn flowers to Mom, Maya, Leo, and Bird!",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 64,
+          "cy": 61,
+          "rx": 14,
+          "ry": 29
+        },
+        "comedy": {
+          "cx": 67,
+          "cy": 50,
+          "rx": 13,
+          "ry": 21
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "duck_loves",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck loves the new flower socks",
+          "region": {
+            "cx": 67,
+            "cy": 51,
+            "rx": 13,
+            "ry": 22
+          },
+          "match": {
+            "1": "बदकाला नवे मोजे खूप आवडतात! ते मोजे रोज घालतं.",
+            "2": "घरी आल्यावर बदकाला नवे फुलांचे मोजे खूप आवडतात!",
+            "3": "घरी आल्यापासून बदकाला हे नवे फुलांचे मोजे इतके आवडतात की ते रोज तेच मोजे घालतं!"
+          }
+        },
+        {
+          "id": "duck_shows",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck proudly shows the flower socks",
+          "region": {
+            "cx": 48,
+            "cy": 56,
+            "rx": 31,
+            "ry": 37
+          },
+          "match": {
+            "1": "सगळ्यांना अभिमानाने दाखवतं!",
+            "2": "ते रोज तेच मोजे घालतं आणि माया, लिओ व आईला अभिमानाने दाखवतं.",
+            "3": "गालिच्यावर पाय उंच करून ते आई, माया, लिओ आणि पक्ष्याला आपली टपोरी फुलं अभिमानाने दाखवतं!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_socks_lost",
+      "setting": "bedroom",
+      "visual_summary": "Cozy morning bedroom. Duck’s woven sleeping basket sits on the warm braided rug—completely empty beside it where the socks usually wait! Bare-footed Silly Duck stands beside the empty spot with both wings on its cheeks in comical surprise. Maya and Leo look curiously beside the toy basket and bed edge searching for the missing flower socks. Calling Bird perches on the footboard putting on a tiny plaid deerstalker detective cap. Zero text.",
+      "calling_bird_accessory": "tiny plaid deerstalker detective cap",
+      "image": "assets/scenes/page_04.jpg",
+      "routine_word": {
+        "mr": "शोधणे",
+        "translit": "Shodhaṇe",
+        "phonetic": "shodh-nay",
+        "en": "To Search / Look For",
+        "audio_slug": "mr_04_shodhane",
+        "vocab_card_image": "assets/vocab_cards/card_04_shodhane.jpg",
+        "vocab_card_visual": "Maya and Leo peering curiously around a bedroom rug and toy basket looking for something missing, no text"
+      },
+      "comedy_word": {
+        "mr": "हरवणे",
+        "translit": "Haravaṇe",
+        "phonetic": "ha-rav-nay",
+        "en": "To Get Lost",
+        "audio_slug": "mr_04_haravane",
+        "vocab_card_image": "assets/vocab_cards/card_04_haravane.jpg",
+        "vocab_card_visual": "An empty woven duck sleeping basket on cream floor with bare-footed Silly Duck gasping with both wings on its cheeks and a tiny dotted outline where socks used to sit, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "When the flower socks are nowhere in sight, what does everyone do?",
+        "question_mr": "फुलांचे मोजे न दिसल्यावर सगळे काय करतात?",
+        "question_phonetic": "phu-laan-chay mo-jay na dis-lyaa-var sag-lay kaay kar-taat?",
+        "question_audio_slug": "q_04_socks_search",
+        "correct_sentence_mr": "बरोबर! फुलांचे मोजे हरवलेत, म्हणून सगळे मिळून त्यांना शोधतात.",
+        "correct_sentence_phonetic": "ba-ro-bar! phu-laan-chay mo-jay ha-rav-layt, mha-noon sag-lay mi-loon tyaan-naa shodh-taat.",
+        "correct_sentence_en": "Correct! The flower socks are lost, so everyone searches for them together.",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "अरेच्चा, सगळे हरवले नाहीत—फक्त बदकाचे मोजे हरवलेत! सगळे मिळून मोजे शोधतात.",
+        "comedy_sentence_phonetic": "a-ray-chaa, sag-lay ha-rav-lay naa-heet—phak-ta ba-da-kaa-chay mo-jay ha-rav-layt! sag-lay mi-loon mo-jay shodh-taat.",
+        "comedy_sentence_en": "Oh my, everyone isn't lost—only Duck's socks got lost! Everyone searches for the socks together.",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "शोधतात",
+          "phonetic": "shodh-taat",
+          "en": "Search",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "हरवतात!",
+          "phonetic": "ha-rav-taat!",
+          "en": "Get lost!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck’s socks got lost!",
+        "target_mr": "बदकाचे मोजे हरवले!",
+        "target_phonetic": "ba-da-kaa-chay mo-jay ha-rav-lay!",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Whose (बदकाचे) + what (मोजे) + verb (हरवले!) at the end!",
+        "tokens": [
+          {
+            "mr": "बदकाचे",
+            "phonetic": "ba-da-kaa-chay",
+            "en": "Duck’s",
+            "audio_slug": "sq_badkache"
+          },
+          {
+            "mr": "मोजे",
+            "phonetic": "mo-jay",
+            "en": "socks",
+            "audio_slug": "sq_moje"
+          },
+          {
+            "mr": "हरवले!",
+            "phonetic": "ha-rav-lay",
+            "en": "got lost",
+            "audio_slug": "sq_haravle"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "खुर्ची",
+            "phonetic": "khur-chee",
+            "en": "chair",
+            "audio_slug": "sq_khurchi"
+          },
+          {
+            "mr": "शोधतेय",
+            "phonetic": "shodh-tay",
+            "en": "is searching (f.)",
+            "audio_slug": "sq_shodhtey"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "एके दिवशी मोजे हरवले! बदकाचे मोजे कुठेच नाहीत. सगळे मोजे शोधतात.",
+            "story_phonetic": "ay-kay div-shee mo-jay ha-rav-lay! ba-da-kaa-chay mo-jay ku-thaych naa-heet. sag-lay mo-jay shodh-taat.",
+            "story_en": "One day the socks got lost! Duck’s socks are nowhere to be seen. Everyone searches for the socks.",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "एके दिवशी सकाळी बदकाचे फुलांचे मोजे हरवले! टोपलीजवळ मोजे कुठेच नाहीत. माया, लिओ आणि बदक सगळीकडे मोजे शोधतात.",
+            "story_phonetic": "ay-kay div-shee sa-kaa-lee ba-da-kaa-chay phu-laan-chay mo-jay ha-rav-lay! to-pa-lee-ja-val mo-jay ku-thaych naa-heet. Maya, Leo aa-ni ba-dak sag-lee-ka-day mo-jay shodh-taat.",
+            "story_en": "One morning Duck’s flower socks got lost! The socks are nowhere near the basket. Maya, Leo, and Duck search everywhere for the socks.",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "एके दिवशी थंडगार सकाळी बदक टोपलीतून बाहेर आलं. पण त्याचे लाडके फुलांचे मोजे हरवले होते! आजूबाजूला मोजे कुठेच दिसत नाहीत. मग पक्षी गुप्तहेराची टोपी घालतो आणि सगळे मिळून घरभर मोजे शोधायला निघतात!",
+            "story_phonetic": "ay-kay div-shee than-da-gaar sa-kaa-lee ba-dak to-pa-lee-toon baa-hayr aa-la. pan tyaa-chay laad-kay phu-laan-chay mo-jay ha-rav-lay ho-tay! aa-joo-baa-joo-laa mo-jay ku-thaych di-sat naa-heet. mag pak-shee gup-ta-hay-raa-chee to-pee ghaal-to aa-ni sag-lay mi-loon ghar-bhar mo-jay sho-dhaay-laa nigh-taat!",
+            "story_en": "One chilly morning Duck stepped out of its basket. But its beloved flower socks were lost! Nowhere around are the socks in sight. Then Bird puts on a detective cap and everyone sets off to search the whole house!",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.5
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 40,
+          "cy": 57,
+          "rx": 23,
+          "ry": 26
+        },
+        "comedy": {
+          "cx": 81,
+          "cy": 67,
+          "rx": 18,
+          "ry": 28
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "empty_basket",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Empty basket spot — flower socks lost",
+          "region": {
+            "cx": 81,
+            "cy": 67,
+            "rx": 18,
+            "ry": 28
+          },
+          "match": {
+            "1": "एके दिवशी मोजे हरवले! बदकाचे मोजे कुठेच नाहीत.",
+            "2": "एके दिवशी सकाळी बदकाचे फुलांचे मोजे हरवले! टोपलीजवळ मोजे कुठेच नाहीत.",
+            "3": "पण त्याचे लाडके फुलांचे मोजे हरवले होते! आजूबाजूला मोजे कुठेच दिसत नाहीत."
+          }
+        },
+        {
+          "id": "everyone_searches",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Bird puts on detective cap & everyone searches",
+          "region": {
+            "cx": 40,
+            "cy": 57,
+            "rx": 23,
+            "ry": 26
+          },
+          "match": {
+            "1": "सगळे मोजे शोधतात.",
+            "2": "माया, लिओ आणि बदक सगळीकडे मोजे शोधतात.",
+            "3": "मग पक्षी गुप्तहेराची टोपी घालतो आणि सगळे मिळून घरभर मोजे शोधायला निघतात!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_lift_chair",
+      "setting": "living_room",
+      "visual_summary": "Living-room search. On the left, Maya bends neatly down at the waist looking under a low wooden side table while Leo kneels helping her peer underneath. On the right, chubby bare-footed Silly Duck puffs out its cheeks and hilariously lifts an entire light wooden armchair straight up off the floor—with Calling Bird in its plaid detective cap perched serenely on the seat! Underneath the lifted chair sits only one stray round wooden button on the rug. Zero text.",
+      "calling_bird_accessory": "plaid detective cap (riding serenely atop lifted chair seat!)",
+      "image": "assets/scenes/page_05.jpg",
+      "routine_word": {
+        "mr": "वाकणे",
+        "translit": "Vākaṇe",
+        "phonetic": "vaak-nay",
+        "en": "To Bend Down",
+        "audio_slug": "mr_05_vaakane",
+        "vocab_card_image": "assets/vocab_cards/card_05_vaakane.jpg",
+        "vocab_card_visual": "Maya bending neatly down from the waist to peek under a low wooden side table on a woven rug, no text"
+      },
+      "comedy_word": {
+        "mr": "उचलणे",
+        "translit": "Uchalaṇe",
+        "phonetic": "oo-chal-nay",
+        "en": "To Lift / Pick Up",
+        "audio_slug": "mr_05_uchalane",
+        "vocab_card_image": "assets/vocab_cards/card_05_uchalane.jpg",
+        "vocab_card_visual": "Chubby bare-footed Silly Duck with puffed determined cheeks lifting an entire wooden chair straight up off the floor while Calling Bird sits calmly on the seat, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is Maya doing to look under the table?",
+        "question_mr": "टेबलाखाली बघायला माया काय करतेय?",
+        "question_phonetic": "tay-ba-laa-khaa-lee ba-ghaay-laa Maya kaay kar-tay?",
+        "question_audio_slug": "q_05_maya_bend",
+        "correct_sentence_mr": "बरोबर! टेबलाखाली मोजे बघायला माया खाली वाकतेय.",
+        "correct_sentence_phonetic": "ba-ro-bar! tay-ba-laa-khaa-lee mo-jay ba-ghaay-laa Maya khaa-lee vaak-tay.",
+        "correct_sentence_en": "Correct! Maya is bending down to look for the socks under the table.",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "माया टेबल उचलत नाही—ती फक्त वाकतेय! अख्खी खुर्ची तर बदक उचलतंय!",
+        "comedy_sentence_phonetic": "Maya tay-bal oo-cha-lat naa-hee—tee phak-ta vaak-tay! akh-khee khur-chee tar ba-dak oo-chal-tay!",
+        "comedy_sentence_en": "Maya isn't lifting the table—she's only bending down! Duck is the one lifting the whole chair!",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "वाकतेय",
+          "phonetic": "vaak-tay",
+          "en": "Bending down",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "उचलतेय!",
+          "phonetic": "oo-chal-tay!",
+          "en": "Lifting!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is lifting the chair.",
+        "target_mr": "बदक खुर्ची उचलतंय.",
+        "target_phonetic": "ba-dak khur-chee oo-chal-tay.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + what (खुर्ची) + verb (उचलतंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "खुर्ची",
+            "phonetic": "khur-chee",
+            "en": "chair",
+            "audio_slug": "sq_khurchi"
+          },
+          {
+            "mr": "उचलतंय.",
+            "phonetic": "oo-chal-tay",
+            "en": "is lifting",
+            "audio_slug": "sq_uchaltay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "वाकतेय",
+            "phonetic": "vaak-tay",
+            "en": "is bending down",
+            "audio_slug": "sq_vaaktey"
+          },
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया टेबलाखाली बघायला वाकतेय. बदक तर अख्खी खुर्ची उचलतंय! तिथे मोजे नाहीत.",
+            "story_phonetic": "Maya tay-ba-laa-khaa-lee ba-ghaay-laa vaak-tay. ba-dak tar akh-khee khur-chee oo-chal-tay! ti-thay mo-jay naa-heet.",
+            "story_en": "Maya is bending down to look under the table. Duck is lifting the whole chair! No socks are there.",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "मोजे सापडतात का बघायला माया टेबलाखाली वाकतेय. पण बदक मात्र जोरात अख्खी लाकडी खुर्ची उचलतंय! खुर्चीखाली फक्त एक बटण आहे.",
+            "story_phonetic": "mo-jay saa-pad-taat kaa ba-ghaay-laa Maya tay-ba-laa-khaa-lee vaak-tay. pan ba-dak maa-tra jo-raat akh-khee laak-dee khur-chee oo-chal-tay! khur-chee-khaa-lee phak-ta ayk ba-tan aa-hay.",
+            "story_en": "Maya bends down under the table to see if the socks are there. Meanwhile Duck lifts the entire wooden chair with all its might! Under the chair is only a single button.",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "दिवाणखान्यात माया टेबलाखाली नीट बघायला खाली वाकतेय आणि लिओ बाजूला मदत करतोय. पण बदक गाल फुगवून अख्खी लाकडी खुर्चीच वर उचलतंय—आणि वर खुर्चीवर पक्षी आरामात बसलाय! खाली मात्र एकच बटण आहे.",
+            "story_phonetic": "di-vaan-khaa-nyaat Maya tay-ba-laa-khaa-lee neet ba-ghaay-laa khaa-lee vaak-tay aa-ni Leo baa-joo-laa ma-dat kar-toy. pan ba-dak gaal phu-ga-voon akh-khee laak-dee khur-cheech var oo-chal-tay—aa-ni var khur-chee-var pak-shee aa-raa-maat bas-laay! khaa-lee maa-tra ay-kach ba-tan aa-hay.",
+            "story_en": "In the living room Maya bends down to look carefully under the table while Leo helps beside her. But Duck puffs out its cheeks and lifts the entire wooden chair—with Bird sitting comfortably right on top! Underneath is only one button.",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.42
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 32,
+          "cy": 58,
+          "rx": 13,
+          "ry": 24
+        },
+        "comedy": {
+          "cx": 76,
+          "cy": 49,
+          "rx": 19,
+          "ry": 38
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "maya_bends",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya bends down under the table",
+          "region": {
+            "cx": 36,
+            "cy": 58,
+            "rx": 19,
+            "ry": 24
+          },
+          "match": {
+            "1": "माया टेबलाखाली बघायला वाकतेय.",
+            "2": "मोजे सापडतात का बघायला माया टेबलाखाली वाकतेय.",
+            "3": "दिवाणखान्यात माया टेबलाखाली नीट बघायला खाली वाकतेय आणि लिओ बाजूला मदत करतोय."
+          }
+        },
+        {
+          "id": "duck_lifts_chair",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck lifts the whole chair with Bird on top",
+          "region": {
+            "cx": 76,
+            "cy": 49,
+            "rx": 19,
+            "ry": 38
+          },
+          "match": {
+            "1": "बदक तर अख्खी खुर्ची उचलतंय!",
+            "2": "पण बदक मात्र जोरात अख्खी लाकडी खुर्ची उचलतंय!",
+            "3": "पण बदक गाल फुगवून अख्खी लाकडी खुर्चीच वर उचलतंय—आणि वर खुर्चीवर पक्षी आरामात बसलाय!"
+          }
+        },
+        {
+          "id": "only_button",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Empty rug — only one stray button",
+          "region": {
+            "cx": 58,
+            "cy": 80,
+            "rx": 6,
+            "ry": 6
+          },
+          "match": {
+            "1": "तिथे मोजे नाहीत.",
+            "2": "खुर्चीखाली फक्त एक बटण आहे.",
+            "3": "खाली मात्र एकच बटण आहे."
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_pull_curtain",
+      "setting": "living_room",
+      "visual_summary": "Living-room tall sunny-cool window framed by long cream-floral curtains. Bare-footed Silly Duck grips one curtain edge with its beak and wing, leaning backward comically to pull it wide open. Beside it, Leo leans around the curtain edge peeking curiously behind—finding only a terracotta pot of orange marigolds on the low sill! Maya watches smiling behind Leo. Outside the glass windowpane, Calling Bird in its plaid detective cap peeks right back in! Zero text.",
+      "calling_bird_accessory": "plaid detective cap (peeking back through the window glass from outside)",
+      "image": "assets/scenes/page_06.jpg",
+      "routine_word": {
+        "mr": "डोकावणे",
+        "translit": "Ḍokāvaṇe",
+        "phonetic": "do-kaav-nay",
+        "en": "To Peek",
+        "audio_slug": "mr_06_dokavane",
+        "vocab_card_image": "assets/vocab_cards/card_06_dokavane.jpg",
+        "vocab_card_visual": "Leo gently leaning around the edge of a soft cream-floral window curtain peeking curiously behind it, no text"
+      },
+      "comedy_word": {
+        "mr": "ओढणे",
+        "translit": "Oḍhaṇe",
+        "phonetic": "odh-nay",
+        "en": "To Pull",
+        "audio_slug": "mr_06_odhane",
+        "vocab_card_image": "assets/vocab_cards/card_06_odhane.jpg",
+        "vocab_card_visual": "Bare-footed Silly Duck gripping a tall warm cream-floral curtain in its beak and wings, pulling it wide open with comical determination, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "To see if the socks are behind the curtain, what is Leo doing?",
+        "question_mr": "पडद्यामागे मोजे आहेत का, म्हणून लिओ काय करतोय?",
+        "question_phonetic": "pad-dyaa-maa-gay mo-jay aa-hayt kaa, mha-noon Leo kaay kar-toy?",
+        "question_audio_slug": "q_06_leo_peek",
+        "correct_sentence_mr": "हो! पडद्यामागे मोजे आहेत का बघायला लिओ डोकावतोय.",
+        "correct_sentence_phonetic": "ho! pad-dyaa-maa-gay mo-jay aa-hayt kaa ba-ghaay-laa Leo do-kaav-toy.",
+        "correct_sentence_en": "Yes! Leo is peeking behind the curtain to check for the socks.",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "पडदा लिओ नाही, बदक जोरात ओढतंय! लिओ तर पडद्यामागे हळूच डोकावतोय.",
+        "comedy_sentence_phonetic": "pad-daa Leo naa-hee, ba-dak jo-raat odh-tay! Leo tar pad-dyaa-maa-gay ha-looch do-kaav-toy.",
+        "comedy_sentence_en": "It's not Leo pulling the curtain, Duck is pulling it hard! Leo is gently peeking behind the curtain.",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "डोकावतोय",
+          "phonetic": "do-kaav-toy",
+          "en": "Peeking",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "ओढतोय!",
+          "phonetic": "odh-toy!",
+          "en": "Pulling!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is pulling the curtain.",
+        "target_mr": "बदक पडदा ओढतंय.",
+        "target_phonetic": "ba-dak pad-daa odh-tay.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + what (पडदा) + verb (ओढतंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "पडदा",
+            "phonetic": "pad-daa",
+            "en": "curtain",
+            "audio_slug": "sq_parda"
+          },
+          {
+            "mr": "ओढतंय.",
+            "phonetic": "odh-tay",
+            "en": "is pulling",
+            "audio_slug": "sq_odhtay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "डोकावतोय",
+            "phonetic": "do-kaav-toy",
+            "en": "is peeking",
+            "audio_slug": "sq_dokaavtoy"
+          },
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक खिडकीचा पडदा ओढतंय. लिओ पडद्यामागे डोकावतोय! तिथेही मोजे नाहीत.",
+            "story_phonetic": "ba-dak khid-kee-chaa pad-daa odh-tay. Leo pad-dyaa-maa-gay do-kaav-toy! ti-thay-hee mo-jay naa-heet.",
+            "story_en": "Duck is pulling the window curtain. Leo is peeking behind the curtain! No socks there either.",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "पुढे बदक खिडकीचा लांब पडदा जोरात ओढून उघडतंय. लिओ हळूच पडद्यामागे डोकावतोय! पण तिथे फक्त झेंडूची कुंडी आहे.",
+            "story_phonetic": "pu-dhay ba-dak khid-kee-chaa laamb pad-daa jo-raat o-dhoon oo-ghad-tay. Leo ha-looch pad-dyaa-maa-gay do-kaav-toy! pan ti-thay phak-ta jhayn-doo-chee kun-dee aa-hay.",
+            "story_en": "Next Duck pulls the long window curtain wide open. Leo peeks gently behind the curtain! Only a pot of marigolds is there.",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "त्यानंतर खिडकीजवळ जाऊन बदक चोचीने लांब पडदा जोरात ओढून बाजूला करतंय. लिओ उत्सुकतेने पडद्यामागे डोकावतोय, आणि बाहेरच्या काचेतून पक्षी परत आत डोकावतोय! पण तिथेही फुलांचे मोजे नाहीत.",
+            "story_phonetic": "tyaa-nan-tar khid-kee-ja-val jaa-oon ba-dak cho-chee-nay laamb pad-daa jo-raat o-dhoon baa-joo-laa kar-tay. Leo oot-su-ka-tay-nay pad-dyaa-maa-gay do-kaav-toy, aa-ni baa-hayr-chyaa kaa-chay-toon pak-shee pa-rat aat do-kaav-toy! pan ti-thay-hee phu-laan-chay mo-jay naa-heet.",
+            "story_en": "Then heading to the window, Duck grips the long curtain in its beak and pulls it wide aside. Leo peeks eagerly behind the curtain, and through the windowpane Bird peeks right back in! Still no flower socks there.",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.42
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 35,
+          "cy": 61,
+          "rx": 10,
+          "ry": 23
+        },
+        "comedy": {
+          "cx": 63,
+          "cy": 64,
+          "rx": 16,
+          "ry": 25
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "duck_pulls",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck pulls the long curtain open",
+          "region": {
+            "cx": 63,
+            "cy": 64,
+            "rx": 16,
+            "ry": 25
+          },
+          "match": {
+            "1": "बदक खिडकीचा पडदा ओढतंय.",
+            "2": "पुढे बदक खिडकीचा लांब पडदा जोरात ओढून उघडतंय.",
+            "3": "त्यानंतर खिडकीजवळ जाऊन बदक चोचीने लांब पडदा जोरात ओढून बाजूला करतंय."
+          }
+        },
+        {
+          "id": "leo_peeks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo peeks behind the curtain",
+          "region": {
+            "cx": 30,
+            "cy": 57,
+            "rx": 17,
+            "ry": 29
+          },
+          "match": {
+            "1": "लिओ पडद्यामागे डोकावतोय!",
+            "2": "लिओ हळूच पडद्यामागे डोकावतोय!",
+            "3": "लिओ उत्सुकतेने पडद्यामागे डोकावतोय, आणि बाहेरच्या काचेतून पक्षी परत आत डोकावतोय!"
+          }
+        },
+        {
+          "id": "marigold_pot",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Only a marigold pot behind the curtain",
+          "region": {
+            "cx": 17,
+            "cy": 52,
+            "rx": 7,
+            "ry": 12
+          },
+          "match": {
+            "1": "तिथेही मोजे नाहीत.",
+            "2": "पण तिथे फक्त झेंडूची कुंडी आहे.",
+            "3": "पण तिथेही फुलांचे मोजे नाहीत."
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_climb_wall",
+      "setting": "hallway",
+      "visual_summary": "Sunlit hallway with cream wainscoting, a high wooden wall shelf, and coat hooks holding a scarf (no socks!). Bare-footed Silly Duck flaps earnestly scrambling up the left side of the wainscoting wall with one wing shielding its eyes as it peers intently across the high shelf and coat hooks searching for its missing flower socks, while Calling Bird in its plaid detective cap hovers right beside the hooks holding a tiny magnifying glass. Maya and Leo stand firmly and safely with BOTH feet flat on the hallway runner rug below, looking upward with calm open hands beckoning Duck down. On the right side, Duck gently flutters downward toward the soft rug after seeing no socks up there. Zero text.",
+      "calling_bird_accessory": "plaid detective cap (hovering right beside the coat hooks holding tiny magnifying glass)",
+      "image": "assets/scenes/page_07.jpg",
+      "routine_word": {
+        "mr": "उतरणे",
+        "translit": "Utaraṇe",
+        "phonetic": "oo-tar-nay",
+        "en": "To Climb Down",
+        "audio_slug": "mr_07_utarane",
+        "vocab_card_image": "assets/vocab_cards/card_07_utarane.jpg",
+        "vocab_card_visual": "Silly Duck fluttering gently downward with spread wings toward a safe hallway rug, downward motion lines, no text"
+      },
+      "comedy_word": {
+        "mr": "चढणे",
+        "translit": "Chaḍhaṇe",
+        "phonetic": "chadh-nay",
+        "en": "To Climb Up",
+        "audio_slug": "mr_07_chadhane",
+        "vocab_card_image": "assets/vocab_cards/card_07_chadhane.jpg",
+        "vocab_card_visual": "Bare-footed Silly Duck flapping earnestly as it scrambles straight up a cream wainscoting hallway wall like a chubby gecko, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is Maya telling Duck to do from the wall?",
+        "question_mr": "माया बदकाला भिंतीवरून काय करायला सांगतेय?",
+        "question_phonetic": "Maya ba-da-kaa-laa bhin-tee-va-roon kaay ka-raay-laa saang-tay?",
+        "question_audio_slug": "q_07_maya_down",
+        "correct_sentence_mr": "बरोबर! माया बदकाला भिंतीवरून हळू खाली उतरायला सांगतेय.",
+        "correct_sentence_phonetic": "ba-ro-bar! Maya ba-da-kaa-laa bhin-tee-va-roon ha-loo khaa-lee oo-ta-raay-laa saang-tay.",
+        "correct_sentence_en": "Correct! Maya is telling Duck to slowly climb back down from the wall.",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "माया वर जायला सांगत नाही—बदक स्वतःच भिंतीवर चढतंय! माया त्याला खाली उतरायला सांगतेय.",
+        "comedy_sentence_phonetic": "Maya var jaay-laa saan-gat naa-hee—ba-dak sva-taach bhin-tee-var chadh-tay! Maya tyaa-laa khaa-lee oo-ta-raay-laa saang-tay.",
+        "comedy_sentence_en": "Maya isn't telling it to go up—Duck climbed up the wall all by itself! Maya is telling it to come down.",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "उतरायला",
+          "phonetic": "oo-ta-raay-laa",
+          "en": "To come down",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "चढायला!",
+          "phonetic": "cha-dhaay-laa!",
+          "en": "To climb up!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck is climbing up the wall.",
+        "target_mr": "बदक भिंतीवर चढतंय.",
+        "target_phonetic": "ba-dak bhin-tee-var chadh-tay.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (भिंतीवर) + verb (चढतंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "भिंतीवर",
+            "phonetic": "bhin-tee-var",
+            "en": "up the wall",
+            "audio_slug": "sq_bhintivar"
+          },
+          {
+            "mr": "चढतंय.",
+            "phonetic": "chadh-tay",
+            "en": "is climbing",
+            "audio_slug": "sq_chadhtay"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "उतरतेय",
+            "phonetic": "oo-tar-tay",
+            "en": "is coming down (f.)",
+            "audio_slug": "sq_utartey"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मोजे शोधायला बदक भिंतीवर चढतंय! वर मोजे नाहीत. माया सांगते, \"खाली उतर!\" बदक उतरतं.",
+            "story_phonetic": "mo-jay sho-dhaay-laa ba-dak bhin-tee-var chadh-tay! var mo-jay naa-heet. Maya saang-tay, \"khaa-lee oo-tar!\" ba-dak oo-tar-ta.",
+            "story_en": "To look for the socks, Duck is climbing up the wall! There are no socks up there. Maya says, \"Come down!\" Duck climbs down.",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "वर खुंटीवर मोजे सापडतील का, म्हणून बदक चक्क भिंतीवर चढतंय! पण वर मोजे नाहीत. माया आणि लिओ खाली उभे राहून सांगतात, \"बदक, हळू उतर!\" मग बदक फडफडत खाली उतरतं.",
+            "story_phonetic": "var khun-tee-var mo-jay saa-pad-teel kaa, mha-noon ba-dak chak-ka bhin-tee-var chadh-tay! pan var mo-jay naa-heet. Maya aa-ni Leo khaa-lee oo-bhay raa-hoon saang-taat, \"ba-dak, ha-loo oo-tar!\" mag ba-dak phad-pha-dat khaa-lee oo-tar-ta.",
+            "story_en": "Wondering if the socks might be up on the coat hook, Duck actually climbs up the wall! But there are no socks up there. Maya and Leo stand safely below telling it, \"Duck, come down slowly!\" Then Duck flutters back down.",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "\"वरच्या फळीवर किंवा खुंटीवर आपले फुलांचे मोजे लपले असतील का?\" म्हणून बदक मोजे शोधायला चक्क हॉलच्या भिंतीवर चढतंय! माया आणि लिओ जमिनीवर सुरक्षित उभे राहून शांतपणे सांगतात, \"अरे बदक, वर मोजे नाहीत—हळू खाली उतर!\" मग बदक हळूच खाली उतरतं.",
+            "story_phonetic": "\"var-chyaa pha-lee-var kin-vaa khun-tee-var aap-lay phu-laan-chay mo-jay lap-lay as-teel kaa?\" mha-noon ba-dak mo-jay sho-dhaay-laa chak-ka hall-chyaa bhin-tee-var chadh-tay! Maya aa-ni Leo ja-mi-nee-var su-rak-shit oo-bhay raa-hoon shaan-ta-pa-nay saang-taat, \"a-ray ba-dak, var mo-jay naa-heet—ha-loo khaa-lee oo-tar!\" mag ba-dak ha-looch khaa-lee oo-tar-ta.",
+            "story_en": "\"Could my flower socks be hiding up on the high shelf or coat hook?\" thinking that, Duck climbs right up the hallway wall to search for its socks! Maya and Leo stand safely on the floor telling it calmly, \"Hey Duck, there are no socks up there—come slowly down!\" Then Duck gently flutters back down.",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.46
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 81,
+          "cy": 47,
+          "rx": 13,
+          "ry": 21
+        },
+        "comedy": {
+          "cx": 20,
+          "cy": 55,
+          "rx": 13,
+          "ry": 25
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "duck_climbs",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck climbs wall searching high shelf & hooks for socks",
+          "region": {
+            "cx": 27,
+            "cy": 48,
+            "rx": 21,
+            "ry": 32
+          },
+          "match": {
+            "1": "मोजे शोधायला बदक भिंतीवर चढतंय! वर मोजे नाहीत.",
+            "2": "वर खुंटीवर मोजे सापडतील का, म्हणून बदक चक्क भिंतीवर चढतंय! पण वर मोजे नाहीत.",
+            "3": "\"वरच्या फळीवर किंवा खुंटीवर आपले फुलांचे मोजे लपले असतील का?\" म्हणून बदक मोजे शोधायला चक्क हॉलच्या भिंतीवर चढतंय!"
+          }
+        },
+        {
+          "id": "kids_call_down",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo stand safely asking Duck down",
+          "region": {
+            "cx": 53,
+            "cy": 62,
+            "rx": 14,
+            "ry": 28
+          },
+          "match": {
+            "1": "माया सांगते, \"खाली उतर!\"",
+            "2": "माया आणि लिओ खाली उभे राहून सांगतात, \"बदक, हळू उतर!\"",
+            "3": "माया आणि लिओ जमिनीवर सुरक्षित उभे राहून शांतपणे सांगतात, \"अरे बदक, वर मोजे नाहीत—हळू खाली उतर!\""
+          }
+        },
+        {
+          "id": "duck_comes_down",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck flutters safely back down",
+          "region": {
+            "cx": 81,
+            "cy": 47,
+            "rx": 13,
+            "ry": 21
+          },
+          "match": {
+            "1": "बदक उतरतं.",
+            "2": "मग बदक फडफडत खाली उतरतं.",
+            "3": "मग बदक हळूच खाली उतरतं."
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_crawl_walk_fly",
+      "setting": "hallway",
+      "visual_summary": "Clean 3-frame horizontal watercolor progression (3 soft-edged vignette frames side-by-side left -> center -> right on warm #FAF5EB paper, zero border text). Frame 1 (Left): bare-footed Silly Duck stretches flat on its belly crawling like a chubby caterpillar along the hallway rug peering under a low wooden bench for its socks. Frame 2 (Center): bare-footed Silly Duck walks briskly along the hallway runner rug peeking left and right into doorways with wings folded behind its back like a tiny detective. Frame 3 (Right): bare-footed Silly Duck flaps both wings vigorously and flies upward near the top of a tall bookcase peering down for its socks while Calling Bird flies beside it wearing its plaid detective cap. Zero text.",
+      "calling_bird_accessory": "plaid detective cap (following Duck across the 3 frames)",
+      "image": "assets/scenes/page_08.jpg",
+      "routine_word": {
+        "mr": "रांगणे",
+        "translit": "Rāṅgaṇe",
+        "phonetic": "raang-nay",
+        "en": "To Crawl",
+        "audio_slug": "mr_08_raangane",
+        "vocab_card_image": "assets/vocab_cards/card_08_raangane.jpg",
+        "vocab_card_visual": "Bare-footed Silly Duck stretched flat on its belly crawling like a chubby caterpillar across a patterned hallway rug peering under a low wooden bench, no text"
+      },
+      "comedy_word": {
+        "mr": "फडफडणे",
+        "translit": "Phaḍphaḍaṇe",
+        "phonetic": "phad-phad-nay",
+        "en": "To Flap Wings",
+        "audio_slug": "mr_08_phadphadane",
+        "vocab_card_image": "assets/vocab_cards/card_08_phadphadane.jpg",
+        "vocab_card_visual": "Bare-footed Silly Duck happily flapping both cream-white wings wide with soft watercolor breeze swirls lifting upward off the rug, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "In the first picture on the floor, what is Duck doing to look for the socks?",
+        "question_mr": "पहिल्या चित्रात जमिनीवर मोजे शोधायला बदक काय करतंय?",
+        "question_phonetic": "pa-hi-lyaa chi-traat ja-mi-nee-var mo-jay sho-dhaay-laa ba-dak kaay kar-tay?",
+        "question_audio_slug": "q_08_duck_crawl",
+        "correct_sentence_mr": "बरोबर! पहिल्या चित्रात बदक जमिनीवर पोटावर रांगतंय.",
+        "correct_sentence_phonetic": "ba-ro-bar! pa-hi-lyaa chi-traat ba-dak ja-mi-nee-var po-taa-var raang-tay.",
+        "correct_sentence_en": "Correct! In the first picture, Duck is crawling on its belly across the floor.",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "पहिल्या चित्रात नाही—बदक तर शेवटच्या चित्रात पंख फडफडवून वर उडतंय! आधी ते जमिनीवर रांगतंय.",
+        "comedy_sentence_phonetic": "pa-hi-lyaa chi-traat naa-hee—ba-dak tar shay-vat-chyaa chi-traat pankh phad-pha-da-voon var ood-tay! aa-dhee tay ja-mi-nee-var raang-tay.",
+        "comedy_sentence_en": "Not in the first picture—Duck flaps its wings and flies up in the last picture! First it crawls on the floor.",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "रांगतंय",
+          "phonetic": "raang-tay",
+          "en": "Crawling",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "उडतंय!",
+          "phonetic": "ood-tay!",
+          "en": "Flying!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck crawls on the floor.",
+        "target_mr": "बदक जमिनीवर रांगतं.",
+        "target_phonetic": "ba-dak ja-mi-nee-var raang-ta.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (बदक) + where (जमिनीवर) + verb (रांगतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "जमिनीवर",
+            "phonetic": "ja-mi-nee-var",
+            "en": "on the floor",
+            "audio_slug": "sq_jaminivar"
+          },
+          {
+            "mr": "रांगतं.",
+            "phonetic": "raang-ta",
+            "en": "crawls",
+            "audio_slug": "sq_raangta"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "फडफडतेय",
+            "phonetic": "phad-phad-tay",
+            "en": "is flapping (f.)",
+            "audio_slug": "sq_phadphadtey"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मोजे शोधायला बदक आधी रांगतं. मग चालतं. शेवटी पंख फडफडवून वर उडतं!",
+            "story_phonetic": "mo-jay sho-dhaay-laa ba-dak aa-dhee raang-ta. mag chaal-ta. shayv-tee pankh phad-pha-da-voon var ood-ta!",
+            "story_en": "To look for the socks, Duck crawls first. Then it walks. Finally it flaps its wings and flies up!",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "मोजे कुठेच न दिसल्याने बदक वेगवेगळ्या प्रकारे शोधतं—आधी जमिनीवर रांगतं, मग हॉलमधून चालतं, आणि शेवटी पंख फडफडवून वर उडतं!",
+            "story_phonetic": "mo-jay ku-thaych na di-sa-lyaa-nay ba-dak vayg-vayg-lyaa pra-kaa-ray shodh-ta—aa-dhee ja-mi-nee-var raang-ta, mag hall-ma-dhoon chaal-ta, aa-ni shayv-tee pankh phad-pha-da-voon var ood-ta!",
+            "story_en": "Finding the socks nowhere, Duck searches in every way—first it crawls on the floor, then it walks down the hallway, and finally it flaps its wings and flies upward!",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "जिद्दी बदक काही केल्या हार मानत नाही! मोजे शोधायला ते आधी पोटावर जमिनीवर रांगतं, मग पुढे झपाझप हॉलमधून चालतं, आणि शेवटी दोन्ही पंख जोरात फडफडवून वर उडतं—पण मोजे कुठेच नाहीत!",
+            "story_phonetic": "jid-dee ba-dak kaa-hee kay-lyaa haar maa-nat naa-hee! mo-jay sho-dhaay-laa tay aa-dhee po-taa-var ja-mi-nee-var raang-ta, mag pu-dhay jha-paa-jhap hall-ma-dhoon chaal-ta, aa-ni shayv-tee don-hee pankh jo-raat phad-pha-da-voon var ood-ta—pan mo-jay ku-thaych naa-heet!",
+            "story_en": "Determined Duck refuses to give up! Searching for its socks, first it crawls on its belly across the floor, then it walks briskly down the hallway, and finally it flaps both wings hard and flies up high—still no socks anywhere!",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 18,
+          "cy": 63,
+          "rx": 17,
+          "ry": 20
+        },
+        "comedy": {
+          "cx": 82,
+          "cy": 47,
+          "rx": 16,
+          "ry": 28
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "frame1_crawl",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Frame 1 — Duck crawls along the floor under the bench",
+          "region": {
+            "cx": 18,
+            "cy": 63,
+            "rx": 17,
+            "ry": 20
+          },
+          "match": {
+            "1": "मोजे शोधायला बदक आधी रांगतं.",
+            "2": "आधी जमिनीवर रांगतं,",
+            "3": "मोजे शोधायला ते आधी पोटावर जमिनीवर रांगतं,"
+          }
+        },
+        {
+          "id": "frame2_walk",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Frame 2 — Duck walks briskly peeking into doorways",
+          "region": {
+            "cx": 51,
+            "cy": 58,
+            "rx": 14,
+            "ry": 24
+          },
+          "match": {
+            "1": "मग चालतं.",
+            "2": "मग हॉलमधून चालतं,",
+            "3": "मग पुढे झपाझप हॉलमधून चालतं,"
+          }
+        },
+        {
+          "id": "frame3_fly",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Frame 3 — Duck flaps wings and flies up high",
+          "region": {
+            "cx": 82,
+            "cy": 47,
+            "rx": 16,
+            "ry": 28
+          },
+          "match": {
+            "1": "शेवटी पंख फडफडवून वर उडतं!",
+            "2": "आणि शेवटी पंख फडफडवून वर उडतं!",
+            "3": "आणि शेवटी दोन्ही पंख जोरात फडफडवून वर उडतं—पण मोजे कुठेच नाहीत!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_maya_walks_house",
+      "setting": "hallway",
+      "visual_summary": "Sunlit home hallway with cozy doorways on the left and a low wooden hallway bench on the right. On the left and center, calm methodical Maya walks peacefully around the house in her pine-green woolen socks peeking thoughtfully into each room. On the right bench, Leo sits resting calmly while exhausted bare-footed Silly Duck flops sprawled on the bench cushion catching its breath after crawling, walking, and flying—with Calling Bird in its plaid detective cap gently fanning Duck with a tiny leaf! Zero text.",
+      "calling_bird_accessory": "plaid detective cap (gently fanning tired Duck with a tiny leaf)",
+      "image": "assets/scenes/page_09.jpg",
+      "routine_word": {
+        "mr": "फिरणे",
+        "translit": "Phiraṇe",
+        "phonetic": "phir-nay",
+        "en": "To Walk / Go Around",
+        "audio_slug": "mr_09_phirane",
+        "vocab_card_image": "assets/vocab_cards/card_09_phirane.jpg",
+        "vocab_card_visual": "Maya in her pine-green sweater and woolen socks walking calmly through a sunlit hallway checking doorways from side to side, soft winding step trail, no text"
+      },
+      "comedy_word": {
+        "mr": "बसणे",
+        "translit": "Basaṇe",
+        "phonetic": "bas-nay",
+        "en": "To Sit",
+        "audio_slug": "mr_09_basane",
+        "vocab_card_image": "assets/vocab_cards/card_09_basane.jpg",
+        "vocab_card_visual": "Tired bare-footed Silly Duck sprawled sitting dramatically on a low wooden hallway bench cushion catching its breath beside Leo, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "To look for the socks, what is Maya calmly doing around the house?",
+        "question_mr": "मोजे शोधायला माया शांतपणे घरभर काय करतेय?",
+        "question_phonetic": "mo-jay sho-dhaay-laa Maya shaan-ta-pa-nay ghar-bhar kaay kar-tay?",
+        "question_audio_slug": "q_09_maya_walk",
+        "correct_sentence_mr": "हो! माया शांतपणे चालत घरभर फिरतेय आणि प्रत्येक खोली बघतेय.",
+        "correct_sentence_phonetic": "ho! Maya shaan-ta-pa-nay chaa-lat ghar-bhar phir-tay aa-ni pra-tyayk kho-lee bagh-tay.",
+        "correct_sentence_en": "Yes! Maya is calmly walking around the house checking every room.",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "माया बसली नाही—ती तर शांतपणे घरभर फिरतेय! थकून बेंचवर तर बदक आणि लिओ बसलेत!",
+        "comedy_sentence_phonetic": "Maya bas-lee naa-hee—tee tar shaan-ta-pa-nay ghar-bhar phir-tay! tha-koon bench-var tar ba-dak aa-ni Leo bas-layt!",
+        "comedy_sentence_en": "Maya isn't sitting—she's calmly walking around the house! Duck and Leo are the ones sitting tired on the bench!",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "फिरतेय",
+          "phonetic": "phir-tay",
+          "en": "Walking around",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "बसतेय!",
+          "phonetic": "bas-tay!",
+          "en": "Sitting down!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya is walking around the house.",
+        "target_mr": "माया घरभर फिरतेय.",
+        "target_phonetic": "Maya ghar-bhar phir-tay.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + where (घरभर) + verb (फिरतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "घरभर",
+            "phonetic": "ghar-bhar",
+            "en": "around the house",
+            "audio_slug": "sq_gharbhar"
+          },
+          {
+            "mr": "फिरतेय.",
+            "phonetic": "phir-tay",
+            "en": "is walking around",
+            "audio_slug": "sq_phirtey"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "बसतो",
+            "phonetic": "bas-to",
+            "en": "sits (m.)",
+            "audio_slug": "sq_basto"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया शांतपणे चालत घरभर फिरतेय. ती सगळ्या खोल्या बघते. थकून बदक बेंचवर बसतं!",
+            "story_phonetic": "Maya shaan-ta-pa-nay chaa-lat ghar-bhar phir-tay. tee sag-lyaa kho-lyaa bagh-tay. tha-koon ba-dak bench-var bas-ta!",
+            "story_en": "Maya is calmly walking around the house. She checks all the rooms. Tired out, Duck sits on the bench!",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "दरम्यान माया घाई न करता शांतपणे चालत घरभर फिरतेय आणि एकेका खोलीत मोजे बघतेय. पण थकलेलं बदक मात्र बेंचवर बसतं, आणि लिओ बाजूला बसतो!",
+            "story_phonetic": "dar-myaan Maya ghaa-ee na kar-taa shaan-ta-pa-nay chaa-lat ghar-bhar phir-tay aa-ni ay-kay-kaa kho-leet mo-jay bagh-tay. pan thak-lay-la ba-dak maa-tra bench-var bas-ta, aa-ni Leo baa-joo-laa bas-to!",
+            "story_en": "Meanwhile Maya walks calmly around the house without rushing, checking each room for the socks. Tired Duck sits down on the bench, and Leo sits beside it!",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "इतकं शोधूनही मोजे न सापडल्याने लिओ थकून हॉलच्या बेंचवर बसतो, आणि दमलेलं बदक तर त्याच्या बाजूला पंख पसरून आरामात बसतं! पण माया मात्र शांतपणे चालत घरभर फिरतेय आणि एकेका खोलीत नीट डोकावून बघतेय.",
+            "story_phonetic": "it-ka sho-dhoon-hee mo-jay na saa-pad-lyaa-nay Leo tha-koon hall-chyaa bench-var bas-to, aa-ni dam-lay-la ba-dak tar tyaa-chyaa baa-joo-laa pankh pa-sa-roon aa-raa-maat bas-ta! pan Maya maa-tra shaan-ta-pa-nay chaa-lat ghar-bhar phir-tay aa-ni ay-kay-kaa kho-leet neet do-kaa-voon bagh-tay.",
+            "story_en": "After searching so much without finding the socks, Leo sits tiredly on the hallway bench, and worn-out Duck sprawls right beside him spreading its wings to rest! Meanwhile Maya calmly walks around the house peeking carefully into every room.",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.68
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 31,
+          "cy": 57,
+          "rx": 12,
+          "ry": 36
+        },
+        "comedy": {
+          "cx": 80,
+          "cy": 60,
+          "rx": 12,
+          "ry": 23
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "duck_sits_l3",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Tired Leo & Duck rest on the hallway bench",
+          "region": {
+            "cx": 77,
+            "cy": 59,
+            "rx": 20,
+            "ry": 31
+          },
+          "match": {
+            "3": "इतकं शोधूनही मोजे न सापडल्याने लिओ थकून हॉलच्या बेंचवर बसतो, आणि दमलेलं बदक तर त्याच्या बाजूला पंख पसरून आरामात बसतं!"
+          }
+        },
+        {
+          "id": "maya_walks_house",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya calmly walks around checking all rooms",
+          "region": {
+            "cx": 31,
+            "cy": 57,
+            "rx": 12,
+            "ry": 36
+          },
+          "match": {
+            "1": "माया शांतपणे चालत घरभर फिरतेय. ती सगळ्या खोल्या बघते.",
+            "2": "दरम्यान माया घाई न करता शांतपणे चालत घरभर फिरतेय आणि एकेका खोलीत मोजे बघतेय.",
+            "3": "पण माया मात्र शांतपणे चालत घरभर फिरतेय आणि एकेका खोलीत नीट डोकावून बघतेय."
+          }
+        },
+        {
+          "id": "duck_sits_end",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Tired Duck & Leo sit resting on the bench",
+          "region": {
+            "cx": 77,
+            "cy": 59,
+            "rx": 20,
+            "ry": 31
+          },
+          "match": {
+            "1": "थकून बदक बेंचवर बसतं!",
+            "2": "पण थकलेलं बदक मात्र बेंचवर बसतं, आणि लिओ बाजूला बसतो!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_found_in_drawer",
+      "setting": "bedroom",
+      "visual_summary": "Warm bedroom beside the honey-wood dresser. Mom (oatmeal cardigan over ochre top) gently slides open the middle wooden drawer and lifts out the neatly folded butter-cream 3-D flower woolen socks tucked cleanly inside! Maya and Leo beam happily beside her. Bare-footed Silly Duck stretches eagerly peeking right over the rim of the open drawer with huge sparkling joyful eyes. Calling Bird perches on the top dresser corner tied with a tiny gold celebration bow near the drawer knob. Zero text.",
+      "calling_bird_accessory": "tiny gold celebration bow beside the drawer knob",
+      "image": "assets/scenes/page_10.jpg",
+      "routine_word": {
+        "mr": "काढणे",
+        "translit": "Kāḍhaṇe",
+        "phonetic": "kaadh-nay",
+        "en": "To Take Out / Pull Out",
+        "audio_slug": "mr_10_kaadhane",
+        "vocab_card_image": "assets/vocab_cards/card_10_kaadhane.jpg",
+        "vocab_card_visual": "Warm gentle hands lifting a pair of neatly folded butter-cream 3-D flower woolen socks out of an open wooden dresser drawer, no text"
+      },
+      "comedy_word": {
+        "mr": "सापडणे",
+        "translit": "Sāpaḍaṇe",
+        "phonetic": "saa-pad-nay",
+        "en": "To Be Found",
+        "audio_slug": "mr_10_saapadane",
+        "vocab_card_image": "assets/vocab_cards/card_10_saapadane.jpg",
+        "vocab_card_visual": "Bare-footed Silly Duck peeking over the edge of an open wooden drawer with huge sparkling joyful eyes seeing its neatly folded 3-D flower socks inside, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Opening the drawer, what is Mom doing with the flower socks?",
+        "question_mr": "ड्रॉवर उघडून आई फुलांचे मोजे काय करतेय?",
+        "question_phonetic": "draa-var oo-gha-doon aa-ee phu-laan-chay mo-jay kaay kar-tay?",
+        "question_audio_slug": "q_10_mom_takeout",
+        "correct_sentence_mr": "हो! मोजे ड्रॉवरमध्ये नीट ठेवलेत—आता आई ते ड्रॉवरमधून बाहेर काढतेय.",
+        "correct_sentence_phonetic": "ho! mo-jay draa-var-ma-dhay neet thayv-layt—aa-taa aa-ee tay draa-var-ma-dhoon baa-hayr kaadh-tay.",
+        "correct_sentence_en": "Yes! The socks are neatly kept in the drawer—now Mom is taking them out of the drawer.",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "मोजे तर आधीच ड्रॉवरमध्ये नीट ठेवलेत! आता आई ते बाहेर काढतेय, आणि बदकाला मोजे सापडले!",
+        "comedy_sentence_phonetic": "mo-jay tar aa-dheech draa-var-ma-dhay neet thayv-layt! aa-taa aa-ee tay baa-hayr kaadh-tay, aa-ni ba-da-kaa-laa mo-jay saa-pad-lay!",
+        "comedy_sentence_en": "The socks were already neatly kept in the drawer! Now Mom is taking them out, and Duck found its socks!",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "काढतेय",
+          "phonetic": "kaadh-tay",
+          "en": "Taking them out",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "ठेवतेय!",
+          "phonetic": "thayv-tay!",
+          "en": "Putting them away!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The socks were found in the drawer!",
+        "target_mr": "मोजे ड्रॉवरमध्ये सापडले!",
+        "target_phonetic": "mo-jay draa-var-ma-dhay saa-pad-lay!",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "What (मोजे) + where (ड्रॉवरमध्ये) + verb (सापडले!) at the end!",
+        "tokens": [
+          {
+            "mr": "मोजे",
+            "phonetic": "mo-jay",
+            "en": "socks",
+            "audio_slug": "sq_moje"
+          },
+          {
+            "mr": "ड्रॉवरमध्ये",
+            "phonetic": "draa-var-ma-dhay",
+            "en": "in the drawer",
+            "audio_slug": "sq_drawermadhye"
+          },
+          {
+            "mr": "सापडले!",
+            "phonetic": "saa-pad-lay",
+            "en": "were found",
+            "audio_slug": "sq_saapadle"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "काढतेय",
+            "phonetic": "kaadh-tay",
+            "en": "is taking out",
+            "audio_slug": "sq_kadhtey"
+          },
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आई ड्रॉवर उघडून मोजे काढते. आई म्हणाली, \"हाहा, मोजे ड्रॉवरमध्ये नीट ठेवलेत!\" मोजे सापडले!",
+            "story_phonetic": "aa-ee draa-var oo-gha-doon mo-jay kaadh-tay. aa-ee mha-naa-lee, \"haa-haa, mo-jay draa-var-ma-dhay neet thayv-layt!\" mo-jay saa-pad-lay!",
+            "story_en": "Mom opens the drawer and takes out the socks. Mom said, \"Haha, the socks are neatly kept in the drawer!\" The socks are found!",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "शेवटी आई खोलीत येते आणि कपाटाचा ड्रॉवर उघडून मोजे बाहेर काढते. आई हसून म्हणाली, \"हाहा, मोजे तर ड्रॉवरमध्ये नीट ठेवलेत!\" बदकाला मोजे सापडले!",
+            "story_phonetic": "shayv-tee aa-ee kho-leet yay-tay aa-ni ka-paa-taa-chaa draa-var oo-gha-doon mo-jay baa-hayr kaadh-tay. aa-ee ha-soon mha-naa-lee, \"haa-haa, mo-jay tar draa-var-ma-dhay neet thayv-layt!\" ba-da-kaa-laa mo-jay saa-pad-lay!",
+            "story_en": "Finally Mom comes into the room, opens the dresser drawer, and takes out the socks. Mom smiled and said, \"Haha, the socks are neatly kept in the drawer!\" Duck found its socks!",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "शेवटी आई खोलीत येते आणि कपाटाचा लाकडी ड्रॉवर उघडून नीट घडी घातलेले फुलांचे मोजे बाहेर काढते. आई हसून म्हणाली, \"हाहा, बघ ना—तुझे मोजे तर ड्रॉवरमध्ये अगदी नीट ठेवलेत!\" बदकाचे डोळे चमकतात—लाडके मोजे अखेर सापडले!",
+            "story_phonetic": "shayv-tee aa-ee kho-leet yay-tay aa-ni ka-paa-taa-chaa laak-dee draa-var oo-gha-doon neet gha-dee ghaat-lay-lay phu-laan-chay mo-jay baa-hayr kaadh-tay. aa-ee ha-soon mha-naa-lee, \"haa-haa, bagh naa—tu-jhay mo-jay tar draa-var-ma-dhay ag-dee neet thayv-layt!\" ba-da-kaa-chay do-lay cha-mak-taat—laad-kay mo-jay a-khayr saa-pad-lay!",
+            "story_en": "At last Mom walks into the room, opens the wooden dresser drawer, and pulls out the neatly folded flower socks. Mom laughed gently, \"Haha, look—your socks are tucked right here neatly in the drawer!\" Duck’s eyes sparkle—its beloved socks are finally found!",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.72
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 71,
+          "cy": 49,
+          "rx": 14,
+          "ry": 22
+        },
+        "comedy": {
+          "cx": 63,
+          "cy": 68,
+          "rx": 16,
+          "ry": 26
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "mom_takes_out",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mom opens drawer and takes out folded socks",
+          "region": {
+            "cx": 71,
+            "cy": 50,
+            "rx": 16,
+            "ry": 35
+          },
+          "match": {
+            "1": "आई ड्रॉवर उघडून मोजे काढते.",
+            "2": "शेवटी आई खोलीत येते आणि कपाटाचा ड्रॉवर उघडून मोजे बाहेर काढते.",
+            "3": "शेवटी आई खोलीत येते आणि कपाटाचा लाकडी ड्रॉवर उघडून नीट घडी घातलेले फुलांचे मोजे बाहेर काढते."
+          }
+        },
+        {
+          "id": "socks_found",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck beams — flower socks found in drawer!",
+          "region": {
+            "cx": 63,
+            "cy": 68,
+            "rx": 16,
+            "ry": 26
+          },
+          "match": {
+            "1": "मोजे सापडले!",
+            "2": "बदकाला मोजे सापडले!",
+            "3": "बदकाचे डोळे चमकतात—लाडके मोजे अखेर सापडले!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 11,
+      "id": "p11_beak_and_head_sleep",
+      "setting": "bedroom",
+      "visual_summary": "Peaceful amber-lamplit bedroom at night. On the left, Maya (sage-green star pajamas) and Leo (red-and-cream striped pajamas) lie cozy in bed pulling soft patchwork blankets up to their chins, smiling warmly toward Duck. On the right in its woven sleeping basket, Silly Duck is fast asleep with the biggest happy smile—wearing ONE butter-cream 3-D flower sock snugly over its orange beak and the OTHER butter-cream 3-D flower sock pulled onto its head like a floppy flower cap! Calling Bird sleeps perched on the basket rim wearing a tiny matching butter-cream knit nightcap with a miniature yarn flower. Soft warm glow, zero text.",
+      "calling_bird_accessory": "tiny matching butter-cream knit nightcap with a miniature yarn flower",
+      "image": "assets/scenes/page_11.jpg",
+      "routine_word": {
+        "mr": "पांघरणे",
+        "translit": "Pāṅgharaṇe",
+        "phonetic": "paa-nghar-nay",
+        "en": "To Cover Up / Tuck In",
+        "audio_slug": "mr_11_paangharane",
+        "vocab_card_image": "assets/vocab_cards/card_11_paangharane.jpg",
+        "vocab_card_visual": "Maya and Leo cozy in bed pulling soft warm patchwork blankets up to their chins under gentle amber lamplight, no text"
+      },
+      "comedy_word": {
+        "mr": "झोपणे",
+        "translit": "Jhopaṇe",
+        "phonetic": "jhop-nay",
+        "en": "To Sleep",
+        "audio_slug": "mr_11_jhopane",
+        "vocab_card_image": "assets/vocab_cards/card_11_jhopane.jpg",
+        "vocab_card_visual": "Silly Duck fast asleep happily in its cozy basket wearing ONE butter-cream 3-D flower sock snugly on its orange beak and the OTHER 3-D flower sock pulled onto its head like a floppy flower cap, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "At night in bed, what are Maya and Leo doing with the soft blanket?",
+        "question_mr": "रात्री पलंगावर माया आणि लिओ मऊ चादर काय करतायत?",
+        "question_phonetic": "raa-tree pa-lan-gaa-var Maya aa-ni Leo ma-oo chaa-dar kaay kar-taayt?",
+        "question_audio_slug": "q_11_kids_blanket",
+        "correct_sentence_mr": "बरोबर! थंडीच्या रात्री माया आणि लिओ पलंगावर मऊ चादर पांघरतायत.",
+        "correct_sentence_phonetic": "ba-ro-bar! than-dee-chyaa raa-tree Maya aa-ni Leo pa-lan-gaa-var ma-oo chaa-dar paa-nghar-taayt.",
+        "correct_sentence_en": "Correct! On a chilly night, Maya and Leo are covering up with a soft blanket in bed.",
+        "correct_audio_slug": "ans_11_correct",
+        "comedy_sentence_mr": "रात्री झोपताना चादर कोणी गुंडाळतं का? मुलं चादर पांघरतायत—आणि बदक चोचीवर व डोक्यावर मोजे घालून आनंदात झोपलंय!",
+        "comedy_sentence_phonetic": "raa-tree jhop-taa-naa chaa-dar ko-nee gun-daal-ta kaa? mu-la chaa-dar paa-nghar-taayt—aa-ni ba-dak cho-chee-var va do-kyaa-var mo-jay ghaa-loon aa-nan-daat jhop-lay!",
+        "comedy_sentence_en": "Who rolls up a blanket at bedtime? The kids are covering up with it—and Duck is sleeping happily with socks on its beak and head!",
+        "comedy_audio_slug": "ans_11_comedy",
+        "routine_choice": {
+          "mr": "पांघरतायत",
+          "phonetic": "paa-nghar-taayt",
+          "en": "Covering up",
+          "audio_slug": "qz_11_a"
+        },
+        "comedy_choice": {
+          "mr": "गुंडाळतायत!",
+          "phonetic": "gun-daal-taayt!",
+          "en": "Rolling it up!",
+          "audio_slug": "qz_11_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck slept happily.",
+        "target_mr": "बदक आनंदात झोपलं.",
+        "target_phonetic": "ba-dak aa-nan-daat jhop-la.",
+        "audio_slug": "sq_sent_11",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + how (आनंदात) + verb (झोपलं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "आनंदात",
+            "phonetic": "aa-nan-daat",
+            "en": "happily",
+            "audio_slug": "sq_aanandaat"
+          },
+          {
+            "mr": "झोपलं.",
+            "phonetic": "jhop-la",
+            "en": "slept",
+            "audio_slug": "sq_jhopla"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "पांघरतात",
+            "phonetic": "paa-nghar-taat",
+            "en": "cover up",
+            "audio_slug": "sq_paanghartaat"
+          },
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "रात्री माया आणि लिओ चादर पांघरतात. बदक एक मोजा चोचीवर, दुसरा डोक्यावर घालून आनंदात झोपलं!",
+            "story_phonetic": "raa-tree Maya aa-ni Leo chaa-dar paa-nghar-taat. ba-dak ayk mo-jaa cho-chee-var, du-sraa do-kyaa-var ghaa-loon aa-nan-daat jhop-la!",
+            "story_en": "At night Maya and Leo pull up their blankets. Duck puts one sock on its beak and the other on its head and sleeps happily!",
+            "story_audio_slug": "story_l1_11"
+          },
+          "2": {
+            "story_mr": "रात्री थंडीत माया आणि लिओ पलंगावर मऊ चादर पांघरतात. बदक एक फुलाचा मोजा चोचीवर आणि दुसरा मोजा टोपीसारखा डोक्यावर घालून टोपलीत आनंदात झोपलं!",
+            "story_phonetic": "raa-tree than-deet Maya aa-ni Leo pa-lan-gaa-var ma-oo chaa-dar paa-nghar-taat. ba-dak ayk phu-laa-chaa mo-jaa cho-chee-var aa-ni du-sraa mo-jaa to-pee-saar-khaa do-kyaa-var ghaa-loon to-pa-leet aa-nan-daat jhop-la!",
+            "story_en": "In the chilly night Maya and Leo cover up with soft blankets in bed. Duck puts one flower sock on its beak and the other on its head like a cap, and falls happily asleep in its basket!",
+            "story_audio_slug": "story_l2_11"
+          },
+          "3": {
+            "story_mr": "रात्री खोलीत मंद दिवा लागलाय. माया आणि लिओ पलंगावर मऊ चादर पांघरतात आणि हसून बदकाकडे बघतात. आपले लाडके मोजे पुन्हा हरवू नयेत म्हणून बदकाने एक मोजा चोचीवर आणि दुसरा टोपीसारखा डोक्यावर घातलाय—आणि ते टोपलीत अगदी आनंदात झोपलंय!",
+            "story_phonetic": "raa-tree kho-leet man-da di-vaa laag-laay. Maya aa-ni Leo pa-lan-gaa-var ma-oo chaa-dar paa-nghar-taat aa-ni ha-soon ba-da-kaa-ka-day bagh-taat. aap-lay laad-kay mo-jay pun-haa ha-ra-voo na-yayt mha-noon ba-da-kaa-nay ayk mo-jaa cho-chee-var aa-ni du-sraa to-pee-saar-khaa do-kyaa-var ghaat-laay—aa-ni tay to-pa-leet ag-dee aa-nan-daat jhop-lay!",
+            "story_en": "At night a soft lamp glows in the room. Maya and Leo pull soft blankets over themselves in bed and smile over at Duck. So its beloved socks never get lost again, Duck has put one sock on its beak and the other on its head like a cap—and it is fast asleep happily in its basket!",
+            "story_audio_slug": "story_l3_11"
+          }
+        },
+        "comedy_split": 0.44
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 34,
+          "cy": 61,
+          "rx": 25,
+          "ry": 26
+        },
+        "comedy": {
+          "cx": 80,
+          "cy": 66,
+          "rx": 17,
+          "ry": 25
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "kids_blanket",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya & Leo tuck in under blankets",
+          "region": {
+            "cx": 34,
+            "cy": 61,
+            "rx": 25,
+            "ry": 26
+          },
+          "match": {
+            "1": "रात्री माया आणि लिओ चादर पांघरतात.",
+            "2": "रात्री थंडीत माया आणि लिओ पलंगावर मऊ चादर पांघरतात.",
+            "3": "माया आणि लिओ पलंगावर मऊ चादर पांघरतात आणि हसून बदकाकडे बघतात."
+          }
+        },
+        {
+          "id": "duck_sleeps_socks",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck sleeps with flower socks on beak and head",
+          "region": {
+            "cx": 80,
+            "cy": 66,
+            "rx": 17,
+            "ry": 25
+          },
+          "match": {
+            "1": "बदक एक मोजा चोचीवर, दुसरा डोक्यावर घालून आनंदात झोपलं!",
+            "2": "बदक एक फुलाचा मोजा चोचीवर आणि दुसरा मोजा टोपीसारखा डोक्यावर घालून टोपलीत आनंदात झोपलं!",
+            "3": "आपले लाडके मोजे पुन्हा हरवू नयेत म्हणून बदकाने एक मोजा चोचीवर आणि दुसरा टोपीसारखा डोक्यावर घातलाय—आणि ते टोपलीत अगदी आनंदात झोपलंय!"
+          }
+        }
+      ]
+    }
+  ]
+}
