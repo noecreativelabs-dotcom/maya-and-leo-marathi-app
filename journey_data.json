@@ -143,7 +143,7 @@
       "track": "words",
       "cast": "duck_bird",
       "title_en": "10 Marathi Words",
-      "title_mr": "दहा मराठी शब्द",
+      "title_mr": "दहा मराठी शब्द!",
       "trigger": {
         "type": "words_count",
         "threshold": 10
@@ -160,7 +160,7 @@
       "track": "stories",
       "cast": "duck_bird",
       "title_en": "First Book Finished",
-      "title_mr": "पहिलं पुस्तक पूर्ण",
+      "title_mr": "पहिलं पुस्तक पूर्ण!",
       "trigger": {
         "type": "books_finished",
         "threshold": 1
@@ -176,8 +176,8 @@
       "order": 3,
       "track": "voice",
       "cast": "duck_bird",
-      "title_en": "Brave Voice (3 Tries)",
-      "title_mr": "छान मराठी आवाज",
+      "title_en": "3 Brave Voice Tries",
+      "title_mr": "छान मराठी आवाज!",
       "trigger": {
         "type": "say_it_count",
         "threshold": 3
@@ -193,8 +193,8 @@
       "order": 4,
       "track": "script",
       "cast": "duck_bird",
-      "title_en": "First Script Lesson",
-      "title_mr": "पहिला अक्षरगट",
+      "title_en": "First Script Lesson Finished",
+      "title_mr": "पहिला अक्षरगट पूर्ण!",
       "trigger": {
         "type": "scripts_finished",
         "threshold": 1
@@ -211,7 +211,7 @@
       "track": "rhythm",
       "cast": "duck_bird",
       "title_en": "3 Days in the Treehouse",
-      "title_mr": "तीन दिवस झाडावरच्या घरात",
+      "title_mr": "तीन दिवस झाडावरच्या घरात!",
       "trigger": {
         "type": "active_days",
         "threshold": 3
@@ -228,7 +228,7 @@
       "track": "stories",
       "cast": "ensemble",
       "title_en": "3 Books Finished",
-      "title_mr": "तीन पुस्तकं पूर्ण",
+      "title_mr": "तीन पुस्तकं पूर्ण!",
       "trigger": {
         "type": "books_finished",
         "threshold": 3
@@ -245,7 +245,7 @@
       "track": "depth",
       "cast": "duck_bird",
       "title_en": "First Level 2 Story",
-      "title_mr": "पहिली लेव्हल २ गोष्ट",
+      "title_mr": "पहिली लेव्हल २ गोष्ट पूर्ण!",
       "trigger": {
         "type": "story_level",
         "level": "2",
@@ -263,7 +263,7 @@
       "track": "words",
       "cast": "duck_bird",
       "title_en": "50 Marathi Words",
-      "title_mr": "पन्नास मराठी शब्द",
+      "title_mr": "पन्नास मराठी शब्द!",
       "trigger": {
         "type": "words_count",
         "threshold": 50
@@ -279,8 +279,8 @@
       "order": 9,
       "track": "script",
       "cast": "ensemble",
-      "title_en": "3 Script Lessons",
-      "title_mr": "तीन अक्षरगट पूर्ण",
+      "title_en": "3 Script Lessons Finished",
+      "title_mr": "तीन अक्षरगट पूर्ण!",
       "trigger": {
         "type": "scripts_finished",
         "threshold": 3
@@ -296,8 +296,8 @@
       "order": 10,
       "track": "stories",
       "cast": "ensemble",
-      "title_en": "Full Day Arc (Books 1–5)",
-      "title_mr": "सकाळ ते रात्र (पुस्तके १–५)",
+      "title_en": "Morning to Bedtime (Books 1–5)",
+      "title_mr": "सकाळ ते रात्र (पुस्तकं १–५)",
       "trigger": {
         "type": "book_set",
         "book_ids": [
@@ -320,7 +320,7 @@
       "track": "words",
       "cast": "duck_bird",
       "title_en": "100 Marathi Words",
-      "title_mr": "शंभर मराठी शब्द",
+      "title_mr": "शंभर मराठी शब्द!",
       "trigger": {
         "type": "words_count",
         "threshold": 100
@@ -337,7 +337,7 @@
       "track": "depth",
       "cast": "ensemble",
       "title_en": "First Level 3 Story",
-      "title_mr": "पहिली लेव्हल ३ गोष्ट",
+      "title_mr": "पहिली लेव्हल ३ गोष्ट पूर्ण!",
       "trigger": {
         "type": "story_level",
         "level": "3",
@@ -355,7 +355,7 @@
       "track": "rhythm",
       "cast": "duck_bird",
       "title_en": "10 Days in the Treehouse",
-      "title_mr": "दहा दिवस माया आणि लिओसोबत",
+      "title_mr": "दहा दिवस झाडावरच्या घरात!",
       "trigger": {
         "type": "active_days",
         "threshold": 10
@@ -371,8 +371,8 @@
       "order": 14,
       "track": "stories",
       "cast": "ensemble",
-      "title_en": "All 9 Books Finished",
-      "title_mr": "सगळी नऊ पुस्तकं पूर्ण",
+      "title_en": "All Books Finished",
+      "title_mr": "सगळी पुस्तकं पूर्ण!",
       "trigger": {
         "type": "all_available_books"
       },
@@ -387,8 +387,8 @@
       "order": 15,
       "track": "script",
       "cast": "ensemble",
-      "title_en": "All Script Lessons",
-      "title_mr": "सगळे अक्षरगट पूर्ण",
+      "title_en": "All Script Lessons Finished",
+      "title_mr": "सगळे अक्षरगट पूर्ण!",
       "trigger": {
         "type": "all_available_scripts"
       },

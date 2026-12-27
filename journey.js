@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (Wave 2.2 · v3.4.0)
+   Maya and Leo Learn Marathi — My Journey Engine (Wave 2.2 · v3.4.1)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
@@ -24,7 +24,7 @@
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.4.0",
+    appVer: "3.4.1",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -1200,10 +1200,8 @@
                 <span class="jp-pc-date">${escapeHtml(formatShortDate(meta.unlockedAt))}</span>
               </span>
             </span>
-            <span class="jp-pc-title">${escapeHtml(m.title_en)}</span>
-            <span class="jp-pc-mr">${escapeHtml(m.caption_mr)}</span>
-            ${prefs.showPhonetic ? `<span class="jp-pc-translit">${escapeHtml(m.caption_translit)}</span>` : ""}
-            ${prefs.showEnglish ? `<span class="jp-pc-en">${escapeHtml(m.caption_en)}</span>` : ""}
+            <span class="jp-pc-mr-title">${escapeHtml(m.title_mr || m.title_en)}</span>
+            <span class="jp-pc-en-sub">${escapeHtml(m.title_en)}</span>
             <span class="jp-pc-pill">Tap to open &amp; listen</span>
           </button>
         `;
@@ -1953,7 +1951,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.2.1";
+    ctx.appVer = (opts && opts.appVer) || "3.4.1";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;
@@ -2610,15 +2608,13 @@
         <div class="pps-top">
           <div>
             <p class="pps-kicker">MY JOURNEY POSTCARD &middot; ${escapeHtml(castLabel)}</p>
-            <h1 class="pps-title">${escapeHtml(m.title_en)}</h1>
           </div>
           <div class="pps-stamp" aria-hidden="true"><img class="pps-stamp-img" src="${escapeHtml(stampSrc)}" alt="" /></div>
         </div>
         ${artSrc ? `<div class="pps-art-wrap"><img class="pps-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(m.title_en)}" /></div>` : ""}
         <div class="pps-body">
-          <p class="pps-mr">${escapeHtml(m.caption_mr)}</p>
-          <p class="pps-translit">${escapeHtml(m.caption_translit)}</p>
-          <p class="pps-en">${escapeHtml(m.caption_en)}</p>
+          <h1 class="pps-mr-title">${escapeHtml(m.title_mr || m.title_en)}</h1>
+          <p class="pps-en-sub">${escapeHtml(m.title_en)}</p>
         </div>
         <div class="pps-footer">
           <span class="pps-reader">For <strong>${escapeHtml(profile.name)}</strong> &middot; ${escapeHtml(dateStr)}</span>
@@ -2729,10 +2725,8 @@
                   : ""
               }
               <div class="pc-rule"></div>
-              <h2 id="pc-modal-title" class="pc-modal-title">${escapeHtml(m.title_en)}</h2>
-              <p class="pc-modal-mr">${escapeHtml(m.caption_mr)}</p>
-              ${prefs.showPhonetic ? `<p class="pc-modal-translit">${escapeHtml(m.caption_translit)}</p>` : ""}
-              ${prefs.showEnglish ? `<p class="pc-modal-en">${escapeHtml(m.caption_en)}</p>` : ""}
+              <h2 id="pc-modal-title" class="pc-modal-mr-title">${escapeHtml(m.title_mr || m.title_en)}</h2>
+              <p class="pc-modal-en-sub">${escapeHtml(m.title_en)}</p>
               <div class="pc-theme-picker" role="group" aria-label="Postcard stamp and border style">
                 <span class="pc-theme-lbl">Style:</span>
                 ${themeBtnsHtml}
