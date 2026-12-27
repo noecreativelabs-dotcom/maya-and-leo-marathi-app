@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (Wave 2.1 · v3.1.0)
+   Maya and Leo Learn Marathi — My Journey Engine (Wave 2.2 · v3.4.0)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
    - Up to 3 local profiles + UTF-8 safe Backup/Restore (code & JSON file)
-   - Live interactive watercolor Treehouse (default tab: Duck, Keepsakes, Lanterns, Marigolds, Birds)
-   - Storybook Passport (watercolor stamp PNGs + crimson Devanagari seals + L1→L2→L3)
+   - Live interactive watercolor Treehouse (default tab: Duck, Keepsakes, Lanterns, Garden Blooms, Birds)
+   - Storybook Passport (watercolor stamp PNGs + Devanagari wax seals + L1→L2→L3 + Paint Colors mode)
    - Effort-gated floating garden toast (`effortKeys`, zero passive-Next farming)
-   - Option A "Just Earned!" reveal modal over blurred active last card/page
-   - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15) with sealed envelope 3D flip
+   - Option A "Just Earned!" reveal modal with calm 3-choice color/style picker
+   - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15) with sealed envelope 3D flip + 3 stamp/frame themes
    - Single-instance calm Marathi audio manager synced with app.js
    ========================================================================== */
 
@@ -24,11 +24,12 @@
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.2.1",
+    appVer: "3.4.0",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
     activeSubTab: "treehouse", // treehouse | passport | postcards
+    passportPaintMode: false,
     onProfileChange: null,
     onJump: null,
     getDisplayPrefs: null,
@@ -37,6 +38,7 @@
     activeAudio: null,
     activeAudioBtn: null,
     thCaptionHtml: "",
+    thSelected: null,
     toastTimer: null,
     pcQueue: [],
     pcIndex: 0,
@@ -44,6 +46,7 @@
     pcFlipped: false,
     pcOnDone: null,
     emOnContinue: null,
+    emOnSwatch: null,
     modalBound: false,
     pendingResetId: null,
     editingProfileId: null,
@@ -208,6 +211,38 @@
     return new TextDecoder().decode(bytes);
   }
 
+  function defaultRewardStyles() {
+    return {
+      stamps: {},
+      seals: {},
+      keepsakes: {},
+      lanterns: {},
+      garden: {},
+      postcards: {},
+      unpickedBlooms: {},
+    };
+  }
+
+  function cleanStringMap(raw) {
+    const out = {};
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      Object.keys(raw).forEach((k) => {
+        if (typeof raw[k] === "string" && raw[k]) out[k] = raw[k];
+      });
+    }
+    return out;
+  }
+
+  function cleanBoolMap(raw) {
+    const out = {};
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      Object.keys(raw).forEach((k) => {
+        if (raw[k] === true) out[k] = true;
+      });
+    }
+    return out;
+  }
+
   function defaultPrefs() {
     return {
       storyLevel: "1",
@@ -234,6 +269,7 @@
       effortKeys: {},
       activeDays: [],
       unlockedMilestones: {},
+      rewardStyles: defaultRewardStyles(),
     };
   }
 
@@ -242,6 +278,7 @@
     if (!p || typeof p !== "object") return base;
     const rawPrefs = p.prefs && typeof p.prefs === "object" ? p.prefs : {};
     const hp = rawPrefs.highlightPrefs && typeof rawPrefs.highlightPrefs === "object" ? rawPrefs.highlightPrefs : {};
+    const rs = p.rewardStyles && typeof p.rewardStyles === "object" && !Array.isArray(p.rewardStyles) ? p.rewardStyles : {};
     return {
       ...p,
       id: String(p.id || base.id),
@@ -270,6 +307,15 @@
         ? Array.from(new Set(p.activeDays.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x))))).sort()
         : [],
       unlockedMilestones: p.unlockedMilestones && typeof p.unlockedMilestones === "object" ? p.unlockedMilestones : {},
+      rewardStyles: {
+        stamps: cleanStringMap(rs.stamps),
+        seals: cleanStringMap(rs.seals),
+        keepsakes: cleanStringMap(rs.keepsakes),
+        lanterns: cleanStringMap(rs.lanterns),
+        garden: cleanStringMap(rs.garden),
+        postcards: cleanStringMap(rs.postcards),
+        unpickedBlooms: cleanBoolMap(rs.unpickedBlooms),
+      },
     };
   }
 
@@ -574,6 +620,161 @@
     return stamps[key] || fallback || "";
   }
 
+  function ensureRewardStyles(profile) {
+    if (!profile.rewardStyles || typeof profile.rewardStyles !== "object") {
+      profile.rewardStyles = defaultRewardStyles();
+    }
+    const rs = profile.rewardStyles;
+    ["stamps", "seals", "keepsakes", "lanterns", "garden", "postcards", "unpickedBlooms"].forEach((k) => {
+      if (!rs[k] || typeof rs[k] !== "object") rs[k] = {};
+    });
+    return rs;
+  }
+
+  function getRewardChoicesRoot() {
+    return (ctx.data && ctx.data.reward_choices) || {};
+  }
+
+  function getStampPalette(stampKey) {
+    const palettes = getRewardChoicesRoot().stamp_palettes || {};
+    const arr = palettes[stampKey];
+    if (Array.isArray(arr) && arr.length) return arr;
+    return [
+      { id: "classic", mr: "पिवळा", en: "Gold", hex: "#D99B32", file: getStampAssetPath(stampKey, `journey_assets/stamps/stamp_${stampKey}.png`) },
+    ];
+  }
+
+  function getSealPalette() {
+    const arr = getRewardChoicesRoot().seal_palette;
+    if (Array.isArray(arr) && arr.length) return arr;
+    return [
+      { id: "classic", mr: "लाल", en: "Red", hex: "#B85545", file: getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"), letter_color: "#9E3436" },
+    ];
+  }
+
+  function getGardenPalette() {
+    const arr = getRewardChoicesRoot().garden_palette;
+    if (Array.isArray(arr) && arr.length) return arr;
+    return [
+      { id: "gold", mr: "पिवळा", en: "Marigold", hex: "#E09A2B", files: ["marigold_1.png", "marigold_2.png"] },
+    ];
+  }
+
+  function getLanternPalette() {
+    const arr = getRewardChoicesRoot().lantern_palette;
+    if (Array.isArray(arr) && arr.length) return arr;
+    return [
+      { id: "gold", mr: "पिवळा", en: "Gold", hex: "#E6B452", file: "lantern_blank.png" },
+    ];
+  }
+
+  function getKeepsakePalette(bookId) {
+    const kp = getRewardChoicesRoot().keepsake_palettes || {};
+    const arr = kp[bookId];
+    return Array.isArray(arr) && arr.length ? arr : [];
+  }
+
+  function getPostcardPalette() {
+    const arr = getRewardChoicesRoot().postcard_palette;
+    if (Array.isArray(arr) && arr.length) return arr;
+    return [
+      {
+        id: "gold",
+        mr: "पिवळा",
+        en: "Marigold",
+        hex: "#D49B35",
+        postage: getStampAssetPath("postage", "journey_assets/stamps/postage_stamp.png"),
+        envelope: getStampAssetPath("envelope", "journey_assets/stamps/envelope_sealed.png"),
+      },
+    ];
+  }
+
+  function pickPaletteOption(palette, id) {
+    if (!Array.isArray(palette) || !palette.length) return null;
+    if (id) {
+      const hit = palette.find((x) => x && x.id === id);
+      if (hit) return hit;
+    }
+    return palette[0];
+  }
+
+  function getChoiceStyle(profile, bucket, key) {
+    const rs = ensureRewardStyles(profile || getActiveProfile());
+    return (rs[bucket] && rs[bucket][key]) || "";
+  }
+
+  function setChoiceStyle(bucket, key, variantId) {
+    if (!bucket || !key || !variantId) return;
+    const p = getActiveProfile();
+    const rs = ensureRewardStyles(p);
+    rs[bucket][key] = String(variantId);
+    if (bucket === "garden") {
+      delete rs.unpickedBlooms[String(key)];
+    }
+    saveStore();
+  }
+
+  function resolveStampAsset(stampKey, variantId) {
+    const pal = getStampPalette(stampKey);
+    const opt = pickPaletteOption(pal, variantId);
+    return (opt && opt.file) || getStampAssetPath(stampKey, `journey_assets/stamps/stamp_${stampKey}.png`);
+  }
+
+  function resolveSealVariant(variantId) {
+    const pal = getSealPalette();
+    return (
+      pickPaletteOption(pal, variantId) || {
+        id: "classic",
+        file: getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"),
+        letter_color: "#9E3436",
+      }
+    );
+  }
+
+  function resolveGardenBloomAsset(slotMeta, variantId) {
+    const baseFile = (slotMeta && slotMeta.file) || "marigold_1.png";
+    const isAltTwo = baseFile.includes("_2");
+    const pal = getGardenPalette();
+    const opt = pickPaletteOption(pal, variantId);
+    const files = opt && Array.isArray(opt.files) && opt.files.length ? opt.files : [baseFile];
+    return `journey_assets/treehouse/${files[isAltTwo && files.length > 1 ? 1 : 0]}`;
+  }
+
+  function resolveLanternAsset(variantId) {
+    const pal = getLanternPalette();
+    const opt = pickPaletteOption(pal, variantId);
+    return `journey_assets/treehouse/${(opt && opt.file) || "lantern_blank.png"}`;
+  }
+
+  function resolveKeepsakeAsset(bookId, fallbackFile, variantId) {
+    const pal = getKeepsakePalette(bookId);
+    const opt = pickPaletteOption(pal, variantId);
+    return `journey_assets/treehouse/${(opt && opt.file) || fallbackFile || "ks_01_cup.png"}`;
+  }
+
+  function resolvePostcardTheme(profile, milestoneId) {
+    const pal = getPostcardPalette();
+    const saved = getChoiceStyle(profile, "postcards", milestoneId);
+    return pickPaletteOption(pal, saved) || pal[0];
+  }
+
+  function hasAnyEarnedPassportItem(profile) {
+    const availBooks = getAvailableBooks();
+    const availScripts = getAvailableScripts();
+    const anyBook = availBooks.some((b) => {
+      const bm = (profile.completedModes && profile.completedModes[b.id]) || {};
+      const pairedScriptId = pickPairedScriptId(b.id);
+      return (
+        Boolean(bm.words) ||
+        getMaxStoryLevel(profile, b.id) > 0 ||
+        Boolean(bm.quiz && (bm.quiz["1"] || bm.quiz["2"] || bm.quiz["3"])) ||
+        isScriptFinished(profile, pairedScriptId)
+      );
+    });
+    if (anyBook) return true;
+    return availScripts.some((s) => isScriptFinished(profile, s.id));
+  }
+
   function stampArtKey(kind, status) {
     if (kind === "words") return "words";
     if (kind === "story") {
@@ -585,10 +786,13 @@
     return "script";
   }
 
-  function stampArtHtml(kind, status, levelTag) {
+  function stampArtHtml(kind, status, levelTag, variantId) {
     const active = status !== "off";
     const key = stampArtKey(kind, status);
-    const src = resolveJourneyAsset(getStampAssetPath(key, `journey_assets/stamps/stamp_${key}.png`));
+    const rawPath = active
+      ? resolveStampAsset(key, variantId)
+      : getStampAssetPath(key, `journey_assets/stamps/stamp_${key}.png`);
+    const src = resolveJourneyAsset(rawPath);
     const tagCls = status === "l3" ? "jp-stamp-level is-l3" : "jp-stamp-level";
     const tagHtml = levelTag ? `<span class="${tagCls}">${escapeHtml(levelTag)}</span>` : "";
     return `<span class="jp-stamp-medallion${active ? " is-stamped" : " is-unstamped"}">
@@ -597,12 +801,16 @@
     </span>`;
   }
 
-  function scriptSealHtml(letter, isDone, extraClass) {
-    const bgSrc = resolveJourneyAsset(getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"));
+  function scriptSealHtml(letter, isDone, extraClass, variantId) {
+    const sealVar = isDone
+      ? resolveSealVariant(variantId)
+      : { file: getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"), letter_color: "" };
+    const bgSrc = resolveJourneyAsset(sealVar.file);
+    const letterStyle = isDone && sealVar.letter_color ? ` style="color:${escapeHtml(sealVar.letter_color)};"` : "";
     const cls = ["jp-seal-watercolor", isDone ? "is-done" : "is-unstamped", extraClass || ""].filter(Boolean).join(" ");
     return `<span class="${cls}">
       <img class="jp-seal-bg-img" src="${escapeHtml(bgSrc)}" alt="" draggable="false" />
-      <span class="jp-seal-letter">${escapeHtml(letter)}</span>
+      <span class="jp-seal-letter"${letterStyle}>${escapeHtml(letter)}</span>
     </span>`;
   }
 
@@ -628,6 +836,10 @@
     const availBooks = getAvailableBooks();
     const availScripts = getAvailableScripts();
     const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
+    const rs = ensureRewardStyles(profile);
+    const hasAnyEarned = hasAnyEarnedPassportItem(profile);
+    if (!hasAnyEarned) ctx.passportPaintMode = false;
+    const paintMode = Boolean(ctx.passportPaintMode && hasAnyEarned);
 
     const bookRowsHtml = availBooks
       .map((book) => {
@@ -643,6 +855,26 @@
         const seenCnt = Object.keys(profile.seenWords[book.id] || {}).length;
         const ks = keepsakes[book.id];
 
+        const wordsVar = rs.stamps[`${book.id}:words`] || "";
+        const storyVar = rs.stamps[`${book.id}:story`] || "";
+        const quizVar = rs.stamps[`${book.id}:quiz`] || "";
+        const scriptVar = rs.stamps[`${book.id}:script`] || "";
+
+        const mkBtn = (slot, jump, done, kind, status, levelTag, variantId, lbl, extraAttrs) => {
+          const isPaintTarget = paintMode && done;
+          const cls = `jp-stamp-btn${done ? " is-done" : ""}${isPaintTarget ? " is-customizing" : ""}`;
+          const paintAttr = isPaintTarget
+            ? `data-paint-stamp="1" data-book-id="${escapeHtml(book.id)}" data-book-num="${escapeHtml(book.book_number)}" data-slot="${slot}" data-stamp-key="${stampArtKey(kind, status)}"`
+            : `data-jump="${jump}" data-book-id="${escapeHtml(book.id)}"${extraAttrs || ""}`;
+          const aria = isPaintTarget
+            ? `Book ${book.book_number} ${lbl} — change stamp color`
+            : `Book ${book.book_number} ${lbl}${done ? " completed" : " — start"}`;
+          return `<button type="button" class="${cls}" ${paintAttr} aria-label="${escapeHtml(aria)}">
+                ${stampArtHtml(kind, status, levelTag, variantId)}
+                <span class="jp-stamp-lbl">${lbl}</span>
+              </button>`;
+        };
+
         return `
           <article class="jp-book-card">
             <div class="jp-book-head">
@@ -654,22 +886,10 @@
               <span class="jp-book-meta">${seenCnt > 0 ? `${seenCnt}/${book.word_count} words` : ks ? escapeHtml(ks.keepsake_en) : ""}</span>
             </div>
             <div class="jp-stamp-row">
-              <button type="button" class="jp-stamp-btn${wordsDone ? " is-done" : ""}" data-jump="vocab" data-book-id="${escapeHtml(book.id)}" aria-label="Book ${book.book_number} Words${wordsDone ? " completed" : " — start"}">
-                ${stampArtHtml("words", wordsDone ? "on" : "off")}
-                <span class="jp-stamp-lbl">Words</span>
-              </button>
-              <button type="button" class="jp-stamp-btn${storyMax > 0 ? " is-done" : ""}" data-jump="story" data-book-id="${escapeHtml(book.id)}" aria-label="Book ${book.book_number} Story${storyMax ? ` level ${storyMax}` : " — start"}">
-                ${stampArtHtml("story", storyStatus, storyMax > 0 ? `L${storyMax}` : "")}
-                <span class="jp-stamp-lbl">Story</span>
-              </button>
-              <button type="button" class="jp-stamp-btn${quizDone ? " is-done" : ""}" data-jump="quiz" data-book-id="${escapeHtml(book.id)}" aria-label="Book ${book.book_number} Quiz${quizDone ? ` levels ${quizLevels.join(",")}` : " — start"}">
-                ${stampArtHtml("quiz", quizDone ? "on" : "off", quizDone ? `L${quizLevels[quizLevels.length - 1]}` : "")}
-                <span class="jp-stamp-lbl">Quiz</span>
-              </button>
-              <button type="button" class="jp-stamp-btn${scriptDone ? " is-done" : ""}" data-jump="book-script" data-book-id="${escapeHtml(book.id)}" data-script-id="${escapeHtml(pairedScriptId)}" aria-label="Book ${book.book_number} Script${scriptDone ? " completed" : " — start"}">
-                ${stampArtHtml("script", scriptDone ? "on" : "off")}
-                <span class="jp-stamp-lbl">Script</span>
-              </button>
+              ${mkBtn("words", "vocab", wordsDone, "words", wordsDone ? "on" : "off", "", wordsVar, "Words", "")}
+              ${mkBtn("story", "story", storyMax > 0, "story", storyStatus, storyMax > 0 ? `L${storyMax}` : "", storyVar, "Story", "")}
+              ${mkBtn("quiz", "quiz", quizDone, "quiz", quizDone ? "on" : "off", quizDone ? `L${quizLevels[quizLevels.length - 1]}` : "", quizVar, "Quiz", "")}
+              ${mkBtn("script", "book-script", scriptDone, "script", scriptDone ? "on" : "off", "", scriptVar, "Script", ` data-script-id="${escapeHtml(pairedScriptId)}"`)}
             </div>
           </article>
         `;
@@ -683,9 +903,17 @@
         const letter = (sl.summary_letters && sl.summary_letters[0]) || String(sl.lesson_number);
         const subMark =
           sc.build && sc.quiz ? "Build + Quiz" : sc.build ? "Built" : sc.quiz ? "Quiz" : `Lesson ${sl.lesson_number}`;
+        const sealVar = rs.seals[sl.id] || "";
+        const isPaintTarget = paintMode && done;
+        const attrs = isPaintTarget
+          ? `data-paint-seal="1" data-script-id="${escapeHtml(sl.id)}" data-script-num="${escapeHtml(sl.lesson_number)}" data-glyph="${escapeHtml(letter)}"`
+          : `data-jump="script" data-script-id="${escapeHtml(sl.id)}"`;
+        const aria = isPaintTarget
+          ? `Script Lesson ${sl.lesson_number} — change seal color`
+          : `Script Lesson ${sl.lesson_number}: ${escapeHtml(sl.title_en)}${done ? " completed" : ""}`;
         return `
-          <button type="button" class="jp-script-seal${done ? " is-done" : ""}" data-jump="script" data-script-id="${escapeHtml(sl.id)}" aria-label="Script Lesson ${sl.lesson_number}: ${escapeHtml(sl.title_en)}${done ? " completed" : ""}">
-            ${scriptSealHtml(letter, done)}
+          <button type="button" class="jp-script-seal${done ? " is-done" : ""}${isPaintTarget ? " is-customizing" : ""}" ${attrs} aria-label="${aria}">
+            ${scriptSealHtml(letter, done, "", sealVar)}
             <span class="jp-seal-meta">${escapeHtml(subMark)}</span>
           </button>
         `;
@@ -712,6 +940,13 @@
     }
 
     const totalDays = (profile.activeDays || []).length;
+    const paintToggleHtml = hasAnyEarned
+      ? `<button type="button" class="jp-customize-btn${paintMode ? " is-active" : ""}" id="jp-btn-paint-toggle" aria-pressed="${paintMode}">${paintMode ? "Done Painting" : "Paint Colors"}</button>`
+      : "";
+    const sectionHint = paintMode
+      ? "Tap any earned stamp or wax seal to pick its ink color."
+      : "Tap any outline to jump right into that activity.";
+
     return `
       <div class="jp-legend-row">
         <span class="jp-legend-item">${stampArtHtml("story", "l1", "L1")}<span>L1 Ink</span></span>
@@ -720,8 +955,13 @@
       </div>
 
       <section class="jp-section">
-        <h3 class="jp-section-title">Story Book Stamps</h3>
-        <p class="jp-section-hint">Tap any outline to jump right into that activity.</p>
+        <div class="jp-section-head-row">
+          <div>
+            <h3 class="jp-section-title">Story Book Stamps</h3>
+            <p class="jp-section-hint">${sectionHint}</p>
+          </div>
+          ${paintToggleHtml}
+        </div>
         <div class="jp-books-grid">${bookRowsHtml}</div>
       </section>
 
@@ -748,25 +988,32 @@
     const availScripts = getAvailableScripts();
     const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
     const th = (ctx.data && ctx.data.treehouse) || null;
-    const wordsCount = getWordsExploredCount(profile);
     const marigoldCount = getMarigoldClusters(profile);
     const birdCount = getBirdCount(profile);
     const duck = getDuckStage(profile);
     const earnedScriptsCount = availScripts.filter((s) => isScriptFinished(profile, s.id)).length;
+    const rs = ensureRewardStyles(profile);
+    const hasUnpickedBloom = (th && Array.isArray(th.marigolds) ? th.marigolds.slice(0, marigoldCount) : []).some(
+      (mg) => Boolean(rs.unpickedBlooms[String(mg.index)])
+    );
 
     const thBaseDir = "journey_assets/treehouse/";
     let sceneHtml = "";
     if (th && th.base_image) {
       const marigoldBtns = (th.marigolds || [])
         .slice(0, marigoldCount)
-        .map(
-          (mg) => `
-          <button type="button" class="th-item-btn th-layer-marigold" data-th-tap="marigold"
+        .map((mg) => {
+          const bloomId = rs.garden[String(mg.index)] || "";
+          const bloomSrc = resolveJourneyAsset(resolveGardenBloomAsset(mg, bloomId));
+          const isUnpicked = Boolean(rs.unpickedBlooms[String(mg.index)]);
+          return `
+          <button type="button" class="th-item-btn th-layer-marigold${isUnpicked ? " is-unpicked" : ""}" data-th-tap="marigold"
+            data-bloom-idx="${escapeHtml(mg.index)}"
             style="left:${mg.x}%;top:${mg.y}%;width:${mg.w}%;"
-            aria-label="Tap marigold flowers">
-            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + mg.file))}" alt="" draggable="false" />
-          </button>`
-        )
+            aria-label="${isUnpicked ? "New garden bloom — tap to pick color" : "Tap garden bloom to hear Marathi or change color"}">
+            <img src="${escapeHtml(bloomSrc)}" alt="" draggable="false" />
+          </button>`;
+        })
         .join("");
 
       const keepsakeBtns = (th.keepsakes || [])
@@ -775,12 +1022,14 @@
           const bookMeta = availBooks.find((b) => b.id === k.book_id);
           const bookNum = bookMeta ? bookMeta.book_number : "";
           const ks = keepsakes[k.book_id] || {};
+          const ksVar = rs.keepsakes[k.book_id] || "";
+          const ksSrc = resolveJourneyAsset(resolveKeepsakeAsset(k.book_id, k.file, ksVar));
           const lbl = `Book ${bookNum} · ${ks.keepsake_en || k.book_id}`;
           return `
           <button type="button" class="th-item-btn th-layer-prop" data-th-tap="keepsake" data-book-id="${escapeHtml(k.book_id)}"
             style="left:${k.x}%;top:${k.y}%;width:${k.w}%;"
             aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
-            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + k.file))}" alt="" draggable="false" />
+            <img src="${escapeHtml(ksSrc)}" alt="" draggable="false" />
           </button>`;
         })
         .join("");
@@ -792,15 +1041,18 @@
           const firstLetter = (s.letters && s.letters[0]) || {};
           const glyph = (s.summary_letters && s.summary_letters[0]) || firstLetter.char || String(s.lesson_number);
           const slug = firstLetter.audio_slug || "";
+          const ltVar = rs.lanterns[s.id] || "";
+          const ltSrc = resolveJourneyAsset(resolveLanternAsset(ltVar));
           const lbl = `Lesson ${s.lesson_number} · ${glyph}`;
           return `
           <button type="button" class="th-item-btn th-layer-lantern" data-th-tap="lantern"
+            data-script-id="${escapeHtml(s.id)}"
             data-script-num="${escapeHtml(s.lesson_number)}"
             data-glyph="${escapeHtml(glyph)}"
             data-audio-slug="${escapeHtml(slug)}"
             style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;"
             aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
-            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + (slot.file || "lantern_blank.png")))}" alt="" draggable="false" />
+            <img src="${escapeHtml(ltSrc)}" alt="" draggable="false" />
             <span class="th-lantern-glyph" aria-hidden="true">${escapeHtml(glyph)}</span>
           </button>`;
         })
@@ -828,6 +1080,10 @@
           <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + duckFile))}" alt="Silly Duck" draggable="false" />
         </button>`;
 
+      const defaultCaption = hasUnpickedBloom
+        ? "New flower ready! Tap the glowing bloom to pick its color!"
+        : DEFAULT_TH_CAPTION;
+
       sceneHtml = `
         <div class="th-stage-card">
           <div class="th-scene-stage" role="region" aria-label="Maya and Leo's interactive watercolor Treehouse">
@@ -838,7 +1094,7 @@
             ${birdBtns}
             ${duckBtn}
           </div>
-          <div id="th-caption-bar" class="th-caption-bar" aria-live="polite">${ctx.thCaptionHtml || escapeHtml(DEFAULT_TH_CAPTION)}</div>
+          <div id="th-caption-bar" class="th-caption-bar" aria-live="polite">${ctx.thCaptionHtml || escapeHtml(defaultCaption)}</div>
         </div>
       `;
     }
@@ -875,10 +1131,10 @@
         </div>
         <div class="jp-th-card">
           <div class="jp-th-card-head">
-            <span class="jp-th-card-title">Garden Marigolds</span>
+            <span class="jp-th-card-title">Garden Blooms</span>
             <span class="jp-th-badge">${marigoldCount} / 9 clusters</span>
           </div>
-          <p class="jp-th-note">${getEffortCount(profile)} active ${getEffortCount(profile) === 1 ? "try" : "tries"} (blooms at 5, 15, 25&hellip;)</p>
+          <p class="jp-th-note">${getEffortCount(profile)} active ${getEffortCount(profile) === 1 ? "try" : "tries"} (blooms at 5, 15, 25&hellip; · tap to color)</p>
         </div>
         <div class="jp-th-card">
           <div class="jp-th-card-head">
@@ -929,16 +1185,20 @@
     const cardsHtml = unlocked
       .map((m) => {
         const meta = um[m.id];
+        const theme = resolvePostcardTheme(profile, m.id);
         const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
         const thumbHtml = m.art_file
           ? `<span class="jp-pc-thumb-wrap"><img class="jp-pc-thumb" src="${escapeHtml(resolveJourneyAsset(m.art_file))}" loading="lazy" alt="${escapeHtml(m.title_en)}" /></span>`
           : "";
         return `
-          <button type="button" class="jp-pc-card jp-pc-trigger" data-open-pc="${escapeHtml(m.id)}" aria-label="Open postcard: ${escapeHtml(m.title_en)}">
+          <button type="button" class="jp-pc-card jp-pc-trigger" data-open-pc="${escapeHtml(m.id)}" data-pc-theme="${escapeHtml(theme.id)}" aria-label="Open postcard: ${escapeHtml(m.title_en)}">
             ${thumbHtml}
             <span class="jp-pc-top">
               <span class="jp-pc-cast">${escapeHtml(castLabel)}</span>
-              <span class="jp-pc-date">${escapeHtml(formatShortDate(meta.unlockedAt))}</span>
+              <span class="jp-pc-top-right">
+                <img class="jp-pc-stamp-mini" src="${escapeHtml(resolveJourneyAsset(theme.postage))}" alt="" draggable="false" />
+                <span class="jp-pc-date">${escapeHtml(formatShortDate(meta.unlockedAt))}</span>
+              </span>
             </span>
             <span class="jp-pc-title">${escapeHtml(m.title_en)}</span>
             <span class="jp-pc-mr">${escapeHtml(m.caption_mr)}</span>
@@ -970,6 +1230,71 @@
     `;
   }
 
+  function buildThRecolorBarHtml(bucket, key, palette, activeId) {
+    if (!Array.isArray(palette) || palette.length < 2) return "";
+    const cur = activeId || palette[0].id;
+    const btns = palette
+      .map(
+        (opt) => `<button type="button" class="th-recolor-btn${opt.id === cur ? " is-selected" : ""}"
+          data-th-recolor-bucket="${escapeHtml(bucket)}"
+          data-th-recolor-key="${escapeHtml(key)}"
+          data-th-recolor-id="${escapeHtml(opt.id)}"
+          aria-pressed="${opt.id === cur}"
+          aria-label="${escapeHtml(opt.en)} (${escapeHtml(opt.mr)})">
+          <span class="th-rc-dot" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
+          <span class="th-rc-mr">${escapeHtml(opt.mr)}</span>
+        </button>`
+      )
+      .join("");
+    return `<div class="th-recolor-bar" role="group" aria-label="Choose color">${btns}</div>`;
+  }
+
+  function bindThRecolorButtons(panel) {
+    const th = (ctx.data && ctx.data.treehouse) || {};
+    const bar = document.getElementById("th-caption-bar");
+    if (!bar) return;
+    bar.querySelectorAll(".th-recolor-btn").forEach((swBtn) => {
+      swBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const bucket = swBtn.dataset.thRecolorBucket || "";
+        const key = swBtn.dataset.thRecolorKey || "";
+        const optId = swBtn.dataset.thRecolorId || "";
+        if (!bucket || !key || !optId) return;
+        setChoiceStyle(bucket, key, optId);
+
+        bar.querySelectorAll(".th-recolor-btn").forEach((b) => {
+          const on = b === swBtn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        ctx.thCaptionHtml = bar.innerHTML;
+
+        if (bucket === "garden") {
+          const mgBtn = panel.querySelector(`[data-th-tap="marigold"][data-bloom-idx="${CSS.escape ? CSS.escape(key) : key}"]`);
+          const slotMeta = (th.marigolds || []).find((m) => String(m.index) === String(key));
+          if (mgBtn && slotMeta) {
+            mgBtn.classList.remove("is-unpicked");
+            const img = mgBtn.querySelector("img");
+            if (img) img.src = resolveJourneyAsset(resolveGardenBloomAsset(slotMeta, optId));
+          }
+        } else if (bucket === "keepsakes") {
+          const ksBtn = panel.querySelector(`[data-th-tap="keepsake"][data-book-id="${CSS.escape ? CSS.escape(key) : key}"]`);
+          const ksMeta = (th.keepsakes || []).find((k) => k.book_id === key);
+          if (ksBtn && ksMeta) {
+            const img = ksBtn.querySelector("img");
+            if (img) img.src = resolveJourneyAsset(resolveKeepsakeAsset(key, ksMeta.file, optId));
+          }
+        } else if (bucket === "lanterns") {
+          const ltBtn = panel.querySelector(`[data-th-tap="lantern"][data-script-id="${CSS.escape ? CSS.escape(key) : key}"]`);
+          if (ltBtn) {
+            const img = ltBtn.querySelector("img");
+            if (img) img.src = resolveJourneyAsset(resolveLanternAsset(optId));
+          }
+        }
+      });
+    });
+  }
+
   function bindTreehouseInteractions(panel) {
     const th = (ctx.data && ctx.data.treehouse) || {};
     const tapAudio = th.tap_audio || {};
@@ -977,13 +1302,26 @@
     const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
     const availBooks = getAvailableBooks();
 
+    // If a previous caption HTML has inline recolor buttons, wire them up too
+    bindThRecolorButtons(panel);
+
     panel.querySelectorAll("[data-th-tap]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const kind = btn.dataset.thTap;
-        if (kind === "duck" || kind === "bird" || kind === "marigold") {
+        const profile = getActiveProfile();
+        if (kind === "duck" || kind === "bird") {
           const cap = tapCaptions[kind] || {};
           setThCaption(formatThCaption(cap.mr, cap.en));
           playJourneyAudio(resolveJourneyAsset(tapAudio[kind]), btn);
+        } else if (kind === "marigold") {
+          const bloomIdx = btn.dataset.bloomIdx || "1";
+          const cap = tapCaptions.marigold || {};
+          const pal = getGardenPalette();
+          const curId = getChoiceStyle(profile, "garden", bloomIdx) || (pal[0] && pal[0].id);
+          const recolorHtml = buildThRecolorBarHtml("garden", bloomIdx, pal, curId);
+          setThCaption(formatThCaption(cap.mr, cap.en) + recolorHtml);
+          bindThRecolorButtons(panel);
+          playJourneyAudio(resolveJourneyAsset(tapAudio.marigold), btn);
         } else if (kind === "keepsake") {
           const bookId = btn.dataset.bookId || "";
           const ks = keepsakes[bookId] || {};
@@ -992,19 +1330,28 @@
           const prefix = `Book ${bookNum} · ${ks.keepsake_en || ""}`;
           const mrWord = ks.word_mr || ks.keepsake_mr || "";
           const enWord = ks.word_en ? ` (${ks.word_en})` : "";
+          const pal = getKeepsakePalette(bookId);
+          const curId = getChoiceStyle(profile, "keepsakes", bookId) || (pal[0] && pal[0].id);
+          const recolorHtml = buildThRecolorBarHtml("keepsakes", bookId, pal, curId);
           setThCaption(
-            `<span class="th-cap-en">${escapeHtml(prefix)} &middot; </span><span class="th-cap-mr">${escapeHtml(mrWord)}</span><span class="th-cap-en">${escapeHtml(enWord)}</span>`
+            `<span class="th-cap-line"><span class="th-cap-en">${escapeHtml(prefix)} &middot; </span><span class="th-cap-mr">${escapeHtml(mrWord)}</span><span class="th-cap-en">${escapeHtml(enWord)}</span></span>${recolorHtml}`
           );
+          bindThRecolorButtons(panel);
           if (ks.audio_rel) {
             playJourneyAudio(resolveBookAudio(bookId, ks.audio_rel), btn);
           }
         } else if (kind === "lantern") {
+          const scriptId = btn.dataset.scriptId || "";
           const sNum = btn.dataset.scriptNum || "";
           const glyph = btn.dataset.glyph || "";
           const slug = btn.dataset.audioSlug || "";
+          const pal = getLanternPalette();
+          const curId = getChoiceStyle(profile, "lanterns", scriptId) || (pal[0] && pal[0].id);
+          const recolorHtml = buildThRecolorBarHtml("lanterns", scriptId, pal, curId);
           setThCaption(
-            `<span class="th-cap-en">Lesson ${escapeHtml(sNum)} &middot; </span><span class="th-cap-mr">${escapeHtml(glyph)}</span>`
+            `<span class="th-cap-line"><span class="th-cap-en">Lesson ${escapeHtml(sNum)} &middot; </span><span class="th-cap-mr">${escapeHtml(glyph)}</span></span>${recolorHtml}`
           );
+          bindThRecolorButtons(panel);
           if (slug) {
             playJourneyAudio(resolveScriptAudio(slug), btn);
           }
@@ -1062,7 +1409,9 @@
     panel.querySelectorAll(".jp-subtab").forEach((btn) => {
       btn.addEventListener("click", () => {
         stopJourneyAudio();
-        ctx.activeSubTab = btn.dataset.jpTab || "treehouse";
+        const nextTab = btn.dataset.jpTab || "treehouse";
+        if (nextTab !== "passport") ctx.passportPaintMode = false;
+        ctx.activeSubTab = nextTab;
         if (ctx.activeSubTab === "postcards") {
           markMilestonesSeen();
         }
@@ -1073,6 +1422,71 @@
     if (ctx.activeSubTab === "treehouse") {
       bindTreehouseInteractions(panel);
     }
+
+    const paintBtn = document.getElementById("jp-btn-paint-toggle");
+    if (paintBtn) {
+      paintBtn.addEventListener("click", () => {
+        ctx.passportPaintMode = !ctx.passportPaintMode;
+        renderJourneyPanel();
+      });
+    }
+
+    panel.querySelectorAll("[data-paint-stamp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bookId = btn.dataset.bookId || "";
+        const bookNum = btn.dataset.bookNum || "";
+        const slot = btn.dataset.slot || "words";
+        const stampKey = btn.dataset.stampKey || "words";
+        const slotLabel = slot.charAt(0).toUpperCase() + slot.slice(1);
+        const pal = getStampPalette(stampKey);
+        const storageKey = `${bookId}:${slot}`;
+        const curId = getChoiceStyle(getActiveProfile(), "stamps", storageKey) || (pal[0] && pal[0].id);
+        openStylePickerModal({
+          kicker: "STAMP INK COLOR",
+          title: `Book ${bookNum} · ${slotLabel}`,
+          sub: "Pick your favorite watercolor ink!",
+          heroHtml: `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" src="${escapeHtml(resolveJourneyAsset(resolveStampAsset(stampKey, curId)))}" alt="" /></div>`,
+          palette: pal,
+          selectedId: curId,
+          onSelect: (opt) => {
+            setChoiceStyle("stamps", storageKey, opt.id);
+            const heroImg = document.querySelector("#em-modal-body .em-hero-img");
+            if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(opt.file);
+            renderJourneyPanel();
+          },
+          ctaText: "Save Color &#10003;",
+          onDone: () => renderJourneyPanel(),
+        });
+      });
+    });
+
+    panel.querySelectorAll("[data-paint-seal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const scriptId = btn.dataset.scriptId || "";
+        const scriptNum = btn.dataset.scriptNum || "";
+        const glyph = btn.dataset.glyph || "अ";
+        const pal = getSealPalette();
+        const curId = getChoiceStyle(getActiveProfile(), "seals", scriptId) || (pal[0] && pal[0].id);
+        openStylePickerModal({
+          kicker: "WAX SEAL COLOR",
+          title: `Script Lesson ${scriptNum}`,
+          sub: "Pick a wax seal color for your letter!",
+          heroHtml: `<div class="em-hero-wrap">${scriptSealHtml(glyph, true, "em-seal-hero", curId)}</div>`,
+          palette: pal,
+          selectedId: curId,
+          onSelect: (opt) => {
+            setChoiceStyle("seals", scriptId, opt.id);
+            const bgImg = document.querySelector("#em-modal-body .jp-seal-bg-img");
+            const ltrEl = document.querySelector("#em-modal-body .jp-seal-letter");
+            if (bgImg && opt.file) bgImg.src = resolveJourneyAsset(opt.file);
+            if (ltrEl && opt.letter_color) ltrEl.style.color = opt.letter_color;
+            renderJourneyPanel();
+          },
+          ctaText: "Save Color &#10003;",
+          onDone: () => renderJourneyPanel(),
+        });
+      });
+    });
 
     panel.querySelectorAll("[data-jump]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1180,6 +1594,7 @@
     if (!ctx.store.profiles.some((p) => p.id === profileId)) return;
     stopJourneyAudio();
     ctx.thCaptionHtml = "";
+    ctx.passportPaintMode = false;
     ctx.store.activeProfileId = profileId;
     saveStore();
     notifyProfileChange();
@@ -1660,6 +2075,14 @@
     }, 4000);
   }
 
+  function markNewUnpickedBlooms(profile, beforeCount, afterCount) {
+    if (afterCount <= beforeCount) return;
+    const rs = ensureRewardStyles(profile);
+    for (let slot = beforeCount + 1; slot <= afterCount; slot += 1) {
+      rs.unpickedBlooms[String(slot)] = true;
+    }
+  }
+
   function recordEffort(effortKey) {
     if (!effortKey) return false;
     const p = getActiveProfile();
@@ -1669,14 +2092,19 @@
     p.effortKeys[effortKey] = true;
     touchActiveDay(p);
     evaluateMilestones(p);
+    const afterMarigolds = getMarigoldClusters(p);
+    if (afterMarigolds > beforeMarigolds) {
+      markNewUnpickedBlooms(p, beforeMarigolds, afterMarigolds);
+    }
     saveStore();
     updateUnreadDot();
-    const afterMarigolds = getMarigoldClusters(p);
     if (afterMarigolds > beforeMarigolds) {
       showGardenToast({
         img: resolveJourneyAsset("journey_assets/treehouse/marigold_1.png"),
-        title: "A Marigold bloomed!",
+        title: "A Garden Bloom is ready!",
         sub: `${afterMarigolds} / 9 in your Treehouse`,
+        actionLabel: "Pick color",
+        onAction: () => openGardenBloomPicker(afterMarigolds),
       });
     }
     return true;
@@ -1693,10 +2121,13 @@
     }
     touchActiveDay(p);
     const newlyUnlocked = evaluateMilestones(p);
-    saveStore();
-    updateUnreadDot();
     const afterBirds = getBirdCount(p);
     const afterMarigolds = getMarigoldClusters(p);
+    if (afterMarigolds > beforeMarigolds) {
+      markNewUnpickedBlooms(p, beforeMarigolds, afterMarigolds);
+    }
+    saveStore();
+    updateUnreadDot();
     if (newlyUnlocked.length > 0) {
       showGardenToast({
         img: resolveJourneyAsset(getStampAssetPath("envelope", "journey_assets/stamps/envelope_sealed.png")),
@@ -1714,8 +2145,10 @@
     } else if (afterMarigolds > beforeMarigolds) {
       showGardenToast({
         img: resolveJourneyAsset("journey_assets/treehouse/marigold_1.png"),
-        title: "A Marigold bloomed!",
+        title: "A Garden Bloom is ready!",
         sub: `${afterMarigolds} / 9 in your Treehouse`,
+        actionLabel: "Pick color",
+        onAction: () => openGardenBloomPicker(afterMarigolds),
       });
     }
     return newlyUnlocked;
@@ -1759,7 +2192,7 @@
       const nextTh = getMarigoldThresholds().find((t) => t > ec);
       if (typeof nextTh === "number") {
         const rem = nextTh - ec;
-        treehouseHint = `${rem} more active ${rem === 1 ? "try" : "tries"} to bloom the next marigold!`;
+        treehouseHint = `${rem} more active ${rem === 1 ? "try" : "tries"} to bloom the next garden flower!`;
       } else {
         treehouseHint = "";
       }
@@ -1909,6 +2342,7 @@
     if (modal) modal.classList.add("hidden");
     const cb = ctx.emOnContinue;
     ctx.emOnContinue = null;
+    ctx.emOnSwatch = null;
     if (Array.isArray(triggerPostcards) && triggerPostcards.length > 0) {
       openPostcardReveal(triggerPostcards, { isNew: true, onDone: cb });
       return;
@@ -1920,67 +2354,235 @@
     finishEarnedModal(null);
   }
 
-  function openEarnedReveal(res, onContinue) {
+  function buildEmChoiceRowHtml(palette, selectedId, labelText) {
+    if (!Array.isArray(palette) || palette.length < 2) return "";
+    const cur = selectedId || palette[0].id;
+    const btns = palette
+      .map(
+        (opt) => `<button type="button" class="em-choice-btn${opt.id === cur ? " is-selected" : ""}"
+          data-em-swatch="${escapeHtml(opt.id)}"
+          aria-pressed="${opt.id === cur}"
+          aria-label="${escapeHtml(opt.en)} (${escapeHtml(opt.mr)})">
+          <span class="em-swatch-dot" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
+          <span class="em-swatch-mr">${escapeHtml(opt.mr)}</span>
+          <span class="em-swatch-en">${escapeHtml(opt.en)}</span>
+        </button>`
+      )
+      .join("");
+    return `
+      <div class="em-choice-wrap" role="group" aria-label="${escapeHtml(labelText || "Choose a color")}">
+        <p class="em-choice-label">${escapeHtml(labelText || "Pick your color")}</p>
+        <div class="em-choice-row">${btns}</div>
+      </div>
+    `;
+  }
+
+  function openStylePickerModal({ kicker, title, sub, pill, heroHtml, palette, selectedId, choiceLabel, ctaText, onSelect, onDone, nextMilestones }) {
     const modal = document.getElementById("earned-modal");
     const body = document.getElementById("em-modal-body");
-    if (!modal || !body || !res) {
-      if (typeof onContinue === "function") onContinue();
+    if (!modal || !body) {
+      if (typeof onDone === "function") onDone();
       return;
     }
     stopJourneyAudio();
     dismissGardenToast();
-    ctx.emOnContinue = typeof onContinue === "function" ? onContinue : null;
+    ctx.emOnContinue = typeof onDone === "function" ? onDone : null;
+    ctx.emOnSwatch = typeof onSelect === "function" ? onSelect : null;
 
-    let heroHtml = "";
-    let kicker = "PASSPORT STAMP";
-    let title = res.stampLabel || "Passport Stamped!";
-    let sub = res.treehouseHint || "Checked off in your Marathi Passport!";
-    let pill = "";
+    const choiceHtml = buildEmChoiceRowHtml(palette, selectedId, choiceLabel || "Pick your color");
+    const hasMs = Array.isArray(nextMilestones) && nextMilestones.length > 0;
+    body.innerHTML = `
+      <p class="em-kicker">${kicker || "REWARD"}</p>
+      ${heroHtml || ""}
+      <h2 id="em-title" class="em-title">${escapeHtml(title || "")}</h2>
+      <p class="em-sub">${escapeHtml(sub || "")}</p>
+      ${pill || ""}
+      ${choiceHtml}
+      <button type="button" class="pc-cta-btn em-cta-btn" id="em-btn-cta">${ctaText || "Continue &rarr;"}</button>
+    `;
 
-    if (res.earnedKeepsake && res.earnedKeepsake.imgPath) {
-      const ks = res.earnedKeepsake;
-      kicker = "TREEHOUSE KEEPSAKE";
-      title = "Added to Your Treehouse!";
-      sub = `${ks.keepsake_en || ""}${ks.bookNumber ? ` \u00b7 Book ${ks.bookNumber}` : ""}`;
-      pill = `<span class="em-quiet-pill">\u2713 Checked off in Passport</span>`;
-      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img" src="${escapeHtml(resolveJourneyAsset(ks.imgPath))}" alt="${escapeHtml(ks.keepsake_en || "")}" /></div>`;
-    } else if (res.earnedLantern) {
-      const lt = res.earnedLantern;
-      kicker = "TREEHOUSE LANTERN";
-      title = "New Letter Lantern!";
-      sub = `Lesson ${lt.lessonNumber} lit up in your Treehouse`;
-      pill = `<span class="em-quiet-pill">\u2713 Sealed in Passport</span>`;
-      heroHtml = `<div class="em-hero-wrap em-lantern-hero"><img class="em-hero-img em-lantern-img" src="${escapeHtml(resolveJourneyAsset(lt.imgPath))}" alt="" /><span class="em-lantern-letter">${escapeHtml(lt.letter)}</span></div>`;
-    } else {
-      const sk = res.stampKey || "quiz";
-      const stampPath = getStampAssetPath(sk, `journey_assets/stamps/stamp_${sk}.png`);
-      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" src="${escapeHtml(resolveJourneyAsset(stampPath))}" alt="" /></div>`;
+    body.querySelectorAll("[data-em-swatch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pickedId = btn.dataset.emSwatch || "";
+        const opt = pickPaletteOption(palette, pickedId);
+        if (!opt) return;
+        body.querySelectorAll("[data-em-swatch]").forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        const heroWrap = body.querySelector(".em-hero-wrap");
+        if (heroWrap) {
+          heroWrap.classList.remove("is-swatch-pop");
+          void heroWrap.offsetWidth;
+          heroWrap.classList.add("is-swatch-pop");
+        }
+        if (typeof ctx.emOnSwatch === "function") {
+          ctx.emOnSwatch(opt);
+        }
+      });
+    });
+
+    const ctaBtn = document.getElementById("em-btn-cta");
+    if (ctaBtn) {
+      ctaBtn.addEventListener("click", () => {
+        if (hasMs) finishEarnedModal(nextMilestones);
+        else finishEarnedModal(null);
+      });
     }
 
+    modal.classList.remove("hidden");
+  }
+
+  function openGardenBloomPicker(slotIdx) {
+    const idx = Math.max(1, Math.min(9, Number(slotIdx) || 1));
+    const th = (ctx.data && ctx.data.treehouse) || {};
+    const slotMeta = (th.marigolds || []).find((m) => Number(m.index) === idx) || { index: idx, file: idx % 2 === 0 ? "marigold_2.png" : "marigold_1.png" };
+    const pal = getGardenPalette();
+    const profile = getActiveProfile();
+    const curId = getChoiceStyle(profile, "garden", String(idx)) || (pal[0] && pal[0].id);
+    const rs = ensureRewardStyles(profile);
+    if (rs.unpickedBlooms[String(idx)]) {
+      delete rs.unpickedBlooms[String(idx)];
+      saveStore();
+    }
+    const initSrc = resolveJourneyAsset(resolveGardenBloomAsset(slotMeta, curId));
+    openStylePickerModal({
+      kicker: "GARDEN BLOOM",
+      title: "Plant Your Flower!",
+      sub: `Bloom ${idx} / 9 in your Treehouse garden`,
+      pill: `<span class="em-quiet-pill">&#10003; Change anytime in Treehouse</span>`,
+      heroHtml: `<div class="em-hero-wrap"><img class="em-hero-img" src="${escapeHtml(initSrc)}" alt="" /></div>`,
+      palette: pal,
+      selectedId: curId,
+      choiceLabel: "Choose flower color",
+      ctaText: "Plant in Treehouse &#10003;",
+      onSelect: (opt) => {
+        setChoiceStyle("garden", String(idx), opt.id);
+        const heroImg = document.querySelector("#em-modal-body .em-hero-img");
+        if (heroImg) heroImg.src = resolveJourneyAsset(resolveGardenBloomAsset(slotMeta, opt.id));
+        if (ctx.activeSubTab === "treehouse") renderJourneyPanel();
+      },
+      onDone: () => {
+        if (ctx.activeSubTab === "treehouse") renderJourneyPanel();
+      },
+    });
+  }
+
+  function openEarnedReveal(res, onContinue) {
+    if (!res) {
+      if (typeof onContinue === "function") onContinue();
+      return;
+    }
+    const profile = getActiveProfile();
     const newMs = Array.isArray(res.newMilestones) ? res.newMilestones : [];
     const hasMs = newMs.length > 0;
     const ctaText = hasMs
       ? `Open New Postcard${newMs.length > 1 ? "s" : ""}! &#9993; &rarr;`
       : "Continue &rarr;";
 
-    body.innerHTML = `
-      <p class="em-kicker">${kicker}</p>
-      ${heroHtml}
-      <h2 id="em-title" class="em-title">${escapeHtml(title)}</h2>
-      <p class="em-sub">${escapeHtml(sub)}</p>
-      ${pill}
-      <button type="button" class="pc-cta-btn em-cta-btn" id="em-btn-cta">${ctaText}</button>
-    `;
+    let kicker = "PASSPORT STAMP";
+    let title = res.stampLabel || "Passport Stamped!";
+    let sub = res.treehouseHint || "Checked off in your Marathi Passport!";
+    let pill = "";
+    let heroHtml = "";
+    let palette = [];
+    let selectedId = "";
+    let choiceLabel = "Pick your ink color";
+    let onSelect = null;
 
-    const ctaBtn = document.getElementById("em-btn-cta");
-    if (ctaBtn) {
-      ctaBtn.addEventListener("click", () => {
-        if (hasMs) finishEarnedModal(newMs);
-        else finishEarnedModal(null);
-      });
+    if (res.earnedKeepsake && res.earnedKeepsake.imgPath && res.bookId) {
+      const ks = res.earnedKeepsake;
+      const ksPal = getKeepsakePalette(res.bookId);
+      const curKsId = getChoiceStyle(profile, "keepsakes", res.bookId) || (ksPal[0] && ksPal[0].id) || "classic";
+      const thKs = ((ctx.data && ctx.data.treehouse && ctx.data.treehouse.keepsakes) || []).find((k) => k.book_id === res.bookId);
+      const fallbackFile = (thKs && thKs.file) || "";
+      const ksSrc = ksPal.length
+        ? resolveJourneyAsset(resolveKeepsakeAsset(res.bookId, fallbackFile, curKsId))
+        : resolveJourneyAsset(ks.imgPath);
+      kicker = "TREEHOUSE KEEPSAKE";
+      title = "Added to Your Treehouse!";
+      sub = `${ks.keepsake_en || ""}${ks.bookNumber ? ` \u00b7 Book ${ks.bookNumber}` : ""}`;
+      pill = `<span class="em-quiet-pill">\u2713 Checked off in Passport</span>`;
+      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img" src="${escapeHtml(ksSrc)}" alt="${escapeHtml(ks.keepsake_en || "")}" /></div>`;
+      palette = ksPal;
+      selectedId = curKsId;
+      choiceLabel = "Pick your keepsake color";
+      onSelect = (opt) => {
+        setChoiceStyle("keepsakes", res.bookId, opt.id);
+        const heroImg = document.querySelector("#em-modal-body .em-hero-img");
+        if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(`journey_assets/treehouse/${opt.file}`);
+      };
+    } else if (res.earnedLantern && res.scriptId) {
+      const lt = res.earnedLantern;
+      const ltPal = getLanternPalette();
+      const curLtId = getChoiceStyle(profile, "lanterns", res.scriptId) || (ltPal[0] && ltPal[0].id) || "gold";
+      kicker = "TREEHOUSE LANTERN";
+      title = "New Letter Lantern!";
+      sub = `Lesson ${lt.lessonNumber} lit up in your Treehouse`;
+      pill = `<span class="em-quiet-pill">\u2713 Sealed in Passport</span>`;
+      heroHtml = `<div class="em-hero-wrap em-lantern-hero"><img class="em-hero-img em-lantern-img" src="${escapeHtml(resolveJourneyAsset(resolveLanternAsset(curLtId)))}" alt="" /><span class="em-lantern-letter">${escapeHtml(lt.letter)}</span></div>`;
+      palette = ltPal;
+      selectedId = curLtId;
+      choiceLabel = "Pick lantern glow";
+      onSelect = (opt) => {
+        setChoiceStyle("lanterns", res.scriptId, opt.id);
+        const heroImg = document.querySelector("#em-modal-body .em-hero-img");
+        if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(`journey_assets/treehouse/${opt.file}`);
+      };
+    } else if (res.scriptId && !res.bookId) {
+      const sl = getAvailableScripts().find((s) => s.id === res.scriptId);
+      const firstLetter = (sl && sl.letters && sl.letters[0]) || {};
+      const glyph = (sl && sl.summary_letters && sl.summary_letters[0]) || firstLetter.char || (sl ? String(sl.lesson_number) : "अ");
+      const sealPal = getSealPalette();
+      const curSealId = getChoiceStyle(profile, "seals", res.scriptId) || (sealPal[0] && sealPal[0].id) || "classic";
+      kicker = "SCRIPT WAX SEAL";
+      title = res.stampLabel || "Script Sealed!";
+      sub = res.treehouseHint || "Stamped in your Script Passport!";
+      heroHtml = `<div class="em-hero-wrap">${scriptSealHtml(glyph, true, "em-seal-hero", curSealId)}</div>`;
+      palette = sealPal;
+      selectedId = curSealId;
+      choiceLabel = "Pick wax seal color";
+      onSelect = (opt) => {
+        setChoiceStyle("seals", res.scriptId, opt.id);
+        const bgImg = document.querySelector("#em-modal-body .jp-seal-bg-img");
+        const ltrEl = document.querySelector("#em-modal-body .jp-seal-letter");
+        if (bgImg && opt.file) bgImg.src = resolveJourneyAsset(opt.file);
+        if (ltrEl && opt.letter_color) ltrEl.style.color = opt.letter_color;
+      };
+    } else {
+      const sk = res.stampKey || "quiz";
+      const slot = getActiveSlotForMode(res.mode) || "quiz";
+      const stampStorageKey = res.bookId ? `${res.bookId}:${slot}` : "";
+      const sPal = getStampPalette(sk);
+      const curStampId = (stampStorageKey && getChoiceStyle(profile, "stamps", stampStorageKey)) || (sPal[0] && sPal[0].id) || "classic";
+      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" src="${escapeHtml(resolveJourneyAsset(resolveStampAsset(sk, curStampId)))}" alt="" /></div>`;
+      if (stampStorageKey) {
+        palette = sPal;
+        selectedId = curStampId;
+        choiceLabel = "Pick ink color";
+        onSelect = (opt) => {
+          setChoiceStyle("stamps", stampStorageKey, opt.id);
+          const heroImg = document.querySelector("#em-modal-body .em-hero-img");
+          if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(opt.file);
+        };
+      }
     }
 
-    modal.classList.remove("hidden");
+    openStylePickerModal({
+      kicker,
+      title,
+      sub,
+      pill,
+      heroHtml,
+      palette,
+      selectedId,
+      choiceLabel,
+      ctaText,
+      onSelect,
+      onDone: onContinue,
+      nextMilestones: newMs,
+    });
   }
 
   function closePostcardModal() {
@@ -1996,20 +2598,21 @@
     const sheet = document.getElementById("postcard-print-sheet");
     if (!sheet || !m) return;
     const profile = getActiveProfile();
+    const theme = resolvePostcardTheme(profile, m.id);
     const unlockedMeta = (profile.unlockedMilestones && profile.unlockedMilestones[m.id]) || {};
     const dateStr = formatShortDate(unlockedMeta.unlockedAt) || formatShortDate(localDateStr());
     const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
-    const stampIcon = postageIconForTrack(m.track);
     const artSrc = m.art_file ? resolveJourneyAsset(m.art_file) : "";
+    const stampSrc = resolveJourneyAsset(theme.postage);
 
     sheet.innerHTML = `
-      <div class="pps-card">
+      <div class="pps-card" data-pc-theme="${escapeHtml(theme.id)}">
         <div class="pps-top">
           <div>
             <p class="pps-kicker">MY JOURNEY POSTCARD &middot; ${escapeHtml(castLabel)}</p>
             <h1 class="pps-title">${escapeHtml(m.title_en)}</h1>
           </div>
-          <div class="pps-stamp" aria-hidden="true">${iconSvg(stampIcon, 28)}</div>
+          <div class="pps-stamp" aria-hidden="true"><img class="pps-stamp-img" src="${escapeHtml(stampSrc)}" alt="" /></div>
         </div>
         ${artSrc ? `<div class="pps-art-wrap"><img class="pps-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(m.title_en)}" /></div>` : ""}
         <div class="pps-body">
@@ -2024,15 +2627,26 @@
       </div>
     `;
 
-    const img = sheet.querySelector("img");
+    const imgs = Array.from(sheet.querySelectorAll("img"));
+    const pending = imgs.filter((im) => !im.complete);
+    let fired = false;
     const firePrint = () => {
+      if (fired) return;
+      fired = true;
       try {
         window.print();
       } catch (_) {}
     };
-    if (img && !img.complete) {
-      img.addEventListener("load", firePrint, { once: true });
-      img.addEventListener("error", firePrint, { once: true });
+    if (pending.length > 0) {
+      let left = pending.length;
+      const doneOne = () => {
+        left -= 1;
+        if (left <= 0) firePrint();
+      };
+      pending.forEach((im) => {
+        im.addEventListener("load", doneOne, { once: true });
+        im.addEventListener("error", doneOne, { once: true });
+      });
     } else {
       setTimeout(firePrint, 60);
     }
@@ -2054,23 +2668,38 @@
     if (!body || !ctx.pcQueue || !ctx.pcQueue.length) return;
     const m = ctx.pcQueue[ctx.pcIndex] || ctx.pcQueue[0];
     const profile = getActiveProfile();
+    const themePal = getPostcardPalette();
+    const theme = resolvePostcardTheme(profile, m.id);
     const total = ctx.pcQueue.length;
     const hasNext = ctx.pcIndex < total - 1;
     const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
     const prefs = readDisplayPrefs();
-    const envSrc = resolveJourneyAsset(getStampAssetPath("envelope", "journey_assets/stamps/envelope_sealed.png"));
-    const postageSrc = resolveJourneyAsset(getStampAssetPath("postage", "journey_assets/stamps/postage_stamp.png"));
+    const envSrc = resolveJourneyAsset(theme.envelope);
+    const postageSrc = resolveJourneyAsset(theme.postage);
     const envKicker = `&#10022; NEW MAIL${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
     const kickerText = `${ctx.pcIsNew ? "&#10022; NEW POSTCARD" : "MY POSTCARD"}${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
     const ctaText = hasNext ? "Next Postcard &rarr;" : ctx.pcIsNew ? "Keep in My Postcards &#10003;" : "Done";
     const artSrc = m.art_file ? resolveJourneyAsset(m.art_file) : "";
     const audioSrc = m.audio_file ? resolveJourneyAsset(m.audio_file) : "";
 
+    const themeBtnsHtml = themePal
+      .map(
+        (opt) => `<button type="button" class="pc-theme-btn${opt.id === theme.id ? " is-selected" : ""}"
+          data-pc-pick-theme="${escapeHtml(opt.id)}"
+          aria-pressed="${opt.id === theme.id}"
+          aria-label="${escapeHtml(opt.en)} (${escapeHtml(opt.mr)})">
+          <span class="pc-theme-dot" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
+          <span class="pc-theme-mr">${escapeHtml(opt.mr)}</span>
+          <span class="pc-theme-en">${escapeHtml(opt.en)}</span>
+        </button>`
+      )
+      .join("");
+
     body.innerHTML = `
       <div class="pc-flip-scene">
         <div class="pc-flip-inner${ctx.pcFlipped ? " is-flipped" : ""}" id="pc-flip-inner">
           <div class="pc-flip-face pc-flip-face-front" aria-hidden="${ctx.pcFlipped ? "true" : "false"}">
-            <div class="pc-envelope-card" id="pc-envelope-trigger" role="button" tabindex="0" aria-label="Tap to open envelope from ${escapeHtml(castLabel)}">
+            <div class="pc-envelope-card" id="pc-envelope-trigger" data-pc-theme="${escapeHtml(theme.id)}" role="button" tabindex="0" aria-label="Tap to open envelope from ${escapeHtml(castLabel)}">
               <div class="pc-env-art-box">
                 <img class="pc-env-img" src="${escapeHtml(envSrc)}" alt="" draggable="false" />
                 <img class="pc-env-postage" src="${escapeHtml(postageSrc)}" alt="" draggable="false" />
@@ -2086,7 +2715,7 @@
             </div>
           </div>
           <div class="pc-flip-face pc-flip-face-back" aria-hidden="${ctx.pcFlipped ? "false" : "true"}">
-            <div class="pc-card-frame">
+            <div class="pc-card-frame" data-pc-theme="${escapeHtml(theme.id)}">
               <div class="pc-top-row">
                 <div class="pc-top-left">
                   <p class="pc-kicker">${kickerText}</p>
@@ -2104,6 +2733,10 @@
               <p class="pc-modal-mr">${escapeHtml(m.caption_mr)}</p>
               ${prefs.showPhonetic ? `<p class="pc-modal-translit">${escapeHtml(m.caption_translit)}</p>` : ""}
               ${prefs.showEnglish ? `<p class="pc-modal-en">${escapeHtml(m.caption_en)}</p>` : ""}
+              <div class="pc-theme-picker" role="group" aria-label="Postcard stamp and border style">
+                <span class="pc-theme-lbl">Style:</span>
+                ${themeBtnsHtml}
+              </div>
               <div class="pc-actions-row">
                 ${
                   audioSrc
@@ -2119,6 +2752,35 @@
         </div>
       </div>
     `;
+
+    body.querySelectorAll("[data-pc-pick-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pickedId = btn.dataset.pcPickTheme || "";
+        const opt = pickPaletteOption(themePal, pickedId);
+        if (!opt) return;
+        setChoiceStyle("postcards", m.id, opt.id);
+
+        body.querySelectorAll("[data-pc-pick-theme]").forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        const cardFrame = body.querySelector(".pc-card-frame");
+        const envCard = body.querySelector(".pc-envelope-card");
+        if (cardFrame) cardFrame.setAttribute("data-pc-theme", opt.id);
+        if (envCard) envCard.setAttribute("data-pc-theme", opt.id);
+        const envImg = body.querySelector(".pc-env-img");
+        const envPost = body.querySelector(".pc-env-postage");
+        const backPost = body.querySelector(".pc-postage-img");
+        if (envImg) envImg.src = resolveJourneyAsset(opt.envelope);
+        if (envPost) envPost.src = resolveJourneyAsset(opt.postage);
+        if (backPost) backPost.src = resolveJourneyAsset(opt.postage);
+
+        if (ctx.activeSubTab === "postcards") {
+          renderJourneyPanel();
+        }
+      });
+    });
 
     const envTrigger = document.getElementById("pc-envelope-trigger");
     if (envTrigger) {
@@ -2210,6 +2872,7 @@
     const isRerender = Boolean(opts && opts.isRerender);
     const skipModal = Boolean(opts && opts.skipModal);
     const profile = getActiveProfile();
+    const rs = ensureRewardStyles(profile);
     let stripHtml = "";
 
     if (result.bookId) {
@@ -2230,6 +2893,7 @@
 
       const slotHtml = (slotKey, label, kind, status, levelTag) => {
         const isJust = activeSlot === slotKey;
+        const variantId = rs.stamps[`${result.bookId}:${slotKey}`] || "";
         const cls = [
           "cj-stamp-item",
           status !== "off" ? "is-done" : "",
@@ -2240,7 +2904,7 @@
         const badge = isJust
           ? `<span class="cj-new-tag">${result.newlyStamped ? "&#10003; New!" : "&#10003; Stamped"}</span>`
           : "";
-        return `<div class="${cls}">${stampArtHtml(kind, status, levelTag)}<span class="cj-stamp-lbl">${label}</span>${badge}</div>`;
+        return `<div class="${cls}">${stampArtHtml(kind, status, levelTag, variantId)}<span class="cj-stamp-lbl">${label}</span>${badge}</div>`;
       };
 
       stripHtml = `
@@ -2265,10 +2929,11 @@
       const letter = (sl && sl.summary_letters && sl.summary_letters[0]) || (sl ? String(sl.lesson_number) : "अ");
       const subMark = sc.build && sc.quiz ? "Build + Quiz" : sc.build ? "Built" : sc.quiz ? "Quiz" : "Script";
       const lessonLbl = sl ? `Lesson ${sl.lesson_number} &middot; ${escapeHtml(subMark)}` : escapeHtml(subMark);
+      const sealVar = rs.seals[result.scriptId] || "";
       stripHtml = `
         <div class="cj-script-strip">
           <div class="cj-script-seal-wrap${!isRerender ? " is-just-stamped" : ""}">
-            ${scriptSealHtml(letter, done, "cj-seal-lg")}
+            ${scriptSealHtml(letter, done, "cj-seal-lg", sealVar)}
             <div class="cj-script-seal-info">
               <span class="cj-strip-title">${lessonLbl}</span>
               <span class="cj-new-tag">${result.newlyStamped ? "&#10003; Sealed!" : "&#10003; Script Sealed"}</span>
@@ -2344,6 +3009,7 @@
 
   function openSubTab(subTab) {
     if (subTab && ["passport", "treehouse", "postcards"].includes(subTab)) {
+      if (subTab !== "passport") ctx.passportPaintMode = false;
       ctx.activeSubTab = subTab;
       if (subTab === "postcards") markMilestonesSeen();
     }
@@ -2364,6 +3030,7 @@
     renderCompleteBanner,
     refreshDisplayPrefs,
     openEarnedReveal,
+    openGardenBloomPicker,
     closeEarnedModal,
     openPostcardReveal,
     closePostcardModal,

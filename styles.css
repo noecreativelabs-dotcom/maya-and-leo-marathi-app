@@ -6072,10 +6072,419 @@ body.story-fullscreen #btn-ra-fullscreen {
   }
 }
 
+/* ==========================================================================
+   Wave 2.2 · Pick Your Own Style (3 Choices) — v3.4.0
+   Calm watercolor swatch pickers across Earned Modal, Passport, Treehouse & Postcards
+   ========================================================================== */
 
+/* Gentle swatch preview settle animation */
+@keyframes calmSwatchPop {
+  0% { transform: scale(0.93); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
 
+.em-hero-wrap.is-swatch-pop {
+  animation: calmSwatchPop 280ms var(--ease-calm);
+}
 
+/* Large wax seal preview inside Earned / Paint modal */
+.jp-seal-watercolor.em-seal-hero {
+  width: 96px;
+  height: 96px;
+}
 
+.jp-seal-watercolor.em-seal-hero .jp-seal-letter {
+  font-size: 2.35rem;
+}
 
+/* 3-Choice Swatch Strip inside #earned-modal */
+.em-choice-wrap {
+  margin: 10px 0 4px;
+  padding: 10px 10px 11px;
+  border-radius: 14px;
+  background: rgba(244, 236, 224, 0.56);
+  border: 1px dashed var(--gold-soft);
+}
 
+.em-choice-label {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.em-choice-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.em-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 7px 6px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(200, 174, 134, 0.55);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-calm), border-color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm), background 180ms var(--ease-calm);
+}
+
+.em-choice-btn:hover {
+  border-color: var(--gold);
+  background: #FEF9EC;
+}
+
+.em-choice-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.em-choice-btn.is-selected {
+  border-color: var(--gold);
+  background: #FBF1DA;
+  box-shadow: 0 0 0 2px rgba(212, 161, 67, 0.25), 0 4px 10px rgba(42, 33, 25, 0.08);
+  transform: translateY(-1px);
+}
+
+.em-swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #FFFDF8;
+  box-shadow: 0 0 0 1px rgba(58, 50, 44, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  margin-bottom: 1px;
+  flex-shrink: 0;
+}
+
+.em-swatch-mr {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.em-swatch-en {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1.1;
+}
+
+/* Passport "Paint Colors" toggle + customizable stamp/seal rings */
+.jp-section-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.jp-section-head-row .jp-section-hint {
+  margin-bottom: 0;
+}
+
+.jp-customize-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-pill);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm), color 180ms var(--ease-calm);
+}
+
+.jp-customize-btn:hover {
+  border-color: var(--gold);
+  background: #FBF3E2;
+}
+
+.jp-customize-btn.is-active {
+  background: var(--gold);
+  border-color: #B47A18;
+  color: #FEFBF3;
+}
+
+.jp-stamp-btn.is-customizing .jp-stamp-medallion,
+.jp-script-seal.is-customizing .jp-seal-watercolor {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5px rgba(212, 161, 67, 0.72), 0 0 0 5px rgba(212, 161, 67, 0.2);
+}
+
+.jp-stamp-btn.is-customizing,
+.jp-script-seal.is-customizing {
+  background: #FCF4E2;
+  border-radius: 14px;
+}
+
+/* Treehouse unpicked garden bloom halo & inline re-color bar */
+@keyframes calmBloomPulse {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(212, 161, 67, 0.55)); }
+  50% { filter: drop-shadow(0 0 9px rgba(212, 161, 67, 0.92)); }
+}
+
+.th-item-btn.is-unpicked img {
+  animation: calmBloomPulse 2.4s ease-in-out infinite;
+}
+
+.th-caption-bar {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.th-recolor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.th-recolor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 174, 134, 0.65);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms var(--ease-calm), border-color 160ms var(--ease-calm), box-shadow 160ms var(--ease-calm);
+}
+
+.th-recolor-btn:hover {
+  border-color: var(--gold);
+  background: #FEF8E8;
+}
+
+.th-recolor-btn.is-selected {
+  border-color: var(--gold);
+  background: #FBF1DA;
+  box-shadow: 0 0 0 1.5px rgba(212, 161, 67, 0.35);
+}
+
+.th-rc-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(58, 50, 44, 0.22);
+  flex-shrink: 0;
+}
+
+.th-rc-mr {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.82rem;
+  line-height: 1;
+  padding-top: 1px;
+}
+
+/* Postcard Modal compact 1-line Style Picker */
+.pc-theme-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(200, 174, 134, 0.55);
+  flex-wrap: nowrap;
+}
+
+.pc-theme-lbl {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-right: 1px;
+  flex-shrink: 0;
+}
+
+.pc-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 29px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 174, 134, 0.55);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 160ms var(--ease-calm), border-color 160ms var(--ease-calm), box-shadow 160ms var(--ease-calm);
+}
+
+.pc-theme-btn:hover {
+  border-color: var(--gold);
+}
+
+.pc-theme-btn.is-selected {
+  border-color: var(--gold);
+  background: #FBF1DA;
+  box-shadow: 0 0 0 1.5px rgba(212, 161, 67, 0.3);
+}
+
+.pc-theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(58, 50, 44, 0.22);
+  flex-shrink: 0;
+}
+
+.pc-theme-mr {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  padding-top: 1px;
+}
+
+.pc-theme-en {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* Postcard Frame Themes (rose & blue; gold keeps classic warm parchment default) */
+.pc-card-frame[data-pc-theme="rose"],
+.pc-envelope-card[data-pc-theme="rose"] {
+  border-color: rgba(200, 109, 126, 0.62);
+  background: linear-gradient(180deg, #FFFDFB 0%, #FBF0F2 100%);
+}
+
+.pc-card-frame[data-pc-theme="rose"] .pc-kicker,
+.pc-envelope-card[data-pc-theme="rose"] .pc-env-kicker {
+  color: #A44D60;
+}
+
+.pc-card-frame[data-pc-theme="rose"] .pc-rule {
+  background: rgba(200, 109, 126, 0.3);
+}
+
+.pc-card-frame[data-pc-theme="rose"] .pc-theme-btn.is-selected {
+  border-color: #B85C6F;
+  background: #F9E6EA;
+  box-shadow: 0 0 0 1.5px rgba(200, 109, 126, 0.3);
+}
+
+.pc-card-frame[data-pc-theme="blue"],
+.pc-envelope-card[data-pc-theme="blue"] {
+  border-color: rgba(70, 118, 150, 0.58);
+  background: linear-gradient(180deg, #FCFDFE 0%, #EEF4F8 100%);
+}
+
+.pc-card-frame[data-pc-theme="blue"] .pc-kicker,
+.pc-envelope-card[data-pc-theme="blue"] .pc-env-kicker {
+  color: #366484;
+}
+
+.pc-card-frame[data-pc-theme="blue"] .pc-rule {
+  background: rgba(70, 118, 150, 0.28);
+}
+
+.pc-card-frame[data-pc-theme="blue"] .pc-theme-btn.is-selected {
+  border-color: #467696;
+  background: #E2EEF5;
+  box-shadow: 0 0 0 1.5px rgba(70, 118, 150, 0.3);
+}
+
+/* Postcards Gallery cards reflect chosen border tint & mini postage stamp */
+.jp-pc-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.jp-pc-stamp-mini {
+  width: 22px;
+  height: auto;
+  display: block;
+  transform: rotate(3deg);
+  filter: drop-shadow(0 1px 2px rgba(42, 33, 25, 0.14));
+}
+
+.jp-pc-card[data-pc-theme="rose"] {
+  border-color: rgba(200, 109, 126, 0.58);
+  background: #FDF7F8;
+}
+
+.jp-pc-card[data-pc-theme="blue"] {
+  border-color: rgba(70, 118, 150, 0.56);
+  background: #F4F8FB;
+}
+
+@media print {
+  .pps-stamp-img {
+    width: 48px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .pps-card[data-pc-theme="rose"] {
+    border-color: #B85C6F !important;
+    background: #FCF4F6 !important;
+  }
+
+  .pps-card[data-pc-theme="rose"] .pps-kicker {
+    color: #9E475A !important;
+  }
+
+  .pps-card[data-pc-theme="rose"] .pps-stamp {
+    border-color: #B85C6F !important;
+  }
+
+  .pps-card[data-pc-theme="blue"] {
+    border-color: #467696 !important;
+    background: #F2F7FA !important;
+  }
+
+  .pps-card[data-pc-theme="blue"] .pps-kicker {
+    color: #366484 !important;
+  }
+
+  .pps-card[data-pc-theme="blue"] .pps-stamp {
+    border-color: #467696 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .pc-theme-btn {
+    padding: 3px 6px;
+    gap: 3px;
+  }
+
+  .pc-theme-en {
+    display: none;
+  }
+}
 

@@ -662,5 +662,106 @@
         "en": "Look, lovely marigolds have bloomed!"
       }
     }
+  },
+  "reward_choices": {
+    "stamp_palettes": {
+      "words": [
+        { "id": "classic", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_words.png" },
+        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_words_rose.png" },
+        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_words_blue.png" }
+      ],
+      "story_l1": [
+        { "id": "classic", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_story_l1.png" },
+        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_story_l1_rose.png" },
+        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_story_l1_blue.png" }
+      ],
+      "story_l2": [
+        { "id": "classic", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_story_l2.png" },
+        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_story_l2_rose.png" },
+        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_story_l2_blue.png" }
+      ],
+      "story_l3": [
+        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#D99B32", "file": "journey_assets/stamps/stamp_story_l3.png" },
+        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_story_l3_rose.png" },
+        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_story_l3_blue.png" }
+      ],
+      "quiz": [
+        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#D99B32", "file": "journey_assets/stamps/stamp_quiz.png" },
+        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_quiz_rose.png" },
+        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_quiz_blue.png" }
+      ],
+      "script": [
+        { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#B55246", "file": "journey_assets/stamps/stamp_script.png" },
+        { "id": "green", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_script_green.png" },
+        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_script_blue.png" }
+      ]
+    },
+    "seal_palette": [
+      { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#B85545", "file": "journey_assets/stamps/seal_crimson_bg.png", "letter_color": "#9E3436" },
+      { "id": "green", "mr": "हिरवा", "en": "Leaf", "hex": "#4F8362", "file": "journey_assets/stamps/seal_green_bg.png", "letter_color": "#2F6347" },
+      { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#447394", "file": "journey_assets/stamps/seal_blue_bg.png", "letter_color": "#295472" }
+    ],
+    "garden_palette": [
+      { "id": "gold", "mr": "पिवळा", "en": "Marigold", "hex": "#E09A2B", "files": ["marigold_1.png", "marigold_2.png"] },
+      { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#D46E82", "files": ["flower_rose_1.png", "flower_rose_2.png"] },
+      { "id": "blue", "mr": "निळा", "en": "Bluebell", "hex": "#5C89B5", "files": ["flower_blue_1.png", "flower_blue_2.png"] }
+    ],
+    "lantern_palette": [
+      { "id": "gold", "mr": "पिवळा", "en": "Gold", "hex": "#E6B452", "file": "lantern_blank.png" },
+      { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#DF8FA0", "file": "lantern_rose.png" },
+      { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#6CA2BA", "file": "lantern_blue.png" }
+    ],
+    "keepsake_palettes": {
+      "marathi-01-morning-routine": [
+        { "id": "classic", "mr": "बदामी", "en": "Terracotta", "hex": "#C47C57", "file": "ks_01_cup.png" },
+        { "id": "alt1", "mr": "हिरवा", "en": "Mint", "hex": "#6EA383", "file": "ks_01_cup_alt1.png" },
+        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#5F92B2", "file": "ks_01_cup_alt2.png" }
+      ],
+      "marathi-02-journey-to-school": [
+        { "id": "classic", "mr": "पिवळा", "en": "Yellow", "hex": "#E0B24C", "file": "ks_02_bus.png" },
+        { "id": "alt1", "mr": "लाल", "en": "Coral", "hex": "#CF6F5E", "file": "ks_02_bus_alt1.png" },
+        { "id": "alt2", "mr": "हिरवा", "en": "Sage", "hex": "#6CA37A", "file": "ks_02_bus_alt2.png" }
+      ],
+      "marathi-03-at-school": [
+        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#D9AA4A", "file": "ks_03_chalkboard.png" },
+        { "id": "alt1", "mr": "गुलाबी", "en": "Rose", "hex": "#C97082", "file": "ks_03_chalkboard_alt1.png" },
+        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#5D96B5", "file": "ks_03_chalkboard_alt2.png" }
+      ],
+      "marathi-04-back-home": [
+        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#E2A93A", "file": "ks_04_mango.png" },
+        { "id": "alt1", "mr": "लाल", "en": "Coral", "hex": "#CF7363", "file": "ks_04_mango_alt1.png" },
+        { "id": "alt2", "mr": "हिरवा", "en": "Kairi", "hex": "#80A65B", "file": "ks_04_mango_alt2.png" }
+      ],
+      "marathi-05-night-routine": [
+        { "id": "classic", "mr": "निळा", "en": "Slate", "hex": "#6D899C", "file": "ks_05_pillow.png" },
+        { "id": "alt1", "mr": "गुलाबी", "en": "Rose", "hex": "#BA8692", "file": "ks_05_pillow_alt1.png" },
+        { "id": "alt2", "mr": "हिरवा", "en": "Sage", "hex": "#739A80", "file": "ks_05_pillow_alt2.png" }
+      ],
+      "marathi-06-visiting-cousins": [
+        { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#C4684B", "file": "ks_06_train.png" },
+        { "id": "alt1", "mr": "हिरवा", "en": "Forest", "hex": "#639A72", "file": "ks_06_train_alt1.png" },
+        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#5B92B4", "file": "ks_06_train_alt2.png" }
+      ],
+      "marathi-07-christmas": [
+        { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#A84E43", "file": "ks_07_muffler.png" },
+        { "id": "alt1", "mr": "हिरवा", "en": "Pine", "hex": "#4E7F5E", "file": "ks_07_muffler_alt1.png" },
+        { "id": "alt2", "mr": "निळा", "en": "Blue", "hex": "#4A739B", "file": "ks_07_muffler_alt2.png" }
+      ],
+      "marathi-08-disney-world": [
+        { "id": "classic", "mr": "गुलाबी", "en": "Pink", "hex": "#E3A2AE", "file": "ks_08_balloon.png" },
+        { "id": "alt1", "mr": "पिवळा", "en": "Gold", "hex": "#E6C26D", "file": "ks_08_balloon_alt1.png" },
+        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#7AB2D1", "file": "ks_08_balloon_alt2.png" }
+      ],
+      "marathi-09-chandrachi-sobat": [
+        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#E5BA63", "file": "ks_09_moon.png" },
+        { "id": "alt1", "mr": "गुलाबी", "en": "Rose", "hex": "#DC95A4", "file": "ks_09_moon_alt1.png" },
+        { "id": "alt2", "mr": "निळा", "en": "Silver-Blue", "hex": "#7FA3C2", "file": "ks_09_moon_alt2.png" }
+      ]
+    },
+    "postcard_palette": [
+      { "id": "gold", "mr": "पिवळा", "en": "Marigold", "hex": "#D49B35", "postage": "journey_assets/stamps/postage_stamp.png", "envelope": "journey_assets/stamps/envelope_sealed.png" },
+      { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C86D7E", "postage": "journey_assets/stamps/postage_rose.png", "envelope": "journey_assets/stamps/envelope_rose.png" },
+      { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#467696", "postage": "journey_assets/stamps/postage_blue.png", "envelope": "journey_assets/stamps/envelope_blue.png" }
+    ]
   }
 }
