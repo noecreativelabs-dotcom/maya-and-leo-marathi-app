@@ -1,0 +1,2177 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "season": 2,
+    "season_title_mr": "बोलूया मराठी!",
+    "syllabus_id": "s2_01",
+    "book_number": 11,
+    "next_book_slug": null,
+    "next_book_title_en": null,
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-11-obstacle-course",
+    "title_mr": "अंगणातला मजेदार खेळ!",
+    "title_translit": "Aṅgaṇātalā Majedār Kheḷ!",
+    "title_phonetic": "ang-naa-tlaa ma-jay-daar khayl!",
+    "title_en": "The Backyard Obstacle Course",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book · Season 2, Book 1",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Season 2 begins with speaking-first Marathi! Join Maya, Leo, आई, Calling Bird, and copycat Silly Duck for a sunny backyard obstacle course—hopping cushions, balancing on a flat cotton rope, tossing a soft ball, and cheering each other on with catchy everyday phrases (मी पण!, थांब जरा!, बघ मी कसं करते/करतो!) across 20 spoken verbs, chunks, and props."
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "cover_spec": {
+    "title_headroom": "y = 0–24% calm airy cream-sky headroom for Devanagari + English title.",
+    "composition": "Wide sunlit backyard tableau (generated LAST in Gate 2 after all 10 approved interior spreads). Maya (~9yo, pine-green sweater, camel corduroy, brown outdoor sneakers) stepping playfully along the tan stepping stones; Leo (~6–7yo, one head shorter, cranberry sweater with cream stripe, dark jeans, navy-and-cream outdoor sneakers) grinning beside her holding the coral-and-cream striped soft rubber ball; Silly Duck balancing proudly on one orange foot on the sunny lawn with wings slightly out; Calling Bird perched on the white porch railing wearing its tiny navy-and-cream striped coach cap; two low quilted cushions (ochre-gold & terracotta), flat S-curved cotton rope, sandstone wall with terracotta marigold pots, woven wicker basket, and spreading green shade tree softly framing the background.",
+    "order": "Generate 10 interior spreads first, then Cover last with approved interior spreads attached."
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_ready_set_go",
+      "setting": "backyard",
+      "visual_summary": "Morning sunlight warms the backyard obstacle course. Maya stands near the bottom porch step gesturing joyfully down the stepping stones toward Leo, who wears outdoor sneakers and waves ready to start. Calling Bird perches on the white porch railing wearing a tiny navy-and-cream striped coach cap. At right, Silly Duck puffs out its chest and marches proudly forward onto the grass, wings lifted slightly. Visible ahead: stepping stones, two flat low floor cushions, flat S-curve cotton rope, woven basket and striped ball under the shade tree.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_01.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Wide establishing shot of the backyard obstacle course at the start of play. Left-center (x=24-46%): Maya stands cheerfully by the bottom wooden porch step pointing toward the stepping stones; Leo stands right beside her beaming with hands ready. Calling Bird perches on the white porch post (x=20%, y=34%) in its tiny navy-and-cream striped coach cap. Right (x=66-84%): Silly Duck puffs out its white chest proudly, wings raised slightly, waddling forward onto the sunny grass ready to copy them. All 4 course stations (stones, two flat cushions, flat S-curve cotton rope, wicker basket with striped ball under tree) are clearly laid out safely.",
+      "routine_word": {
+        "mr": "चला!",
+        "translit": "Chalā!",
+        "phonetic": "cha-laa!",
+        "en": "Let's go!",
+        "audio_slug": "mr_01_chala",
+        "vocab_card_image": "assets/vocab_cards/card_01_chala.jpg",
+        "vocab_card_visual": "Two cheerful children's hands beckoning forward over warm sunlit stepping stones on cream watercolor paper, no text ($0 reuse from Book 1)"
+      },
+      "comedy_word": {
+        "mr": "मी पण!",
+        "translit": "Mī paṇ!",
+        "phonetic": "mee pan!",
+        "en": "Me too!",
+        "audio_slug": "mr_01_mi_pan",
+        "vocab_card_image": "assets/vocab_cards/card_01_mi_pan.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck standing proudly on warm cream watercolor paper with one wing raised happily toward itself and chest puffed out, bright orange bill smiling, soft watercolor vignette, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What does Maya say when starting the fun game in the backyard?",
+        "question_mr": "अंगणात नवी गंमत सुरू करताना माया काय म्हणते?",
+        "question_phonetic": "ang-naat na-vee gam-mat su-roo kar-taa-naa Maya kaay mhan-tay?",
+        "question_audio_slug": "q_01_start_game",
+        "correct_sentence_mr": "बरोबर! खेळ सुरू करताना माया आनंदाने 'चला!' म्हणते.",
+        "correct_sentence_phonetic": "ba-ro-bar! khayl su-roo kar-taa-naa Maya aa-nan-daa-nay 'cha-laa!' mhan-tay.",
+        "correct_sentence_en": "That's right! When starting the game, Maya happily says 'Let's go!'",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "अरेच्चा, 'मी पण!' हे तर आपलं बदक म्हणतंय! माया सगळ्यांना 'चला!' असं म्हणतेय.",
+        "comedy_sentence_phonetic": "a-ray-chaa, 'mee pan!' hay tar aap-la ba-dak mhan-tay! Maya sag-lyaan-naa 'cha-laa!' a-sa mhan-tay.",
+        "comedy_sentence_en": "Oh my, 'Me too!' is what our Duck is saying! Maya is calling everyone with 'Let's go!'",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "चला!",
+          "phonetic": "cha-laa!",
+          "en": "Let's go!",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "मी पण!",
+          "phonetic": "mee pan!",
+          "en": "Me too!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Let's play in the backyard.",
+        "target_mr": "आपण अंगणात खेळूया.",
+        "target_phonetic": "aa-pan ang-naat khay-loo-yaa.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (आपण) + where (अंगणात) + action (खेळूया.) at the end!",
+        "tokens": [
+          {
+            "mr": "आपण",
+            "phonetic": "aa-pan",
+            "en": "we / let's",
+            "audio_slug": "sq_aapan"
+          },
+          {
+            "mr": "अंगणात",
+            "phonetic": "ang-naat",
+            "en": "in the backyard",
+            "audio_slug": "sq_anganat"
+          },
+          {
+            "mr": "खेळूया.",
+            "phonetic": "khay-loo-yaa",
+            "en": "let's play",
+            "audio_slug": "sq_kheluya"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "झोपली",
+            "phonetic": "zhop-lee",
+            "en": "slept (f.)",
+            "audio_slug": "sq_zhopli"
+          },
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "duck",
+            "audio_slug": "sq_badak"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "\"चला, चला! आपण खेळूया!\" माया म्हणते. \"ये लिओ, ये!\" बदक म्हणतं, \"मी पण! मी पण!\"",
+            "story_phonetic": "\"cha-laa, cha-laa! aa-pan khay-loo-yaa!\" Maya mhan-tay. \"yay Leo, yay!\" ba-dak mhan-ta, \"mee pan! mee pan!\"",
+            "story_en": "\"Let's go, let's go! Let's play!\" says Maya. \"Come, Leo, come!\" Duck says, \"Me too! Me too!\"",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "सकाळचं कोवळं ऊन पडलंय. माया आणि लिओ अंगणात मजेदार खेळ मांडून तयार आहेत. \"चला, आपण खेळूया! ये लिओ!\" माया हसून म्हणते. बदक लगेच छाती पुढे काढत पुढे येतं, \"मी पण! मी पण खेळणार!\"",
+            "story_phonetic": "sa-kaal-cha kov-la oon pad-lay. Maya aa-ni Leo ang-naat ma-jay-daar khayl maan-doon ta-yaar aa-hayt. \"cha-laa, aa-pan khay-loo-yaa! yay Leo!\" Maya ha-soon mhan-tay. ba-dak la-gaych chhaa-tee pu-dhay kaa-dhat pu-dhay yay-ta, \"mee pan! mee pan khayl-naar!\"",
+            "story_en": "Gentle morning sunlight fills the yard. Maya and Leo are ready with a fun game laid out in the backyard. \"Let's go, let's play! Come, Leo!\" Maya smiles and says. Duck puffs out its chest and steps right forward, \"Me too! I'm playing too!\"",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "आज अंगणात मोकळ्या हिरवळीवर माया आणि लिओने एक मस्त अडथळ्यांचा खेळ मांडलाय—दगड, मऊ उशा, नागमोडी दोरा आणि झाडाखाली टोपली! पक्षी पट्ट्याची छोटी टोपी घालून व्हरांड्याच्या कठड्यावर सज्ज बसलाय. \"चला, आपण सगळे मिळून खेळूया!\" माया आनंदाने म्हणते. तितक्यात बदक छाती पुढे काढून, पंख उंचावत रुबाबात पुढे येतं आणि म्हणतं, \"मी पण! मी पण खेळणार!\"",
+            "story_phonetic": "aaj ang-naat mok-lyaa hir-va-lee-var Maya aa-ni Leo-nay ayk mast ad-thal-yaan-chaa khayl maand-laay—da-gad, ma-oo u-shaa, naag-mo-dee do-raa aa-ni jhaa-daa-khaa-lee top-lee! pak-shee pat-tyaa-chee chho-tee to-pee ghaa-loon va-raan-dyaa-chyaa kath-dyaa-var saj-ja bas-laay. \"cha-laa, aa-pan sag-lay mi-loon khay-loo-yaa!\" Maya aa-nan-daa-nay mhan-tay. tit-kyaat ba-dak chhaa-tee pu-dhay kaa-dhoon, pankh un-chaa-vat ru-baa-baat pu-dhay yay-ta aa-ni mhan-ta, \"mee pan! mee pan khayl-naar!\"",
+            "story_en": "Today on the open backyard lawn, Maya and Leo have set up a wonderful obstacle course—stepping stones, soft cushions, a wavy rope, and a basket beneath the tree! Bird sits ready on the porch railing in its little striped coach cap. \"Let's go, let's all play together!\" Maya says happily. Just then, Duck puffs out its chest, lifts its wings proudly, and marches forward saying, \"Me too! I'm playing too!\"",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 36,
+          "cy": 54,
+          "rx": 16,
+          "ry": 27
+        },
+        "comedy": {
+          "cx": 76,
+          "cy": 66,
+          "rx": 11,
+          "ry": 16
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "चला, खेळूया!",
+          "en": "Let's play!",
+          "x": 36,
+          "y": 14,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "मी पण!",
+          "en": "Me too!",
+          "x": 57,
+          "y": 28,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_invite",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya invites everyone to play",
+          "region": {
+            "cx": 31,
+            "cy": 53,
+            "rx": 10,
+            "ry": 26
+          },
+          "match": {
+            "1": "\"चला, चला! आपण खेळूया!\" माया म्हणते."
+          }
+        },
+        {
+          "id": "leo_join",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya calls Leo to join",
+          "region": {
+            "cx": 43,
+            "cy": 56,
+            "rx": 8,
+            "ry": 19
+          },
+          "match": {
+            "1": "\"ये लिओ, ये!\""
+          }
+        },
+        {
+          "id": "kids_ready",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo stand ready on the lawn",
+          "region": {
+            "cx": 36,
+            "cy": 54,
+            "rx": 16,
+            "ry": 27
+          },
+          "match": {
+            "2": "माया आणि लिओ अंगणात मजेदार खेळ मांडून तयार आहेत. \"चला, आपण खेळूया! ये लिओ!\" माया हसून म्हणते.",
+            "3": "आज अंगणात मोकळ्या हिरवळीवर माया आणि लिओने एक मस्त अडथळ्यांचा खेळ मांडलाय—दगड, मऊ उशा, नागमोडी दोरा आणि झाडाखाली टोपली! पक्षी पट्ट्याची छोटी टोपी घालून व्हरांड्याच्या कठड्यावर सज्ज बसलाय. \"चला, आपण सगळे मिळून खेळूया!\" माया आनंदाने म्हणते."
+          }
+        },
+        {
+          "id": "duck_me_too",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck marches forward saying Me too!",
+          "region": {
+            "cx": 76,
+            "cy": 66,
+            "rx": 11,
+            "ry": 16
+          },
+          "match": {
+            "1": "बदक म्हणतं, \"मी पण! मी पण!\"",
+            "2": "बदक लगेच छाती पुढे काढत पुढे येतं, \"मी पण! मी पण खेळणार!\"",
+            "3": "तितक्यात बदक छाती पुढे काढून, पंख उंचावत रुबाबात पुढे येतं आणि म्हणतं, \"मी पण! मी पण खेळणार!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_stepping_stones",
+      "setting": "backyard",
+      "visual_summary": "Station 1: Stepping stones. Maya steps gracefully from stone to stone on the left-center path, arms out gently. Leo follows right behind her with arms stretched wide balancing carefully. At right, Silly Duck steps onto a stone with a bright orange marigold flower balanced proudly right on top of its head! Calling Bird watches calmly from a terracotta pot rim / porch edge in its striped coach cap.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_02.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Medium-wide action shot along the flat tan stepping stone path (Station 1). Left-center (x=24-44%): Maya steps forward lightly along the stepping stones wearing brown outdoor sneakers, arms slightly extended for balance and a gentle smile. Center (x=42-56%): Leo follows behind her on an earlier stepping stone wearing navy-and-cream outdoor sneakers, arms stretched wide in happy focus. Right (x=66-84%): Silly Duck steps dramatically onto a stone with a single bright orange marigold flower balanced squarely on top of its white head, glancing back proudly at the kids. Calling Bird watches from the porch railing edge in its tiny navy-and-cream striped coach cap.",
+      "routine_word": {
+        "mr": "जा!",
+        "translit": "Jā!",
+        "phonetic": "jaa!",
+        "en": "Go!",
+        "audio_slug": "mr_02_ja",
+        "vocab_card_image": "assets/vocab_cards/card_02_ja.jpg",
+        "vocab_card_visual": "A friendly little trail of tan stepping stones curving forward across soft grass with one child's outdoor sneaker stepping lightly ahead on warm cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "बघ!",
+        "translit": "Bagh!",
+        "phonetic": "bagh!",
+        "en": "Look / Watch!",
+        "audio_slug": "mr_02_bagh",
+        "vocab_card_image": "assets/vocab_cards/card_02_bagh.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck looking proudly sideways with one wing pointing up toward a cheerful orange marigold flower balanced on top of its head, warm cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What is Maya doing on the stepping stones?",
+        "question_mr": "माया दगडांवर पाय ठेवून काय करतेय?",
+        "question_phonetic": "Maya dag-daan-var paay thay-voon kaay kar-tay?",
+        "question_audio_slug": "q_02_stones",
+        "correct_sentence_mr": "शाब्बास! माया दगडांवरून तोल सांभाळत हळूच पुढे जातेय.",
+        "correct_sentence_phonetic": "shaab-baas! Maya dag-daan-va-roon tol saam-bhaa-lat ha-looch pu-dhay jaa-tay.",
+        "correct_sentence_en": "Well done! Maya is balancing carefully and moving forward on the stones.",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "फूल तोलण्याचं काम तर बदक करतंय! त्याच्या डोक्यावर पिवळं झेंडूचं फूल आहे. माया सरळ पुढे जातेय.",
+        "comedy_sentence_phonetic": "phool tol-nyaa-cha kaam tar ba-dak kar-tay! tyaa-chyaa do-kyaa-var piv-la jhayn-doo-cha phool aa-hay. Maya sa-ral pu-dhay jaa-tay.",
+        "comedy_sentence_en": "Balancing the flower is Duck's silly trick! It has a bright marigold on its head. Maya is walking straight ahead.",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "पुढे जातेय",
+          "phonetic": "pu-dhay jaa-tay",
+          "en": "Going forward",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "फूल तोलतेय!",
+          "phonetic": "phool tol-tay!",
+          "en": "Balancing a flower!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya goes forward.",
+        "target_mr": "माया पुढे जाते.",
+        "target_phonetic": "Maya pu-dhay jaa-tay.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + direction (पुढे) + verb (जाते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "पुढे",
+            "phonetic": "pu-dhay",
+            "en": "forward",
+            "audio_slug": "sq_pudhe"
+          },
+          {
+            "mr": "जाते.",
+            "phonetic": "jaa-tay",
+            "en": "goes (f.)",
+            "audio_slug": "sq_jate"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "जातो",
+            "phonetic": "jaa-to",
+            "en": "goes (m.)",
+            "audio_slug": "sq_jato"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया जाते. \"बघ मी कसं करते!\" लिओ जातो. \"बघ मी कसं करतो!\" बदक जातं, \"थांब जरा! मी पण!\"",
+            "story_phonetic": "Maya jaa-tay. \"bagh mee ka-sa kar-tay!\" Leo jaa-to. \"bagh mee ka-sa kar-to!\" ba-dak jaa-ta, \"thaamb ja-raa! mee pan!\"",
+            "story_en": "Maya goes. \"Watch how I do it!\" Leo goes. \"Watch how I do it!\" Duck goes, \"Wait a second! Me too!\"",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "पहिल्या टप्प्यावर माया दगडांवरून हळूच पुढे जाते, \"बघ मी कसं करते!\" लिओ दोन्ही हात पसरून तिच्या मागे जातो, \"बघ मी कसं करतो!\" बदक मात्र डोक्यावर झेंडूचं फूल तोलून दगडावर जातं, \"थांब जरा! बघ, मी पण!\"",
+            "story_phonetic": "pa-hil-yaa tap-pyaa-var Maya dag-daan-va-roon ha-looch pu-dhay jaa-tay, \"bagh mee ka-sa kar-tay!\" Leo do-nhee haat pas-roon ti-chyaa maa-gay jaa-to, \"bagh mee ka-sa kar-to!\" ba-dak maa-tra do-kyaa-var jhayn-doo-cha phool to-loon dag-daa-var jaa-ta, \"thaamb ja-raa! bagh, mee pan!\"",
+            "story_en": "At the first station, Maya steps gently forward along the stones, \"Watch how I do it!\" Leo stretches both arms wide behind her, \"Watch how I do it!\" Duck, however, steps onto a stone balancing a marigold flower on its head, \"Wait a second! Look, me too!\"",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "खेळाच्या पहिल्याच टप्प्यावर सपाट दगडांची छान रांग आहे. माया तोल सांभाळत एका दगडावरून दुसऱ्या दगडावर सहज पुढे जाते आणि म्हणते, \"बघ मी कसं करते!\" लिओ दोन्ही हात बाजूला पसरून काळजीपूर्वक तिच्या मागोमाग जातो, \"बघ मी कसं करतो!\" पण आपल्या बदकाला साधी चाल कुठे आवडणार? ते डोक्यावर पिवळं झेंडूचं फूल तोलून रुबाबात दगडावर पाऊल ठेवतं आणि सगळ्यांकडे वळून म्हणतं, \"बघ! थांब जरा, मी पण!\"",
+            "story_phonetic": "khay-laa-chyaa pa-hil-yaach tap-pyaa-var sa-paat dag-daan-chee chhaan raang aa-hay. Maya tol saam-bhaa-lat ay-kaa dag-daa-va-roon dus-ryaa dag-daa-var sa-haj pu-dhay jaa-tay aa-ni mhan-tay, \"bagh mee ka-sa kar-tay!\" Leo do-nhee haat baa-joo-laa pas-roon kaal-jee-poor-vak ti-chyaa maa-go-maag jaa-to, \"bagh mee ka-sa kar-to!\" pan aap-lyaa ba-da-kaa-laa saa-dhee chaal ku-thay aa-vad-naar? tay do-kyaa-var piv-la jhayn-doo-cha phool to-loon ru-baa-baat dag-daa-var paa-ool thayv-ta aa-ni sag-lyaan-ka-day va-loon mhan-ta, \"bagh! thaamb ja-raa, mee pan!\"",
+            "story_en": "At the very first station, a lovely row of flat stepping stones awaits. Balancing lightly, Maya moves smoothly from stone to stone saying, \"Watch how I do it!\" Leo spreads both arms out carefully following right behind her, \"Watch how I do it!\" But would our Duck ever settle for plain walking? It balances a bright yellow marigold right on top of its head, steps proudly onto a stone, and turns to say, \"Look! Wait a second, me too!\"",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.63
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 42,
+          "cy": 52,
+          "rx": 19,
+          "ry": 30
+        },
+        "comedy": {
+          "cx": 75,
+          "cy": 66,
+          "rx": 10,
+          "ry": 19
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "बघ मी कसं करते!",
+          "en": "Watch how I do it!",
+          "x": 40,
+          "y": 11,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "बघ! मी पण!",
+          "en": "Look! Me too!",
+          "x": 60,
+          "y": 21,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_stones",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya steps along the stones",
+          "region": {
+            "cx": 34,
+            "cy": 51,
+            "rx": 12,
+            "ry": 29
+          },
+          "match": {
+            "1": "माया जाते. \"बघ मी कसं करते!\"",
+            "2": "पहिल्या टप्प्यावर माया दगडांवरून हळूच पुढे जाते, \"बघ मी कसं करते!\"",
+            "3": "माया तोल सांभाळत एका दगडावरून दुसऱ्या दगडावर सहज पुढे जाते आणि म्हणते, \"बघ मी कसं करते!\""
+          }
+        },
+        {
+          "id": "leo_stones",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo follows on the stepping stones",
+          "region": {
+            "cx": 52,
+            "cy": 54,
+            "rx": 12,
+            "ry": 23
+          },
+          "match": {
+            "1": "लिओ जातो. \"बघ मी कसं करतो!\"",
+            "2": "लिओ दोन्ही हात पसरून तिच्या मागे जातो, \"बघ मी कसं करतो!\"",
+            "3": "लिओ दोन्ही हात बाजूला पसरून काळजीपूर्वक तिच्या मागोमाग जातो, \"बघ मी कसं करतो!\""
+          }
+        },
+        {
+          "id": "duck_marigold",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck balances marigold on its head",
+          "region": {
+            "cx": 75,
+            "cy": 66,
+            "rx": 10,
+            "ry": 19
+          },
+          "match": {
+            "1": "बदक जातं, \"थांब जरा! मी पण!\"",
+            "2": "बदक मात्र डोक्यावर झेंडूचं फूल तोलून दगडावर जातं, \"थांब जरा! बघ, मी पण!\"",
+            "3": "पण आपल्या बदकाला साधी चाल कुठे आवडणार? ते डोक्यावर पिवळं झेंडूचं फूल तोलून रुबाबात दगडावर पाऊल ठेवतं आणि सगळ्यांकडे वळून म्हणतं, \"बघ! थांब जरा, मी पण!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_grass_jog",
+      "setting": "backyard",
+      "visual_summary": "Maya jogs lightly rightward across the sunny green grass in brown sneakers, glancing back warmly toward Leo. Leo jogs grinning beside her in navy-and-cream sneakers. Trailing behind at right, Silly Duck waddle-runs fast with both wings stretched wide like a tiny airplane trying to keep up. Low quilted cushions appear ahead on the far lawn edge; Calling Bird watches from the garden wall in its striped coach cap.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_03.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Sunny action spread across the open grassy lawn past the stepping stones. Left-center (x=22-40%): Maya jogs playfully across the grass in brown outdoor sneakers, ponytail bouncing gently, turning her head slightly to cheer Leo. Center (x=38-55%): Leo runs happily alongside her in navy-and-cream outdoor sneakers with bent elbows and a big smile. Right (x=66-86%): Silly Duck hustle-waddles after them on tiny orange webbed feet, leaning forward with BOTH white wings flung wide out like a funny waddling runner. Calling Bird sits on the low sandstone garden wall (x=60%, y=46%) in its tiny navy-and-cream striped coach cap.",
+      "routine_word": {
+        "mr": "पळ!",
+        "translit": "Paḷ!",
+        "phonetic": "pal!",
+        "en": "Run!",
+        "audio_slug": "mr_03_pal",
+        "vocab_card_image": "assets/vocab_cards/card_03_pal.jpg",
+        "vocab_card_visual": "A pair of cheerful cartoon navy-and-cream outdoor sneakers mid-stride running gently across a tiny swatch of sunny green grass with soft motion curves on warm cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "थांब जरा!",
+        "translit": "Thāmb jarā!",
+        "phonetic": "thaamb ja-raa!",
+        "en": "Wait a second!",
+        "audio_slug": "mr_03_thamb_jara",
+        "vocab_card_image": "assets/vocab_cards/card_03_thamb_jara.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck waddling fast while raising one little orange-edged wing straight forward in a friendly 'hold on, wait!' gesture on warm cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo doing on the green grass?",
+        "question_mr": "हिरव्या गवतावर माया आणि लिओ काय करतायत?",
+        "question_phonetic": "hir-vyaa gav-taa-var Maya aa-ni Leo kaay kar-taayt?",
+        "question_audio_slug": "q_03_grass_run",
+        "correct_sentence_mr": "अगदी बरोबर! माया आणि लिओ हलक्या पावलांनी गवतावर छान पळतायत.",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! Maya aa-ni Leo hal-kyaa paav-laan-nee gav-taa-var chhaan pal-taayt.",
+        "correct_sentence_en": "Exactly right! Maya and Leo are running lightly across the grass.",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "ते थांबत नाहीयेत—मागे पडलेलं बदक पंख पसरून त्यांना 'थांब जरा!' म्हणतंय! माया आणि लिओ तर पळतायत.",
+        "comedy_sentence_phonetic": "tay thaam-bat naa-hee-yayt—maa-gay pad-lay-la ba-dak pankh pas-roon tyaan-naa 'thaamb ja-raa!' mhan-tay! Maya aa-ni Leo tar pal-taayt.",
+        "comedy_sentence_en": "They aren't stopping—Duck is trailing behind flapping its wings and calling 'Wait a second!' Maya and Leo are running.",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "पळतायत",
+          "phonetic": "pal-taayt",
+          "en": "Running",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "थांबतायत!",
+          "phonetic": "thaam-taayt!",
+          "en": "Stopping!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo runs on the grass.",
+        "target_mr": "लिओ गवतावर पळतो.",
+        "target_phonetic": "Leo gav-taa-var pal-to.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओ) + where (गवतावर) + verb (पळतो.) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "गवतावर",
+            "phonetic": "gav-taa-var",
+            "en": "on the grass",
+            "audio_slug": "sq_gavatavar"
+          },
+          {
+            "mr": "पळतो.",
+            "phonetic": "pal-to",
+            "en": "runs (m.)",
+            "audio_slug": "sq_palto"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "पळते",
+            "phonetic": "pal-tay",
+            "en": "runs (f.)",
+            "audio_slug": "sq_palte"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया पळते. \"ये लिओ, पळ!\" लिओ पळतो. \"बघ मी कसं करतो!\" बदक पळतं, \"थांब जरा! मी पण!\"",
+            "story_phonetic": "Maya pal-tay. \"yay Leo, pal!\" Leo pal-to. \"bagh mee ka-sa kar-to!\" ba-dak pal-ta, \"thaamb ja-raa! mee pan!\"",
+            "story_en": "Maya runs. \"Come Leo, run!\" Leo runs. \"Watch how I do it!\" Duck runs, \"Wait a second! Me too!\"",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "पुढे हिरव्या गवतावर माया हलक्या पावलांनी पळते, \"ये लिओ, पळ!\" लिओ तिच्या शेजारी हसत पळतो, \"बघ मी कसं करतो!\" बदक छोटे पाय भरभर उचलत आणि पंख पसरून मागे पळतं, \"थांब जरा! मी पण येणार!\"",
+            "story_phonetic": "pu-dhay hir-vyaa gav-taa-var Maya hal-kyaa paav-laan-nee pal-tay, \"yay Leo, pal!\" Leo ti-chyaa shay-jaa-ree ha-sat pal-to, \"bagh mee ka-sa kar-to!\" ba-dak chho-tay paay bhar-bhar uch-lat aa-ni pankh pas-roon maa-gay pal-ta, \"thaamb ja-raa! mee pan yay-naar!\"",
+            "story_en": "Ahead on the green grass, Maya runs with light steps, \"Come Leo, run!\" Leo runs smiling beside her, \"Watch how I do it!\" Duck hustles behind lifting its little feet fast with wings out, \"Wait a second! I'm coming too!\"",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "दगडांचा टप्पा पार करून पुढे मोकळ्या हिरव्या गवताची वाट आहे. माया पायांतले बूट घट्ट ठेवून छान वेगात पळते, \"ये लिओ, पळ!\" लिओ आनंदाने तिच्या बाजूने पळतो, \"बघ मी कसं करतो!\" बिचाऱ्या बदकाचे पाय छोटे असल्यामुळे ते दोन्ही पंख दोन्ही बाजूंना पसरून लगबगीने डुलत डुलत पळतं, \"थांब जरा! मी पण येणार!\"",
+            "story_phonetic": "dag-daan-chaa tap-paa paar ka-roon pu-dhay mok-lyaa hir-vyaa gav-taa-chee vaat aa-hay. Maya paa-yaan-tlay boot ghat-ta thay-voon chhaan vay-gaat pal-tay, \"yay Leo, pal!\" Leo aa-nan-daa-nay ti-chyaa baa-joo-nay pal-to, \"bagh mee ka-sa kar-to!\" bi-chaa-ryaa ba-da-kaa-chay paay chho-tay as-lyaa-mu-lay tay do-nhee pankh do-nhee baa-joon-naa pas-roon lag-ba-gee-nay du-lat du-lat pal-ta, \"thaamb ja-raa! mee pan yay-naar!\"",
+            "story_en": "Past the stepping stones lies a sunny open path of green grass. In her snug sneakers, Maya runs at a lively pace, \"Come Leo, run!\" Leo runs joyfully beside her, \"Watch how I do it!\" Because poor Duck has tiny feet, it spreads both wings wide and waddle-runs briskly behind, \"Wait a second! I'm coming too!\"",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.64
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 38,
+          "cy": 54,
+          "rx": 17,
+          "ry": 27
+        },
+        "comedy": {
+          "cx": 69,
+          "cy": 65,
+          "rx": 12,
+          "ry": 16
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "routine",
+          "mr": "बघ मी कसं करतो!",
+          "en": "Watch how I do it!",
+          "x": 45,
+          "y": 14,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "थांब जरा!",
+          "en": "Wait a second!",
+          "x": 58,
+          "y": 29,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_run",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya runs across the lawn",
+          "region": {
+            "cx": 31,
+            "cy": 52,
+            "rx": 10,
+            "ry": 26
+          },
+          "match": {
+            "1": "माया पळते. \"ये लिओ, पळ!\"",
+            "2": "पुढे हिरव्या गवतावर माया हलक्या पावलांनी पळते, \"ये लिओ, पळ!\"",
+            "3": "माया पायांतले बूट घट्ट ठेवून छान वेगात पळते, \"ये लिओ, पळ!\""
+          }
+        },
+        {
+          "id": "leo_run",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo runs beside Maya",
+          "region": {
+            "cx": 46,
+            "cy": 57,
+            "rx": 9,
+            "ry": 22
+          },
+          "match": {
+            "1": "लिओ पळतो. \"बघ मी कसं करतो!\"",
+            "2": "लिओ तिच्या शेजारी हसत पळतो, \"बघ मी कसं करतो!\"",
+            "3": "लिओ आनंदाने तिच्या बाजूने पळतो, \"बघ मी कसं करतो!\""
+          }
+        },
+        {
+          "id": "duck_run",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck waddle-runs wings wide behind them",
+          "region": {
+            "cx": 69,
+            "cy": 65,
+            "rx": 12,
+            "ry": 16
+          },
+          "match": {
+            "1": "बदक पळतं, \"थांब जरा! मी पण!\"",
+            "2": "बदक छोटे पाय भरभर उचलत आणि पंख पसरून मागे पळतं, \"थांब जरा! मी पण येणार!\"",
+            "3": "बिचाऱ्या बदकाचे पाय छोटे असल्यामुळे ते दोन्ही पंख दोन्ही बाजूंना पसरून लगबगीने डुलत डुलत पळतं, \"थांब जरा! मी पण येणार!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_cushion_hop",
+      "setting": "backyard",
+      "visual_summary": "Station 2: Low cushion hop. Two plump, low quilted outdoor cushions (warm ochre-gold and soft terracotta) sit flat on the grass. Maya does a light, joyful hop over the ochre-gold cushion; Leo bends his knees ready to hop right behind her over the terracotta edge. At right, Silly Duck plops squarely RIGHT ON TOP of the plump soft terracotta cushion with legs tucked underneath and wings folded smugly like a king on a throne! Calling Bird watches amused from the garden wall.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_04.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Playful medium-wide shot of Station 2: two low, wide quilted outdoor floor cushions (one warm ochre-gold, one soft terracotta) resting flat and stable on the sunny grass. Left-center (x=24-40%): Maya makes a small safe joyful hop right over the ochre-gold cushion, outdoor sneakers just a few inches off the grass, smiling brightly. Center (x=42-55%): Leo bends his knees grinning, about to hop lightly over the next spot. Right (x=66-85%): Silly Duck sits plumply and serenely RIGHT ON TOP of the soft terracotta floor cushion, feet tucked comfortably beneath it and wings folded across its chest like a smug little king on a throne. Calling Bird watches from the sandstone garden wall in its tiny navy-and-cream striped coach cap.",
+      "routine_word": {
+        "mr": "उडी मार!",
+        "translit": "Uḍī mār!",
+        "phonetic": "u-dee maar!",
+        "en": "Jump!",
+        "audio_slug": "mr_04_udi_mar",
+        "vocab_card_image": "assets/vocab_cards/card_04_udi_mar.jpg",
+        "vocab_card_visual": "A cheerful child's pair of warm brown outdoor sneakers hopping gently upward in a small safe arc over a tiny ochre-gold floor cushion with soft dotted motion line, warm cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "उशी",
+        "translit": "Ushī",
+        "phonetic": "u-shee",
+        "en": "Cushion / Pillow",
+        "audio_slug": "mr_04_ushi",
+        "vocab_card_image": "assets/vocab_cards/card_04_ushi.jpg",
+        "vocab_card_visual": "Cozy soft pillow/cushion on warm cream paper, no text ($0 reuse from Book 4)"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo doing over the soft cushion?",
+        "question_mr": "माया आणि लिओ मऊ उशीवरून काय करतायत?",
+        "question_phonetic": "Maya aa-ni Leo ma-oo u-shee-va-roon kaay kar-taayt?",
+        "question_audio_slug": "q_04_cushion_hop",
+        "correct_sentence_mr": "मस्त! माया आणि लिओ मऊ उशीवरून हलकी आणि सुरक्षित उडी मारतायत.",
+        "correct_sentence_phonetic": "mast! Maya aa-ni Leo ma-oo u-shee-va-roon hal-kee aa-ni su-rak-shit u-dee maar-taayt.",
+        "correct_sentence_en": "Awesome! Maya and Leo are doing a light, safe hop over the soft cushion.",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "उशीवर राजासारखं तर बदक बसतंय! माया आणि लिओ उडी मारतायत.",
+        "comedy_sentence_phonetic": "u-shee-var raa-jaa-saar-kha tar ba-dak bas-tay! Maya aa-ni Leo u-dee maar-taayt.",
+        "comedy_sentence_en": "Sitting on the cushion like royalty is Duck's silly move! Maya and Leo are hopping over it.",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "उडी मारतायत",
+          "phonetic": "u-dee maar-taayt",
+          "en": "Jumping over",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "आरामात बसतायत!",
+          "phonetic": "aa-raa-maat bas-taayt!",
+          "en": "Sitting comfortably!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya jumps.",
+        "target_mr": "माया उडी मारते.",
+        "target_phonetic": "Maya u-dee maar-tay.",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + jump (उडी) + verb (मारते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "उडी",
+            "phonetic": "u-dee",
+            "en": "a jump",
+            "audio_slug": "sq_udi"
+          },
+          {
+            "mr": "मारते.",
+            "phonetic": "maar-tay",
+            "en": "makes/takes (f.)",
+            "audio_slug": "sq_marte"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "मारतो",
+            "phonetic": "maar-to",
+            "en": "makes/takes (m.)",
+            "audio_slug": "sq_marto"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "\"उशी बघ! उडी मार!\" माया उडी मारते. \"बघ मी कसं करते!\" लिओ उडी मारतो. बदक उशीवर बसतं, \"मी पण!\"",
+            "story_phonetic": "\"u-shee bagh! u-dee maar!\" Maya u-dee maar-tay. \"bagh mee ka-sa kar-tay!\" Leo u-dee maar-to. ba-dak u-shee-var bas-ta, \"mee pan!\"",
+            "story_en": "\"Look at the cushion! Jump!\" Maya jumps. \"Watch how I do it!\" Leo jumps. Duck sits on the cushion, \"Me too!\"",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "गवतावर दोन मऊ उशा ठेवल्यात. \"उशी बघ! उडी मार!\" असं म्हणून माया उशीवरून हलकी उडी मारते. लिओही गुडघे वाकवून छान उडी मारतो. बदक उडी मारायला जातं, पण थेट उशीवरच आरामात बसतं, \"बघ, मी पण!\"",
+            "story_phonetic": "gav-taa-var don ma-oo u-shaa thayv-lyaat. \"u-shee bagh! u-dee maar!\" a-sa mha-noon Maya u-shee-va-roon hal-kee u-dee maar-tay. Leo-hee good-ghay vaak-voon chhaan u-dee maar-to. ba-dak u-dee maa-raay-laa jaa-ta, pan thayt u-shee-va-rach aa-raa-maat bas-ta, \"bagh, mee pan!\"",
+            "story_en": "Two soft cushions rest on the grass. \"Look at the cushion! Jump!\" Maya does a light hop over the cushion. Leo bends his knees and makes a great hop too. Duck goes to jump—and plops straight down to sit comfy on the cushion, \"Look, me too!\"",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "पुढच्या टप्प्यावर हिरव्या गवतावर दोन मऊ आणि बैठ्या उशा रांगेत ठेवलेल्या आहेत. \"उशी बघ! आता उडी मार!\" माया हसत पहिल्या उशीवरून हलकी आणि सुरक्षित उडी मारते. लिओही अगदी तशीच मजेदार उडी दुसऱ्या उशीवरून मारतो. बदकही मोठ्या उत्साहात उडी मारतं—पण उशीच्या पलीकडे न जाता थेट मऊ उशीवरच राजासारखं पाय दुमडून बसतं आणि पंख घडी करून म्हणतं, \"बघ, मी पण!\"",
+            "story_phonetic": "pudh-chyaa tap-pyaa-var hir-vyaa gav-taa-var don ma-oo aa-ni bai-thyaa u-shaa raan-gayt thayv-lay-lyaa aa-hayt. \"u-shee bagh! aa-taa u-dee maar!\" Maya ha-sat pa-hil-yaa u-shee-va-roon hal-kee aa-ni su-rak-shit u-dee maar-tay. Leo-hee ag-dee ta-sheech ma-jay-daar u-dee dus-ryaa u-shee-va-roon maar-to. ba-dak-hee mo-thyaa ut-saa-haat u-dee maar-ta—pan u-shee-chyaa pa-lee-ka-day na jaa-taa thayt ma-oo u-shee-va-rach raa-jaa-saar-kha paay doom-doon bas-ta aa-ni pankh gha-dee ka-roon mhan-ta, \"bagh, mee pan!\"",
+            "story_en": "At the next station, two soft low floor cushions sit in a row on the green grass. \"Look at the cushion! Jump now!\" Maya hops lightly and safely over the first cushion with a smile. Leo makes the exact same cheerful hop over the second. Duck leaps enthusiastically too—only to land right on top of the soft cushion, tucking its feet neatly like royalty with wings folded, saying, \"Look, me too!\"",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.65
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 40,
+          "cy": 49,
+          "rx": 19,
+          "ry": 31
+        },
+        "comedy": {
+          "cx": 76,
+          "cy": 67,
+          "rx": 12,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "उडी मार!",
+          "en": "Jump!",
+          "x": 45,
+          "y": 11,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "मी पण!",
+          "en": "Me too!",
+          "x": 75,
+          "y": 29,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_jump",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya hops over the cushion",
+          "region": {
+            "cx": 33,
+            "cy": 43,
+            "rx": 12,
+            "ry": 24
+          },
+          "match": {
+            "1": "\"उशी बघ! उडी मार!\" माया उडी मारते. \"बघ मी कसं करते!\"",
+            "2": "\"उशी बघ! उडी मार!\" असं म्हणून माया उशीवरून हलकी उडी मारते.",
+            "3": "\"उशी बघ! आता उडी मार!\" माया हसत पहिल्या उशीवरून हलकी आणि सुरक्षित उडी मारते."
+          }
+        },
+        {
+          "id": "leo_jump",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo hops behind her",
+          "region": {
+            "cx": 50,
+            "cy": 56,
+            "rx": 9,
+            "ry": 23
+          },
+          "match": {
+            "1": "लिओ उडी मारतो.",
+            "2": "लिओही गुडघे वाकवून छान उडी मारतो.",
+            "3": "लिओही अगदी तशीच मजेदार उडी दुसऱ्या उशीवरून मारतो."
+          }
+        },
+        {
+          "id": "duck_on_cushion",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck sits smugly right on the cushion",
+          "region": {
+            "cx": 76,
+            "cy": 67,
+            "rx": 12,
+            "ry": 20
+          },
+          "match": {
+            "1": "बदक उशीवर बसतं, \"मी पण!\"",
+            "2": "बदक उडी मारायला जातं, पण थेट उशीवरच आरामात बसतं, \"बघ, मी पण!\"",
+            "3": "बदकही मोठ्या उत्साहात उडी मारतं—पण उशीच्या पलीकडे न जाता थेट मऊ उशीवरच राजासारखं पाय दुमडून बसतं आणि पंख घडी करून म्हणतं, \"बघ, मी पण!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_rope_freeze",
+      "setting": "backyard",
+      "visual_summary": "Station 3: Flat cotton rope balance freeze! A thick cream-and-rust twisted cotton rope lies COMPLETELY FLAT in a gentle S-curve on the green grass. Maya and Leo stand frozen still with BOTH feet firmly planted on the rope, arms out wide for playful balance. Calling Bird sits on the sandstone garden wall raising one tiny wing like a friendly referee 'STOP!' signal in its striped coach cap. At right, Silly Duck freezes like a proud statue balanced on ONLY ONE orange webbed foot beside/on the rope curve, chin tilted high!",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_05.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Playful Station 3 spread: a thick cream-and-rust twisted cotton rope lies COMPLETELY FLAT on the green grass in a gentle S-curve (zero raised tripwire, safe flat floor line). Left-center (x=24-48%): Maya and Leo stand frozen still right on top of the flat cotton rope with BOTH outdoor sneakers planted firmly, arms stretched out to the sides smiling playfully. Center-back (x=59%, y=46%): Calling Bird perches on the sandstone wall wearing its tiny navy-and-cream striped coach cap, raising one tiny wing clearly like a playful referee STOP signal. Right (x=70-86%): Silly Duck stands completely frozen like a proud marble statue balanced on ONE orange webbed foot, the other foot tucked neatly up, wings out straight and chin lifted high.",
+      "routine_word": {
+        "mr": "दोरा",
+        "translit": "Dorā",
+        "phonetic": "do-raa",
+        "en": "Rope / String",
+        "audio_slug": "mr_05_dora",
+        "vocab_card_image": "assets/vocab_cards/card_05_dora.jpg",
+        "vocab_card_visual": "Coiled soft string/rope on warm cream paper, no text ($0 reuse from Book 8)"
+      },
+      "comedy_word": {
+        "mr": "थांब!",
+        "translit": "Thāmb!",
+        "phonetic": "thaamb!",
+        "en": "Stop / Freeze!",
+        "audio_slug": "mr_05_thamb",
+        "vocab_card_image": "assets/vocab_cards/card_05_thamb.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck frozen comically like a statue balanced on one orange foot with one wing raised straight like a calm stop signal, warm cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "How are Maya and Leo standing still while balancing on the rope?",
+        "question_mr": "दोऱ्यावर तोल सांभाळत माया आणि लिओ कसे चालतायत?",
+        "question_phonetic": "dor-yaa-var tol saam-bhaa-lat Maya aa-ni Leo ka-say chaal-taayt?",
+        "question_audio_slug": "q_05_rope_balance",
+        "correct_sentence_mr": "छान! माया आणि लिओ सुरक्षितपणे दोन्ही पायांवर तोल सांभाळतायत.",
+        "correct_sentence_phonetic": "chhaan! Maya aa-ni Leo su-rak-shit-pa-nay do-nhee paa-yaan-var tol saam-bhaa-l-taayt.",
+        "correct_sentence_en": "Nice! Maya and Leo are safely balancing on both feet.",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "एका पायावर पुतळ्यासारखं तर बदक थांबलंय! माया आणि लिओ दोन पायांवर उभे आहेत.",
+        "comedy_sentence_phonetic": "ay-kaa paa-yaa-var put-lyaa-saar-kha tar ba-dak thaam-blay! Maya aa-ni Leo don paa-yaan-var u-bhay aa-hayt.",
+        "comedy_sentence_en": "Freezing like a statue on one foot is Duck's silly pose! Maya and Leo are steady on two feet.",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "दोन पायांवर",
+          "phonetic": "don paa-yaan-var",
+          "en": "On two feet",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "एका पायावर!",
+          "phonetic": "ay-kaa paa-yaa-var!",
+          "en": "On one foot!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck stops on the rope.",
+        "target_mr": "बदक दोऱ्यावर थांबतं.",
+        "target_phonetic": "ba-dak dor-yaa-var thaamb-ta.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (दोऱ्यावर) + neuter verb (थांबतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "दोऱ्यावर",
+            "phonetic": "dor-yaa-var",
+            "en": "on the rope",
+            "audio_slug": "sq_doryavar"
+          },
+          {
+            "mr": "थांबतं.",
+            "phonetic": "thaamb-ta",
+            "en": "stops (n.)",
+            "audio_slug": "sq_thambta"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "थांबतो",
+            "phonetic": "thaamb-to",
+            "en": "stops (m.)",
+            "audio_slug": "sq_thambto"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "\"दोरा बघ! थांब!\" माया थांबते. \"थांब जरा! तू पण थांब!\" लिओ थांबतो. बदक थांबतं, \"बघ! मी पण!\"",
+            "story_phonetic": "\"do-raa bagh! thaamb!\" Maya thaamb-tay. \"thaamb ja-raa! too pan thaamb!\" Leo thaamb-to. ba-dak thaamb-ta, \"bagh! mee pan!\"",
+            "story_en": "\"Look at the rope! Stop!\" Maya stops. \"Wait a second! You stop too!\" Leo stops. Duck stops, \"Look! Me too!\"",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "जमिनीवर जाड नागमोडी दोरा सरळ अंथरलाय. माया आणि लिओ दोऱ्यावर हळूहळू चालतात. भिंतीवरून पक्षी पंख वर करतो—\"थांब!\" माया जागेवर थांबते, लिओ थांबतो. बदक मात्र एकाच पायावर पुतळ्यासारखं थांबतं, \"बघ! मी पण!\"",
+            "story_phonetic": "ja-mee-nee-var jaad naag-mo-dee do-raa sa-ral an-thar-laay. Maya aa-ni Leo dor-yaa-var ha-loo-ha-loo chaal-taat. bhin-tee-va-roon pak-shee pankh var kar-to—\"thaamb!\" Maya jaa-gay-var thaamb-tay, Leo thaamb-to. ba-dak maa-tra ay-kaach paa-yaa-var put-lyaa-saar-kha thaamb-ta, \"bagh! mee pan!\"",
+            "story_en": "A thick wavy rope lies safely flat on the ground. Maya and Leo walk slowly along the rope. From the wall, Bird raises a wing—\"Stop!\" Maya freezes in place, Leo freezes. Duck freezes like a statue on just one foot, \"Look! Me too!\"",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "आता दोऱ्यावर तोल सांभाळून चालायची पाळी! गवतावर सुरक्षितपणे अंथरलेल्या जाड सुती दोऱ्यावरून माया आणि लिओ हात पसरून हळूहळू पावलं टाकतात. तितक्यात दगडी भिंतीवर बसलेला पक्षी छोटा पंख वर करून खेळातली खूण देतो—\"थांब!\" माया लगेच दोन्ही पायांवर जागेवर थांबते आणि लिओही शांतपणे थांबतो. बदक मात्र चक्क एका नारंगी पायावर पुतळ्यासारखं उभं राहून थांबतं आणि गर्वाने म्हणतं, \"बघ! मी पण!\"",
+            "story_phonetic": "aa-taa dor-yaa-var tol saam-bhaa-loon chaal-aay-chee paa-lee! gav-taa-var su-rak-shit-pa-nay an-thar-lay-lyaa jaad su-tee dor-yaa-va-roon Maya aa-ni Leo haat pas-roon ha-loo-ha-loo paav-la taak-taat. tit-kyaat dag-dee bhin-tee-var bas-lay-laa pak-shee chho-taa pankh var ka-roon khay-laa-tlee khoon day-to—\"thaamb!\" Maya la-gaych do-nhee paa-yaan-var jaa-gay-var thaamb-tay aa-ni Leo-hee shaant-pa-nay thaamb-to. ba-dak maa-tra chak-ka ay-kaa naa-ran-gee paa-yaa-var put-lyaa-saar-kha u-bha raa-hoon thaamb-ta aa-ni gar-vaa-nay mhan-ta, \"bagh! mee pan!\"",
+            "story_en": "Now it's time to balance along the rope! On the thick cotton rope laid safely flat on the grass, Maya and Leo spread their arms and step slowly. Just then, Bird perched on the sandstone wall raises one little wing for the game signal—\"Stop!\" Maya immediately freezes steady on both feet, and Leo stops calmly too. Duck, though, balances proudly like a statue on a single orange foot and says, \"Look! Me too!\"",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.65
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 36,
+          "cy": 55,
+          "rx": 20,
+          "ry": 32
+        },
+        "comedy": {
+          "cx": 84,
+          "cy": 66,
+          "rx": 14,
+          "ry": 22
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "bird",
+          "beat": "routine",
+          "mr": "थांब!",
+          "en": "Stop!",
+          "x": 57,
+          "y": 26,
+          "tail": "bottom-right"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "बघ! मी पण!",
+          "en": "Look! Me too!",
+          "x": 82,
+          "y": 32,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_freeze",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya freezes on the rope",
+          "region": {
+            "cx": 29,
+            "cy": 54,
+            "rx": 12,
+            "ry": 32
+          },
+          "match": {
+            "1": "\"दोरा बघ! थांब!\" माया थांबते."
+          }
+        },
+        {
+          "id": "leo_freeze",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo freezes steady beside her",
+          "region": {
+            "cx": 44,
+            "cy": 60,
+            "rx": 11,
+            "ry": 25
+          },
+          "match": {
+            "1": "\"थांब जरा! तू पण थांब!\" लिओ थांबतो."
+          }
+        },
+        {
+          "id": "kids_rope_freeze",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo balance and freeze on the flat cotton rope",
+          "region": {
+            "cx": 36,
+            "cy": 55,
+            "rx": 20,
+            "ry": 32
+          },
+          "match": {
+            "2": "जमिनीवर जाड नागमोडी दोरा सरळ अंथरलाय. माया आणि लिओ दोऱ्यावर हळूहळू चालतात. भिंतीवरून पक्षी पंख वर करतो—\"थांब!\" माया जागेवर थांबते, लिओ थांबतो.",
+            "3": "गवतावर सुरक्षितपणे अंथरलेल्या जाड सुती दोऱ्यावरून माया आणि लिओ हात पसरून हळूहळू पावलं टाकतात. तितक्यात दगडी भिंतीवर बसलेला पक्षी छोटा पंख वर करून खेळातली खूण देतो—\"थांब!\" माया लगेच दोन्ही पायांवर जागेवर थांबते आणि लिओही शांतपणे थांबतो."
+          }
+        },
+        {
+          "id": "duck_one_foot",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck freezes on one foot like a statue",
+          "region": {
+            "cx": 84,
+            "cy": 66,
+            "rx": 14,
+            "ry": 22
+          },
+          "match": {
+            "1": "बदक थांबतं, \"बघ! मी पण!\"",
+            "2": "बदक मात्र एकाच पायावर पुतळ्यासारखं थांबतं, \"बघ! मी पण!\"",
+            "3": "बदक मात्र चक्क एका नारंगी पायावर पुतळ्यासारखं उभं राहून थांबतं आणि गर्वाने म्हणतं, \"बघ! मी पण!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_ball_toss",
+      "setting": "backyard",
+      "visual_summary": "Station 4: Soft ball toss into the woven wicker basket under the shade tree. Maya gently underhand-tosses a soft coral-and-cream striped rubber ball into the basket; Leo aims smiling right beside her. At right, Silly Duck tossed its ball straight UP in the air—and the striped soft ball sits gently balanced RIGHT ON TOP of Duck's white head like a round silly hat! Calling Bird gazes wide-eyed from a low wall edge / tree twig.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_06.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Medium-wide backyard shot approaching the shade tree and low woven natural wicker basket (Station 4). Left-center (x=22-46%): Maya gently underhand-tosses a soft coral-and-cream striped rubber ball smoothly toward the woven wicker basket resting on the grass (x=54-64%, y=68%); Leo stands beside her grinning and cheering. Right (x=68-86%): Silly Duck looks straight UP with wide surprised eyes—a second soft coral-and-cream striped rubber ball has landed lightly RIGHT ON TOP of Duck's white head like a silly round hat! Calling Bird perches on the sandstone wall edge (x=62%, y=46%) in its tiny navy-and-cream striped coach cap peeking upward in surprise.",
+      "routine_word": {
+        "mr": "टाक!",
+        "translit": "Ṭāk!",
+        "phonetic": "taak!",
+        "en": "Toss / Throw!",
+        "audio_slug": "mr_06_tak",
+        "vocab_card_image": "assets/vocab_cards/card_06_tak.jpg",
+        "vocab_card_visual": "Friendly hands gently underhand-tossing a soft coral-and-cream striped rubber ball in a neat dotted watercolor arc toward a small woven wicker basket on warm cream paper, no text"
+      },
+      "comedy_word": {
+        "mr": "चेंडू",
+        "translit": "Cheṇḍū",
+        "phonetic": "chayn-doo",
+        "en": "Ball",
+        "audio_slug": "mr_06_chendu",
+        "vocab_card_image": "assets/vocab_cards/card_06_chendu.jpg",
+        "vocab_card_visual": "Round striped playful ball on warm cream paper, no text ($0 reuse from Book 3)"
+      },
+      "interactive_quiz": {
+        "question_en": "Where are Maya and Leo tossing the colorful ball?",
+        "question_mr": "माया आणि लिओ रंगीत चेंडू कुठे टाकतायत?",
+        "question_phonetic": "Maya aa-ni Leo ran-geet chayn-doo ku-thay taak-taayt?",
+        "question_audio_slug": "q_06_ball_toss",
+        "correct_sentence_mr": "वा! माया आणि लिओ नेम धरून चेंडू छान टोपलीत टाकतायत.",
+        "correct_sentence_phonetic": "vaa! Maya aa-ni Leo naym dha-roon chayn-doo chhaan top-leet taak-taayt.",
+        "correct_sentence_en": "Yay! Maya and Leo are aiming neatly and tossing the ball into the basket.",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "डोक्यावर टोपीसारखा चेंडू तर बदकाच्याच बसलाय! माया आणि लिओ चेंडू टोपलीत टाकतायत.",
+        "comedy_sentence_phonetic": "do-kyaa-var to-pee-saar-khaa chayn-doo tar ba-da-kaa-chyaach bas-laay! Maya aa-ni Leo chayn-doo top-leet taak-taayt.",
+        "comedy_sentence_en": "Wearing the ball like a hat happened right on Duck's head! Maya and Leo are tossing theirs into the basket.",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "टोपलीत",
+          "phonetic": "top-leet",
+          "en": "In the basket",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "डोक्यावर!",
+          "phonetic": "do-kyaa-var!",
+          "en": "On the head!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo tosses the ball.",
+        "target_mr": "लिओ चेंडू टाकतो.",
+        "target_phonetic": "Leo chayn-doo taak-to.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओ) + what (चेंडू) + verb (टाकतो.) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "चेंडू",
+            "phonetic": "chayn-doo",
+            "en": "ball",
+            "audio_slug": "sq_chendu"
+          },
+          {
+            "mr": "टाकतो.",
+            "phonetic": "taak-to",
+            "en": "tosses (m.)",
+            "audio_slug": "sq_takto"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "टाकतं",
+            "phonetic": "taak-ta",
+            "en": "tosses (n.)",
+            "audio_slug": "sq_takta"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "\"तू चेंडू टाक!\" माया चेंडू टाकते. \"बघ मी कसं करते!\" लिओ चेंडू टाकतो. बदक वर टाकतं, \"अरे, वर बघ!\"",
+            "story_phonetic": "\"too chayn-doo taak!\" Maya chayn-doo taak-tay. \"bagh mee ka-sa kar-tay!\" Leo chayn-doo taak-to. ba-dak var taak-ta, \"a-ray, var bagh!\"",
+            "story_en": "\"You toss the ball!\" Maya tosses the ball. \"Watch how I do it!\" Leo tosses the ball. Duck tosses it up, \"Oh, look up!\"",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "झाडाजवळ एक छोटी टोपली ठेवलीय. \"तू चेंडू टाक!\" माया रंगीत चेंडू टोपलीत टाकते, \"बघ मी कसं करते!\" लिओही नेम धरून चेंडू टोपलीत टाकतो. बदक चेंडू सरळ आकाशात वर टाकतं—आणि चेंडू टोपलीऐवजी थेट बदकाच्याच डोक्यावर टोपीसारखा बसतो! \"अरे, वर बघ!\"",
+            "story_phonetic": "jhaa-daa-ja-val ayk chho-tee top-lee thayv-leey. \"too chayn-doo taak!\" Maya ran-geet chayn-doo top-leet taak-tay, \"bagh mee ka-sa kar-tay!\" Leo-hee naym dha-roon chayn-doo top-leet taak-to. ba-dak chayn-doo sa-ral aa-kaa-shaat var taak-ta—aa-ni chayn-doo top-lee-ai-va-jee thayt ba-da-kaa-chyaach do-kyaa-var to-pee-saar-khaa bas-to! \"a-ray, var bagh!\"",
+            "story_en": "A small basket sits near the tree. \"You toss the ball!\" Maya tosses the colorful ball into the basket, \"Watch how I do it!\" Leo aims carefully and tosses it into the basket too. Duck tosses its ball straight up into the sky—and instead of the basket, it lands like a hat right on Duck's head! \"Oh, look up!\"",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "पुढे झाडाजवळ एक विणलेली टोपली ठेवली आहे. \"आता तू चेंडू टाक!\" माया हळुवारपणे रंगीत मऊ चेंडू नेम धरून टोपलीत टाकते, \"बघ मी कसं करते!\" लिओही शांतपणे लक्ष्य पाहून चेंडू बरोबर टोपलीत टाकतो. बदक मोठ्या थाटात चेंडू थेट वर आकाशाकडे टाकतं—आणि तो मऊ चेंडू हळूच खाली येऊन नेमका बदकाच्याच डोक्यावर टोपीसारखा टेकतो! पक्षी चकित होऊन बघतो, आणि बदक वर पाहत म्हणतं, \"अरे, वर बघ!\"",
+            "story_phonetic": "pu-dhay jhaa-daa-ja-val ayk vin-lay-lee top-lee thayv-lee aa-hay. \"aa-taa too chayn-doo taak!\" Maya ha-lu-vaar-pa-nay ran-geet ma-oo chayn-doo naym dha-roon top-leet taak-tay, \"bagh mee ka-sa kar-tay!\" Leo-hee shaant-pa-nay lak-shya paa-hoon chayn-doo ba-ro-bar top-leet taak-to. ba-dak mo-thyaa thaa-taat chayn-doo thayt var aa-kaa-shaa-ka-day taak-ta—aa-ni to ma-oo chayn-doo ha-looch khaa-lee yay-oon naym-kaa ba-da-kaa-chyaach do-kyaa-var to-pee-saar-khaa tayk-to! pak-shee cha-kit ho-oon bagh-to, aa-ni ba-dak var paa-hat mhan-ta, \"a-ray, var bagh!\"",
+            "story_en": "Ahead near the tree rests a woven wicker basket. \"Now you toss the ball!\" Maya gently aims and tosses the colorful soft ball right into the basket, \"Watch how I do it!\" Leo calmly lines up his shot and drops his ball cleanly inside too. Duck grandly tosses its ball straight up toward the sky—and the soft ball floats right back down to perch like a neat little hat on Duck's head! Bird watches amazed, and Duck looks up saying, \"Oh, look up!\"",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 43,
+          "cy": 63,
+          "rx": 26,
+          "ry": 32
+        },
+        "comedy": {
+          "cx": 88,
+          "cy": 72,
+          "rx": 11,
+          "ry": 22
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "चेंडू टाक!",
+          "en": "Toss the ball!",
+          "x": 34,
+          "y": 18,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "अरे, वर बघ!",
+          "en": "Oh, look up!",
+          "x": 67,
+          "y": 24,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_toss",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya tosses the ball into the basket",
+          "region": {
+            "cx": 28,
+            "cy": 61,
+            "rx": 11,
+            "ry": 30
+          },
+          "match": {
+            "1": "\"तू चेंडू टाक!\" माया चेंडू टाकते. \"बघ मी कसं करते!\"",
+            "2": "\"तू चेंडू टाक!\" माया रंगीत चेंडू टोपलीत टाकते, \"बघ मी कसं करते!\"",
+            "3": "\"आता तू चेंडू टाक!\" माया हळुवारपणे रंगीत मऊ चेंडू नेम धरून टोपलीत टाकते, \"बघ मी कसं करते!\""
+          }
+        },
+        {
+          "id": "leo_toss",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo tosses into the basket too",
+          "region": {
+            "cx": 41,
+            "cy": 64,
+            "rx": 8,
+            "ry": 23
+          },
+          "match": {
+            "1": "लिओ चेंडू टाकतो.",
+            "2": "लिओही नेम धरून चेंडू टोपलीत टाकतो.",
+            "3": "लिओही शांतपणे लक्ष्य पाहून चेंडू बरोबर टोपलीत टाकतो."
+          }
+        },
+        {
+          "id": "duck_ball_hat",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Soft ball lands right on Duck's head",
+          "region": {
+            "cx": 88,
+            "cy": 72,
+            "rx": 11,
+            "ry": 22
+          },
+          "match": {
+            "1": "बदक वर टाकतं, \"अरे, वर बघ!\"",
+            "2": "बदक चेंडू सरळ आकाशात वर टाकतं—आणि चेंडू टोपलीऐवजी थेट बदकाच्याच डोक्यावर टोपीसारखा बसतो! \"अरे, वर बघ!\"",
+            "3": "बदक मोठ्या थाटात चेंडू थेट वर आकाशाकडे टाकतं—आणि तो मऊ चेंडू हळूच खाली येऊन नेमका बदकाच्याच डोक्यावर टोपीसारखा टेकतो! पक्षी चकित होऊन बघतो, आणि बदक वर पाहत म्हणतं, \"अरे, वर बघ!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_catch_chase",
+      "setting": "backyard",
+      "visual_summary": "Catch & roll game on the sunny lawn! Maya bends slightly forward reaching out both hands to catch the soft coral-and-cream striped ball; Leo stands ready beside her grinning with cupped hands. At right, a mischievous ball rolls along the grass right between/past Silly Duck's orange feet—Duck dashes clumsily with wings out wide beckoning the rolling ball to come back! Calling Bird observes playfully from the garden wall.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_07.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Lively catch-and-chase scene across the sunlit green lawn. Left-center (x=22-48%): Maya reaches both hands forward smiling smoothly catching a soft coral-and-cream striped rubber ball; Leo stands beside her with cupped hands ready for his turn. Right (x=64-88%): Silly Duck leans forward flapping both wings clumsily, chasing a rolling striped rubber ball bouncing gently across the grass just ahead of its orange webbed feet toward the two low cushions. Calling Bird perches on the sandstone wall edge watching amused in its tiny navy-and-cream striped coach cap.",
+      "routine_word": {
+        "mr": "पकड!",
+        "translit": "Pakaḍ!",
+        "phonetic": "pa-kad!",
+        "en": "Catch!",
+        "audio_slug": "mr_07_pakad",
+        "vocab_card_image": "assets/vocab_cards/card_07_pakad.jpg",
+        "vocab_card_visual": "Two welcoming child hands gently cupped together catching a soft coral-and-cream striped rubber ball cleanly on warm cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "इकडे ये!",
+        "translit": "Ikaḍe ye!",
+        "phonetic": "ik-day yay!",
+        "en": "Come here!",
+        "audio_slug": "mr_07_ikade_ye",
+        "vocab_card_image": "assets/vocab_cards/card_07_ikade_ye.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck leaning forward waving one friendly wing beckoning closer toward itself on warm cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo doing with the soft ball?",
+        "question_mr": "माया आणि लिओ मऊ चेंडूचं काय करतायत?",
+        "question_phonetic": "Maya aa-ni Leo ma-oo chayn-doo-cha kaay kar-taayt?",
+        "question_audio_slug": "q_07_ball_catch",
+        "correct_sentence_mr": "शाब्बास! माया आणि लिओ दोन्ही हातांनी मऊ चेंडू नीट पकडतायत.",
+        "correct_sentence_phonetic": "shaab-baas! Maya aa-ni Leo do-nhee haa-taan-nee ma-oo chayn-doo neet pa-kad-taayt.",
+        "correct_sentence_en": "Well done! Maya and Leo are catching the soft ball neatly with both hands.",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "घरंगळणाऱ्या चेंडूला हाक तर बदक मारतंय—'चेंडू, इकडे ये!' माया आणि लिओ तर चेंडू पकडतायत.",
+        "comedy_sentence_phonetic": "gha-rang-al-naa-ryaa chayn-doo-laa haak tar ba-dak maar-tay—'chayn-doo, ik-day yay!' Maya aa-ni Leo tar chayn-doo pa-kad-taayt.",
+        "comedy_sentence_en": "Calling out to the rolling ball is Duck's silly trick—'Ball, come here!' Maya and Leo are catching it.",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "पकडतायत",
+          "phonetic": "pa-kad-taayt",
+          "en": "Catching it",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "हाक मारतायत!",
+          "phonetic": "haak maar-taayt!",
+          "en": "Calling to it!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya catches the ball.",
+        "target_mr": "माया चेंडू पकडते.",
+        "target_phonetic": "Maya chayn-doo pa-kad-tay.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (चेंडू) + verb (पकडते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "चेंडू",
+            "phonetic": "chayn-doo",
+            "en": "ball",
+            "audio_slug": "sq_chendu"
+          },
+          {
+            "mr": "पकडते.",
+            "phonetic": "pa-kad-tay",
+            "en": "catches (f.)",
+            "audio_slug": "sq_pakadte"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "पकडतो",
+            "phonetic": "pa-kad-to",
+            "en": "catches (m.)",
+            "audio_slug": "sq_pakadto"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "\"तू पकड!\" माया चेंडू पकडते. \"तू पण पकड!\" लिओ पकडतो. बदक पळतं, \"इकडे ये! थांब जरा!\"",
+            "story_phonetic": "\"too pa-kad!\" Maya chayn-doo pa-kad-tay. \"too pan pa-kad!\" Leo pa-kad-to. ba-dak pal-ta, \"ik-day yay! thaamb ja-raa!\"",
+            "story_en": "\"You catch!\" Maya catches the ball. \"You catch too!\" Leo catches it. Duck runs, \"Come here! Wait a second!\"",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "आता चेंडू झेलण्याचा खेळ! \"तू पकड!\" माया दोन्ही हातांनी चेंडू छान पकडते. \"आता तू पण पकड!\" लिओही चेंडू नीट पकडतो. बदक दोन्ही पंख पसरून घरंगळणाऱ्या चेंडूमागे पळतं आणि चेंडूलाच हाक मारतं, \"चेंडू, इकडे ये! थांब जरा!\"",
+            "story_phonetic": "aa-taa chayn-doo zhayl-nyaa-chaa khayl! \"too pa-kad!\" Maya do-nhee haa-taan-nee chayn-doo chhaan pa-kad-tay. \"aa-taa too pan pa-kad!\" Leo-hee chayn-doo neet pa-kad-to. ba-dak do-nhee pankh pas-roon gha-rang-al-naa-ryaa chayn-doo-maa-gay pal-ta aa-ni chayn-doo-laach haak maar-ta, \"chayn-doo, ik-day yay! thaamb ja-raa!\"",
+            "story_en": "Now it's a game of catch! \"You catch!\" Maya catches the ball nicely with both hands. \"Now you catch too!\" Leo catches it neatly as well. Duck spreads both wings chasing the rolling ball and calls right to the ball, \"Ball, come here! Wait a second!\"",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "आता सगळे जण हसत-खेळत चेंडू एकमेकांकडे देऊन झेलण्याचा खेळ खेळतायत. \"तू पकड!\" माया सावधपणे दोन्ही हात पुढे करून मऊ चेंडू सहज पकडते. \"आता तू पण पकड!\" लिओही छान लक्ष देऊन चेंडू पकडतो. बदक मात्र चेंडू पकडायला जातं आणि चेंडू त्याच्या पायांमधून हळूच गवतावर घरंगळत पुढे जातो! बदक पंख पसरून चेंडूमागे लगबगीने पळतं, \"चेंडू, इकडे ये! थांब जरा!\"",
+            "story_phonetic": "aa-taa sag-lay jan ha-sat-khay-lat chayn-doo ayk-may-kaan-ka-day day-oon zhayl-nyaa-chaa khayl khayl-taayt. \"too pa-kad!\" Maya saa-vadh-pa-nay do-nhee haat pu-dhay ka-roon ma-oo chayn-doo sa-haj pa-kad-tay. \"aa-taa too pan pa-kad!\" Leo-hee chhaan lak-sha day-oon chayn-doo pa-kad-to. ba-dak maa-tra chayn-doo pa-kad-aay-laa jaa-ta aa-ni chayn-doo tyaa-chyaa paa-yaan-ma-dhoon ha-looch gav-taa-var gha-rang-a-lat pu-dhay jaa-to! ba-dak pankh pas-roon chayn-doo-maa-gay lag-ba-gee-nay pal-ta, \"chayn-doo, ik-day yay! thaamb ja-raa!\"",
+            "story_en": "Now everyone is happily playing catch together. \"You catch!\" Maya carefully stretches both hands forward and catches the soft ball with ease. \"Now you catch too!\" Leo pays close attention and catches it too. Duck goes to catch the ball—only for it to roll smoothly past its orange feet across the grass! Duck spreads its wings and briskly chases after it, \"Ball, come here! Wait a second!\"",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.63
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 36,
+          "cy": 58,
+          "rx": 18,
+          "ry": 32
+        },
+        "comedy": {
+          "cx": 73,
+          "cy": 68,
+          "rx": 16,
+          "ry": 19
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "तू पकड!",
+          "en": "You catch!",
+          "x": 36,
+          "y": 13,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "इकडे ये!",
+          "en": "Come here!",
+          "x": 57,
+          "y": 25,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_catch",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya catches the soft ball",
+          "region": {
+            "cx": 30,
+            "cy": 58,
+            "rx": 12,
+            "ry": 32
+          },
+          "match": {
+            "1": "\"तू पकड!\" माया चेंडू पकडते.",
+            "2": "\"तू पकड!\" माया दोन्ही हातांनी चेंडू छान पकडते.",
+            "3": "\"तू पकड!\" माया सावधपणे दोन्ही हात पुढे करून मऊ चेंडू सहज पकडते."
+          }
+        },
+        {
+          "id": "leo_catch",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo catches cleanly",
+          "region": {
+            "cx": 45,
+            "cy": 61,
+            "rx": 8,
+            "ry": 25
+          },
+          "match": {
+            "1": "\"तू पण पकड!\" लिओ पकडतो.",
+            "2": "\"आता तू पण पकड!\" लिओही चेंडू नीट पकडतो.",
+            "3": "\"आता तू पण पकड!\" लिओही छान लक्ष देऊन चेंडू पकडतो."
+          }
+        },
+        {
+          "id": "duck_chases_ball",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck chases rolling ball calling Come here!",
+          "region": {
+            "cx": 73,
+            "cy": 68,
+            "rx": 16,
+            "ry": 19
+          },
+          "match": {
+            "1": "बदक पळतं, \"इकडे ये! थांब जरा!\"",
+            "2": "बदक दोन्ही पंख पसरून घरंगळणाऱ्या चेंडूमागे पळतं आणि चेंडूलाच हाक मारतं, \"चेंडू, इकडे ये! थांब जरा!\"",
+            "3": "बदक मात्र चेंडू पकडायला जातं आणि चेंडू त्याच्या पायांमधून हळूच गवतावर घरंगळत पुढे जातो! बदक पंख पसरून चेंडूमागे लगबगीने पळतं, \"चेंडू, इकडे ये! थांब जरा!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_soft_cushion_tumble",
+      "setting": "backyard",
+      "visual_summary": "Gentle zero-injury comedy tumble! Chasing the ball, Silly Duck has tumbled gently onto its back RIGHT on the plump soft ochre-gold floor cushion—completely unhurt, amused, with BOTH orange webbed feet poking cheerfully straight up in the air! Maya and Leo walk right over smiling warmly, reaching out kind helping hands to help Duck up. Calling Bird hops gently beside the cushion edge looking reassured.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_08.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Warm, gentle, zero-injury comedy spread beside the low floor cushions. Right (x=58-82%): Silly Duck rests safely and comically upside-down on its back sunk gently into the plump ochre-gold outdoor floor cushion, completely unhurt and smiling sheepishly, BOTH orange webbed feet poking straight up into the air! Striped rubber ball rests gently beside the cushion on the grass. Left-center (x=28-54%): Maya and Leo crouch/step closely toward Duck smiling warmly and gently extending helping hands to lift their friend back up. Calling Bird perches on the edge of the nearby terracotta cushion wearing its tiny navy-and-cream striped coach cap.",
+      "routine_word": {
+        "mr": "हरकत नाही!",
+        "translit": "Harkat nāhī!",
+        "phonetic": "har-kat naa-hee!",
+        "en": "That's okay!",
+        "audio_slug": "mr_08_harkat_nahi",
+        "vocab_card_image": "assets/vocab_cards/card_08_harkat_nahi.jpg",
+        "vocab_card_visual": "Reassuring warm parent/friend gesture on cream watercolor paper, no text ($0 reuse from Book 9)"
+      },
+      "comedy_word": {
+        "mr": "पडलं!",
+        "translit": "Paḍlaṁ!",
+        "phonetic": "pad-lam!",
+        "en": "Fell down!",
+        "audio_slug": "mr_08_padla",
+        "vocab_card_image": "assets/vocab_cards/card_08_padla.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck tumbled safely on its back onto a soft plump ochre-gold quilted cushion with both orange webbed feet sticking cheerfully straight up in the air and zero hurt, warm cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What do Maya and Leo say with a smile when their friend falls down?",
+        "question_mr": "मित्र खाली पडल्यावर माया आणि लिओ हसून काय म्हणतात?",
+        "question_phonetic": "mi-tra khaa-lee pad-lyaa-var Maya aa-ni Leo ha-soon kaay mhan-taat?",
+        "question_audio_slug": "q_08_tumble",
+        "correct_sentence_mr": "किती छान! माया आणि लिओ मदतीला येऊन प्रेमाने 'हरकत नाही!' म्हणतात.",
+        "correct_sentence_phonetic": "ki-tee chhaan! Maya aa-ni Leo ma-da-tee-laa yay-oon pray-maa-nay 'har-kat naa-hee!' mhan-taat.",
+        "correct_sentence_en": "How sweet! Maya and Leo come help and kindly say 'That's okay!'",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "'अरे, मी तर उशीवर!' असं गमतीने बदक म्हणतंय! माया आणि लिओ त्याला प्रेमाने 'हरकत नाही!' म्हणतात.",
+        "comedy_sentence_phonetic": "'a-ray, mee tar u-shee-var!' a-sa gam-tee-nay ba-dak mhan-tay! Maya aa-ni Leo tyaa-laa pray-maa-nay 'har-kat naa-hee!' mhan-taat.",
+        "comedy_sentence_en": "'Hey, I'm on the cushion!' is Duck's funny surprise! Maya and Leo gently say 'That's okay!'",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "हरकत नाही!",
+          "phonetic": "har-kat naa-hee!",
+          "en": "That's okay!",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "उशी मऊ आहे!",
+          "phonetic": "u-shee ma-oo aa-hay!",
+          "en": "The cushion is soft!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck fell on the cushion.",
+        "target_mr": "बदक उशीवर पडलं.",
+        "target_phonetic": "ba-dak u-shee-var pad-lam.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (उशीवर) + neuter past verb (पडलं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "उशीवर",
+            "phonetic": "u-shee-var",
+            "en": "on the cushion",
+            "audio_slug": "sq_ushivar"
+          },
+          {
+            "mr": "पडलं.",
+            "phonetic": "pad-lam",
+            "en": "fell (n.)",
+            "audio_slug": "sq_padla"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "पडली",
+            "phonetic": "pad-lee",
+            "en": "fell (f.)",
+            "audio_slug": "sq_padli"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक उशीवर पडलं! \"अरे, मी उशीवर!\" माया येते, \"हरकत नाही!\" लिओ येतो, \"हरकत नाही! तू ये!\"",
+            "story_phonetic": "ba-dak u-shee-var pad-lam! \"a-ray, mee u-shee-var!\" Maya yay-tay, \"har-kat naa-hee!\" Leo yay-to, \"har-kat naa-hee! too yay!\"",
+            "story_en": "Duck fell on the cushion! \"Oh, I'm on the cushion!\" Maya comes, \"That's okay!\" Leo comes, \"That's okay! You come!\"",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "चेंडू पकडताना बदक मऊ उशीवर हलकेच उलटं पडलं—त्याचे दोन्ही नारंगी पाय वर हवेत! \"अरे, मी तर उशीवर!\" माया आणि लिओ लगेच जवळ येतात आणि प्रेमाने हात पुढे करतात, \"काही हरकत नाही! उशी मऊ आहे, तू पुन्हा ये!\"",
+            "story_phonetic": "chayn-doo pa-kad-taa-naa ba-dak ma-oo u-shee-var hal-kaych ul-ta pad-lam—tyaa-chay do-nhee naa-ran-gee paay var ha-vayt! \"a-ray, mee tar u-shee-var!\" Maya aa-ni Leo la-gaych ja-val yay-taat aa-ni pray-maa-nay haat pu-dhay kar-taat, \"kaa-hee har-kat naa-hee! u-shee ma-oo aa-hay, too pun-haa yay!\"",
+            "story_en": "While catching the ball, Duck tumbled gently upside-down onto the soft cushion—both orange feet waving in the air! \"Oh, I'm on the cushion!\" Maya and Leo come right over and kindly offer their hands, \"No problem at all! The cushion is soft, come back in!\"",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "घरंगळणाऱ्या चेंडूच्या मागे पळत असताना बदक तोल जाऊन धपकन, पण अगदी अलगद त्या मऊ उशीवरच पाठीवर पडलं! त्याला जराही लागलं नाही—उलट त्याचे दोन्ही नारंगी पाय गमतीने वर हवेत हलतायत! \"अरे, मी तर मऊ उशीवर!\" माया आणि लिओ हसत लगेच त्याच्याजवळ येतात आणि मदतीसाठी हात पुढे करत म्हणतात, \"काही हरकत नाही! पुन्हा उठून ये, खेळ अजून बाकी आहे!\"",
+            "story_phonetic": "gha-rang-al-naa-ryaa chayn-doo-chyaa maa-gay pa-lat as-taa-naa ba-dak tol jaa-oon dha-pa-kan, pan ag-dee al-gad tyaa ma-oo u-shee-va-rach paa-thee-var pad-lam! tyaa-laa ja-raa-hee laag-la naa-hee—u-lat tyaa-chay do-nhee naa-ran-gee paay gam-tee-nay var ha-vayt hal-taayt! \"a-ray, mee tar ma-oo u-shee-var!\" Maya aa-ni Leo ha-sat la-gaych tyaa-chyaa-ja-val yay-taat aa-ni ma-da-tee-saa-thee haat pu-dhay ka-rat mhan-taat, \"kaa-hee har-kat naa-hee! pun-haa u-thoon yay, khayl a-joon baa-kee aa-hay!\"",
+            "story_en": "While chasing the rolling ball, Duck lost its balance and landed softly right on its back atop the plump cushion! It wasn't hurt one bit—in fact, both orange feet wiggled happily in the air! \"Oh, I'm on the soft cushion!\" Maya and Leo smile, step right over, and reach out helping hands saying, \"That's okay! Hop back up, the game isn't over yet!\"",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.44
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 39,
+          "cy": 56,
+          "rx": 16,
+          "ry": 28
+        },
+        "comedy": {
+          "cx": 64,
+          "cy": 70,
+          "rx": 14,
+          "ry": 19
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "हरकत नाही!",
+          "en": "That's okay!",
+          "x": 38,
+          "y": 14,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "अरे, मी उशीवर!",
+          "en": "Oh, I'm on the cushion!",
+          "x": 62,
+          "y": 36,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_tumble",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck tumbled softly onto the cushion feet up",
+          "region": {
+            "cx": 64,
+            "cy": 70,
+            "rx": 14,
+            "ry": 19
+          },
+          "match": {
+            "1": "बदक उशीवर पडलं! \"अरे, मी उशीवर!\"",
+            "2": "चेंडू पकडताना बदक मऊ उशीवर हलकेच उलटं पडलं—त्याचे दोन्ही नारंगी पाय वर हवेत! \"अरे, मी तर उशीवर!\"",
+            "3": "घरंगळणाऱ्या चेंडूच्या मागे पळत असताना बदक तोल जाऊन धपकन, पण अगदी अलगद त्या मऊ उशीवरच पाठीवर पडलं! त्याला जराही लागलं नाही—उलट त्याचे दोन्ही नारंगी पाय गमतीने वर हवेत हलतायत! \"अरे, मी तर मऊ उशीवर!\""
+          }
+        },
+        {
+          "id": "maya_helps",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya offers a kind hand",
+          "region": {
+            "cx": 33,
+            "cy": 55,
+            "rx": 10,
+            "ry": 27
+          },
+          "match": {
+            "1": "माया येते, \"हरकत नाही!\""
+          }
+        },
+        {
+          "id": "leo_helps",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo smiles reassuringly",
+          "region": {
+            "cx": 46,
+            "cy": 59,
+            "rx": 8,
+            "ry": 22
+          },
+          "match": {
+            "1": "लिओ येतो, \"हरकत नाही! तू ये!\""
+          }
+        },
+        {
+          "id": "kids_help",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo come close offering helping hands",
+          "region": {
+            "cx": 39,
+            "cy": 56,
+            "rx": 16,
+            "ry": 28
+          },
+          "match": {
+            "2": "माया आणि लिओ लगेच जवळ येतात आणि प्रेमाने हात पुढे करतात, \"काही हरकत नाही! उशी मऊ आहे, तू पुन्हा ये!\"",
+            "3": "माया आणि लिओ हसत लगेच त्याच्याजवळ येतात आणि मदतीसाठी हात पुढे करत म्हणतात, \"काही हरकत नाही! पुन्हा उठून ये, खेळ अजून बाकी आहे!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_shade_tree_rest",
+      "setting": "backyard_tree",
+      "visual_summary": "Cool shade under the big spreading green tree! Maya and Leo sit peacefully side by side cross-legged on the soft grassy lawn in the shade, resting and giggling together after finishing the obstacle course. Right beside them, Silly Duck has climbed straight INTO the empty low woven wicker basket like its own cozy armchair—only its smiling head, orange bill, and top wings poke out! Calling Bird sits serenely on a low green tree branch wearing its tiny navy-and-cream striped coach cap.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_09.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Cozy framed resting view right beneath the large spreading green shade tree near the right sandstone wall (soft cool dappled tree shadow over the grass). Left-center (x=24-52%): Maya and Leo sit comfortably cross-legged on the grassy lawn in cool dappled shade, happy and relaxed, looking fondly over at Duck. Striped rubber ball rests safely near Leo's foot. Right (x=66-84%): Silly Duck sits snugly inside the low woven natural wicker basket as if it were a royal armchair, plump white head and smiling orange bill peeking happily over the rim. Upper-center-right (x=62%, y=30%): Calling Bird perches happily on a low leafy green tree branch wearing its tiny navy-and-cream striped coach cap.",
+      "routine_word": {
+        "mr": "झाड",
+        "translit": "Jhāḍ",
+        "phonetic": "jhaad",
+        "en": "Tree",
+        "audio_slug": "mr_09_zhad",
+        "vocab_card_image": "assets/vocab_cards/card_09_zhad.jpg",
+        "vocab_card_visual": "Friendly leafy green spreading shade tree on warm cream paper, no text ($0 reuse from Book 2)"
+      },
+      "comedy_word": {
+        "mr": "बसूया!",
+        "translit": "Basūyā!",
+        "phonetic": "ba-soo-yaa!",
+        "en": "Let's sit!",
+        "audio_slug": "mr_09_basuya",
+        "vocab_card_image": "assets/vocab_cards/card_09_basuya.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck sitting cozy and proud inside a small low woven wicker basket with head and smiling orange bill peeking out over the rim, warm cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Where are Maya and Leo sitting to rest after finishing the game?",
+        "question_mr": "खेळ झाल्यावर माया आणि लिओ विश्रांती घ्यायला कुठे बसलेत?",
+        "question_phonetic": "khayl jhaa-lyaa-var Maya aa-ni Leo vish-raan-tee ghyay-laa ku-thay bas-layt?",
+        "question_audio_slug": "q_09_tree_rest",
+        "correct_sentence_mr": "छान! माया आणि लिओ गार सावलीत मोठ्या झाडाखाली बसलेत.",
+        "correct_sentence_phonetic": "chhaan! Maya aa-ni Leo gaar saav-leet mo-thyaa jhaa-daa-khaa-lee bas-layt.",
+        "correct_sentence_en": "Lovely! Maya and Leo are sitting in the cool shade under the big tree.",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "विणलेल्या टोपलीत खुर्चीसारखं तर बदक बसलंय! माया आणि लिओ गार झाडाखाली बसलेत.",
+        "comedy_sentence_phonetic": "vin-lay-lyaa top-leet khur-chee-saar-kha tar ba-dak bas-lay! Maya aa-ni Leo gaar jhaa-daa-khaa-lee bas-layt.",
+        "comedy_sentence_en": "Using the woven basket like an armchair is Duck's silly spot! Maya and Leo are sitting under the shade tree.",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "झाडाखाली",
+          "phonetic": "jhaa-daa-khaa-lee",
+          "en": "Under the tree",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "टोपलीत!",
+          "phonetic": "top-leet!",
+          "en": "In the basket!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck sits in the basket.",
+        "target_mr": "बदक टोपलीत बसतं.",
+        "target_phonetic": "ba-dak top-leet bas-ta.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + where (टोपलीत) + neuter verb (बसतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "टोपलीत",
+            "phonetic": "top-leet",
+            "en": "in the basket",
+            "audio_slug": "sq_toplit"
+          },
+          {
+            "mr": "बसतं.",
+            "phonetic": "bas-ta",
+            "en": "sits (n.)",
+            "audio_slug": "sq_basta"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "बसतो",
+            "phonetic": "bas-to",
+            "en": "sits (m.)",
+            "audio_slug": "sq_basto"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "\"झाड बघ! चला, बसूया!\" माया बसते. लिओ बसतो. बदक पण बसतं! \"बघ, मी पण! चला, बसूया!\"",
+            "story_phonetic": "\"jhaad bagh! cha-laa, ba-soo-yaa!\" Maya bas-tay. Leo bas-to. ba-dak pan bas-ta! \"bagh, mee pan! cha-laa, ba-soo-yaa!\"",
+            "story_en": "\"Look at the tree! Come, let's sit!\" Maya sits. Leo sits. Duck sits too! \"Look, me too! Come, let's sit!\"",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "खेळाचा शेवटचा टप्पा पूर्ण झाला! \"झाड बघ! चला, झाडाखाली बसूया!\" माया गार सावलीत गवतावर बसते आणि लिओ तिच्या शेजारी बसतो. बदक मात्र गवताऐवजी थेट विणलेल्या टोपलीतच आरामात बसतं, \"बघ, मी पण! चला, बसूया!\"",
+            "story_phonetic": "khay-laa-chaa shay-vat-chaa tap-paa poor-na jhaa-laa! \"jhaad bagh! cha-laa, jhaa-daa-khaa-lee ba-soo-yaa!\" Maya gaar saav-leet gav-taa-var bas-tay aa-ni Leo ti-chyaa shay-jaa-ree bas-to. ba-dak maa-tra gav-taa-ai-va-jee thayt vin-lay-lyaa top-lee-tach aa-raa-maat bas-ta, \"bagh, mee pan! cha-laa, ba-soo-yaa!\"",
+            "story_en": "The last station of the course is done! \"Look at the tree! Come, let's sit under the tree!\" Maya sits on the grass in the cool shade, and Leo sits right beside her. Instead of the grass, Duck settles snugly right inside the woven basket, \"Look, me too! Come, let's sit!\"",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "सगळ्यांनी मिळून अंगणातला पूर्ण खेळ मजेत पार पाडला! मोठ्या हिरव्या झाडाखाली थंडगार सावली पसरली आहे. \"झाड बघ, किती छान सावली आहे! चला, बसूया!\" माया गवतावर आरामात बसते आणि लिओही तिच्याजवळ बसून हसतो. पक्षी झाडाच्या फांदीवरून गोड आवाज काढतो, आणि बदक मात्र आपल्या खास खुर्चीसारखं थेट रिकाम्या टोपलीतच बसून डोकं बाहेर काढतं, \"बघ, मी पण! चला, बसूया!\"",
+            "story_phonetic": "sag-lyaan-nee mi-loon ang-naa-tlaa poor-na khayl ma-jayt paar paad-laa! mo-thyaa hir-vyaa jhaa-daa-khaa-lee thand-gaar saav-lee pa-sar-lee aa-hay. \"jhaad bagh, ki-tee chhaan saav-lee aa-hay! cha-laa, ba-soo-yaa!\" Maya gav-taa-var aa-raa-maat bas-tay aa-ni Leo-hee ti-chyaa-ja-val ba-soon ha-sto. pak-shee jhaa-daa-chyaa phaan-dee-va-roon god aa-vaaj kaadh-to, aa-ni ba-dak maa-tra aap-lyaa khaas khur-chee-saar-kha thayt ri-kaa-myaa top-lee-tach ba-soon do-ka baa-hayr kaadh-ta, \"bagh, mee pan! cha-laa, ba-soo-yaa!\"",
+            "story_en": "Everyone has finished the entire backyard course happily together! Cool shade spreads beneath the big green tree. \"Look at the tree, what lovely shade! Come, let's sit!\" Maya sits comfortably on the grass and Leo smiles sitting right beside her. Bird chirps sweetly from a leafy branch, and Duck treats the empty basket like its own special chair, peeking its head right over the rim: \"Look, me too! Come, let's sit!\"",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 65,
+          "cy": 67,
+          "rx": 17,
+          "ry": 22
+        },
+        "comedy": {
+          "cx": 87,
+          "cy": 71,
+          "rx": 10,
+          "ry": 19
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "चला, बसूया!",
+          "en": "Come, let's sit!",
+          "x": 45,
+          "y": 32,
+          "tail": "bottom-right"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "मी पण!",
+          "en": "Me too!",
+          "x": 85,
+          "y": 42,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_sit",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya sits under the shade tree",
+          "region": {
+            "cx": 59,
+            "cy": 66,
+            "rx": 10,
+            "ry": 21
+          },
+          "match": {
+            "1": "\"झाड बघ! चला, बसूया!\" माया बसते."
+          }
+        },
+        {
+          "id": "leo_sit",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo sits beside Maya",
+          "region": {
+            "cx": 72,
+            "cy": 68,
+            "rx": 9,
+            "ry": 19
+          },
+          "match": {
+            "1": "लिओ बसतो."
+          }
+        },
+        {
+          "id": "kids_under_tree",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo relax under the shade tree",
+          "region": {
+            "cx": 65,
+            "cy": 67,
+            "rx": 17,
+            "ry": 22
+          },
+          "match": {
+            "2": "\"झाड बघ! चला, झाडाखाली बसूया!\" माया गार सावलीत गवतावर बसते आणि लिओ तिच्या शेजारी बसतो.",
+            "3": "मोठ्या हिरव्या झाडाखाली थंडगार सावली पसरली आहे. \"झाड बघ, किती छान सावली आहे! चला, बसूया!\" माया गवतावर आरामात बसते आणि लिओही तिच्याजवळ बसून हसतो."
+          }
+        },
+        {
+          "id": "duck_in_basket",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck sits cozily inside the wicker basket",
+          "region": {
+            "cx": 87,
+            "cy": 71,
+            "rx": 10,
+            "ry": 19
+          },
+          "match": {
+            "1": "बदक पण बसतं! \"बघ, मी पण! चला, बसूया!\"",
+            "2": "बदक मात्र गवताऐवजी थेट विणलेल्या टोपलीतच आरामात बसतं, \"बघ, मी पण! चला, बसूया!\"",
+            "3": "आणि बदक मात्र आपल्या खास खुर्चीसारखं थेट रिकाम्या टोपलीतच बसून डोकं बाहेर काढतं, \"बघ, मी पण! चला, बसूया!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_water_and_again",
+      "setting": "backyard",
+      "visual_summary": "Joyful circular finale! आई (Mom, on-model to ref_mom_only.jpg) steps onto the wooden porch steps smiling warmly holding a wooden tray with cool glasses of water. Maya and Leo stand nearby sipping/holding glasses of cool water and grinning toward each other, ready for round two. Near the lawn, a cute small blue water bowl sits freshly emptied—and Silly Duck hops energetically right onto the FIRST tan stepping stone ready to do the whole obstacle course again! Calling Bird perches on the white porch post nodding cheerfully in its striped coach cap.",
+      "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
+      "image": "assets/scenes/page_10.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked backyard stage matching ref_setting_backyard_garden.jpg: x=0-25% cream-siding house porch (left) with window, white porch railing & post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto grass; x=22-75% sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right from steps toward garden wall gap; x=42-60% two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass; x=55-72% thick cream-and-rust twisted cotton rope laid completely flat in a gentle S-curve on grass (zero tripwire); x=56-100% low warm sandstone garden wall with central gap (x=72-78%), terracotta marigold pots along wall segments, large spreading green shade tree rising behind right wall (trunk x=78-84%); x=76-92% low woven natural wicker basket and soft coral-and-cream striped rubber ball under shade tree. Wardrobe locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, bright orange bill & webbed feet, strictly on-model to ref_comic_duo_birds.jpg, no headband); Calling Bird (tiny songbird from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap consistently). Warm joyful circular-finale wide shot framing the wooden house porch, stepping stones, and sunny backyard. Left (x=12-28%): Mom (आई, strictly matching ref_mom_only.jpg) stands smiling warmly on the wooden porch steps holding a wooden tray with cool clear glasses of water. Left-center (x=30-54%): Maya and Leo stand nearby holding cool glasses of water and laughing joyfully together, wearing their outdoor sneakers. Right (x=64-86%): A small cute blue ceramic water bowl sits on the grass nearby, and Silly Duck hops enthusiastically right onto the first stepping stone ready to run the whole course all over again! Calling Bird perches on the white porch railing wearing its tiny navy-and-cream striped coach cap.",
+      "routine_word": {
+        "mr": "पाणी",
+        "translit": "Pāṇī",
+        "phonetic": "paa-nee",
+        "en": "Water",
+        "audio_slug": "mr_10_pani",
+        "vocab_card_image": "assets/vocab_cards/card_10_pani.jpg",
+        "vocab_card_visual": "Cool sparkling splash of water on warm cream paper, no text ($0 reuse from Book 1)"
+      },
+      "comedy_word": {
+        "mr": "पुन्हा खेळूया!",
+        "translit": "Punhā kheḷūyā!",
+        "phonetic": "pun-haa khay-loo-yaa!",
+        "en": "Let's play again!",
+        "audio_slug": "mr_10_punha_kheluya",
+        "vocab_card_image": "assets/vocab_cards/card_10_punha_kheluya.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck hopping joyfully back onto a tan stepping stone with a soft curving circular repeat arrow loop sketched gently behind in soft sage-and-gold watercolor, warm cream paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What are Maya and Leo doing with the glasses Mom brought?",
+        "question_mr": "आईने आणलेल्या ग्लासातून माया आणि लिओ काय करतायत?",
+        "question_phonetic": "aa-ee-nay aan-lay-lyaa glaa-saa-toon Maya aa-ni Leo kaay kar-taayt?",
+        "question_audio_slug": "q_10_water_finale",
+        "correct_sentence_mr": "वाह! छान खेळ झाल्यावर माया आणि लिओ थंडगार पाणी पितायत.",
+        "correct_sentence_phonetic": "vaah! chhaan khayl jhaa-lyaa-var Maya aa-ni Leo thand-gaar paa-nee pi-taayt.",
+        "correct_sentence_en": "Wonderful! After their fun game, Maya and Leo are drinking cool water.",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "त्यांना पुन्हा खेळायचं आहेच, पण आत्ता ग्लासातून ते पाणी पितायत! बदक तर आधीच पहिल्या दगडावर उडी मारतंय.",
+        "comedy_sentence_phonetic": "tyaan-naa pun-haa khay-laay-cha aa-haych, pan aat-taa glaa-saa-toon tay paa-nee pi-taayt! ba-dak tar aa-dheech pa-hil-yaa dag-daa-var u-dee maar-tay.",
+        "comedy_sentence_en": "They definitely want to play again, but right now they're drinking water from their glasses! Duck already hopped onto the first stone.",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "पाणी पितायत",
+          "phonetic": "paa-nee pi-taayt",
+          "en": "Drinking water",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "पुन्हा खेळतायत!",
+          "phonetic": "pun-haa khayl-taayt!",
+          "en": "Playing again!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Mom gives cool water.",
+        "target_mr": "आई थंड पाणी देते.",
+        "target_phonetic": "aa-ee thand paa-nee day-tay.",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (आई) + describing word (थंड) + what (पाणी) + verb (देते.) at the end!",
+        "tokens": [
+          {
+            "mr": "आई",
+            "phonetic": "aa-ee",
+            "en": "Mom",
+            "audio_slug": "sq_aai"
+          },
+          {
+            "mr": "थंड",
+            "phonetic": "thand",
+            "en": "cool",
+            "audio_slug": "sq_thand"
+          },
+          {
+            "mr": "पाणी",
+            "phonetic": "paa-nee",
+            "en": "water",
+            "audio_slug": "sq_pani"
+          },
+          {
+            "mr": "देते.",
+            "phonetic": "day-tay",
+            "en": "gives (f.)",
+            "audio_slug": "sq_dete"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "देतो",
+            "phonetic": "day-to",
+            "en": "gives (m.)",
+            "audio_slug": "sq_deto"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आई पाणी देते. \"पाणी प्या!\" माया म्हणते, \"पुन्हा खेळूया!\" लिओ म्हणतो, \"आपण पुन्हा खेळूया!\" बदक उडी मारतं, \"मी पण!\"",
+            "story_phonetic": "aa-ee paa-nee day-tay. \"paa-nee pyaa!\" Maya mhan-tay, \"pun-haa khay-loo-yaa!\" Leo mhan-to, \"aa-pan pun-haa khay-loo-yaa!\" ba-dak u-dee maar-ta, \"mee pan!\"",
+            "story_en": "Mom gives water. \"Drink water!\" Maya says, \"Let's play again!\" Leo says, \"Let's play again!\" Duck jumps, \"Me too!\"",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "आई व्हरांड्यातून ताटात थंड पाणी घेऊन येते, \"सगळ्यांनी छान खेळ केला! या, पाणी प्या!\" माया आणि लिओ गार पाणी पिऊन हसतात, \"खूप मजा आली! आपण पुन्हा खेळूया!\" छोट्या वाटीतलं पाणी पिऊन बदक लगेच पहिल्या दगडावर उडी मारतं, \"मी पण! पुन्हा खेळूया!\"",
+            "story_phonetic": "aa-ee va-raan-dyaa-toon taa-taat thand paa-nee ghay-oon yay-tay, \"sag-lyaan-nee chhaan khayl kay-laa! yaa, paa-nee pyaa!\" Maya aa-ni Leo gaar paa-nee pi-oon ha-staat, \"khoop ma-jaa aa-lee! aa-pan pun-haa khay-loo-yaa!\" chho-tyaa vaa-tee-tla paa-nee pi-oon ba-dak la-gaych pa-hil-yaa dag-daa-var u-dee maar-ta, \"mee pan! pun-haa khay-loo-yaa!\"",
+            "story_en": "Mom brings a tray of cool water from the porch, \"What a great game everyone played! Come, drink water!\" Maya and Leo sip cool water and smile, \"That was so much fun! Let's play again!\" After sipping from its little bowl, Duck hops right onto the first stone, \"Me too! Let's play again!\"",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "इतक्यात आई हसत हसत व्हरांड्याच्या पायऱ्यांवर येते—तिच्या हातातल्या लाकडी ताटात सगळ्यांसाठी थंडगार पाणी आहे. \"किती छान खेळलात सगळे! या, आधी थंड पाणी प्या!\" माया आणि लिओ गार पाणी पिताना एकमेकांकडे पाहून हसतात, \"खूप मजा आली! आपण पुन्हा खेळूया!\" बदक आपल्या निळ्या वाटीतून पाणी पिऊन चोच पुसतं आणि लगेच पहिल्या दगडावर टुणकन उडी मारतं, \"मी पण! मी पण! पुन्हा खेळूया!\"",
+            "story_phonetic": "it-kyaat aa-ee ha-sat ha-sat va-raan-dyaa-chyaa paay-ryaan-var yay-tay—ti-chyaa haa-taa-tlyaa laak-dee taa-taat sag-lyaan-saa-thee thand-gaar paa-nee aa-hay. \"ki-tee chhaan khayl-laat sag-lay! yaa, aa-dhee thand paa-nee pyaa!\" Maya aa-ni Leo gaar paa-nee pi-taa-naa ayk-may-kaan-ka-day paa-hoon ha-staat, \"khoop ma-jaa aa-lee! aa-pan pun-haa khay-loo-yaa!\" ba-dak aap-lyaa ni-lyaa vaa-tee-toon paa-nee pi-oon choch pus-ta aa-ni la-gaych pa-hil-yaa dag-daa-var tun-kan u-dee maar-ta, \"mee pan! mee pan! pun-haa khay-loo-yaa!\"",
+            "story_en": "Just then, Mom comes smiling onto the porch steps holding a wooden tray filled with cool water for everyone. \"How wonderfully you all played! Come drink some cool water first!\" Maya and Leo smile at each other as they sip, \"That was so much fun! Let's play again!\" Duck sips from its blue bowl, wipes its bill, and hops energetically straight onto the first stepping stone, \"Me too! Me too! Let's play again!\"",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.68
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 34,
+          "cy": 51,
+          "rx": 20,
+          "ry": 32
+        },
+        "comedy": {
+          "cx": 77,
+          "cy": 69,
+          "rx": 11,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "ai",
+          "beat": "routine",
+          "mr": "पाणी प्या!",
+          "en": "Drink water!",
+          "x": 34,
+          "y": 11,
+          "tail": "bottom-left"
+        },
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "पुन्हा खेळूया!",
+          "en": "Let's play again!",
+          "x": 58,
+          "y": 27,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "ai_water",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Mom brings cool water on the porch steps",
+          "region": {
+            "cx": 23,
+            "cy": 50,
+            "rx": 9,
+            "ry": 30
+          },
+          "match": {
+            "1": "आई पाणी देते. \"पाणी प्या!\"",
+            "2": "आई व्हरांड्यातून ताटात थंड पाणी घेऊन येते, \"सगळ्यांनी छान खेळ केला! या, पाणी प्या!\"",
+            "3": "इतक्यात आई हसत हसत व्हरांड्याच्या पायऱ्यांवर येते—तिच्या हातातल्या लाकडी ताटात सगळ्यांसाठी थंडगार पाणी आहे. \"किती छान खेळलात सगळे! या, आधी थंड पाणी प्या!\""
+          }
+        },
+        {
+          "id": "kids_water",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo drink cool water smiling",
+          "region": {
+            "cx": 41,
+            "cy": 58,
+            "rx": 13,
+            "ry": 23
+          },
+          "match": {
+            "1": "माया म्हणते, \"पुन्हा खेळूया!\" लिओ म्हणतो, \"आपण पुन्हा खेळूया!\"",
+            "2": "माया आणि लिओ गार पाणी पिऊन हसतात, \"खूप मजा आली! आपण पुन्हा खेळूया!\"",
+            "3": "माया आणि लिओ गार पाणी पिताना एकमेकांकडे पाहून हसतात, \"खूप मजा आली! आपण पुन्हा खेळूया!\""
+          }
+        },
+        {
+          "id": "duck_play_again",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck hops onto first stone ready to play again",
+          "region": {
+            "cx": 77,
+            "cy": 69,
+            "rx": 11,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदक उडी मारतं, \"मी पण!\"",
+            "2": "छोट्या वाटीतलं पाणी पिऊन बदक लगेच पहिल्या दगडावर उडी मारतं, \"मी पण! पुन्हा खेळूया!\"",
+            "3": "बदक आपल्या निळ्या वाटीतून पाणी पिऊन चोच पुसतं आणि लगेच पहिल्या दगडावर टुणकन उडी मारतं, \"मी पण! मी पण! पुन्हा खेळूया!\""
+          }
+        }
+      ]
+    }
+  ]
+}

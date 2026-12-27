@@ -1,5 +1,5 @@
 {
-  "app_version": "3.4.1",
+  "app_version": "3.5.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -144,6 +144,20 @@
       "asset_base": "books/marathi-10-badkache-moje/",
       "cover_image": "books/marathi-10-badkache-moje/assets/scenes/cover.jpg",
       "description": "Join Maya, Leo, Aai, Bird, and Silly Duck on a cozy chilly-day hunt for Duck's flower woolen socks—learning 22 everyday Marathi action verbs!"
+    },
+    {
+      "id": "marathi-11-obstacle-course",
+      "book_number": 11,
+      "status": "available",
+      "title_mr": "अंगणातला मजेदार खेळ!",
+      "title_translit": "Angnaatlaa Majaydaar Khayl!",
+      "title_en": "The Backyard Obstacle Course",
+      "word_count": 20,
+      "spread_count": 10,
+      "data_path": "books/marathi-11-obstacle-course/book_data.json",
+      "asset_base": "books/marathi-11-obstacle-course/",
+      "cover_image": "books/marathi-11-obstacle-course/assets/scenes/cover.jpg",
+      "description": "Season 2 begins! Join Maya, Leo, Aai, Bird, and copycat Silly Duck on a sunny backyard obstacle course—practicing speaking-first Marathi movement verbs and catchy chunks like मी पण! and थांब जरा!"
     }
   ]
 }
