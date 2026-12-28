@@ -488,7 +488,7 @@
         "en": "Carefully / Properly",
         "audio_slug": "mr_03_neet",
         "vocab_card_image": "assets/vocab_cards/card_03_neet.jpg",
-        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) walking steadily and carefully forward with BOTH navy-and-cream sneakers planted squarely on flat tan stepping stones on sunny green grass, calm proud smile, arms relaxed nicely at his sides, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Soft 2-part side-by-side watercolor contrast composition on warm #FAF5EB cream paper separated by a delicate vertical cream-and-sand watercolor divider (NO harsh black border, STRICTLY ZERO text, ZERO letters, ZERO digits/numbers, ZERO X or checkmark symbols!). LEFT SMALLER MUTED VIGNETTE (~38% width, paler washed-out tones): Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) rushing off-balance in a crooked, tipped one-foot wobble on a tilted tan stepping stone with arms flailing slightly and subtle wobbly motion curls. RIGHT LARGER BRIGHT FOCAL PANEL (~58% width, rich warm sunlit watercolor tones): the exact same Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) calm, upright, and focused with steady balanced arms gently out, placing BOTH navy-and-cream outdoor sneakers carefully and squarely centered atop two neatly aligned flat tan stepping stones on green grass, calm proud smile. Full bodies head-to-sneakers on both sides, no indoor socks, no text, no symbols."
       },
       "comedy_word": {
         "mr": "गिरकी",
@@ -598,10 +598,10 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 25,
-          "cy": 62,
-          "rx": 12,
-          "ry": 23
+          "cx": 32,
+          "cy": 63,
+          "rx": 7,
+          "ry": 20
         },
         "comedy": {
           "cx": 50,
@@ -628,10 +628,10 @@
           "scoped": "handoff",
           "label_en": "Leo walks steadily across stones",
           "region": {
-            "cx": 31,
-            "cy": 62,
+            "cx": 32,
+            "cy": 63,
             "rx": 7,
-            "ry": 19
+            "ry": 20
           },
           "match": {
             "1": "आता लिओ नीट पुढे जातो—",
@@ -1077,10 +1077,10 @@
       "page_number": 6,
       "id": "p06_v2_ball_toss_miss",
       "setting": "backyard",
-      "visual_summary": "Station 4 camera pan right (L->R wood-and-teal slide & cushions left background x=6-34%, NO stones under slide; crisp flat cream-white throw-line strip x=44-48%; uncluttered open green throwing lane x=50-76%; wide low wicker basket x=76-90% under shade tree): Behind the throw-line, Maya stands smiling calmly after her neat toss (her kid-sized striped ball rests visibly inside the basket). Right beside her at the throw-line, Leo leans forward hastily in an eager ready-to-throw stance HOLDING his kid-sized coral-and-cream striped ball RIGHT IN HIS HANDS, while a clear continuous dotted watercolor trajectory arc starts DIRECTLY from the ball in Leo's hands, arches HIGH OVER and PAST the basket rim, and lands on the grass OUTSIDE to the right (x=89-96%) with a soft bounce mark! Bare-headed Silly Duck watches curiously from the grass well below the arc; Calling Bird watches from the sandstone wall in its striped coach cap.",
+      "visual_summary": "Station 4 camera pan right (L->R wood-and-teal slide & cushions left background x=6-34%, NO stones under slide; crisp flat cream-white throw-line strip x=44-48%; uncluttered open green throwing lane x=50-76%; wide low wicker basket x=76-90% under shade tree): Both throws are shown side-by-side behind the throw-line! Maya (upstage-left, x=29-41%) stands calm and poised in an active two-hand underhand follow-through pose, with a smooth neat sage-green round-dotted arc curving cleanly from her outstretched hands straight INTO the wide wicker basket where Ball #1 lands neatly inside. Right beside her (downstage-right, x=43-55%, strictly 1 head shorter), Leo leans hastily forward in a rushed throw release pose (पटकन), with a high wild coral-orange round-dotted arc overshooting PAST the basket rim down to Ball #2 bouncing on the green grass OUTSIDE to the right (x=90-96%). Bare-headed Silly Duck watches curiously from the grass well below the arcs; Calling Bird watches from the sandstone wall in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_06.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Camera pan right focusing on Station 4 (left background x=6-34%: cushions & L->R slide, ladder LEFT, teal chute RIGHT, NO stones under slide; center x=44-48%: flat white chalk/wood throw-line; open grass lane x=50-76%; wide wicker basket x=76-90% with Maya's kid-sized striped ball inside!). Behind throw-line: Maya (x=30-42%) smiling calmly empty-handed; Leo (x=43-55%) leaning hastily forward in eager ready-to-throw stance HOLDING his kid-sized striped ball RIGHT IN HIS HANDS! Continuous dotted watercolor trajectory arc (NO arrowheads/text) starts DIRECTLY from the ball in Leo's hands, arches OVER and PAST the basket rim, and lands OUTSIDE to the right on the grass (x=89-96%) with a soft bouncing ball mark. Bare-headed Duck watches curiously from grass (x=62%, below arc). Calling Bird on sandstone wall in striped coach cap. ZERO Mom, ZERO rope.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Camera pan right focusing on Station 4 (left background x=6-34%: cushions & L->R slide, ladder LEFT, teal chute RIGHT, NO stones under slide; center x=44-48%: flat white chalk/wood throw-line; open grass lane x=50-76%; wide wicker basket x=76-90%). DUAL THROW CONTRAST behind throw-line: Maya (upstage-left, x=29-41%, warm brown outdoor sneakers, low ponytail + muted-red bow) in an active, poised, calm two-hand underhand follow-through pose with a smooth neat SAGE-GREEN round-dotted arc curving cleanly from her outstretched hands straight INTO the wicker basket (Ball #1 inside basket!). Beside her (downstage-right, x=43-55%, strictly 1 head shorter, navy-and-cream outdoor sneakers), Leo leans hastily forward in a rushed throw release pose with a high wild CORAL-ORANGE round-dotted arc overshooting PAST the basket rim down to Ball #2 bouncing on the green grass OUTSIDE to the right (x=90-96%). Bare-headed Duck watches curiously from grass (x=62%, below arcs). Calling Bird on sandstone wall in striped coach cap. ZERO arrowheads/triangles/chevrons, ZERO text/numbers, ZERO Mom, ZERO rope, ZERO indoor socks, ZERO oversized beach balls.",
       "routine_word": {
         "mr": "टाकणे",
         "translit": "Ṭākaṇe",
@@ -1198,16 +1198,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 21,
-          "cy": 58,
-          "rx": 7,
+          "cx": 27,
+          "cy": 52,
+          "rx": 8,
           "ry": 29
         },
         "comedy": {
-          "cx": 92,
+          "cx": 93,
           "cy": 84,
-          "rx": 6,
-          "ry": 10
+          "rx": 5,
+          "ry": 8
         }
       },
       "speech_bubbles": [
@@ -1216,8 +1216,8 @@
           "beat": "comedy",
           "mr": "अरे, बाहेर गेला!",
           "en": "Oops, it went outside!",
-          "x": 42,
-          "y": 23,
+          "x": 43,
+          "y": 15,
           "tail": "bottom-left"
         }
       ],
@@ -1228,9 +1228,9 @@
           "scoped": "handoff",
           "label_en": "Maya tosses the ball neatly into the basket",
           "region": {
-            "cx": 21,
-            "cy": 58,
-            "rx": 7,
+            "cx": 27,
+            "cy": 52,
+            "rx": 8,
             "ry": 29
           },
           "match": {
@@ -1245,10 +1245,10 @@
           "scoped": "handoff",
           "label_en": "Leo rushes and his ball goes outside",
           "region": {
-            "cx": 62,
-            "cy": 60,
+            "cx": 64,
+            "cy": 59,
             "rx": 36,
-            "ry": 31
+            "ry": 40
           },
           "match": {
             "1": "लिओ पटकन टाकतो—अरे, चेंडू बाहेर गेला!",
@@ -1262,10 +1262,10 @@
       "page_number": 7,
       "id": "p07_v2_leo_retry_bravo",
       "setting": "backyard",
-      "visual_summary": "Station 4 camera pan right (same framing as P06: L->R slide left background, clear throw-line at x=46%, open lane x=50-76%, wide wicker basket x=76-90% with Maya's kid-sized ball inside): Behind the throw-line, Maya claps warmly cheering Leo on. Right behind the throw-line, Leo stands calm, balanced, knees slightly bent, aiming carefully in a steady underhand ready-to-throw pose HOLDING his kid-sized coral-and-cream striped ball RIGHT IN HIS HANDS, while a smooth continuous dotted watercolor trajectory arc starts DIRECTLY from the ball in Leo's hands and curves cleanly STRAIGHT INTO the center of the open wide wicker basket beside Maya's ball (zero floating disconnected beach ball!). Bare-headed Silly Duck watches from x=64% with one wing under its chin hatching an idea; Calling Bird nods cheerfully from the sandstone wall in its striped coach cap.",
+      "visual_summary": "Station 4 camera pan right (same framing as P06: L->R slide left background, clear throw-line at x=46%, open lane x=50-76%, wide wicker basket x=76-90% with Maya's kid-sized ball inside): Co-present prior trace preserves Attempt #1 — Leo's missed striped ball from P06 STILL rests visibly on the green grass OUTSIDE to the right of the basket (x=89-96%) with faint pale-coral bounce dots! Behind the throw-line, Maya (x=27-40%) beams warmly with both hands raised together at chest height in an encouraging cheering/clapping gesture. At the white throw-line, Leo stands calm, balanced, knees slightly bent, holding/releasing a fresh kid-sized coral-and-cream striped ball along a smooth neat sage-green round-dotted arc curving cleanly STRAIGHT INTO the wicker basket beside Maya's ball! Bare-headed Silly Duck watches from x=64% with one wing under its chin hatching an idea; Calling Bird nods cheerfully from the sandstone wall in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_07.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Same Station 4 camera-pan-right framing as P06 (L->R slide left background, clear throw-line x=46%, open lane x=50-76%, wide wicker basket x=76-90% with Maya's kid-sized striped ball inside). Behind throw-line: Maya (x=30-42%) clapping warmly cheering Leo; Leo (x=43-55%) calm, balanced, knees bent, aiming steadily HOLDING his kid-sized striped ball RIGHT IN HIS HANDS! Smooth continuous dotted watercolor trajectory arc (NO arrowheads/text, NO oversized floating mid-air beach ball!) starts DIRECTLY from the ball in Leo's hands and curves cleanly STRAIGHT INTO the center of the open wicker basket beside Maya's ball. Bare-headed Duck watches from x=64% with one wing under its chin hatching an idea. Calling Bird nods from sandstone wall in striped coach cap. ZERO Mom, ZERO rope.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Same Station 4 camera-pan-right framing as P06 (L->R slide left background, clear throw-line x=46%, open lane x=50-76%, wide wicker basket x=76-90% with Maya's kid-sized striped ball inside). CO-PRESENT PRIOR ATTEMPT TRACE: Leo's missed striped ball from P06 STILL rests visibly on the green grass OUTSIDE to the right of the basket (x=89-96%) with subtle faint pale-coral bounce dots beside it! Behind throw-line: Maya (x=27-40%, warm brown outdoor sneakers, low ponytail + muted-red bow) beams warmly with both hands raised together at chest height in an encouraging cheering/clapping gesture. At throw-line: Leo (x=42-55%, strictly 1 head shorter, navy-and-cream outdoor sneakers) stands calm, balanced, knees bent, steadily holding/releasing a fresh kid-sized coral-and-cream striped ball RIGHT AT HIS HANDS! Smooth neat SAGE-GREEN round-dotted arc curves cleanly straight from Leo's hands INTO the center of the open wicker basket beside Maya's ball. Bare-headed Duck watches from x=64% with one wing under its chin hatching an idea. Calling Bird nods from sandstone wall in striped coach cap. ZERO arrowheads/triangles/chevrons, ZERO text/numbers, ZERO Mom, ZERO rope, ZERO indoor socks, ZERO oversized beach balls.",
       "routine_word": {
         "mr": "पुन्हा",
         "translit": "Punhā",
@@ -1273,7 +1273,7 @@
         "en": "Again",
         "audio_slug": "mr_07_punha",
         "vocab_card_image": "assets/vocab_cards/card_07_punha.jpg",
-        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) smiling calmly and steadily tossing a coral-and-cream striped soft ball gently toward a low woven wicker basket on green grass, with a soft gentle circular loop breeze curl behind him suggesting trying again, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Soft 2-step left-to-right watercolor sequence composition on warm #FAF5EB cream paper separated by a delicate vertical cream divider (NO harsh black border, STRICTLY ZERO text, ZERO letters, ZERO digits/numbers, ZERO X or checkmark symbols!). LEFT FIRST-TRY MINI-SCENE (~38% width, slightly softer muted tones): Leo's coral-and-cream striped soft rubber ball bouncing off the rim of a woven wicker basket and landing on the green grass OUTSIDE the basket with a soft pale-coral dotted bounce curve (Leo looking mildly surprised nearby in cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers). Connecting ACROSS the divider near the top: ONE warm golden-sage curved watercolor replay arrow curving gracefully from the left panel into the right panel! RIGHT MAIN FOCAL SCENE (~58% width, rich warm sunlit watercolor tones): the exact same Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) smiling calmly and steadily tossing a coral-and-cream striped ball AGAIN along a smooth neat sage-green round-dotted arc straight INTO the center of the woven wicker basket on green grass. Full bodies head-to-sneakers on both sides, no indoor socks, no text, no digits."
       },
       "comedy_word": {
         "mr": "शाब्बास!",
@@ -1377,15 +1377,15 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 26,
+          "cx": 33,
           "cy": 54,
-          "rx": 7,
-          "ry": 28
+          "rx": 14,
+          "ry": 31
         },
         "comedy": {
-          "cx": 83,
-          "cy": 74,
-          "rx": 10,
+          "cx": 79,
+          "cy": 75,
+          "rx": 9,
           "ry": 13
         }
       },
@@ -1404,8 +1404,8 @@
           "beat": "comedy",
           "mr": "शाब्बास! आता जमलं!",
           "en": "Bravo! Now you got it!",
-          "x": 55,
-          "y": 16,
+          "x": 48,
+          "y": 14,
           "tail": "bottom-left"
         }
       ],
@@ -1426,7 +1426,7 @@
           "label_en": "Maya encourages Leo to try again",
           "region": {
             "cx": 26,
-            "cy": 54,
+            "cy": 52,
             "rx": 7,
             "ry": 28
           },
@@ -1443,10 +1443,10 @@
           "scoped": "handoff",
           "label_en": "Leo tosses neatly into the basket",
           "region": {
-            "cx": 61,
-            "cy": 59,
-            "rx": 32,
-            "ry": 26
+            "cx": 59,
+            "cy": 61,
+            "rx": 36,
+            "ry": 35
           },
           "match": {
             "1": "लिओ नीट चेंडू टाकतो—चेंडू टोपलीत गेला!",
@@ -1470,7 +1470,7 @@
           "label_en": "Maya cheers Bravo!",
           "region": {
             "cx": 26,
-            "cy": 54,
+            "cy": 52,
             "rx": 7,
             "ry": 28
           },
