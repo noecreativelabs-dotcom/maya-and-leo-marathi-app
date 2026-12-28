@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.5.4"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.6.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -59,6 +59,7 @@
     parade_street: "Parade Avenue · मिरवणूक रस्ता",
     sock_shop: "Sock Shop · मोज्यांचे दुकान",
     hallway: "Hallway · हॉल",
+    backyard_cafe: "Backyard Cafe · छोटं हॉटेल",
   };
 
   const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;

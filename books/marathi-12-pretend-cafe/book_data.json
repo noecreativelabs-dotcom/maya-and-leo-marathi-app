@@ -1,0 +1,1981 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "season": 2,
+    "season_title_mr": "बोलूया मराठी!",
+    "syllabus_id": "s2_02",
+    "book_number": 12,
+    "next_book_slug": null,
+    "next_book_title_en": null,
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-12-pretend-cafe",
+    "title_mr": "माया आणि लिओचं छोटं हॉटेल!",
+    "title_translit": "Māyā āṇi Liocaṁ Chhoṭaṁ Hoṭel!",
+    "title_phonetic": "Maya aa-ni Leo-cha chho-ta ho-tel!",
+    "title_en": "Maya & Leo's Pretend Cafe",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book · Season 2, Book 2",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Season 2 continues with natural, speaking-first Pune Marathi! Maya and Leo open a sunny backyard pretend cafe serving warm milk, cool lemon sharbat, golden laddus, cake, and ice cream to calm Calling Bird and wonderfully picky Silly Duck. After a sugar overload and an empty cafe tray, Duck discovers that the very first cup of milk has quietly cooled down just right! Learn 20 extractable Marathi core words for wants, likes, and tastes (10 reused at $0 from Books 1–8 + 10 new bespoke cards)."
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "cover_spec": {
+    "title_headroom": "y = 0–26% 100% blank open #FAF5EB cream-sky headroom for Devanagari + English title.",
+    "composition": "Dedicated sunlit backyard pretend-cafe tableau (generated LAST in Gate 2 with approved interior spreads + ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg; NO Mom, ZERO baked text/letters/menus). Keep sky/top margin y=0-26% completely open #FAF5EB cream headroom. Across y=30-94%: LEFT (x=14-40%) low wooden cafe counter with mint-and-cream striped cotton runner, wooden picture-only sign (painted cup & laddu, zero letters!), warm teapot, cream milk mugs, golden laddu plate, cake stand, and ice cream bowl; Maya (soft-sage waist apron) and Leo (one head shorter, cream half-apron) smiling warmly behind the counter offering treats rightward. RIGHT (x=45-86%) low wooden garden guest table with cream linen mat and two garden chairs: Calling Bird (tiny terracotta-and-cream striped cafe beret) perched politely on the left chair beside a clear pale-golden sharbat glass with lemon wedge, and bare-headed Silly Duck beaming happily on the right chair beside a golden laddu plate and cool cream milk mug. Low marigold sandstone wall and soft green lawn framing the background.",
+    "order": "Generate 10 interior spreads first, inspect Gate 2A/2B contact sheets, then generate Cover last with approved interior scenes attached."
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_cafe_opens",
+      "setting": "backyard_cafe",
+      "visual_summary": "Sunlit backyard cafe grand opening! Left: low wooden service counter with mint-and-cream striped runner and picture-only cup-and-laddu sign (zero letters!), wooden serving tray fully stocked with warm teapot/kettle, cream milk mugs, golden laddu plate, small cake stand, and ice cream bowl. Maya (soft-sage apron) and Leo (cream half-apron) welcome guests smiling behind the counter. Right: clear wooden garden guest table with cream linen mat waiting for orders; Calling Bird (terracotta-and-cream striped cafe beret) sits politely on the left chair and bare-headed Silly Duck sits eagerly on the right chair.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_01.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Wide establishing opening shot (y=0-24% open #FAF5EB cream sky headroom). On the LEFT wooden cafe counter (x=16-40%), a large wooden serving tray is fully stocked with a warm cream teapot/kettle, cream-white ceramic milk mugs, a plate of round golden laddus, a small frosted cake stand, and a ceramic bowl of ice cream; small wooden picture-only sign displays ONLY a painted cup and laddu (zero letters!). Maya stands smiling warmly behind the counter leaning forward slightly to ask what her guests would like; Leo (strictly one head shorter) beams happily beside her holding a folded cream napkin. On the RIGHT wooden garden guest table (x=44-84%), the cream linen mat is completely clear and ready for orders. Calling Bird (terracotta-and-cream striped cafe beret) perches politely on the left garden chair; bare-headed Silly Duck sits eagerly on the right garden chair looking excitedly toward the counter with both wings on the table edge.",
+      "routine_word": {
+        "mr": "हॉटेल",
+        "translit": "Hoṭel",
+        "phonetic": "ho-tel",
+        "en": "Cafe / Restaurant",
+        "audio_slug": "mr_01_hotel",
+        "vocab_card_image": "assets/vocab_cards/card_01_hotel.jpg",
+        "vocab_card_visual": "One cozy miniature backyard pretend-cafe low wooden table set with a mint-and-cream striped cotton runner, two little matching wooden garden chairs, a tiny cream teapot, two ceramic milk mugs, and a small wooden picture-only sign showing a painted cup and golden laddu (ZERO letters or words), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "खुर्ची",
+        "translit": "Khurchī",
+        "phonetic": "khur-chee",
+        "en": "Chair",
+        "audio_slug": "mr_01_khurchi",
+        "vocab_card_image": "assets/vocab_cards/card_01_khurchi.jpg",
+        "vocab_card_visual": "One simple sturdy warm-wood garden chair (reused $0 from Book 3 marathi-03-at-school), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What have Maya and Leo opened in the backyard?",
+        "question_mr": "माया आणि लिओने अंगणात काय उघडलंय?",
+        "question_phonetic": "Maya aa-ni Leo-nay ang-naat kaay u-ghad-lay?",
+        "question_audio_slug": "q_01_cafe_open",
+        "correct_sentence_mr": "बरोबर! सकाळी अंगणात माया आणि लिओचं छोटं हॉटेल उघडलंय.",
+        "correct_sentence_phonetic": "ba-ro-bar! sa-kaa-lee ang-naat Maya aa-ni Leo-cha chho-ta ho-tel u-ghad-lay.",
+        "correct_sentence_en": "That's right! This morning Maya and Leo opened a little pretend cafe in the backyard.",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "विमान अंगणात उडणार कसं? त्यांनी तर मस्त छोटं हॉटेल उघडलंय!",
+        "comedy_sentence_phonetic": "vi-maan ang-naat ud-naar ka-sa? tyaan-nee tar mast chho-ta ho-tel u-ghad-lay!",
+        "comedy_sentence_en": "How could an airplane fly inside the backyard? They opened a cozy little pretend cafe!",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "छोटं हॉटेल",
+          "phonetic": "chho-ta ho-tel",
+          "en": "A little cafe",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "छोटं विमान!",
+          "phonetic": "chho-ta vi-maan!",
+          "en": "A little airplane!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "A little cafe opened in the backyard.",
+        "target_mr": "अंगणात छोटं हॉटेल उघडलंय.",
+        "target_phonetic": "ang-naat chho-ta ho-tel u-ghad-lay.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Where (अंगणात) + what (छोटं हॉटेल) + opened (उघडलंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "अंगणात",
+            "phonetic": "ang-naat",
+            "en": "in the backyard",
+            "audio_slug": "sq_anganat"
+          },
+          {
+            "mr": "छोटं",
+            "phonetic": "chho-ta",
+            "en": "little (n.)",
+            "audio_slug": "sq_chhota_n"
+          },
+          {
+            "mr": "हॉटेल",
+            "phonetic": "ho-tel",
+            "en": "cafe",
+            "audio_slug": "sq_hotel"
+          },
+          {
+            "mr": "उघडलंय.",
+            "phonetic": "u-ghad-lay",
+            "en": "has opened (n.)",
+            "audio_slug": "sq_ughadlay_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "उघडलाय.",
+            "phonetic": "u-ghad-laay",
+            "en": "has opened (m.)",
+            "audio_slug": "sq_ughadlay_m"
+          },
+          {
+            "mr": "चमच्यावर",
+            "phonetic": "cham-chyaa-var",
+            "en": "on the spoon",
+            "audio_slug": "sq_chamchyavar"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "अंगणात माया आणि लिओचं छोटं हॉटेल उघडलंय! पक्षी आणि बदक खुर्चीवर बसलेत. माया हसत विचारते, \"तुम्हाला काय हवंय?\"",
+            "story_phonetic": "ang-naat Maya aa-ni Leo-cha chho-ta ho-tel u-ghad-lay! pak-shee aa-ni ba-dak khur-chee-var bas-layt. Maya ha-sat vi-chaar-tay, \"tum-haa-laa kaay ha-vay?\"",
+            "story_en": "Maya and Leo's little cafe has opened in the backyard! Bird and Duck are sitting on chairs. Maya asks with a smile, \"What would you like?\"",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "सकाळच्या कोवळ्या उन्हात अंगणात माया आणि लिओचं छोटं हॉटेल उघडलंय! टेबलावर छान खाऊ मांडून ठेवलाय. पक्षी आणि बदक आपापल्या खुर्चीवर बसलेत. माया हसून विचारते, \"या या! तुम्हाला काय हवंय?\"",
+            "story_phonetic": "sa-kaal-chyaa kov-lyaa un-haat ang-naat Maya aa-ni Leo-cha chho-ta ho-tel u-ghad-lay! tayb-laa-var chhaan khaa-oo maan-doon thayv-laay. pak-shee aa-ni ba-dak aa-paap-lyaa khur-chee-var bas-layt. Maya ha-soon vi-chaar-tay, \"yaa yaa! tum-haa-laa kaay ha-vay?\"",
+            "story_en": "In the gentle morning sun, Maya and Leo's little cafe has opened in the backyard! Tasty treats are neatly set out on the counter. Bird and Duck sit on their chairs. Maya smiles and asks, \"Welcome! What would you like?\"",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "आज सकाळी हिरव्यागार अंगणात एका छोट्याशा लाकडी टेबलावर माया आणि लिओचं मस्त हॉटेल उघडलंय! तिथे दूध, थंड सरबत, पिवळे लाडू आणि गोड खाऊ तयार आहेत. पक्षी टोपी घालून शांतपणे खुर्चीवर बसलाय आणि बदकही ऐटीत शेजारच्या खुर्चीवर बसलंय! माया पाहुण्यांकडे पाहून हसत विचारते, \"या, बसा—तुम्हाला काय हवंय?\"",
+            "story_phonetic": "aaj sa-kaa-lee hir-vyaa-gaar ang-naat ay-kaa chho-tyaa-shaa laak-dee tayb-laa-var Maya aa-ni Leo-cha mast ho-tel u-ghad-lay! ti-thay doodh, than-da sar-bat, piv-lay laa-doo aa-ni god khaa-oo ta-yaar aa-hayt. pak-shee to-pee ghaa-loon shaan-ta-pa-nay khur-chee-var bas-laay aa-ni ba-dak-hee ay-teet shay-jaar-chyaa khur-chee-var bas-lay! Maya paa-hun-yaan-ka-day paa-hoon ha-sat vi-chaar-tay, \"yaa, ba-saa—tum-haa-laa kaay ha-vay?\"",
+            "story_en": "This morning on the lush green lawn, Maya and Leo's wonderful pretend cafe has opened at a little wooden table! Milk, cool sharbat, golden laddus, and sweet treats stand ready. Calling Bird perches calmly on a chair in its cafe beret, and Duck sits proudly on the chair beside it! Looking at their guests, Maya asks with a warm smile, \"Welcome, have a seat—what would you like?\"",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.48
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 31,
+          "cy": 55,
+          "rx": 16.5,
+          "ry": 29
+        },
+        "comedy": {
+          "cx": 70.5,
+          "cy": 61,
+          "rx": 20,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "तुम्हाला काय हवंय?",
+          "en": "What would you like?",
+          "x": 40,
+          "y": 12,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "cafe_open",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Little cafe opened in the backyard",
+          "region": {
+            "cx": 31,
+            "cy": 55,
+            "rx": 16.5,
+            "ry": 29
+          },
+          "match": {
+            "1": "अंगणात माया आणि लिओचं छोटं हॉटेल उघडलंय!",
+            "2": "सकाळच्या कोवळ्या उन्हात अंगणात माया आणि लिओचं छोटं हॉटेल उघडलंय!",
+            "3": "आज सकाळी हिरव्यागार अंगणात एका छोट्याशा लाकडी टेबलावर माया आणि लिओचं मस्त हॉटेल उघडलंय!"
+          }
+        },
+        {
+          "id": "guests_seated",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Bird and Duck seated on chairs",
+          "region": {
+            "cx": 70.5,
+            "cy": 61,
+            "rx": 20,
+            "ry": 20
+          },
+          "match": {
+            "1": "पक्षी आणि बदक खुर्चीवर बसलेत.",
+            "2": "पक्षी आणि बदक आपापल्या खुर्चीवर बसलेत.",
+            "3": "पक्षी टोपी घालून शांतपणे खुर्चीवर बसलाय आणि बदकही ऐटीत शेजारच्या खुर्चीवर बसलंय!"
+          }
+        },
+        {
+          "id": "maya_asks",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya smiles and asks for their order",
+          "region": {
+            "cx": 29,
+            "cy": 45,
+            "rx": 8,
+            "ry": 19
+          },
+          "match": {
+            "1": "माया हसत विचारते, \"तुम्हाला काय हवंय?\"",
+            "2": "माया हसून विचारते, \"या या! तुम्हाला काय हवंय?\"",
+            "3": "माया पाहुण्यांकडे पाहून हसत विचारते, \"या, बसा—तुम्हाला काय हवंय?\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_hot_milk",
+      "setting": "backyard_cafe",
+      "visual_summary": "Maya and Leo serve two cream-white ceramic mugs of warm milk with soft rising steam wisps to Bird and Duck. On the left chair, Calling Bird (terracotta-and-cream striped cafe beret) gently sips its steaming mug. On the right chair, bare-headed Silly Duck pulls back startled by the warm steam wisps above its untouched milk mug, raising a wing dramatically.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_02.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-wide cafe view (y=0-24% cream sky). Behind the LEFT counter (tray still holding golden laddus, cake stand, ice cream bowl, and teapot), Maya (soft-sage apron) and Leo (cream half-apron) have just placed TWO matching cream-white ceramic milk mugs on the RIGHT guest table, each mug releasing soft gentle curling steam wisps. On the left guest chair, Calling Bird (terracotta-and-cream striped cafe beret) calmly takes a tiny slow sip from its warm milk mug. On the right guest chair, bare-headed Silly Duck leans back startled with wide eyes and one wing fanned cautiously away from the steam wisps rising from its untouched milk mug, asking for something else.",
+      "routine_word": {
+        "mr": "गरम",
+        "translit": "Garam",
+        "phonetic": "ga-ram",
+        "en": "Hot / Warm",
+        "audio_slug": "mr_02_garam",
+        "vocab_card_image": "assets/vocab_cards/card_02_garam.jpg",
+        "vocab_card_visual": "A warm steaming cup with gentle curling steam wisps (reused $0 from Book 5 marathi-05-night-routine), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "दूध",
+        "translit": "Dūdh",
+        "phonetic": "doodh",
+        "en": "Milk",
+        "audio_slug": "mr_02_doodh",
+        "vocab_card_image": "assets/vocab_cards/card_02_doodh.jpg",
+        "vocab_card_visual": "A clean ceramic mug of fresh white milk (reused $0 from Book 1 marathi-01-morning-routine), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "How is the milk first served to Duck?",
+        "question_mr": "सुरुवातीला बदकाला दिलेलं दूध कसं आहे?",
+        "question_phonetic": "su-ru-vaa-tee-laa ba-da-kaa-laa di-lay-la doodh ka-sa aa-hay?",
+        "question_audio_slug": "q_02_milk_temp",
+        "correct_sentence_mr": "अगदी बरोबर! पहिल्यांदा दिलेलं दूध खूप गरम आहे, म्हणून बदकाला दुसरं काहीतरी हवंय.",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! pa-hil-yaan-daa di-lay-la doodh khoop ga-ram aa-hay, mha-noon ba-da-kaa-laa du-sra kaa-hee-ta-ree ha-vay.",
+        "correct_sentence_en": "Exactly right! The milk served first is very hot, so Duck asks for something else.",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "ते नंतर थंड होईल! आत्ता तर गरम दुधातून वाफ येतेय.",
+        "comedy_sentence_phonetic": "tay nan-tar than-da ho-eel! aat-taa tar ga-ram du-dhaa-toon vaaph yay-tay.",
+        "comedy_sentence_en": "It will cool down later! Right now steam is rising right out of the hot milk.",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "गरम",
+          "phonetic": "ga-ram",
+          "en": "Hot",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "थंड!",
+          "phonetic": "than-da!",
+          "en": "Cold!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya gives hot milk.",
+        "target_mr": "माया गरम दूध देते.",
+        "target_phonetic": "Maya ga-ram doodh day-tay.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (गरम दूध) + gives (देते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "गरम",
+            "phonetic": "ga-ram",
+            "en": "hot",
+            "audio_slug": "sq_garam"
+          },
+          {
+            "mr": "दूध",
+            "phonetic": "doodh",
+            "en": "milk",
+            "audio_slug": "sq_doodh"
+          },
+          {
+            "mr": "देते.",
+            "phonetic": "day-tay",
+            "en": "gives (f.)",
+            "audio_slug": "sq_dete"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "देतो.",
+            "phonetic": "day-to",
+            "en": "gives (m.)",
+            "audio_slug": "sq_deto"
+          },
+          {
+            "mr": "देतं.",
+            "phonetic": "day-ta",
+            "en": "gives (n.)",
+            "audio_slug": "sq_deta_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया आणि लिओ दोघांना गरम दूध देतात. पक्षी हळूहळू पितो. बदक म्हणतं, \"आई गं! दूध गरम आहे! मला दुसरं काहीतरी पाहिजे.\"",
+            "story_phonetic": "Maya aa-ni Leo do-ghaan-naa ga-ram doodh day-taat. pak-shee ha-loo-ha-loo pi-to. ba-dak mhan-ta, \"aa-ee ga! doodh ga-ram aa-hay! ma-laa du-sra kaa-hee-ta-ree paa-hi-jay.\"",
+            "story_en": "Maya and Leo give warm milk to both of them. Bird sips it slowly. Duck says, \"Oh my! The milk is hot! I want something else.\"",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "सुरुवातीला माया आणि लिओ दोघांना वाफाळतं गरम दूध देतात. पक्षी फूं-फूं करत हळूहळू पितो. पण बदक कपाला हातही लावत नाही! ते मागे सरून म्हणतं, \"आई गं! दूध खूप गरम आहे! मला दुसरं काहीतरी पाहिजे.\" माया हसून म्हणते, \"बरं, तुला दुसरं काहीतरी देते!\"",
+            "story_phonetic": "su-ru-vaa-tee-laa Maya aa-ni Leo do-ghaan-naa vaa-phaal-ta ga-ram doodh day-taat. pak-shee phoo-phoo ka-rat ha-loo-ha-loo pi-to. pan ba-dak ka-paa-laa haat-hee laa-vat naa-hee! tay maa-gay sa-roon mhan-ta, \"aa-ee ga! doodh khoop ga-ram aa-hay! ma-laa du-sra kaa-hee-ta-ree paa-hi-jay.\" Maya ha-soon mhan-tay, \"ba-ra, tu-laa du-sra kaa-hee-ta-ree day-tay!\"",
+            "story_en": "First Maya and Leo serve steaming hot milk to both guests. Bird blows gently and sips it slowly. Duck does not even touch its mug! Pulling back, it says, \"Oh my! The milk is too hot! I want something else.\" Maya smiles kindly, \"Alright, we will get you something else!\"",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "सकाळच्या गारव्यात माया आणि लिओ दोन्ही पाहुण्यांना मस्त वाफाळतं गरम दूध देतात. शांत स्वभावाचा पक्षी छोटं घोट घेत हळूहळू दूध पितो. पण आपल्या बदकाला गरम वाफ अजिबात चालत नाही! ते वाफेपासून पंख झटकत मागे सरकतं आणि म्हणतं, \"आई गं! दूध फारच गरम आहे! मला दुसरं काहीतरी पाहिजे.\" लिओ हसून म्हणतो, \"थांब, तुला थंड सरबत देतो!\"",
+            "story_phonetic": "sa-kaal-chyaa gaar-vyaat Maya aa-ni Leo don-hee paa-hun-yaan-naa mast vaa-phaal-ta ga-ram doodh day-taat. shaan-ta sva-bhaa-vaa-chaa pak-shee chho-ta ghot ghayt ha-loo-ha-loo doodh pi-to. pan aap-lyaa ba-da-kaa-laa ga-ram vaaph a-ji-baat chaa-lat naa-hee! tay vaa-phay-paa-soon pankh zha-ta-kat maa-gay sa-rak-ta aa-ni mhan-ta, \"aa-ee ga! doodh phaa-rach ga-ram aa-hay! ma-laa du-sra kaa-hee-ta-ree paa-hi-jay.\" Leo ha-soon mhan-to, \"thaamb, tu-laa than-da sar-bat day-to!\"",
+            "story_en": "In the crisp morning air, Maya and Leo bring both guests steaming mugs of warm milk. Gentle Bird takes tiny slow sips. Our Duck cannot stand the hot steam at all! Waving a wing back from the curling steam, it says, \"Oh my! This milk is way too hot! I want something else.\" Leo chuckles, \"Hold on, I'll bring you cool sharbat!\"",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.5
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 60,
+          "cy": 60,
+          "rx": 9,
+          "ry": 14
+        },
+        "comedy": {
+          "cx": 79.5,
+          "cy": 57,
+          "rx": 11,
+          "ry": 18
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "दूध गरम आहे!",
+          "en": "The milk is hot!",
+          "x": 75,
+          "y": 27,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "serve_milk",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo serve hot milk",
+          "region": {
+            "cx": 33,
+            "cy": 52,
+            "rx": 15,
+            "ry": 27
+          },
+          "match": {
+            "1": "माया आणि लिओ दोघांना गरम दूध देतात.",
+            "2": "सुरुवातीला माया आणि लिओ दोघांना वाफाळतं गरम दूध देतात.",
+            "3": "सकाळच्या गारव्यात माया आणि लिओ दोन्ही पाहुण्यांना मस्त वाफाळतं गरम दूध देतात."
+          }
+        },
+        {
+          "id": "bird_sips_milk",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Bird sips warm milk slowly",
+          "region": {
+            "cx": 60,
+            "cy": 60,
+            "rx": 9,
+            "ry": 14
+          },
+          "match": {
+            "1": "पक्षी हळूहळू पितो.",
+            "2": "पक्षी फूं-फूं करत हळूहळू पितो.",
+            "3": "शांत स्वभावाचा पक्षी छोटं घोट घेत हळूहळू दूध पितो."
+          }
+        },
+        {
+          "id": "duck_hot_milk",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck backs away from the hot milk",
+          "region": {
+            "cx": 79.5,
+            "cy": 57,
+            "rx": 11,
+            "ry": 18
+          },
+          "match": {
+            "1": "बदक म्हणतं, \"आई गं! दूध गरम आहे! मला दुसरं काहीतरी पाहिजे.\"",
+            "2": "ते मागे सरून म्हणतं, \"आई गं! दूध खूप गरम आहे! मला दुसरं काहीतरी पाहिजे.\"",
+            "3": "ते वाफेपासून पंख झटकत मागे सरकतं आणि म्हणतं, \"आई गं! दूध फारच गरम आहे! मला दुसरं काहीतरी पाहिजे.\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_cool_sharbat",
+      "setting": "backyard_cafe",
+      "visual_summary": "Leo serves two clear glasses of cool pale-golden sharbat, each topped with a fresh yellow lemon wedge on the rim. Duck's untouched cream milk mug from P02 sits parked at the outer edge of Duck's side of the table (NO steam — cooling!). Calling Bird (terracotta-and-cream striped cafe beret) happily sips its cool sharbat while Duck eyes the bright yellow lemon wedge curiously.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_03.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-wide cafe view (y=0-24% cream sky). Counter behind Maya still holds golden laddus, cake stand, and ice cream bowl. Leo (cream half-apron) steps gently beside the RIGHT guest table setting down TWO clear glasses of cool pale-golden lemon sharbat (subtle cool droplets on glass), EACH glass with a bright yellow lemon wedge perched neatly on its rim. CHEKHOV'S GUN CONTINUITY: Duck's untouched cream-white ceramic MILK MUG from P02 sits visibly parked near the far-right outer edge of Duck's place on the table with ZERO steam (cooling down!). Calling Bird (terracotta-and-cream striped cafe beret) happily sips its cool sharbat glass. Bare-headed Silly Duck stares intently with wide curious eyes straight at the yellow lemon wedge on its own glass rim.",
+      "routine_word": {
+        "mr": "थंड",
+        "translit": "Ṭhaṇḍ",
+        "phonetic": "than-da",
+        "en": "Cold / Cool",
+        "audio_slug": "mr_03_thand",
+        "vocab_card_image": "assets/vocab_cards/card_03_thand.jpg",
+        "vocab_card_visual": "A frosty cool watercolor icon (reused $0 from Book 8 marathi-08-disney-world), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "सरबत",
+        "translit": "Sarbat",
+        "phonetic": "sar-bat",
+        "en": "Lemonade / Sharbat",
+        "audio_slug": "mr_03_sarbat",
+        "vocab_card_image": "assets/vocab_cards/card_03_sarbat.jpg",
+        "vocab_card_visual": "One sparkling clear glass of pale-golden homemade lemon sharbat with a crisp bright-yellow lemon wedge perched on the rim and soft cool condensation droplets along the glass, centered cleanly on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Where is the yellow lemon wedge placed?",
+        "question_mr": "पिवळं लिंबू कशावर आहे?",
+        "question_phonetic": "piv-la lim-boo ka-shaa-var aa-hay?",
+        "question_audio_slug": "q_03_lemon_where",
+        "correct_sentence_mr": "शाब्बास! दोन्ही थंड सरबताच्या कपांवर पिवळं लिंबू ठेवलंय.",
+        "correct_sentence_phonetic": "shaab-baas! don-hee than-da sar-ba-taa-chyaa ka-paan-var piv-la lim-boo thayv-lay.",
+        "correct_sentence_en": "Bravo! A yellow lemon wedge is perched on both cool sharbat glasses.",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "अरेच्चा, लिंबू डोक्यावर पडेल! ते तर दोन्ही सरबताच्या कपांवर नीट ठेवलंय.",
+        "comedy_sentence_phonetic": "a-raych-chaa, lim-boo do-kyaa-var pa-dayl! tay tar don-hee sar-ba-taa-chyaa ka-paan-var neet thayv-lay.",
+        "comedy_sentence_en": "Oops, a lemon would tumble off her head! It is placed neatly on both sharbat glasses.",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "दोन्ही कपांवर",
+          "phonetic": "don-hee ka-paan-var",
+          "en": "On both cups",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "मायाच्या डोक्यावर!",
+          "phonetic": "Maya-chyaa do-kyaa-var!",
+          "en": "On Maya's head!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo gives cool sharbat.",
+        "target_mr": "लिओ थंड सरबत देतो.",
+        "target_phonetic": "Leo than-da sar-bat day-to.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (लिओ) + what (थंड सरबत) + gives (देतो.) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "थंड",
+            "phonetic": "than-da",
+            "en": "cool",
+            "audio_slug": "sq_thand"
+          },
+          {
+            "mr": "सरबत",
+            "phonetic": "sar-bat",
+            "en": "sharbat",
+            "audio_slug": "sq_sarbat"
+          },
+          {
+            "mr": "देतो.",
+            "phonetic": "day-to",
+            "en": "gives (m.)",
+            "audio_slug": "sq_deto"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "देते.",
+            "phonetic": "day-tay",
+            "en": "gives (f.)",
+            "audio_slug": "sq_dete"
+          },
+          {
+            "mr": "पिवळी",
+            "phonetic": "piv-lee",
+            "en": "yellow (f.)",
+            "audio_slug": "sq_pivli"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "लिओ दोघांना थंड सरबत देतो. दोन्ही कपांवर पिवळं लिंबू आहे. पक्षी आनंदानं सरबत पितो.",
+            "story_phonetic": "Leo do-ghaan-naa than-da sar-bat day-to. don-hee ka-paan-var piv-la lim-boo aa-hay. pak-shee aa-nan-daa-na sar-bat pi-to.",
+            "story_en": "Leo gives cool sharbat to both of them. There is a yellow lemon on both cups. Bird drinks the sharbat happily.",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "मग लिओ दोघांना छान थंडगार सरबत देतो! बदकाच्या गरम दुधाचा कप बाजूला थंड व्हायला राहतो. दोन्ही कपांच्या कडेवर ताजं पिवळं लिंबू लावलंय. पक्षी आनंदानं सरबत पितो आणि बदक मात्र लिंबाकडेच टक लावून बघतं!",
+            "story_phonetic": "mag Leo do-ghaan-naa chhaan than-da-gaar sar-bat day-to! ba-da-kaa-chyaa ga-ram du-dhaa-chaa kap baa-joo-laa than-da vhaa-ya-laa raa-ha-to. don-hee ka-paan-chyaa ka-day-var taa-ja piv-la lim-boo laav-lay. pak-shee aa-nan-daa-na sar-bat pi-to aa-ni ba-dak maa-tra lim-baa-ka-daych tak laa-voon bagh-ta!",
+            "story_en": "Then Leo gives both guests refreshing cool sharbat! Duck's untouched milk mug stays off to the side cooling down. A fresh yellow lemon wedge sits on the rim of both cups. Bird drinks happily while Duck stares right at its lemon!",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "लगेचच लिओ दोन्ही पाहुण्यांना गारगार थंड सरबत आणून देतो! बदकाचा आधीचा दुधाचा कप टेबलाच्या कडेला शांतपणे गार होत राहतो. दोन्ही पारदर्शक कपांवर मस्त पिवळंधमक लिंबू सजवलंय. पक्षी एक मस्त घोट घेऊन आनंदानं सरबत पितो, पण आपल्या बदकाचं सगळं लक्ष त्या पिवळ्या लिंबावरच अडकलंय!",
+            "story_phonetic": "la-gay-chach Leo don-hee paa-hun-yaan-naa gaar-gaar than-da sar-bat aa-noon day-to! ba-da-kaa-chaa aa-dhee-chaa du-dhaa-chaa kap tayb-laa-chyaa ka-day-laa shaan-ta-pa-nay gaar hot raa-ha-to. don-hee paar-dar-shak ka-paan-var mast piv-lan-dha-mak lim-boo sa-jav-lay. pak-shee ayk mast ghot ghay-oon aa-nan-daa-na sar-bat pi-to, pan aap-lyaa ba-da-kaa-cha sag-la lak-sha tyaa piv-lyaa lim-baa-va-rach a-dak-lay!",
+            "story_en": "Right away Leo brings both guests wonderfully chilled sharbat! Duck's earlier milk mug sits quietly cooling at the edge of the table. A bright golden lemon wedge decorates the rim of each clear glass. Bird takes a happy sip of sharbat, while our Duck's eyes are glued straight onto that yellow lemon!",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.65
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 60,
+          "cy": 61,
+          "rx": 9.5,
+          "ry": 14
+        },
+        "comedy": {
+          "cx": 77,
+          "cy": 58,
+          "rx": 11,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "leo_sharbat",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo serves cool sharbat to both guests",
+          "region": {
+            "cx": 43,
+            "cy": 54,
+            "rx": 8,
+            "ry": 23
+          },
+          "match": {
+            "1": "लिओ दोघांना थंड सरबत देतो.",
+            "2": "मग लिओ दोघांना छान थंडगार सरबत देतो!",
+            "3": "लगेचच लिओ दोन्ही पाहुण्यांना गारगार थंड सरबत आणून देतो!"
+          }
+        },
+        {
+          "id": "lemon_on_cups",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Yellow lemon wedges perched on both cups",
+          "region": {
+            "cx": 68.5,
+            "cy": 58,
+            "rx": 8,
+            "ry": 9
+          },
+          "match": {
+            "1": "दोन्ही कपांवर पिवळं लिंबू आहे.",
+            "2": "दोन्ही कपांच्या कडेवर ताजं पिवळं लिंबू लावलंय.",
+            "3": "दोन्ही पारदर्शक कपांवर मस्त पिवळंधमक लिंबू सजवलंय."
+          }
+        },
+        {
+          "id": "bird_drinks_sharbat",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Bird drinks the cool sharbat happily",
+          "region": {
+            "cx": 60,
+            "cy": 61,
+            "rx": 9.5,
+            "ry": 14
+          },
+          "match": {
+            "1": "पक्षी आनंदानं सरबत पितो.",
+            "2": "पक्षी आनंदानं सरबत पितो",
+            "3": "पक्षी एक मस्त घोट घेऊन आनंदानं सरबत पितो,"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_sour_lemon",
+      "setting": "backyard_cafe",
+      "visual_summary": "Instead of drinking the cool sharbat, bare-headed Silly Duck chomps the yellow lemon wedge straight off its glass rim and scrunches its whole face in a hilarious sour pucker! Both Duck's untouched milk mug (zero steam) and full untouched sharbat glass remain visibly parked on the table. Calling Bird's sharbat glass is half-finished.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_04.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-close humorous shot focusing on the RIGHT guest table (y=0-24% cream sky). Behind on the LEFT counter, golden laddus, cake stand, and ice cream bowl are still visible; Maya and Leo watch smiling gently with amused surprise. On the RIGHT guest table: Calling Bird (terracotta-and-cream striped cafe beret) holds its half-finished sharbat glass looking astonished. CHEKHOV'S GUN CONTINUITY: Duck's untouched cream-white ceramic MILK MUG (zero steam!) AND Duck's FULL untouched clear SHARBAT GLASS (now missing its lemon wedge!) both sit clearly visible on the table. Bare-headed Silly Duck is hilariously biting the bright yellow lemon wedge directly in its orange bill with eyes squeezed shut, rosy cheeks puckered tight, and tiny gentle wavy sour-zest lines around its bill.",
+      "routine_word": {
+        "mr": "लिंबू",
+        "translit": "Liṁbū",
+        "phonetic": "lim-boo",
+        "en": "Lemon",
+        "audio_slug": "mr_04_limbu",
+        "vocab_card_image": "assets/vocab_cards/card_04_limbu.jpg",
+        "vocab_card_visual": "One plump fresh bright-yellow lemon resting beside one crisp juicy yellow lemon wedge showing soft pale citrus segments, centered cleanly on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "आंबट",
+        "translit": "Āṁbaṭ",
+        "phonetic": "aam-bat",
+        "en": "Sour",
+        "audio_slug": "mr_04_ambat",
+        "vocab_card_image": "assets/vocab_cards/card_04_ambat.jpg",
+        "vocab_card_visual": "Full-body plump white Silly Duck (bare head, curly top feather, rosy cheeks, bright orange bill & webbed feet) scrunching its eyes shut in a funny puckered sour face right after nibbling a bright-yellow lemon wedge sitting beside its feet, tiny gentle wavy sour-zest lines around its bill, centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What taste does Duck get after biting the lemon?",
+        "question_mr": "लिंबू खाल्ल्यावर बदकाला कोणती चव लागते?",
+        "question_phonetic": "lim-boo khaal-lyaa-var ba-da-kaa-laa kon-tee chav laag-tay?",
+        "question_audio_slug": "q_04_lemon_taste",
+        "correct_sentence_mr": "बरोबर! पिवळं लिंबू खूपच आंबट असतं, म्हणून बदकाला शी झालं!",
+        "correct_sentence_phonetic": "ba-ro-bar! piv-la lim-boo khoo-pach aam-bat as-ta, mha-noon ba-da-kaa-laa shee jhaa-la!",
+        "correct_sentence_en": "That's right! Yellow lemon is super sour, which made Duck scrunch up its face!",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "लिंबू गोड कसं असेल? तोंड वाकडं झालं ना—ते खूप आंबट आहे!",
+        "comedy_sentence_phonetic": "lim-boo god ka-sa a-sayl? ton-da vaak-da jhaa-la naa—tay khoop aam-bat aa-hay!",
+        "comedy_sentence_en": "How could a lemon be sweet? Look at that puckered face—it is super sour!",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "आंबट",
+          "phonetic": "aam-bat",
+          "en": "Sour",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "गोड!",
+          "phonetic": "god!",
+          "en": "Sweet!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck eats the yellow lemon.",
+        "target_mr": "बदक पिवळं लिंबू खातं.",
+        "target_phonetic": "ba-dak piv-la lim-boo khaa-ta.",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + what (पिवळं लिंबू) + eats (खातं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "पिवळं",
+            "phonetic": "piv-la",
+            "en": "yellow (n.)",
+            "audio_slug": "sq_pivla_n"
+          },
+          {
+            "mr": "लिंबू",
+            "phonetic": "lim-boo",
+            "en": "lemon",
+            "audio_slug": "sq_limbu"
+          },
+          {
+            "mr": "खातं.",
+            "phonetic": "khaa-ta",
+            "en": "eats (n.)",
+            "audio_slug": "sq_khata_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "खातो.",
+            "phonetic": "khaa-to",
+            "en": "eats (m.)",
+            "audio_slug": "sq_khato"
+          },
+          {
+            "mr": "पिवळी",
+            "phonetic": "piv-lee",
+            "en": "yellow (f.)",
+            "audio_slug": "sq_pivli"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक सरबत पीत नाही. ते कपावरचं लिंबू खातं! \"शी, किती आंबट! मला गोड पाहिजे!\"",
+            "story_phonetic": "ba-dak sar-bat peet naa-hee. tay ka-paa-var-cha lim-boo khaa-ta! \"shee, ki-tee aam-bat! ma-laa god paa-hi-jay!\"",
+            "story_en": "Duck does not drink the sharbat. It eats the lemon on the cup! \"Yuck, so sour! I want something sweet!\"",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "पण बदक सरबत पीतच नाही! ते गमतीने सरबतावरचं पिवळं लिंबू उचलतं आणि सरळ खातं! लगेच तोंड वाकडं करून म्हणतं, \"शी, किती आंबट आहे हे! मला काहीतरी गोड पाहिजे!\"",
+            "story_phonetic": "pan ba-dak sar-bat pee-tach naa-hee! tay gam-tee-nay sar-ba-taa-var-cha piv-la lim-boo u-chal-ta aa-ni sa-ral khaa-ta! la-gaych ton-da vaak-da ka-roon mhan-ta, \"shee, ki-tee aam-bat aa-hay hay! ma-laa kaa-hee-ta-ree god paa-hi-jay!\"",
+            "story_en": "Yet Duck does not drink the sharbat at all! Playfully it picks the yellow lemon right off the rim and bites it! Immediately scrunching up its face, it says, \"Yuck, how sour! I want something sweet!\"",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "पण आपलं गमतीशीर बदक सरबताला हातही लावत नाही! ते थेट कपाच्या कडेवरचं पिवळं लिंबू चोचीत धरतं आणि कचकन खातं! डोळे गच्च मिटून तोंड आंबवून ते म्हणतं, \"शी, बापरे किती आंबट! आता मला झटपट गोड खाऊच पाहिजे!\"",
+            "story_phonetic": "pan aap-la gam-tee-sheer ba-dak sar-ba-taa-laa haat-hee laa-vat naa-hee! tay thayt ka-paa-chyaa ka-day-var-cha piv-la lim-boo cho-cheet dhar-ta aa-ni kach-kan khaa-ta! do-lay gach-cha mi-toon ton-da aam-ba-voon tay mhan-ta, \"shee, baap-ray ki-tee aam-bat! aa-taa ma-laa zhat-pat god khaa-ooch paa-hi-jay!\"",
+            "story_en": "Yet our silly Duck doesn't even touch the sharbat! It grabs the yellow lemon straight off the cup rim and chomps right into it! Squeezing its eyes tight with a puckered face, it cries, \"Yuck, oh how sour! Now I want something sweet right away!\"",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.4
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 72,
+          "cy": 59,
+          "rx": 4.2,
+          "ry": 8.5
+        },
+        "comedy": {
+          "cx": 82.5,
+          "cy": 57,
+          "rx": 8.8,
+          "ry": 16
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "शी, किती आंबट!",
+          "en": "Yuck, so sour!",
+          "x": 76,
+          "y": 27,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_skips_sharbat",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck skips the full sharbat glass",
+          "region": {
+            "cx": 72,
+            "cy": 59,
+            "rx": 4.2,
+            "ry": 8.5
+          },
+          "match": {
+            "1": "बदक सरबत पीत नाही.",
+            "2": "पण बदक सरबत पीतच नाही!",
+            "3": "पण आपलं गमतीशीर बदक सरबताला हातही लावत नाही!"
+          }
+        },
+        {
+          "id": "duck_bites_lemon",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck chomps the sour lemon wedge",
+          "region": {
+            "cx": 82.5,
+            "cy": 57,
+            "rx": 8.8,
+            "ry": 16
+          },
+          "match": {
+            "1": "ते कपावरचं लिंबू खातं! \"शी, किती आंबट! मला गोड पाहिजे!\"",
+            "2": "ते गमतीने सरबतावरचं पिवळं लिंबू उचलतं आणि सरळ खातं! लगेच तोंड वाकडं करून म्हणतं, \"शी, किती आंबट आहे हे! मला काहीतरी गोड पाहिजे!\"",
+            "3": "ते थेट कपाच्या कडेवरचं पिवळं लिंबू चोचीत धरतं आणि कचकन खातं! डोळे गच्च मिटून तोंड आंबवून ते म्हणतं, \"शी, बापरे किती आंबट! आता मला झटपट गोड खाऊच पाहिजे!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_sweet_laddu",
+      "setting": "backyard_cafe",
+      "visual_summary": "Maya serves golden round laddus on small terracotta plates to both guests. Counter snacks are noticeably lower now. Both Duck's untouched milk mug (no steam) and full lemon-less sharbat glass remain parked visibly near Duck's chair corner. Calling Bird (terracotta-and-cream striped cafe beret) eats neatly; bare-headed Silly Duck gobbles joyfully with heart-happy delight.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_05.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-wide cafe view (y=0-24% cream sky). Counter behind Leo is noticeably less stocked (empty teapot tray space, laddu plate mostly empty, leaving just the cake stand and ice cream bowl). Maya (soft-sage apron) happily serves small terracotta plates holding round golden laddus to both guests at the RIGHT table. CHEKHOV'S GUN CONTINUITY: Duck's untouched cream-white ceramic MILK MUG (zero steam!) and Duck's FULL untouched SHARBAT GLASS (minus its lemon wedge!) sit visibly parked near the far-right outer edge of Duck's place on the table! Calling Bird (terracotta-and-cream striped cafe beret) eats its laddu neatly with tiny tidy bites. Bare-headed Silly Duck gobbles its golden laddu quickly with blissful crinkled eyes and joyful rosy cheeks.",
+      "routine_word": {
+        "mr": "गोड",
+        "translit": "Goḍ",
+        "phonetic": "god",
+        "en": "Sweet",
+        "audio_slug": "mr_05_god",
+        "vocab_card_image": "assets/vocab_cards/card_05_god.jpg",
+        "vocab_card_visual": "A sweet golden treat icon (reused $0 from Book 5 marathi-05-night-routine), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "लाडू",
+        "translit": "Lāḍū",
+        "phonetic": "laa-doo",
+        "en": "Laddu (sweet ball)",
+        "audio_slug": "mr_05_ladu",
+        "vocab_card_image": "assets/vocab_cards/card_05_ladu.jpg",
+        "vocab_card_visual": "A round golden homemade laddu sweet (reused $0 from Book 3 marathi-03-at-school), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Who ate the sweet laddu right away?",
+        "question_mr": "गोड लाडू पटकन कोणी खाल्ला?",
+        "question_phonetic": "god laa-doo pat-kan ko-nee khaal-laa?",
+        "question_audio_slug": "q_05_who_laddu",
+        "correct_sentence_mr": "अगदी बरोबर! पक्षी नीट खातो, आणि बदकाने आपला लाडू पटकन संपवला.",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! pak-shee neet khaa-to, aa-ni ba-da-kaa-nay aap-laa laa-doo pat-kan sam-pav-laa.",
+        "correct_sentence_en": "Exactly right! Bird eats neatly, and Duck gobbled its laddu right away.",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "पक्षी तर आपला लाडू शांतपणे नीट खातो! पटकन तर बदकाने खाल्ला.",
+        "comedy_sentence_phonetic": "pak-shee tar aap-laa laa-doo shaan-ta-pa-nay neet khaa-to! pat-kan tar ba-da-kaa-nay khaal-laa.",
+        "comedy_sentence_en": "Bird eats its laddu calmly and neatly! It was Duck who gobbled it quickly.",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "बदकाने",
+          "phonetic": "ba-da-kaa-nay",
+          "en": "Duck",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "पक्ष्याने!",
+          "phonetic": "pak-shyaa-nay!",
+          "en": "Bird!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Bird eats a sweet laddu.",
+        "target_mr": "पक्षी गोड लाडू खातो.",
+        "target_phonetic": "pak-shee god laa-doo khaa-to.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (पक्षी) + what (गोड लाडू) + eats (खातो.) at the end!",
+        "tokens": [
+          {
+            "mr": "पक्षी",
+            "phonetic": "pak-shee",
+            "en": "Bird",
+            "audio_slug": "sq_pakshi"
+          },
+          {
+            "mr": "गोड",
+            "phonetic": "god",
+            "en": "sweet",
+            "audio_slug": "sq_god"
+          },
+          {
+            "mr": "लाडू",
+            "phonetic": "laa-doo",
+            "en": "laddu",
+            "audio_slug": "sq_ladu"
+          },
+          {
+            "mr": "खातो.",
+            "phonetic": "khaa-to",
+            "en": "eats (m.)",
+            "audio_slug": "sq_khato"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "खाते.",
+            "phonetic": "khaa-tay",
+            "en": "eats (f.)",
+            "audio_slug": "sq_khate"
+          },
+          {
+            "mr": "खातं.",
+            "phonetic": "khaa-ta",
+            "en": "eats (n.)",
+            "audio_slug": "sq_khata_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया दोघांना गोड लाडू देते. पक्षी नीट खातो. बदक पटकन खातं आणि म्हणतं, \"वा! मला गोड लाडू खूप आवडतो!\"",
+            "story_phonetic": "Maya do-ghaan-naa god laa-doo day-tay. pak-shee neet khaa-to. ba-dak pat-kan khaa-ta aa-ni mhan-ta, \"vaa! ma-laa god laa-doo khoop aa-vad-to!\"",
+            "story_en": "Maya gives sweet laddus to both of them. Bird eats neatly. Duck eats quickly and says, \"Wow! I love sweet laddu!\"",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "आता माया हसत दोघांना पिवळे गोड लाडू देते. पक्षी छोटा छोटा तुकडा घेत नीट खातो. बदक मात्र एका दमात पटकन लाडू खातं आणि खूश होऊन म्हणतं, \"वा! मला गोड लाडू खूप आवडतो!\"",
+            "story_phonetic": "aa-taa Maya ha-sat do-ghaan-naa piv-lay god laa-doo day-tay. pak-shee chho-taa chho-taa tuk-daa ghayt neet khaa-to. ba-dak maa-tra ay-kaa da-maat pat-kan laa-doo khaa-ta aa-ni khoosh ho-oon mhan-ta, \"vaa! ma-laa god laa-doo khoop aa-vad-to!\"",
+            "story_en": "Now Maya smiles and serves both guests golden sweet laddus. Bird takes tidy little bites and eats neatly. Duck gobbles its laddu in a flash and says happily, \"Wow! I love sweet laddu!\"",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "मग माया पाहुण्यांच्या ताटलीत मस्त गरमागरम गोड लाडू देते. टेबलाच्या कडेला दुधाचा आणि सरबताचा कप अजून तसाच ठेवलाय! शहाणा पक्षी निवांतपणे नीट खातो. बदक मात्र दोन सेकंदात पटकन लाडू संपवतं आणि डोळे चमकवत म्हणतं, \"वा! मला गोड लाडू खूपच आवडतो!\"",
+            "story_phonetic": "mag Maya paa-hun-yaan-chyaa taat-leet mast gar-maa-ga-ram god laa-doo day-tay. tayb-laa-chyaa ka-day-laa du-dhaa-chaa aa-ni sar-ba-taa-chaa kap a-joon ta-saach thayv-laay! sha-haa-naa pak-shee ni-vaan-ta-pa-nay neet khaa-to. ba-dak maa-tra don say-kan-daat pat-kan laa-doo sam-pav-ta aa-ni do-lay cha-mak-vat mhan-ta, \"vaa! ma-laa god laa-doo khoo-pach aa-vad-to!\"",
+            "story_en": "Then Maya places tasty sweet golden laddus onto their little plates. Duck's untouched milk mug and sharbat glass still sit waiting nearby! Polite Bird eats calmly and neatly. Duck polishes off its laddu in two seconds flat and beams with bright eyes, \"Wow! I really love sweet laddu!\"",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 60,
+          "cy": 61,
+          "rx": 9,
+          "ry": 14
+        },
+        "comedy": {
+          "cx": 80,
+          "cy": 58,
+          "rx": 10.5,
+          "ry": 16
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "वा! गोड लाडू!",
+          "en": "Wow! Sweet laddu!",
+          "x": 76,
+          "y": 27,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_laddu",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya serves sweet laddus",
+          "region": {
+            "cx": 45.5,
+            "cy": 51,
+            "rx": 7.5,
+            "ry": 25
+          },
+          "match": {
+            "1": "माया दोघांना गोड लाडू देते.",
+            "2": "आता माया हसत दोघांना पिवळे गोड लाडू देते.",
+            "3": "मग माया पाहुण्यांच्या ताटलीत मस्त गरमागरम गोड लाडू देते."
+          }
+        },
+        {
+          "id": "bird_eats_neatly",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Bird eats neatly",
+          "region": {
+            "cx": 60,
+            "cy": 61,
+            "rx": 9,
+            "ry": 14
+          },
+          "match": {
+            "1": "पक्षी नीट खातो.",
+            "2": "पक्षी छोटा छोटा तुकडा घेत नीट खातो.",
+            "3": "शहाणा पक्षी निवांतपणे नीट खातो."
+          }
+        },
+        {
+          "id": "duck_gobbles_laddu",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck gobbles laddu joyfully",
+          "region": {
+            "cx": 80,
+            "cy": 58,
+            "rx": 10.5,
+            "ry": 16
+          },
+          "match": {
+            "1": "बदक पटकन खातं आणि म्हणतं, \"वा! मला गोड लाडू खूप आवडतो!\"",
+            "2": "बदक मात्र एका दमात पटकन लाडू खातं आणि खूश होऊन म्हणतं, \"वा! मला गोड लाडू खूप आवडतो!\"",
+            "3": "बदक मात्र दोन सेकंदात पटकन लाडू संपवतं आणि डोळे चमकवत म्हणतं, \"वा! मला गोड लाडू खूपच आवडतो!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_more_sweets",
+      "setting": "backyard_cafe",
+      "visual_summary": "Duck eagerly asks for MORE sweets—pointing excitedly for ice cream AND cake! Counter tray now has only the final slice of cake and bowl of ice cream being lifted off. Maya and Leo bring little ceramic bowls of ice cream and cake slices on plates to both guests. Duck's parked milk mug (zero steam) and full lemon-less sharbat glass still sit at the table edge.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_06.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-wide cafe view (y=0-24% cream sky). On the LEFT counter, the wooden tray is nearly empty—showing only the very last cake crumb and empty laddu plate—while Maya (soft-sage apron) carries two little ceramic bowls of creamy ice cream and Leo (cream half-apron, one head shorter) carries two small plates with frosted cake slices over toward the RIGHT table. CHEKHOV'S GUN CONTINUITY: Duck's untouched cream-white ceramic MILK MUG (zero steam!) and FULL untouched SHARBAT GLASS (no lemon!) still sit visibly parked near the far-right corner of the table. Calling Bird (terracotta-and-cream striped cafe beret) smiles politely waiting beside its empty laddu plate; bare-headed Silly Duck leans eagerly forward gesturing with both wings toward the cake and ice cream!",
+      "routine_word": {
+        "mr": "आइस्क्रीम",
+        "translit": "Āiskrīm",
+        "phonetic": "aa-ees-kreem",
+        "en": "Ice cream",
+        "audio_slug": "mr_06_icecream",
+        "vocab_card_image": "assets/vocab_cards/card_06_icecream.jpg",
+        "vocab_card_visual": "A scoop of creamy ice cream (reused $0 from Book 8 marathi-08-disney-world), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "केक",
+        "translit": "Kek",
+        "phonetic": "kayk",
+        "en": "Cake",
+        "audio_slug": "mr_06_cake",
+        "vocab_card_image": "assets/vocab_cards/card_06_cake.jpg",
+        "vocab_card_visual": "A festive slice of frosted cake (reused $0 from Book 6 marathi-06-visiting-cousins), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Which sweet treats does Duck want after the laddu?",
+        "question_mr": "लाडूनंतर बदकाला कोणते गोड खाऊ हवेत?",
+        "question_phonetic": "laa-doo-nan-tar ba-da-kaa-laa kon-tay god khaa-oo ha-vayt?",
+        "question_audio_slug": "q_06_want_sweets",
+        "correct_sentence_mr": "बरोबर! गोड लाडूनंतर बदकाला आइस्क्रीम आणि केक दोन्ही पाहिजेत!",
+        "correct_sentence_phonetic": "ba-ro-bar! god laa-doo-nan-tar ba-da-kaa-laa aa-ees-kreem aa-ni kayk don-hee paa-hi-jayt!",
+        "correct_sentence_en": "That's right! After the sweet laddu, Duck wants both ice cream and cake!",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "लिंबू तर मगाशी खूप आंबट लागलं होतं! आता बदकाला आइस्क्रीम आणि केक हवेत.",
+        "comedy_sentence_phonetic": "lim-boo tar ma-gaa-shee khoop aam-bat laag-la ho-ta! aa-taa ba-da-kaa-laa aa-ees-kreem aa-ni kayk ha-vayt.",
+        "comedy_sentence_en": "The lemon was way too sour earlier! Now Duck wants ice cream and cake.",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "आइस्क्रीम आणि केक",
+          "phonetic": "aa-ees-kreem aa-ni kayk",
+          "en": "Ice cream and cake",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "पिवळं लिंबू!",
+          "phonetic": "piv-la lim-boo!",
+          "en": "Yellow lemon!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck wants more sweets.",
+        "target_mr": "बदकाला अजून गोड हवंय.",
+        "target_phonetic": "ba-da-kaa-laa a-joon god ha-vay.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who wants (बदकाला) + more sweet (अजून गोड) + wants (हवंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदकाला",
+            "phonetic": "ba-da-kaa-laa",
+            "en": "to Duck",
+            "audio_slug": "sq_badakala"
+          },
+          {
+            "mr": "अजून",
+            "phonetic": "a-joon",
+            "en": "more",
+            "audio_slug": "sq_ajoon"
+          },
+          {
+            "mr": "गोड",
+            "phonetic": "god",
+            "en": "sweet",
+            "audio_slug": "sq_god"
+          },
+          {
+            "mr": "हवंय.",
+            "phonetic": "ha-vay",
+            "en": "wants (n.)",
+            "audio_slug": "sq_havay_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "हवाय.",
+            "phonetic": "ha-vaay",
+            "en": "wants (m.)",
+            "audio_slug": "sq_havay_m"
+          },
+          {
+            "mr": "हवीय.",
+            "phonetic": "ha-veey",
+            "en": "wants (f.)",
+            "audio_slug": "sq_haviy_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदकाला अजून गोड हवंय! ते म्हणतं, \"मला आइस्क्रीम हवंय! आणि केक पण!\" माया आणि लिओ दोघांना खाऊ आणतात.",
+            "story_phonetic": "ba-da-kaa-laa a-joon god ha-vay! tay mhan-ta, \"ma-laa aa-ees-kreem ha-vay! aa-ni kayk pan!\" Maya aa-ni Leo do-ghaan-naa khaa-oo aan-taat.",
+            "story_en": "Duck wants more sweets! It says, \"I want ice cream! And cake too!\" Maya and Leo bring treats to both of them.",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "लाडू संपल्यावर बदकाला अजून गोड हवंय! ते दोन्ही पंख उंचावून म्हणतं, \"मला थंड आइस्क्रीम हवंय! आणि मऊ केक पण!\" माया आणि लिओ हॉटेलातला शेवटचा खाऊ उचलून दोघांना आणतात.",
+            "story_phonetic": "laa-doo samp-lyaa-var ba-da-kaa-laa a-joon god ha-vay! tay don-hee pankh un-chaa-voon mhan-ta, \"ma-laa than-da aa-ees-kreem ha-vay! aa-ni ma-oo kayk pan!\" Maya aa-ni Leo ho-tay-laat-laa shay-vat-chaa khaa-oo u-cha-loon do-ghaan-naa aan-taat.",
+            "story_en": "Once the laddu is gone, Duck wants even more sweets! Lifting both wings, it says, \"I want cool ice cream! And soft cake too!\" Maya and Leo lift the last cafe treats and bring them to both guests.",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "पण बदकाची गोडाची हौस काही थांबत नाही—त्याला अजून गोड हवंय! ते खूश होऊन पुढे झुकतं आणि म्हणतं, \"मला आइस्क्रीम हवंय! आणि केकचा मोठा तुकडा पण!\" ते ऐकून माया आणि लिओ ट्रेमधला उरलासुरला सगळा खाऊ उचलतात आणि हसत दोघांना आणतात.",
+            "story_phonetic": "pan ba-da-kaa-chee go-daa-chee ha-oos kaa-hee thaam-bat naa-hee—tyaa-laa a-joon god ha-vay! tay khoosh ho-oon pu-dhay zhuk-ta aa-ni mhan-ta, \"ma-laa aa-ees-kreem ha-vay! aa-ni kayk-chaa mo-thaa tuk-daa pan!\" tay ay-koon Maya aa-ni Leo tray-madh-laa ur-laa-sur-laa sag-laa khaa-oo u-chal-taat aa-ni ha-sat do-ghaan-naa aan-taat.",
+            "story_en": "Our Duck's sweet tooth doesn't stop there—it wants even more sweets! Leaning happily forward, it calls, \"I want ice cream! And a big slice of cake too!\" Hearing that, Maya and Leo scoop up the very last treats from the cafe tray and bring them smiling to both guests.",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 41,
+          "cy": 52,
+          "rx": 11.5,
+          "ry": 27
+        },
+        "comedy": {
+          "cx": 80.5,
+          "cy": 58,
+          "rx": 11.5,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "आइस्क्रीम आणि केक!",
+          "en": "Ice cream and cake!",
+          "x": 75,
+          "y": 26,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_wants_more",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck eagerly asks for ice cream and cake",
+          "region": {
+            "cx": 80.5,
+            "cy": 58,
+            "rx": 11.5,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदकाला अजून गोड हवंय! ते म्हणतं, \"मला आइस्क्रीम हवंय! आणि केक पण!\"",
+            "2": "लाडू संपल्यावर बदकाला अजून गोड हवंय! ते दोन्ही पंख उंचावून म्हणतं, \"मला थंड आइस्क्रीम हवंय! आणि मऊ केक पण!\"",
+            "3": "ते खूश होऊन पुढे झुकतं आणि म्हणतं, \"मला आइस्क्रीम हवंय! आणि केकचा मोठा तुकडा पण!\""
+          }
+        },
+        {
+          "id": "hosts_bring_treats",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo bring cake and ice cream",
+          "region": {
+            "cx": 41,
+            "cy": 52,
+            "rx": 11.5,
+            "ry": 27
+          },
+          "match": {
+            "1": "माया आणि लिओ दोघांना खाऊ आणतात.",
+            "2": "माया आणि लिओ हॉटेलातला शेवटचा खाऊ उचलून दोघांना आणतात.",
+            "3": "ते ऐकून माया आणि लिओ ट्रेमधला उरलासुरला सगळा खाऊ उचलतात आणि हसत दोघांना आणतात."
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_no_spoon",
+      "setting": "backyard_cafe",
+      "visual_summary": "The cafe counter tray behind Maya and Leo is now completely EMPTY! Duck's spoon sits untouched on the cream mat while bare-headed Silly Duck gobbles cake and cold ice cream together straight into its beak at once! Maya holds up a calm open palm gently saying no rush, eat slowly. Parked milk mug (zero steam) and full sharbat glass (no lemon) remain at the table side.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_07.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-wide cafe view (y=0-24% cream sky). On the LEFT counter behind Maya and Leo, the wooden serving tray is now COMPLETELY EMPTY (bare wood with zero food left!). Maya (soft-sage apron) gestures gently toward Duck with one calm open palm ('no rush, eat slowly!'); Leo (cream half-apron) watches wide-eyed. CHEKHOV'S GUN CONTINUITY: Duck's untouched cream-white ceramic MILK MUG (zero steam!) and FULL untouched SHARBAT GLASS (no lemon!) remain clearly parked on the right edge of the table. Calling Bird (terracotta-and-cream striped cafe beret) eats neatly with a tiny spoon. In front of bare-headed Silly Duck, a shiny small metal SPOON lies completely untouched on the cream linen mat while Duck eagerly gobbles a forkless bite of frosted cake and cold creamy ice cream TOGETHER at once!",
+      "routine_word": {
+        "mr": "चमचा",
+        "translit": "Camcā",
+        "phonetic": "cham-chaa",
+        "en": "Spoon",
+        "audio_slug": "mr_07_chamcha",
+        "vocab_card_image": "assets/vocab_cards/card_07_chamcha.jpg",
+        "vocab_card_visual": "One clean metal spoon (reused $0 from Book 1 marathi-01-morning-routine), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "खाणे",
+        "translit": "Khāṇe",
+        "phonetic": "khaa-nay",
+        "en": "To Eat",
+        "audio_slug": "mr_07_khane",
+        "vocab_card_image": "assets/vocab_cards/card_07_khane.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) sitting happily on a warm wooden garden chair calmly eating a small bite of cake with a little spoon from a terracotta plate, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What did Duck NOT pick up while eating cake and ice cream?",
+        "question_mr": "केक आणि आइस्क्रीम खाताना बदकाने काय घेतलं नाही?",
+        "question_phonetic": "kayk aa-ni aa-ees-kreem khaa-taa-naa ba-da-kaa-nay kaay ghayt-la naa-hee?",
+        "question_audio_slug": "q_07_no_spoon",
+        "correct_sentence_mr": "शाब्बास! बदकाने चमचा न घेता केक आणि आइस्क्रीम एकत्रच पटकन खाल्लं.",
+        "correct_sentence_phonetic": "shaab-baas! ba-da-kaa-nay cham-chaa na ghay-taa kayk aa-ni aa-ees-kreem ay-ka-trach pat-kan khaal-la.",
+        "correct_sentence_en": "Bravo! Without picking up its spoon, Duck gobbled cake and ice cream all at once.",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "अरे, खाताना छत्री कोण घेतं? बदकाने तर चमचा पण बाजूला ठेवला!",
+        "comedy_sentence_phonetic": "a-ray, khaa-taa-naa chha-tree kon ghay-ta? ba-da-kaa-nay tar cham-chaa pan baa-joo-laa thayv-laa!",
+        "comedy_sentence_en": "Hey, who uses an umbrella to eat? Duck even left its spoon lying aside!",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "चमचा",
+          "phonetic": "cham-chaa",
+          "en": "Spoon",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "छत्री!",
+          "phonetic": "chha-tree!",
+          "en": "Umbrella!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck does not take a spoon.",
+        "target_mr": "बदक चमचा घेत नाही.",
+        "target_phonetic": "ba-dak cham-chaa ghayt naa-hee.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (बदक) + what (चमचा) + does not take (घेत नाही.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "चमचा",
+            "phonetic": "cham-chaa",
+            "en": "spoon",
+            "audio_slug": "sq_chamcha"
+          },
+          {
+            "mr": "घेत",
+            "phonetic": "ghayt",
+            "en": "take",
+            "audio_slug": "sq_ghet"
+          },
+          {
+            "mr": "नाही.",
+            "phonetic": "naa-hee",
+            "en": "does not",
+            "audio_slug": "sq_naahi"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "घेते.",
+            "phonetic": "ghay-tay",
+            "en": "takes (f.)",
+            "audio_slug": "sq_ghete"
+          },
+          {
+            "mr": "मोठी",
+            "phonetic": "mo-thee",
+            "en": "big (f.)",
+            "audio_slug": "sq_mothi"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक चमचा घेत नाही. ते केक आणि थंड आइस्क्रीम एकत्र पटकन खातं! माया म्हणते, \"अरे, घाई नको! सावकाश खा.\"",
+            "story_phonetic": "ba-dak cham-chaa ghayt naa-hee. tay kayk aa-ni than-da aa-ees-kreem ay-ka-tra pat-kan khaa-ta! Maya mhan-tay, \"a-ray, ghaa-ee na-ko! saav-kaash khaa.\"",
+            "story_en": "Duck does not take a spoon. It eats the cake and cold ice cream together quickly! Maya says, \"Hey, no rush! Eat slowly.\"",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "चमचा टेबलावरच पडलाय—बदक चमचा घेत नाही! ते मऊ केक आणि थंड आइस्क्रीम एकत्र पटकन खातं! ते बघून माया हळूच म्हणते, \"अरे, घाई नको! सावकाश खा, कोणी काढून घेत नाहीये.\"",
+            "story_phonetic": "cham-chaa tayb-laa-va-rach pad-laay—ba-dak cham-chaa ghayt naa-hee! tay ma-oo kayk aa-ni than-da aa-ees-kreem ay-ka-tra pat-kan khaa-ta! tay ba-ghoon Maya ha-looch mhan-tay, \"a-ray, ghaa-ee na-ko! saav-kaash khaa, ko-nee kaa-dhoon ghayt naa-hee-yay.\"",
+            "story_en": "The spoon lies right on the table—Duck does not take it! It quickly gobbles soft cake and cold ice cream all together! Seeing that, Maya says gently, \"Hey, no rush! Eat slowly, nobody is taking it away.\"",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "छोटा चमचा ताटलीशेजारी नीट ठेवलाय, पण बदक चमचा घेतच नाही! ते घाईघाईत केकचा तुकडा आणि थंडगार आइस्क्रीम एकत्रच चोचीत पटकन खातं! शेजारी उभी राहून माया शांतपणे म्हणते, \"अरे, घाई नको! तुझंच आहे सगळं—सावकाश खा!\"",
+            "story_phonetic": "chho-taa cham-chaa taat-lee-shay-jaa-ree neet thayv-laay, pan ba-dak cham-chaa ghay-tach naa-hee! tay ghaa-ee-ghaa-eet kayk-chaa tuk-daa aa-ni than-da-gaar aa-ees-kreem ay-ka-trach cho-cheet pat-kan khaa-ta! shay-jaa-ree u-bhee raa-hoon Maya shaan-ta-pa-nay mhan-tay, \"a-ray, ghaa-ee na-ko! tu-zhach aa-hay sag-la—saav-kaash khaa!\"",
+            "story_en": "A little spoon rests neatly beside the plate, yet Duck refuses to pick it up! In a hurry it gobbles cake and frosty ice cream all together at once! Standing nearby, Maya says calmly, \"Hey, no rush! It's all yours—eat slowly!\"",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.35
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 36,
+          "cy": 52,
+          "rx": 8,
+          "ry": 27
+        },
+        "comedy": {
+          "cx": 78,
+          "cy": 59,
+          "rx": 12.5,
+          "ry": 16
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "घाई नको! सावकाश खा.",
+          "en": "No rush! Eat slowly.",
+          "x": 43,
+          "y": 12,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_no_spoon",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck skips the spoon and gobbles sweets",
+          "region": {
+            "cx": 78,
+            "cy": 59,
+            "rx": 12.5,
+            "ry": 16
+          },
+          "match": {
+            "1": "बदक चमचा घेत नाही. ते केक आणि थंड आइस्क्रीम एकत्र पटकन खातं!",
+            "2": "चमचा टेबलावरच पडलाय—बदक चमचा घेत नाही! ते मऊ केक आणि थंड आइस्क्रीम एकत्र पटकन खातं!",
+            "3": "बदक चमचा घेतच नाही! ते घाईघाईत केकचा तुकडा आणि थंडगार आइस्क्रीम एकत्रच चोचीत पटकन खातं!"
+          }
+        },
+        {
+          "id": "maya_slow_down",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya gently reminds Duck to eat slowly",
+          "region": {
+            "cx": 36,
+            "cy": 52,
+            "rx": 8,
+            "ry": 27
+          },
+          "match": {
+            "1": "माया म्हणते, \"अरे, घाई नको! सावकाश खा.\"",
+            "2": "ते बघून माया हळूच म्हणते, \"अरे, घाई नको! सावकाश खा, कोणी काढून घेत नाहीये.\"",
+            "3": "शेजारी उभी राहून माया शांतपणे म्हणते, \"अरे, घाई नको! तुझंच आहे सगळं—सावकाश खा!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_too_sweet_empty",
+      "setting": "backyard_cafe",
+      "visual_summary": "Dual crisis! Behind Maya and Leo, the cafe counter tray is visibly COMPLETELY EMPTY (zero snacks left anywhere!). On the right chair, bare-headed Silly Duck has cream-white ice cream smudges on its orange beak, empty dessert bowls/plates in front, and leans back dramatically with a full, dizzy 'too sweet!' expression raising one wing ('enough!'). Crucially, the parked cream milk mug (cool, zero steam) and clear sharbat glass (no lemon) still clearly sit on the table!",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_08.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-wide cafe view showing the DUAL CRISIS clearly (y=0-24% cream sky). On the LEFT counter, the wooden serving tray is 100% EMPTY and bare (zero laddus, zero cake, zero ice cream — Maya and Leo look at the empty tray with gentle surprised hands-out 'what do we serve now?' expressions!). On the RIGHT guest table: empty dessert bowls and plates sit in front of Duck; Calling Bird (terracotta-and-cream striped cafe beret) looks wide-eyed at Duck's messy face. Bare-headed Silly Duck has unmistakable cream-white ICE CREAM SMUDGES dabbed on its bright orange beak, leaning back against its chair with a dizzy-full 'too sweet!' smile and one wing raised politely forward ('enough!'). CHEKHOV'S GUN CONTINUITY: Duck's untouched cream-white ceramic MILK MUG (cool, zero steam!) and clear SHARBAT GLASS (no lemon!) both remain clearly parked on the right edge of the table!",
+      "routine_word": {
+        "mr": "पुरे",
+        "translit": "Pure",
+        "phonetic": "pu-ray",
+        "en": "Enough",
+        "audio_slug": "mr_08_pure",
+        "vocab_card_image": "assets/vocab_cards/card_08_pure.jpg",
+        "vocab_card_visual": "Full-body plump white Silly Duck (bare head, curly top feather, rosy cheeks) leaning back gently with a full happy tummy raising one white wing forward in a calm polite 'enough, no more!' gesture beside an empty small dessert plate on soft green grass, centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "संपणे",
+        "translit": "Saṁpaṇe",
+        "phonetic": "sam-pa-nay",
+        "en": "To Run Out / Finish",
+        "audio_slug": "mr_08_sampane",
+        "vocab_card_image": "assets/vocab_cards/card_08_sampane.jpg",
+        "vocab_card_visual": "One completely empty wooden cafe serving tray resting cleanly with just two tiny golden pastry crumbs left on it and soft delicate sparkle lines showing every single treat is all gone, centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Where is the ice cream smudged after Duck ate everything?",
+        "question_mr": "सगळं खाल्ल्यावर आइस्क्रीम कुठे लागलंय?",
+        "question_phonetic": "sag-la khaal-lyaa-var aa-ees-kreem ku-thay laag-lay?",
+        "question_audio_slug": "q_08_icecream_where",
+        "correct_sentence_mr": "बरोबर! घाईघाईत खाल्ल्यामुळे बदकाच्या चोचीला मस्त आइस्क्रीम लागलंय!",
+        "correct_sentence_phonetic": "ba-ro-bar! ghaa-ee-ghaa-eet khaal-lyaa-mu-lay ba-da-kaa-chyaa cho-chee-laa mast aa-ees-kreem laag-lay!",
+        "correct_sentence_en": "That's right! Eating in such a rush left creamy ice cream smudged on Duck's beak!",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "पंखावर नाही तर थेट बदकाच्या चोचीला आइस्क्रीम लागलंय—बघ जरा!",
+        "comedy_sentence_phonetic": "pan-khaa-var naa-hee tar thayt ba-da-kaa-chyaa cho-chee-laa aa-ees-kreem laag-lay—bagh ja-raa!",
+        "comedy_sentence_en": "Not on its wing—ice cream is smudged right on Duck's beak, take a look!",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "बदकाच्या चोचीला",
+          "phonetic": "ba-da-kaa-chyaa cho-chee-laa",
+          "en": "On Duck's beak",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "बदकाच्या पंखाला!",
+          "phonetic": "ba-da-kaa-chyaa pan-khaa-laa!",
+          "en": "On Duck's wing!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "All the cafe food has run out.",
+        "target_mr": "हॉटेलातला सगळा खाऊ संपलाय.",
+        "target_phonetic": "ho-tay-laat-laa sag-laa khaa-oo sam-plaay.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Which (हॉटेलातला) + all food (सगळा खाऊ) + finished (संपलाय.) at the end!",
+        "tokens": [
+          {
+            "mr": "हॉटेलातला",
+            "phonetic": "ho-tay-laat-laa",
+            "en": "in the cafe",
+            "audio_slug": "sq_hotelatla"
+          },
+          {
+            "mr": "सगळा",
+            "phonetic": "sag-laa",
+            "en": "all (m.)",
+            "audio_slug": "sq_sagla"
+          },
+          {
+            "mr": "खाऊ",
+            "phonetic": "khaa-oo",
+            "en": "snacks / food",
+            "audio_slug": "sq_khau"
+          },
+          {
+            "mr": "संपलाय.",
+            "phonetic": "sam-plaay",
+            "en": "has run out (m.)",
+            "audio_slug": "sq_samplay_m"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "संपली.",
+            "phonetic": "sam-plee",
+            "en": "finished (f.)",
+            "audio_slug": "sq_sampli_f"
+          },
+          {
+            "mr": "सगळी",
+            "phonetic": "sag-lee",
+            "en": "all (f.)",
+            "audio_slug": "sq_sagli_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदकाच्या चोचीला आइस्क्रीम लागलंय! ते म्हणतं, \"बापरे! खूपच गोड झालं! आता पुरे!\" हॉटेलातला सगळा खाऊ संपलाय! आता काय द्यायचं?",
+            "story_phonetic": "ba-da-kaa-chyaa cho-chee-laa aa-ees-kreem laag-lay! tay mhan-ta, \"baap-ray! khoo-pach god jhaa-la! aa-taa pu-ray!\" ho-tay-laat-laa sag-laa khaa-oo sam-plaay! aa-taa kaay dyaa-ya-cha?",
+            "story_en": "Ice cream is smudged on Duck's beak! It says, \"Oh dear! That became way too sweet! Enough now!\" All the food in the cafe is gone! What to serve now?",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "बदकाच्या चोचीला पांढरं आइस्क्रीम लागलंय! पोट भरल्यामुळे ते मागे रेलतं आणि म्हणतं, \"बापरे! खूपच गोड झालं! आता गोड नकोय, पुरे!\" आणि इकडे हॉटेलातला सगळा खाऊ संपलाय! ट्रे रिकामाच आहे—आता काय द्यायचं?",
+            "story_phonetic": "ba-da-kaa-chyaa cho-chee-laa paan-dhra aa-ees-kreem laag-lay! pot bhar-lyaa-mu-lay tay maa-gay rayl-ta aa-ni mhan-ta, \"baap-ray! khoo-pach god jhaa-la! aa-taa god na-koy, pu-ray!\" aa-ni i-ka-day ho-tay-laat-laa sag-laa khaa-oo sam-plaay! tray ri-kaa-maach aa-hay—aa-taa kaay dyaa-ya-cha?",
+            "story_en": "White ice cream is smudged across Duck's beak! Full up, Duck leans back and says, \"Oh dear! Way too sweet! No more sweets, enough!\" Meanwhile all the cafe snacks are completely gone! The tray is empty—what can they serve now?",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "इतकं घाईत खाल्ल्यामुळे बदकाच्या चोचीला मस्त पांढरं आइस्क्रीम लागलंय! गोडाने जड होऊन ते खुर्चीवर रेलतं आणि एक पंख वर करून म्हणतं, \"बापरे! खूपच गोड झालं! आता पुरे!\" पण दुसरीकडे माया आणि लिओच्या हॉटेलातला सगळा खाऊ पूर्ण संपलाय—ट्रेवर एकही कण उरला नाही! आता काय द्यायचं बरं?",
+            "story_phonetic": "it-ka ghaa-eet khaal-lyaa-mu-lay ba-da-kaa-chyaa cho-chee-laa mast paan-dhra aa-ees-kreem laag-lay! go-daa-nay jad ho-oon tay khur-chee-var rayl-ta aa-ni ayk pankh var ka-roon mhan-ta, \"baap-ray! khoo-pach god jhaa-la! aa-taa pu-ray!\" pan du-sree-ka-day Maya aa-ni Leo-chyaa ho-tay-laat-laa sag-laa khaa-oo poor-na sam-plaay—tray-var ay-ka-hee kan ur-laa naa-hee! aa-taa kaay dyaa-ya-cha ba-ra?",
+            "story_en": "After eating in such a rush, white ice cream is smeared right on Duck's beak! Feeling full and dizzy from all the sugar, Duck leans back lifting one wing, \"Oh dear! That got way too sweet! Enough now!\" Yet behind Maya and Leo, every last cafe snack is completely gone—not a single crumb remains on the tray! Whatever can they serve now?",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.3
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 28,
+          "cy": 55,
+          "rx": 21,
+          "ry": 28.5
+        },
+        "comedy": {
+          "cx": 80.5,
+          "cy": 57,
+          "rx": 11.5,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "खूपच गोड झालं! पुरे!",
+          "en": "Way too sweet! Enough!",
+          "x": 75,
+          "y": 26,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_beak_enough",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Ice cream on beak; Duck says enough",
+          "region": {
+            "cx": 80.5,
+            "cy": 57,
+            "rx": 11.5,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदकाच्या चोचीला आइस्क्रीम लागलंय! ते म्हणतं, \"बापरे! खूपच गोड झालं! आता पुरे!\"",
+            "2": "बदकाच्या चोचीला पांढरं आइस्क्रीम लागलंय! पोट भरल्यामुळे ते मागे रेलतं आणि म्हणतं, \"बापरे! खूपच गोड झालं! आता गोड नकोय, पुरे!\"",
+            "3": "इतकं घाईत खाल्ल्यामुळे बदकाच्या चोचीला मस्त पांढरं आइस्क्रीम लागलंय! गोडाने जड होऊन ते खुर्चीवर रेलतं आणि एक पंख वर करून म्हणतं, \"बापरे! खूपच गोड झालं! आता पुरे!\""
+          }
+        },
+        {
+          "id": "cafe_empty_tray",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Cafe tray is completely empty",
+          "region": {
+            "cx": 28,
+            "cy": 55,
+            "rx": 21,
+            "ry": 28.5
+          },
+          "match": {
+            "1": "हॉटेलातला सगळा खाऊ संपलाय! आता काय द्यायचं?",
+            "2": "आणि इकडे हॉटेलातला सगळा खाऊ संपलाय! ट्रे रिकामाच आहे—आता काय द्यायचं?",
+            "3": "पण दुसरीकडे माया आणि लिओच्या हॉटेलातला सगळा खाऊ पूर्ण संपलाय—ट्रेवर एकही कण उरला नाही! आता काय द्यायचं बरं?"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_thirsty_sharbat",
+      "setting": "backyard_cafe",
+      "visual_summary": "Empty counter behind Maya and Leo; empty dessert plates pushed aside. Thirsty Duck reaches forward; Maya hands Duck the parked clear sharbat glass (NO lemon wedge!). Duck takes one tiny sip and grimaces ('oh no, sour!'). The cooled cream-white milk mug (zero steam!) still sits prominently right beside Duck's plate waiting for P10!",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_09.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Medium-wide cafe view (y=0-24% cream sky). Empty wooden serving tray visible behind Leo on the LEFT counter; empty dessert bowls/plates are pushed to the back edge of the RIGHT table. Maya (soft-sage apron) kindly passes Duck the parked clear pale-golden SHARBAT GLASS (NO lemon wedge on rim!). Bare-headed Silly Duck (tiny ice cream smudge nearly gone from beak) takes one small sip from the sharbat glass and grimaces with squeezed eyes ('oh no, this sharbat is sour!'). Calling Bird (terracotta-and-cream striped cafe beret) looks on sympathetically. CHEKHOV'S GUN CONTINUITY: Right beside Duck's empty plate sits the untouched cream-white ceramic MILK MUG from P02 — completely COOL with ZERO steam wisps, waiting quietly for P10!",
+      "routine_word": {
+        "mr": "तहान",
+        "translit": "Tahān",
+        "phonetic": "ta-haan",
+        "en": "Thirst",
+        "audio_slug": "mr_09_tahan",
+        "vocab_card_image": "assets/vocab_cards/card_09_tahan.jpg",
+        "vocab_card_visual": "Full-body plump white Silly Duck (bare head, curly top feather, bright orange bill slightly open looking thirsty) gently fanning one wing near its bill while looking wistfully toward one soft watercolor blue water drop hovering gently beside it, full body on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "देणे",
+        "translit": "Deṇe",
+        "phonetic": "day-nay",
+        "en": "To Give",
+        "audio_slug": "mr_09_dene",
+        "vocab_card_image": "assets/vocab_cards/card_09_dene.jpg",
+        "vocab_card_visual": "Character warmly giving a gift/cup (reused $0 from Book 7 marathi-07-christmas), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "When Duck feels thirsty, what does Maya give from the table?",
+        "question_mr": "तहान लागल्यावर मायाने टेबलावरून काय दिलं?",
+        "question_phonetic": "ta-haan laag-lyaa-var Maya-nay tayb-laa-va-roon kaay di-la?",
+        "question_audio_slug": "q_09_thirsty_give",
+        "correct_sentence_mr": "अगदी बरोबर! तहान लागल्यावर मायाने टेबलावरचं उरलेलं सरबत दिलं.",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! ta-haan laag-lyaa-var Maya-nay tayb-laa-var-cha ur-lay-la sar-bat di-la.",
+        "correct_sentence_en": "Exactly right! When Duck got thirsty, Maya handed over the leftover sharbat from the table.",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "लाडू खाऊन तहान थोडीच भागते! मायाने तर टेबलावरचं सरबत दिलं.",
+        "comedy_sentence_phonetic": "laa-doo khaa-oon ta-haan tho-deech bhaag-tay! Maya-nay tar tayb-laa-var-cha sar-bat di-la.",
+        "comedy_sentence_en": "A dry laddu doesn't quench thirst! Maya handed over the sharbat glass from the table.",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "सरबत",
+          "phonetic": "sar-bat",
+          "en": "Sharbat",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "लाडू!",
+          "phonetic": "laa-doo!",
+          "en": "Laddu!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck feels very thirsty.",
+        "target_mr": "बदकाला खूप तहान लागलीय.",
+        "target_phonetic": "ba-da-kaa-laa khoop ta-haan laag-leey.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (बदकाला) + very thirsty (खूप तहान) + feels (लागलीय.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदकाला",
+            "phonetic": "ba-da-kaa-laa",
+            "en": "to Duck",
+            "audio_slug": "sq_badakala"
+          },
+          {
+            "mr": "खूप",
+            "phonetic": "khoop",
+            "en": "very",
+            "audio_slug": "sq_khoop"
+          },
+          {
+            "mr": "तहान",
+            "phonetic": "ta-haan",
+            "en": "thirst (f.)",
+            "audio_slug": "sq_tahan"
+          },
+          {
+            "mr": "लागलीय.",
+            "phonetic": "laag-leey",
+            "en": "feels (f.)",
+            "audio_slug": "sq_lagliy_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लागलाय.",
+            "phonetic": "laag-laay",
+            "en": "feels (m.)",
+            "audio_slug": "sq_laglay_m"
+          },
+          {
+            "mr": "लागलंय.",
+            "phonetic": "laag-lay",
+            "en": "feels (n.)",
+            "audio_slug": "sq_laglay_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदकाला तहान लागलीय. माया टेबलावरचं सरबत देते. बदक थोडं पितं आणि म्हणतं, \"आई गं! हे सरबत आंबट आहे!\"",
+            "story_phonetic": "ba-da-kaa-laa ta-haan laag-leey. Maya tayb-laa-var-cha sar-bat day-tay. ba-dak tho-da pi-ta aa-ni mhan-ta, \"aa-ee ga! hay sar-bat aam-bat aa-hay!\"",
+            "story_en": "Duck feels thirsty. Maya gives the sharbat from the table. Duck drinks a little and says, \"Oh no! This sharbat is sour!\"",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "एवढं गोड खाल्ल्यावर बदकाला खूप तहान लागलीय. माया हळूच टेबलावरचं उरलेलं सरबत पुढे देते. बदक एक छोटा घोट पितं आणि लगेच तोंड वाकडं करून म्हणतं, \"आई गं! हे सरबत अजूनही आंबट आहे!\"",
+            "story_phonetic": "ayv-dha god khaal-lyaa-var ba-da-kaa-laa khoop ta-haan laag-leey. Maya ha-looch tayb-laa-var-cha ur-lay-la sar-bat pu-dhay day-tay. ba-dak ayk chho-taa ghot pi-ta aa-ni la-gaych ton-da vaak-da ka-roon mhan-ta, \"aa-ee ga! hay sar-bat a-joon-hee aam-bat aa-hay!\"",
+            "story_en": "After eating so many sweets, Duck feels very thirsty. Maya gently slides over the untouched sharbat glass from the table. Duck takes one tiny sip and grimaces, \"Oh my! This sharbat is sour too!\"",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "खूप गोड खाल्ल्यामुळे बदकाचा घसा कोरडा पडलाय—त्याला जोरात तहान लागलीय! शेवटी मायाला टेबलावरचं मगाशी न पिलेलं सरबत दिसतं आणि ती ते बदकाला देते. बदक आशेनं एक छोटा घोट पितं, पण लगेच डोळे मिटून म्हणतं, \"आई गं! हे सरबत तर फारच आंबट आहे!\"",
+            "story_phonetic": "khoop god khaal-lyaa-mu-lay ba-da-kaa-chaa gha-saa kor-daa pad-laay—tyaa-laa jo-raat ta-haan laag-leey! shayv-tee Maya-laa tayb-laa-var-cha ma-gaa-shee na pi-lay-la sar-bat dis-ta aa-ni tee tay ba-da-kaa-laa day-tay. ba-dak aa-shay-na ayk chho-taa ghot pi-ta, pan la-gaych do-lay mi-toon mhan-ta, \"aa-ee ga! hay sar-bat tar phaa-rach aam-bat aa-hay!\"",
+            "story_en": "After all those sweets, Duck's throat feels parched—it is super thirsty! Maya spots the untouched sharbat sitting on the table and hands it right over. Duck takes one hopeful tiny sip, then scrunches its eyes shut, \"Oh my! This sharbat is way too sour!\"",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 36,
+          "cy": 52,
+          "rx": 8,
+          "ry": 27
+        },
+        "comedy": {
+          "cx": 80,
+          "cy": 57,
+          "rx": 11,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "हे सरबत आंबट आहे!",
+          "en": "This sharbat is sour!",
+          "x": 75,
+          "y": 26,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_offers_sharbat",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya hands Duck the leftover sharbat",
+          "region": {
+            "cx": 36,
+            "cy": 52,
+            "rx": 8,
+            "ry": 27
+          },
+          "match": {
+            "1": "माया टेबलावरचं सरबत देते.",
+            "2": "माया हळूच टेबलावरचं उरलेलं सरबत पुढे देते.",
+            "3": "शेवटी मायाला टेबलावरचं मगाशी न पिलेलं सरबत दिसतं आणि ती ते बदकाला देते."
+          }
+        },
+        {
+          "id": "duck_sour_sharbat",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck sips and finds the sharbat sour",
+          "region": {
+            "cx": 80,
+            "cy": 57,
+            "rx": 11,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदक थोडं पितं आणि म्हणतं, \"आई गं! हे सरबत आंबट आहे!\"",
+            "2": "बदक एक छोटा घोट पितं आणि लगेच तोंड वाकडं करून म्हणतं, \"आई गं! हे सरबत अजूनही आंबट आहे!\"",
+            "3": "बदक आशेनं एक छोटा घोट पितं, पण लगेच डोळे मिटून म्हणतं, \"आई गं! हे सरबत तर फारच आंबट आहे!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_cooled_milk_payoff",
+      "setting": "backyard_cafe",
+      "visual_summary": "Warm full-circle payoff! Maya hands Duck the parked cream-white milk mug from P02 — now completely COOL (zero steam wisps, soft warm glow!). Bare-headed Silly Duck holds the mug blissfully with eyes crinkled in delight sipping slowly! Calling Bird (terracotta-and-cream striped cafe beret) smiles warmly beside its empty cup; Maya and Leo grin happily together behind the cafe counter.",
+      "calling_bird_accessory": "Tiny terracotta-and-cream striped cafe beret",
+      "image": "assets/scenes/page_10.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, chalkboards, or printed menus anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), green lawn, right sandstone wall with marigold pots, and spreading green shade tree. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard cafe stage (Left to Right): LEFT (x=16-40%): Low wooden pretend-cafe service counter draped with a mint-and-cream striped cotton runner and a small wooden picture-only sign showing ONLY a simple painted cup and round laddu (zero letters!). HOSTS behind/beside counter facing & serving rightward: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers, wearing a soft-sage waist apron); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers, wearing a cream half-apron). RIGHT (x=44-84%): Low wooden garden guest table with cream linen mat and two matching wooden garden chairs — Calling Bird (slate-blue songbird with speckled cream chest) on the LEFT guest chair/perch wearing a locked tiny terracotta-and-cream striped cafe beret across Cover + ALL 10 spreads; bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head) on the RIGHT guest chair. Warm joyful finale cafe view (y=0-24% open #FAF5EB cream sky, soft golden morning warmth). On the LEFT counter, the wooden tray is empty with neat stacked bowls. Behind/beside the counter, Maya (soft-sage apron) has just handed Duck the cream-white ceramic MILK MUG from P02 and watches smiling warmly beside proud Leo (cream half-apron, one head shorter). CHEKHOV'S GUN PAYOFF: The cream-white ceramic milk mug in Duck's wings has ZERO steam wisps (it has cooled down perfectly!), while the half-sipped lemon-less sharbat glass sits harmlessly aside on the table. Bare-headed Silly Duck holds the cool milk mug close, sipping slowly with blissful crinkled eyes and a tiny gentle golden warmth around it! Calling Bird (terracotta-and-cream striped cafe beret) smiles happily beside its empty cup.",
+      "routine_word": {
+        "mr": "पिणे",
+        "translit": "Piṇe",
+        "phonetic": "pi-nay",
+        "en": "To Drink",
+        "audio_slug": "mr_10_pine",
+        "vocab_card_image": "assets/vocab_cards/card_10_pine.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) sitting comfortably on a wooden garden chair holding a small cream-white ceramic mug with both hands taking a calm happy sip of milk, peaceful smiling eyes, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "छान",
+        "translit": "Chhān",
+        "phonetic": "chhaan",
+        "en": "Nice / Yummy",
+        "audio_slug": "mr_10_chhan",
+        "vocab_card_image": "assets/vocab_cards/card_10_chhan.jpg",
+        "vocab_card_visual": "Full-body plump white Silly Duck (bare head, curly top feather, rosy cheeks, happy crinkled eyes) smiling blissfully with both wings tucked warmly around a small cream-white ceramic milk mug, tiny gentle golden sparkle stars floating lightly overhead, centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "In the end, what did Duck love best?",
+        "question_mr": "शेवटी बदकाला काय खूप आवडलं?",
+        "question_phonetic": "shayv-tee ba-da-kaa-laa kaay khoop aa-vad-la?",
+        "question_audio_slug": "q_10_final_favorite",
+        "correct_sentence_mr": "शाब्बास! सुरुवातीचं दूध आता थंड झालं होतं—आणि बदकाला ते खूप आवडलं!",
+        "correct_sentence_phonetic": "shaab-baas! su-ru-vaa-tee-cha doodh aa-taa than-da jhaa-la ho-ta—aa-ni ba-da-kaa-laa tay khoop aa-vad-la!",
+        "correct_sentence_en": "Bravo! The milk from the start had cooled down—and Duck loved it!",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "आंबट सरबत प्यायला तर तोंड आंबून गेलं! शेवटी बदकाला थंड दूध आवडलं.",
+        "comedy_sentence_phonetic": "aam-bat sar-bat pyaa-ya-laa tar ton-da aam-boon gay-la! shayv-tee ba-da-kaa-laa than-da doodh aa-vad-la.",
+        "comedy_sentence_en": "That sour sharbat made Duck scrunch its face! In the end Duck loved the cool milk.",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "थंड दूध",
+          "phonetic": "than-da doodh",
+          "en": "Cool milk",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "आंबट सरबत!",
+          "phonetic": "aam-bat sar-bat!",
+          "en": "Sour sharbat!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Now the milk has become cool.",
+        "target_mr": "आता दूध थंड झालंय.",
+        "target_phonetic": "aa-taa doodh than-da jhaa-lay.",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Time (आता) + what (दूध) + cool (थंड झालंय.) at the end!",
+        "tokens": [
+          {
+            "mr": "आता",
+            "phonetic": "aa-taa",
+            "en": "now",
+            "audio_slug": "sq_aata"
+          },
+          {
+            "mr": "दूध",
+            "phonetic": "doodh",
+            "en": "milk (n.)",
+            "audio_slug": "sq_doodh"
+          },
+          {
+            "mr": "थंड",
+            "phonetic": "than-da",
+            "en": "cool",
+            "audio_slug": "sq_thand"
+          },
+          {
+            "mr": "झालंय.",
+            "phonetic": "jhaa-lay",
+            "en": "has become (n.)",
+            "audio_slug": "sq_zhalay_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "झालाय.",
+            "phonetic": "jhaa-laay",
+            "en": "has become (m.)",
+            "audio_slug": "sq_zhalay_m"
+          },
+          {
+            "mr": "झालीय.",
+            "phonetic": "jhaa-leey",
+            "en": "has become (f.)",
+            "audio_slug": "sq_zhaliy_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मग माया दुधाचा कप देते. आता दूध थंड झालंय! बदक हळूहळू पितं—\"आहा, खूप छान! मला हे दूध आवडलं!\"",
+            "story_phonetic": "mag Maya du-dhaa-chaa kap day-tay. aa-taa doodh than-da jhaa-lay! ba-dak ha-loo-ha-loo pi-ta—\"aa-haa, khoop chhaan! ma-laa hay doodh aa-vad-la!\"",
+            "story_en": "Then Maya gives the milk cup. Now the milk has cooled down! Duck drinks it slowly—\"Aha, so nice! I loved this milk!\"",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "मग माया हसत तोच आधीचा दुधाचा कप पुढे देते—\"तुला हे नक्की आवडेल!\" आता इतक्या वेळाने दूध छान थंड झालंय! बदक डोळे मिटून हळूहळू पितं आणि म्हणतं, \"आहा, खूप छान! मला हे दूध आवडलं!\"",
+            "story_phonetic": "mag Maya ha-sat toch aa-dhee-chaa du-dhaa-chaa kap pu-dhay day-tay—\"tu-laa hay nak-kee aa-va-dayl!\" aa-taa it-kyaa vay-laa-nay doodh chhaan than-da jhaa-lay! ba-dak do-lay mi-toon ha-loo-ha-loo pi-ta aa-ni mhan-ta, \"aa-haa, khoop chhaan! ma-laa hay doodh aa-vad-la!\"",
+            "story_en": "Then Maya smiles and offers that very first milk mug—\"You'll really like this!\" After all this time, the milk has nicely cooled down! Duck closes its eyes, sips slowly, and sighs, \"Aha, so good! I loved this milk!\"",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "मग मायाला आठवतं आणि ती हसत तोच सुरुवातीचा दुधाचा कप बदकाला देते—\"घे, आता तुला नक्की आवडेल!\" खरंच, इतका वेळ बाजूला ठेवल्यामुळे आता दूध अगदी छान थंड झालंय! बदक दोन्ही पंखांनी कप धरून निवांत हळूहळू पितं—\"आहा, खूपच छान! मला हे थंड दूध खूप आवडलं!\" माया, लिओ आणि पक्षी तिघेही खळाळून हसतात!",
+            "story_phonetic": "mag Maya-laa aa-thav-ta aa-ni tee ha-sat toch su-ru-vaa-tee-chaa du-dhaa-chaa kap ba-da-kaa-laa day-tay—\"ghay, aa-taa tu-laa nak-kee aa-va-dayl!\" kha-rach, it-kaa vayl baa-joo-laa thayv-lyaa-mu-lay aa-taa doodh ag-dee chhaan than-da jhaa-lay! ba-dak don-hee pan-khaan-nee kap dha-roon ni-vaant ha-loo-ha-loo pi-ta—\"aa-haa, khoo-pach chhaan! ma-laa hay than-da doodh khoop aa-vad-la!\" Maya, Leo aa-ni pak-shee ti-ghay-hee kha-laa-loon has-taat!",
+            "story_en": "Then Maya remembers and smilingly hands Duck that very first milk mug from the start—\"Here, now you'll definitely love it!\" Sure enough, after resting all this time, the milk has cooled down just right! Holding the mug happily in both wings, Duck sips slowly—\"Aha, so wonderful! I loved this cool milk!\" Maya, Leo, and Bird all laugh warmly together!",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 39,
+          "cy": 52,
+          "rx": 11,
+          "ry": 27
+        },
+        "comedy": {
+          "cx": 80.5,
+          "cy": 58,
+          "rx": 11,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "आहा, खूप छान!",
+          "en": "Aha, so good!",
+          "x": 76,
+          "y": 26,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_gives_milk",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya hands Duck the cooled milk mug",
+          "region": {
+            "cx": 39,
+            "cy": 52,
+            "rx": 11,
+            "ry": 27
+          },
+          "match": {
+            "1": "मग माया दुधाचा कप देते.",
+            "2": "मग माया हसत तोच आधीचा दुधाचा कप पुढे देते—",
+            "3": "मग मायाला आठवतं आणि ती हसत तोच सुरुवातीचा दुधाचा कप बदकाला देते—"
+          }
+        },
+        {
+          "id": "duck_loves_cool_milk",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck sips the cool milk happily",
+          "region": {
+            "cx": 80.5,
+            "cy": 58,
+            "rx": 11,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदक हळूहळू पितं—\"आहा, खूप छान! मला हे दूध आवडलं!\"",
+            "2": "बदक डोळे मिटून हळूहळू पितं आणि म्हणतं, \"आहा, खूप छान! मला हे दूध आवडलं!\"",
+            "3": "बदक दोन्ही पंखांनी कप धरून निवांत हळूहळू पितं—\"आहा, खूपच छान! मला हे थंड दूध खूप आवडलं!\""
+          }
+        }
+      ]
+    }
+  ]
+}

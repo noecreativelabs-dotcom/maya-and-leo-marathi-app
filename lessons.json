@@ -1,5 +1,5 @@
 {
-  "app_version": "3.5.4",
+  "app_version": "3.6.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -158,6 +158,20 @@
       "asset_base": "books/marathi-11-obstacle-course/",
       "cover_image": "books/marathi-11-obstacle-course/assets/scenes/cover.jpg",
       "description": "Season 2 begins! Join Maya, Leo, Bird, and loophole-master Silly Duck on a sunny backyard obstacle course—stones, cushions, a slide, and a ball toss with real spoken Marathi like तुला जमतंय! and आणि बदक?!"
+    },
+    {
+      "id": "marathi-12-pretend-cafe",
+      "book_number": 12,
+      "status": "available",
+      "title_mr": "माया आणि लिओचं छोटं हॉटेल!",
+      "title_translit": "Maya Aani Leocha Chhota Hotel!",
+      "title_en": "Maya & Leo's Pretend Cafe",
+      "word_count": 20,
+      "spread_count": 10,
+      "data_path": "books/marathi-12-pretend-cafe/book_data.json",
+      "asset_base": "books/marathi-12-pretend-cafe/",
+      "cover_image": "books/marathi-12-pretend-cafe/assets/scenes/cover.jpg",
+      "description": "Season 2, Book 2! Maya and Leo open a sunny backyard pretend cafe for calm Bird and picky Silly Duck—hot milk, a sour lemon bite, a sweet overload, and a cozy cooled-milk payoff with real spoken Marathi like तुम्हाला काय हवंय? and आई गं!"
     }
   ]
 }
