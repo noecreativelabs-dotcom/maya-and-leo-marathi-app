@@ -1,5 +1,5 @@
 {
-  "app_version": "3.5.0",
+  "app_version": "3.5.1",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -157,7 +157,7 @@
       "data_path": "books/marathi-11-obstacle-course/book_data.json",
       "asset_base": "books/marathi-11-obstacle-course/",
       "cover_image": "books/marathi-11-obstacle-course/assets/scenes/cover.jpg",
-      "description": "Season 2 begins! Join Maya, Leo, Aai, Bird, and copycat Silly Duck on a sunny backyard obstacle course—practicing speaking-first Marathi movement verbs and catchy chunks like मी पण! and थांब जरा!"
+      "description": "Season 2 begins! Join Maya, Leo, Bird, and loophole-master Silly Duck on a sunny backyard obstacle course—stones, cushions, a slide, and a ball toss with real spoken Marathi like तुला जमतंय! and आणि बदक?!"
     }
   ]
 }
