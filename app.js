@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.6.0"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.6.1"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -84,6 +84,10 @@
     vocabAuto: false,
     vocabAutoTimer: null,
     vocabHeardTimer: null,
+    vocabActiveSide: 0,
+    vocabSeq: 0,
+    vocabPairTimer: null,
+    vocabRenderedCardKey: "",
     storyIndex: 0,
     storyPickedType: null, // null | 'routine' | 'comedy'
     quizLevel: "1", // "1" Word Choice | "2" Build a Sentence | "3" Marathi Script
@@ -620,7 +624,10 @@
   function buildDefaultReplayForCurrentView() {
     if (state.view === "vocab") {
       const card = state.vocabCards[state.vocabIndex];
-      return card ? () => speakVocabCard(card, true) : null;
+      if (!card) return null;
+      return Array.isArray(card.pairSides) && card.pairSides.length >= 2
+        ? () => speakVocabCard(card, true, state.vocabActiveSide)
+        : () => speakVocabCard(card, true);
     }
     if (state.view === "script") {
       const sl = getActiveScriptLesson();
@@ -807,6 +814,47 @@
     }
   }
 
+  function markVocabCardHeard(lessonId, card) {
+    if (!lessonId || !card) return;
+    const slugs = Array.isArray(card.bookSlugs) && card.bookSlugs.length ? card.bookSlugs : [card.audio_slug];
+    slugs.forEach((slug) => markVocabWordHeard(lessonId, slug));
+  }
+
+  function getActiveVocabTarget(card) {
+    if (!card) return null;
+    if (Array.isArray(card.pairSides) && card.pairSides.length) {
+      return card.pairSides[state.vocabActiveSide] || card.pairSides[card.defaultSideIdx || 0] || card.pairSides[0];
+    }
+    return card;
+  }
+
+  function clearVocabPairTimer() {
+    if (state.vocabPairTimer) {
+      clearTimeout(state.vocabPairTimer);
+      state.vocabPairTimer = null;
+    }
+  }
+
+  function highlightPairTile(sideIdx) {
+    document.querySelectorAll("#vocab-pair-grid .vocab-pair-tile").forEach((el, idx) => {
+      el.classList.toggle("is-speaking", sideIdx === idx);
+    });
+  }
+
+  function syncVocabPairSelection(card) {
+    if (!card || !Array.isArray(card.pairSides)) return;
+    document.querySelectorAll("#vocab-pair-grid .vocab-pair-tile").forEach((el, idx) => {
+      const selected = idx === state.vocabActiveSide;
+      el.classList.toggle("is-selected", selected);
+      el.setAttribute("aria-pressed", String(selected));
+    });
+    const practiceBtn = document.getElementById("btn-vocab-practice");
+    const active = getActiveVocabTarget(card);
+    if (practiceBtn && active) {
+      practiceBtn.innerHTML = `<span aria-hidden="true">&#127908;</span> Say It &middot; ${escapeHtml(active.mr)}`;
+    }
+  }
+
   function syncVocabAutoBtn() {
     const btn = document.getElementById("btn-vocab-autoplay");
     if (!btn) return;
@@ -821,6 +869,9 @@
   }
 
   function stopVocabAutoplay(silent) {
+    state.vocabSeq += 1;
+    clearVocabPairTimer();
+    highlightPairTile(-1);
     if (state.vocabAutoTimer) {
       clearTimeout(state.vocabAutoTimer);
       state.vocabAutoTimer = null;
@@ -849,29 +900,34 @@
     state.onAudioPlayBlocked = () => {
       if (state.vocabAuto) stopVocabAutoplay();
     };
+    const afterCardDone = () => {
+      if (!state.vocabAuto || state.view !== "vocab" || state.vocabIndex !== stepIdx) return;
+      markVocabCardHeard(lessonId, card);
+      if (cardEl) cardEl.classList.add("is-echo-pause");
+      if (state.vocabAutoTimer) clearTimeout(state.vocabAutoTimer);
+      state.vocabAutoTimer = setTimeout(() => {
+        state.vocabAutoTimer = null;
+        if (cardEl) cardEl.classList.remove("is-echo-pause");
+        if (!state.vocabAuto || state.view !== "vocab") return;
+        if (state.vocabIndex < state.vocabCards.length - 1) {
+          state.vocabIndex += 1;
+          renderVocabCard(false, true);
+          playVocabAutoStep();
+        } else {
+          stopVocabAutoplay();
+          finishActivityWithReveal({ mode: "vocab" });
+        }
+      }, 1600);
+    };
+    if (Array.isArray(card.pairSides) && card.pairSides.length >= 2) {
+      speakVocabCard(card, true, null, afterCardDone);
+      return;
+    }
     playMarathiAudio(
       card.audio_slug,
       card.mr,
       document.getElementById("btn-vocab-speak"),
-      () => {
-        if (!state.vocabAuto || state.view !== "vocab" || state.vocabIndex !== stepIdx) return;
-        markVocabWordHeard(lessonId, card.audio_slug);
-        if (cardEl) cardEl.classList.add("is-echo-pause");
-        if (state.vocabAutoTimer) clearTimeout(state.vocabAutoTimer);
-        state.vocabAutoTimer = setTimeout(() => {
-          state.vocabAutoTimer = null;
-          if (cardEl) cardEl.classList.remove("is-echo-pause");
-          if (!state.vocabAuto || state.view !== "vocab") return;
-          if (state.vocabIndex < state.vocabCards.length - 1) {
-            state.vocabIndex += 1;
-            renderVocabCard(false, true);
-            playVocabAutoStep();
-          } else {
-            stopVocabAutoplay();
-            finishActivityWithReveal({ mode: "vocab" });
-          }
-        }, 1600);
-      },
+      afterCardDone,
       null,
       { forceRestart: true }
     );
@@ -899,23 +955,108 @@
     playVocabAutoStep();
   }
 
-  function speakVocabCard(card, forceRestart) {
+  function speakVocabCard(card, forceRestart, singleSideIdx, onSequenceDone) {
     if (!card) return;
     const lessonId = state.activeLessonMeta && state.activeLessonMeta.id;
     const speakBtn = document.getElementById("btn-vocab-speak");
+    clearVocabPairTimer();
+    highlightPairTile(-1);
+
+    if (Array.isArray(card.pairSides) && card.pairSides.length >= 2) {
+      const mySeq = (state.vocabSeq += 1);
+      const hasSingleSide = singleSideIdx === 0 || singleSideIdx === 1;
+      if (hasSingleSide) {
+        const side = card.pairSides[singleSideIdx];
+        highlightPairTile(singleSideIdx);
+        const started = playMarathiAudio(
+          side.audio_slug,
+          side.mr,
+          speakBtn,
+          () => {
+            if (state.vocabSeq !== mySeq) return;
+            highlightPairTile(-1);
+            if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
+              markVocabCardHeard(lessonId, card);
+            }
+            if (typeof onSequenceDone === "function") onSequenceDone();
+          },
+          null,
+          { forceRestart: Boolean(forceRestart) }
+        );
+        if (started && !onSequenceDone) {
+          armCalmGate({
+            kind: "short",
+            buttonIds: ["btn-vocab-next", "btn-vocab-prev"],
+            replayFn: () => speakVocabCard(card, true, singleSideIdx),
+          });
+        }
+        return;
+      }
+
+      const side0 = card.pairSides[0];
+      const side1 = card.pairSides[1];
+      highlightPairTile(0);
+      const started = playMarathiAudio(
+        side0.audio_slug,
+        side0.mr,
+        speakBtn,
+        () => {
+          if (state.vocabSeq !== mySeq || state.view !== "vocab" || state.vocabCards[state.vocabIndex] !== card) {
+            highlightPairTile(-1);
+            return;
+          }
+          highlightPairTile(-1);
+          state.vocabPairTimer = setTimeout(() => {
+            state.vocabPairTimer = null;
+            if (state.vocabSeq !== mySeq || state.view !== "vocab" || state.vocabCards[state.vocabIndex] !== card) {
+              highlightPairTile(-1);
+              return;
+            }
+            highlightPairTile(1);
+            playMarathiAudio(
+              side1.audio_slug,
+              side1.mr,
+              speakBtn,
+              () => {
+                if (state.vocabSeq !== mySeq) return;
+                highlightPairTile(-1);
+                if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
+                  markVocabCardHeard(lessonId, card);
+                }
+                if (typeof onSequenceDone === "function") onSequenceDone();
+              },
+              null,
+              { forceRestart: true }
+            );
+          }, 500);
+        },
+        null,
+        { forceRestart: Boolean(forceRestart) }
+      );
+      if (started && !onSequenceDone) {
+        armCalmGate({
+          kind: "short",
+          buttonIds: ["btn-vocab-next", "btn-vocab-prev"],
+          replayFn: () => speakVocabCard(card, true),
+        });
+      }
+      return;
+    }
+
     const started = playMarathiAudio(
       card.audio_slug,
       card.mr,
       speakBtn,
       () => {
         if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
-          markVocabWordHeard(lessonId, card.audio_slug);
+          markVocabCardHeard(lessonId, card);
         }
+        if (typeof onSequenceDone === "function") onSequenceDone();
       },
       null,
       { forceRestart: Boolean(forceRestart) }
     );
-    if (started) {
+    if (started && !onSequenceDone) {
       armCalmGate({
         kind: "short",
         buttonIds: ["btn-vocab-next", "btn-vocab-prev"],
@@ -1762,20 +1903,70 @@
     });
   }
 
-  // ---------- View 2: Stage 1 Single-Image Vocab Cards ----------
+  // ---------- View 2: Stage 1 Single-Image & Opposite-Pair Vocab Cards ----------
   function buildVocabDeck() {
     if (!state.bookData) return;
+    const bySlug = {};
+    state.bookData.spreads.forEach((sp) => {
+      if (sp.routine_word && sp.routine_word.audio_slug) {
+        bySlug[sp.routine_word.audio_slug] = {
+          type: "routine",
+          pageNumber: sp.page_number,
+          ...sp.routine_word,
+        };
+      }
+      if (sp.comedy_word && sp.comedy_word.audio_slug) {
+        bySlug[sp.comedy_word.audio_slug] = {
+          type: "comedy",
+          pageNumber: sp.page_number,
+          ...sp.comedy_word,
+        };
+      }
+    });
+
     const all = [];
     state.bookData.spreads.forEach((sp) => {
-      all.push({
-        type: "routine",
-        pageNumber: sp.page_number,
-        ...sp.routine_word,
-      });
-      all.push({
-        type: "comedy",
-        pageNumber: sp.page_number,
-        ...sp.comedy_word,
+      [
+        { type: "routine", w: sp.routine_word },
+        { type: "comedy", w: sp.comedy_word },
+      ].forEach(({ type, w }) => {
+        if (!w || w.skip_vocab === true) return;
+        const entry = { type, pageNumber: sp.page_number, ...w };
+        if (w.paired_into_slug && state.vocabFilter === "all") {
+          return;
+        }
+        if (w.opposite_word && typeof w.opposite_word === "object") {
+          const opp = { type: "opposite", pageNumber: sp.page_number, ...w.opposite_word };
+          const oppLeft = opp.position === "left";
+          const pairSides = oppLeft ? [opp, entry] : [entry, opp];
+          all.push({
+            ...entry,
+            pairSides,
+            defaultSideIdx: oppLeft ? 1 : 0,
+            bookSlugs: [entry.audio_slug],
+          });
+        } else if (w.pair_with_slug && bySlug[w.pair_with_slug]) {
+          const partner = bySlug[w.pair_with_slug];
+          all.push({
+            ...entry,
+            pairSides: [entry, partner],
+            defaultSideIdx: 0,
+            bookSlugs: [entry.audio_slug, partner.audio_slug],
+          });
+        } else if (w.paired_into_slug && bySlug[w.paired_into_slug]) {
+          const owner = bySlug[w.paired_into_slug];
+          all.push({
+            ...entry,
+            pairSides: [owner, entry],
+            defaultSideIdx: 1,
+            bookSlugs: [owner.audio_slug, entry.audio_slug],
+          });
+        } else {
+          all.push({
+            ...entry,
+            bookSlugs: [entry.audio_slug],
+          });
+        }
       });
     });
 
@@ -1793,7 +1984,15 @@
   }
 
   function syncFilterButtons() {
-    const totalWords = state.bookData && state.bookData.spreads ? state.bookData.spreads.length * 2 : 20;
+    const totalWords =
+      state.bookData && state.bookData.spreads
+        ? state.bookData.spreads.reduce((sum, sp) => {
+            let n = 0;
+            if (sp.routine_word && sp.routine_word.skip_vocab !== true) n += 1;
+            if (sp.comedy_word && sp.comedy_word.skip_vocab !== true) n += 1;
+            return sum + n;
+          }, 0)
+        : 20;
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       if (btn.dataset.filter === "all") btn.textContent = `All ${totalWords}`;
       const active = btn.dataset.filter === state.vocabFilter;
@@ -1802,9 +2001,13 @@
     });
   }
 
-  function renderVocabCard(autoSpeak, fromAutoListen) {
+  function renderVocabCard(autoSpeak, fromAutoListen, opts) {
     const card = state.vocabCards[state.vocabIndex];
     if (!card) return;
+    const preserveSide = Boolean(opts && opts.preserveSide);
+    state.vocabSeq += 1;
+    clearVocabPairTimer();
+    highlightPairTile(-1);
     stopPractice("vocab");
     if (state.vocabHeardTimer) {
       clearTimeout(state.vocabHeardTimer);
@@ -1812,32 +2015,129 @@
     }
 
     const lessonId = state.activeLessonMeta.id;
-    if (state.calmPace === "off" && !fromAutoListen) {
-      markVocabWordHeard(lessonId, card.audio_slug);
+    const isPair = Array.isArray(card.pairSides) && card.pairSides.length >= 2;
+    const cardKey = `${lessonId}::${state.vocabFilter}::${card.audio_slug}`;
+    if (!preserveSide || state.vocabRenderedCardKey !== cardKey) {
+      state.vocabActiveSide = isPair ? (typeof card.defaultSideIdx === "number" ? card.defaultSideIdx : 0) : 0;
+      state.vocabRenderedCardKey = cardKey;
     }
+
+    if (state.calmPace === "off" && !fromAutoListen) {
+      markVocabCardHeard(lessonId, card);
+    }
+
+    const stageEl = document.querySelector("#view-vocab .vocab-stage");
+    if (stageEl) stageEl.classList.toggle("is-pair-card", isPair);
 
     const badge = document.getElementById("vocab-badge");
     badge.textContent = card.type === "routine" ? "Routine" : "Silly Duck";
     badge.className = `word-badge ${card.type === "routine" ? "badge-routine" : "badge-comedy"}`;
 
+    const pairBadge = document.getElementById("vocab-pair-badge");
+    if (pairBadge) pairBadge.classList.toggle("hidden", !isPair);
+
     document.getElementById("vocab-counter").textContent = `${state.vocabIndex + 1} / ${state.vocabCards.length}`;
 
-    const img = document.getElementById("vocab-img");
-    img.src = resolveAsset(card.vocab_card_image);
-    img.alt = card.en;
+    const singleWrap = document.getElementById("vocab-single-wrap");
+    const pairWrap = document.getElementById("vocab-pair-wrap");
+    const pairGrid = document.getElementById("vocab-pair-grid");
+    const practiceBtn = document.getElementById("btn-vocab-practice");
 
-    const mrEl = document.getElementById("vocab-mr");
-    mrEl.textContent = card.mr;
-    mrEl.classList.toggle("comedy-ink", card.type === "comedy");
+    if (isPair) {
+      if (singleWrap) singleWrap.classList.add("hidden");
+      if (pairWrap) pairWrap.classList.remove("hidden");
+      if (pairGrid) {
+        pairGrid.innerHTML = "";
+        card.pairSides.forEach((side, idx) => {
+          const tile = document.createElement("div");
+          const isSelected = idx === state.vocabActiveSide;
+          tile.className = `vocab-pair-tile pair-side-${side.type || "routine"}${isSelected ? " is-selected" : ""}`;
+          tile.setAttribute("role", "button");
+          tile.setAttribute("tabindex", "0");
+          tile.setAttribute("aria-pressed", String(isSelected));
+          tile.setAttribute("aria-label", `${side.en} — ${side.mr}`);
 
-    const phEl = document.getElementById("vocab-phonetic");
-    const enEl = document.getElementById("vocab-en");
-    const sepEl = document.getElementById("vocab-meta-sep");
-    phEl.textContent = card.phonetic;
-    enEl.textContent = card.en;
-    phEl.classList.toggle("hidden", !state.showPhonetic);
-    enEl.classList.toggle("hidden", !state.showEnglish);
-    sepEl.classList.toggle("hidden", !(state.showPhonetic && state.showEnglish));
+          const imgWrap = document.createElement("div");
+          imgWrap.className = "vocab-pair-img-wrap";
+          const imgEl = document.createElement("img");
+          imgEl.className = "vocab-pair-img";
+          imgEl.src = resolveAsset(side.vocab_card_image);
+          imgEl.alt = side.en;
+          imgWrap.appendChild(imgEl);
+
+          const wordEl = document.createElement("div");
+          wordEl.className = "vocab-pair-word";
+          wordEl.textContent = side.mr;
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "vocab-pair-meta";
+          const phEl = document.createElement("span");
+          phEl.className = `vocab-pair-ph${state.showPhonetic ? "" : " hidden"}`;
+          phEl.textContent = side.phonetic;
+          const dotEl = document.createElement("span");
+          dotEl.className = `vocab-pair-dot${state.showPhonetic && state.showEnglish ? "" : " hidden"}`;
+          dotEl.textContent = "·";
+          const enEl = document.createElement("span");
+          enEl.className = `vocab-pair-en${state.showEnglish ? "" : " hidden"}`;
+          enEl.textContent = side.en;
+          metaEl.append(phEl, dotEl, enEl);
+
+          const miniSpeak = document.createElement("button");
+          miniSpeak.type = "button";
+          miniSpeak.className = "vocab-pair-speak-btn";
+          miniSpeak.setAttribute("aria-label", `Listen to ${side.en}`);
+          miniSpeak.innerHTML = '<span aria-hidden="true">&#128266;</span>';
+
+          const selectAndPlaySide = () => {
+            stopVocabAutoplay();
+            state.vocabActiveSide = idx;
+            syncVocabPairSelection(card);
+            speakVocabCard(card, true, idx);
+            if (state.activeLessonMeta && window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
+              window.MayaLeoJourney.recordEffort(`vw:${state.activeLessonMeta.id}:${side.audio_slug}`);
+            }
+          };
+
+          miniSpeak.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            selectAndPlaySide();
+          });
+          tile.addEventListener("click", selectAndPlaySide);
+          tile.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              selectAndPlaySide();
+            }
+          });
+
+          tile.append(imgWrap, wordEl, metaEl, miniSpeak);
+          pairGrid.appendChild(tile);
+        });
+      }
+      syncVocabPairSelection(card);
+    } else {
+      if (singleWrap) singleWrap.classList.remove("hidden");
+      if (pairWrap) pairWrap.classList.add("hidden");
+      if (pairGrid) pairGrid.innerHTML = "";
+      if (practiceBtn) practiceBtn.innerHTML = '<span aria-hidden="true">&#127908;</span> Say It';
+
+      const img = document.getElementById("vocab-img");
+      img.src = resolveAsset(card.vocab_card_image);
+      img.alt = card.en;
+
+      const mrEl = document.getElementById("vocab-mr");
+      mrEl.textContent = card.mr;
+      mrEl.classList.toggle("comedy-ink", card.type === "comedy");
+
+      const phEl = document.getElementById("vocab-phonetic");
+      const enEl = document.getElementById("vocab-en");
+      const sepEl = document.getElementById("vocab-meta-sep");
+      phEl.textContent = card.phonetic;
+      enEl.textContent = card.en;
+      phEl.classList.toggle("hidden", !state.showPhonetic);
+      enEl.classList.toggle("hidden", !state.showEnglish);
+      sepEl.classList.toggle("hidden", !(state.showPhonetic && state.showEnglish));
+    }
 
     document.getElementById("btn-vocab-prev").disabled = state.vocabIndex === 0;
     const isLast = state.vocabIndex === state.vocabCards.length - 1;
@@ -1862,18 +2162,18 @@
           state.vocabHeardTimer = setTimeout(() => {
             state.vocabHeardTimer = null;
             if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
-              markVocabWordHeard(lessonId, card.audio_slug);
+              markVocabCardHeard(lessonId, card);
             }
           }, 1500);
         } else {
-          markVocabWordHeard(lessonId, card.audio_slug);
+          markVocabCardHeard(lessonId, card);
         }
       }
     } else if (!fromAutoListen && isCalmPaceOn()) {
       state.vocabHeardTimer = setTimeout(() => {
         state.vocabHeardTimer = null;
         if (state.view === "vocab" && state.vocabCards[state.vocabIndex] === card) {
-          markVocabWordHeard(lessonId, card.audio_slug);
+          markVocabCardHeard(lessonId, card);
         }
       }, 1500);
     }
@@ -4051,6 +4351,7 @@
             { type: "routine", w: sp.routine_word },
             { type: "comedy", w: sp.comedy_word },
           ].forEach(({ type, w }) => {
+            if (!w || w.skip_vocab === true) return;
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = `wall-chip ${type}`;
@@ -4380,9 +4681,10 @@
       stopVocabAutoplay();
       const card = state.vocabCards[state.vocabIndex];
       if (card) {
+        const target = getActiveVocabTarget(card) || card;
         speakVocabCard(card, false);
         if (state.activeLessonMeta && window.MayaLeoJourney && typeof window.MayaLeoJourney.recordEffort === "function") {
-          window.MayaLeoJourney.recordEffort(`vw:${state.activeLessonMeta.id}:${card.audio_slug}`);
+          window.MayaLeoJourney.recordEffort(`vw:${state.activeLessonMeta.id}:${target.audio_slug}`);
         }
       }
     };
@@ -4772,10 +5074,11 @@
       stopVocabAutoplay();
       const card = state.vocabCards[state.vocabIndex];
       if (!card) return;
+      const target = getActiveVocabTarget(card) || card;
       toggleUnifiedPractice("vocab", {
-        mr: card.mr,
-        phonetic: card.phonetic,
-        audio_slug: card.audio_slug,
+        mr: target.mr,
+        phonetic: target.phonetic,
+        audio_slug: target.audio_slug,
       });
     });
     document.getElementById("btn-vocab-compare").addEventListener("click", () => playCompareMeThenNarrator("vocab"));
@@ -4871,7 +5174,7 @@
   }
 
   function refreshCurrentView() {
-    if (state.view === "vocab") renderVocabCard(false);
+    if (state.view === "vocab") renderVocabCard(false, false, { preserveSide: true });
     else if (state.view === "script") renderScriptView(false);
     else if (state.view === "story") renderStoryPage(false);
     else if (state.view === "readaloud") renderReadaloudPage(false);

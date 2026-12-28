@@ -84,7 +84,17 @@
         "en": "Ready",
         "audio_slug": "mr_01_tayar",
         "vocab_card_image": "assets/vocab_cards/card_01_tayar.jpg",
-        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) and Leo (strictly one head shorter, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) standing side by side at a flat tan garden starting stone on sunny green grass with eager smiling faces, ready to play, full bodies head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) and Leo (strictly one head shorter, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) standing poised right behind a crisp white chalk starting line on sunny green grass, ALL outdoor sneakers snugly on, knees slightly bent, leaning eagerly forward in an athletic 'on your marks, ready!' start-line stance with determined happy smiles, full bodies head-to-sneakers on #FAF5EB cream watercolor paper, zero text, zero numbers",
+        "opposite_word": {
+          "mr": "तयार नाही",
+          "translit": "Tayār nāhī",
+          "phonetic": "ta-yaar naa-hee",
+          "en": "Not ready",
+          "audio_slug": "opp_01_tayar_nahi",
+          "vocab_card_image": "assets/vocab_cards/card_01_tayar_nahi.jpg",
+          "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans) sitting down on sunny green grass looking down intently, wearing ONE navy-and-cream outdoor sneaker on his left foot while his right foot wears a clean cream-and-navy striped sock and the matching right navy-and-cream outdoor sneaker sits unlaced beside him on the grass, both hands busy trying to pull his shoe on, mild hurried playful face, clearly NOT ready to start yet, on #FAF5EB cream watercolor paper, zero text, zero numbers",
+          "position": "left"
+        }
       },
       "comedy_word": {
         "mr": "पुढे",
@@ -93,7 +103,17 @@
         "en": "Forward / Ahead",
         "audio_slug": "mr_01_pudhe",
         "vocab_card_image": "assets/vocab_cards/card_01_pudhe.jpg",
-        "vocab_card_visual": "Full-body plump white Silly Duck (bare head, curly top feather, bright orange bill and webbed feet, rosy cheeks) stepping eagerly forward from one flat tan stepping stone onto the next tan stepping stone ahead on sunny green grass, soft gentle breeze lines behind it, #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Side-profile full-body scene on sunny green grass with 3 flat tan oval stepping stones in a neat left-to-right row: Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) stands calmly on the MIDDLE stepping stone facing RIGHTWARD, while plump white bare-headed Silly Duck (bright orange bill and webbed feet, rosy cheeks, 1 curly top feather) marches proudly AHEAD / IN FRONT OF Leo onto the RIGHT/FRONT stepping stone leading the way rightward with chest puffed out, full bodies head-to-feet on #FAF5EB cream watercolor paper, zero text, zero arrows",
+        "opposite_word": {
+          "mr": "मागे",
+          "translit": "Māge",
+          "phonetic": "maa-gay",
+          "en": "Behind / Back",
+          "audio_slug": "opp_01_mage",
+          "vocab_card_image": "assets/vocab_cards/card_01_mage.jpg",
+          "vocab_card_visual": "Side-profile full-body scene on sunny green grass with 3 flat tan oval stepping stones in a neat left-to-right row: Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) stands calmly on the MIDDLE stepping stone facing RIGHTWARD, while plump white bare-headed Silly Duck (bright orange bill and webbed feet, rosy cheeks, 1 curly top feather) stands BEHIND Leo's back on the LEFT/BACK stepping stone peeking eagerly forward rightward, full bodies head-to-feet on #FAF5EB cream watercolor paper, zero text, zero arrows",
+          "position": "left"
+        }
       },
       "interactive_quiz": {
         "question_en": "A new game is ready in the backyard! What does Maya say to start the game?",
@@ -292,7 +312,8 @@
         "en": "Slowly",
         "audio_slug": "mr_02_halu_halu",
         "vocab_card_image": "assets/vocab_cards/card_02_halu_halu.jpg",
-        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) stepping calmly, gently, and slowly across two flat tan stepping stones on green grass with a peaceful balanced smile and arms out slightly for balance, plus a tiny friendly garden snail gliding peacefully on the grass beside the first stone, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) stepping calmly, gently, and slowly across two flat tan stepping stones on green grass with a peaceful balanced smile and arms out slightly for balance, plus a tiny friendly garden snail gliding peacefully on the grass beside the first stone, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text",
+        "pair_with_slug": "mr_06_patkan"
       },
       "comedy_word": {
         "mr": "डगमगणे",
@@ -301,7 +322,17 @@
         "en": "To Wobble",
         "audio_slug": "mr_02_dagmagne",
         "vocab_card_image": "assets/vocab_cards/card_02_dagmagne.jpg",
-        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) balancing upright on ONE navy-and-cream sneaker atop a flat tan stepping stone on grass, other knee lifted slightly, both arms stretched wide in a playful safe upright wobble, surprised happy grinning face, subtle curved wobble arcs beside his hands, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) balancing upright on ONE navy-and-cream sneaker atop a flat tan stepping stone on grass, other knee lifted slightly, both arms stretched wide in a playful safe upright wobble, surprised happy grinning face, subtle curved wobble arcs beside his hands, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text",
+        "opposite_word": {
+          "mr": "स्थिर",
+          "translit": "Sthir",
+          "phonetic": "sthir",
+          "en": "Steady",
+          "audio_slug": "opp_02_sthir",
+          "vocab_card_image": "assets/vocab_cards/card_02_sthir.jpg",
+          "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) standing completely calm, upright, and rock-steady with BOTH navy-and-cream outdoor sneakers planted squarely flat atop a tan stepping stone on sunny green grass, arms relaxed calmly at his sides, peaceful confident smile, full body head-to-sneakers on #FAF5EB cream watercolor paper, zero wobble lines, zero text, zero numbers",
+          "position": "left"
+        }
       },
       "interactive_quiz": {
         "question_en": "How is Maya going across the stepping stones?",
@@ -488,7 +519,8 @@
         "en": "Carefully / Properly",
         "audio_slug": "mr_03_neet",
         "vocab_card_image": "assets/vocab_cards/card_03_neet.jpg",
-        "vocab_card_visual": "Soft 2-part side-by-side watercolor contrast composition on warm #FAF5EB cream paper separated by a delicate vertical cream-and-sand watercolor divider (NO harsh black border, STRICTLY ZERO text, ZERO letters, ZERO digits/numbers, ZERO X or checkmark symbols!). LEFT SMALLER MUTED VIGNETTE (~38% width, paler washed-out tones): Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) rushing off-balance in a crooked, tipped one-foot wobble on a tilted tan stepping stone with arms flailing slightly and subtle wobbly motion curls. RIGHT LARGER BRIGHT FOCAL PANEL (~58% width, rich warm sunlit watercolor tones): the exact same Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) calm, upright, and focused with steady balanced arms gently out, placing BOTH navy-and-cream outdoor sneakers carefully and squarely centered atop two neatly aligned flat tan stepping stones on green grass, calm proud smile. Full bodies head-to-sneakers on both sides, no indoor socks, no text, no symbols."
+        "vocab_card_visual": "Soft 2-part side-by-side watercolor contrast composition on warm #FAF5EB cream paper separated by a delicate vertical cream-and-sand watercolor divider (NO harsh black border, STRICTLY ZERO text, ZERO letters, ZERO digits/numbers, ZERO X or checkmark symbols!). LEFT SMALLER MUTED VIGNETTE (~38% width, paler washed-out tones): Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) rushing off-balance in a crooked, tipped one-foot wobble on a tilted tan stepping stone with arms flailing slightly and subtle wobbly motion curls. RIGHT LARGER BRIGHT FOCAL PANEL (~58% width, rich warm sunlit watercolor tones): the exact same Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) calm, upright, and focused with steady balanced arms gently out, placing BOTH navy-and-cream outdoor sneakers carefully and squarely centered atop two neatly aligned flat tan stepping stones on green grass, calm proud smile. Full bodies head-to-sneakers on both sides, no indoor socks, no text, no symbols.",
+        "skip_vocab": true
       },
       "comedy_word": {
         "mr": "गिरकी",
@@ -1097,7 +1129,8 @@
         "en": "Quickly",
         "audio_slug": "mr_06_patkan",
         "vocab_card_image": "assets/vocab_cards/card_06_patkan.jpg",
-        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) dashing briskly rightward in a quick hurried jog leaning forward eagerly with a cheerful grin and soft breezy curved motion lines trailing behind him on green grass, full body head-to-sneakers (NO floating disembodied shoes!) on #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) dashing briskly rightward in a quick hurried jog leaning forward eagerly with a cheerful grin and soft breezy curved motion lines trailing behind him on green grass, full body head-to-sneakers (NO floating disembodied shoes!) on #FAF5EB cream watercolor paper, no text",
+        "paired_into_slug": "mr_02_halu_halu"
       },
       "interactive_quiz": {
         "question_en": "Where did the ball go when Maya tossed it carefully?",
@@ -1273,7 +1306,17 @@
         "en": "Again",
         "audio_slug": "mr_07_punha",
         "vocab_card_image": "assets/vocab_cards/card_07_punha.jpg",
-        "vocab_card_visual": "Soft 2-step left-to-right watercolor sequence composition on warm #FAF5EB cream paper separated by a delicate vertical cream divider (NO harsh black border, STRICTLY ZERO text, ZERO letters, ZERO digits/numbers, ZERO X or checkmark symbols!). LEFT FIRST-TRY MINI-SCENE (~38% width, slightly softer muted tones): Leo's coral-and-cream striped soft rubber ball bouncing off the rim of a woven wicker basket and landing on the green grass OUTSIDE the basket with a soft pale-coral dotted bounce curve (Leo looking mildly surprised nearby in cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers). Connecting ACROSS the divider near the top: ONE warm golden-sage curved watercolor replay arrow curving gracefully from the left panel into the right panel! RIGHT MAIN FOCAL SCENE (~58% width, rich warm sunlit watercolor tones): the exact same Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) smiling calmly and steadily tossing a coral-and-cream striped ball AGAIN along a smooth neat sage-green round-dotted arc straight INTO the center of the woven wicker basket on green grass. Full bodies head-to-sneakers on both sides, no indoor socks, no text, no digits."
+        "vocab_card_visual": "Soft 2-step left-to-right watercolor sequence composition on warm #FAF5EB cream paper separated by a delicate vertical cream divider (NO harsh black border, STRICTLY ZERO text, ZERO letters, ZERO digits/numbers, ZERO X or checkmark symbols!). LEFT FIRST-TRY MINI-SCENE (~38% width, slightly softer muted tones): Leo's coral-and-cream striped soft rubber ball bouncing off the rim of a woven wicker basket and landing on the green grass OUTSIDE the basket with a soft pale-coral dotted bounce curve (Leo looking mildly surprised nearby in cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers). Connecting ACROSS the divider near the top: ONE warm golden-sage curved watercolor replay arrow curving gracefully from the left panel into the right panel! RIGHT MAIN FOCAL SCENE (~58% width, rich warm sunlit watercolor tones): the exact same Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) smiling calmly and steadily tossing a coral-and-cream striped ball AGAIN along a smooth neat sage-green round-dotted arc straight INTO the center of the woven wicker basket on green grass. Full bodies head-to-sneakers on both sides, no indoor socks, no text, no digits.",
+        "opposite_word": {
+          "mr": "एकदा",
+          "translit": "Ekdā",
+          "phonetic": "ayk-daa",
+          "en": "Once",
+          "audio_slug": "opp_07_ekda",
+          "vocab_card_image": "assets/vocab_cards/card_07_ekda.jpg",
+          "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) standing calmly on sunny green grass gently tossing ONE coral-and-cream striped rubber ball along a single smooth neat sage-green round-dotted arc straight INTO a low woven wicker basket on green grass, calm happy smile, generous airy margins, full body head-to-sneakers on #FAF5EB cream watercolor paper, strictly ONE panel (no divider, no replay arrow), zero text, zero digits",
+          "position": "left"
+        }
       },
       "comedy_word": {
         "mr": "शाब्बास!",
@@ -1681,7 +1724,17 @@
         "en": "To Succeed / Manage",
         "audio_slug": "mr_09_jamne",
         "vocab_card_image": "assets/vocab_cards/card_09_jamne.jpg",
-        "vocab_card_visual": "Standalone plump white Silly Duck (bare head, curly top feather) sitting triumphantly inside a woven wicker basket right beside a coral-and-cream striped ball raising both wings high (kept clean from card_09_mala_pan_jamla.jpg) on #FAF5EB cream watercolor paper, no text"
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) beaming with huge proud joyful smile and BOTH arms raised high in triumph right beside a low woven wicker basket on sunny green grass with ONE coral-and-cream striped soft rubber ball resting squarely INSIDE the open wicker basket (optional 3-4 tiny soft warm golden celebratory dots above basket), full body head-to-sneakers on #FAF5EB cream watercolor paper, zero text, zero numbers",
+        "opposite_word": {
+          "mr": "चुकणे",
+          "translit": "Chukaṇe",
+          "phonetic": "chuk-nay",
+          "en": "To Miss",
+          "audio_slug": "opp_09_chukne",
+          "vocab_card_image": "assets/vocab_cards/card_09_chukne.jpg",
+          "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) on sunny green grass looking mildly surprised with a cute playful 'oops!' open-mouth expression after tossing ONE coral-and-cream striped soft rubber ball along a high coral-orange round-dotted arc that overshoots PAST a low woven wicker basket and lands bouncing unmistakably OUTSIDE on the green grass to the right of the basket (empty basket!), full body head-to-sneakers on #FAF5EB cream watercolor paper, zero arrowheads, zero text, zero numbers",
+          "position": "left"
+        }
       },
       "interactive_quiz": {
         "question_en": "Seeing Duck's silly trick, what do Maya and Leo do?",

@@ -1,5 +1,5 @@
 {
-  "app_version": "3.6.0",
+  "app_version": "3.6.1",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -152,7 +152,7 @@
       "title_mr": "अंगणातला मजेदार खेळ!",
       "title_translit": "Angnaatlaa Majaydaar Khayl!",
       "title_en": "The Backyard Obstacle Course",
-      "word_count": 20,
+      "word_count": 19,
       "spread_count": 10,
       "data_path": "books/marathi-11-obstacle-course/book_data.json",
       "asset_base": "books/marathi-11-obstacle-course/",

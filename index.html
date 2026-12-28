@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=3.6.0" />
+  <link rel="stylesheet" href="styles.css?v=3.6.1" />
 </head>
 <body>
   <div class="paper-shell">
@@ -162,20 +162,26 @@
           <article id="vocab-card" class="vocab-card" aria-live="polite">
             <div class="vocab-card-meta">
               <span id="vocab-badge" class="word-badge badge-routine">Routine</span>
+              <span id="vocab-pair-badge" class="word-badge badge-opposites hidden">Opposites &middot; विरुद्ध शब्द</span>
             </div>
 
-            <button id="vocab-art-trigger" class="vocab-art-btn" type="button" aria-label="Tap picture to hear Marathi word">
-              <img id="vocab-img" class="vocab-img" src="" alt="" />
-            </button>
-
-            <div class="vocab-text-block">
+            <div id="vocab-single-wrap">
+              <button id="vocab-art-trigger" class="vocab-art-btn" type="button" aria-label="Tap picture to hear Marathi word">
+                <img id="vocab-img" class="vocab-img" src="" alt="" />
+              </button>
               <div id="vocab-mr" class="vocab-word-mr"></div>
               <div class="vocab-meta-line">
                 <span id="vocab-phonetic" class="vocab-phonetic"></span>
                 <span id="vocab-meta-sep" class="meta-dot">&middot;</span>
                 <span id="vocab-en" class="vocab-en"></span>
               </div>
+            </div>
 
+            <div id="vocab-pair-wrap" class="vocab-pair-wrap hidden">
+              <div id="vocab-pair-grid" class="vocab-pair-grid" role="group" aria-label="Opposite Marathi words"></div>
+            </div>
+
+            <div class="vocab-text-block">
               <div class="card-action-row">
                 <button id="btn-vocab-speak" class="speak-btn" type="button">
                   <span aria-hidden="true">&#128266;</span> Listen
@@ -611,7 +617,7 @@
   <!-- Dedicated printable keepsake postcard surface (hidden on screen, sole output in @media print) -->
   <div id="postcard-print-sheet" class="postcard-print-sheet" aria-hidden="true"></div>
 
-  <script src="journey.js?v=3.6.0"></script>
-  <script src="app.js?v=3.6.0"></script>
+  <script src="journey.js?v=3.6.1"></script>
+  <script src="app.js?v=3.6.1"></script>
 </body>
 </html>
