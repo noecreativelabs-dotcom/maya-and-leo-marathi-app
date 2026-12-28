@@ -23,7 +23,7 @@
     "title_en": "The Backyard Obstacle Course",
     "subtitle": "A Maya and Leo Learn Marathi Picture Book · Season 2, Book 1 (v2)",
     "cover_image": "assets/scenes/cover.jpg",
-    "welcome_note": "Season 2 begins (v2) with natural, speaking-first Pune Marathi! Join methodical Maya, bold-learner Leo, Calling Bird, and showboat loophole-master Silly Duck across four sunny backyard stations—tan stepping stones, plump floor cushions, a garden play slide, and a woven wicker basket ball toss. Along the way, kids hear a warm encouragement arc (घाई नको, तुला जमेल! → छान, तुला जमतंय! → शाब्बास! आता जमलं! → मला पण जमलं!) and finish playing Duck's way!"
+    "welcome_note": "Season 2 begins (v2) with natural, speaking-first Pune Marathi! Join methodical Maya, bold-learner Leo, Calling Bird, and showboat loophole-master Silly Duck across four sunny backyard stations—tan stepping stones, plump floor cushions, a garden play slide, and a woven wicker basket ball toss. Meet 20 clean, extractable Marathi core words (nouns, canonical -णे verbs, adverbs & compounds like तयार, हळू हळू, डगमगणे, उडी, चोच, खेळणे), hear a warm encouragement arc, and finish playing Duck's way!"
   },
   "app_flow": {
     "sensory_guidelines": {
@@ -64,61 +64,61 @@
     }
   },
   "cover_spec": {
-    "title_headroom": "y = 0–24% calm airy cream-sky headroom for Devanagari + English title.",
-    "composition": "Wide sunlit backyard tableau (generated LAST in Gate 2 after all 10 approved interior spreads; attach approved interiors + ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NO Mom, NO rope). All 4 v2 backyard stations clearly visible left-to-right: tan stepping stones, warm ochre-gold & terracotta quilted floor cushions, low warm-wood and muted-teal garden play slide, and low wide woven wicker basket + soft coral-and-cream striped rubber ball under the spreading green shade tree. Maya (~9yo, pine-green sweater, camel corduroy, brown outdoor sneakers) stepping gracefully along the tan stepping stones; Leo (~6–7yo, one head shorter, cranberry sweater with cream stripe, dark jeans, navy-and-cream outdoor sneakers) grinning mid-hop beside a cushion holding a striped ball; Silly Duck zooming happily in a playful low aerial swirl above the lawn with bare head and orange webbed feet tucked slightly; Calling Bird perched on the white porch post wearing its tiny navy-and-cream striped coach cap.",
-    "order": "Generate 10 interior spreads first, then Cover last with approved interior spreads attached."
+    "title_headroom": "y = 0–26% 100% blank open #FAF5EB cream-sky headroom for Devanagari + English title.",
+    "composition": "Dedicated low-horizon sunlit backyard tableau (generated LAST in Gate 2 with page_01.jpg, page_04.jpg, page_05.jpg + ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NO house porch, NO tall tree canopy, NO Mom, NO rope, NO continuous stone path). Across y=30-94%, unmistakable left-to-right 4-station obstacle course: 5 spaced oval tan stepping stones (x=8-32%) -> 2 cushions in line (x=35-53%) -> L->R warm-wood & muted-teal play slide (x=55-76%, ladder LEFT, teal chute RIGHT) -> wide wicker basket & striped balls (x=79-94%). Maya stepping gracefully along the stepping stones; Leo hopping cheerfully over the cushions; Silly Duck swooping in a clean low flight arc above stones/cushions (clear of slide, strictly below y=29%); Calling Bird perched in its striped coach cap on the low sandstone wall on the right.",
+    "order": "Generate 10 interior spreads first, then Cover last with approved page_01, page_04, page_05 attached."
   },
   "spreads": [
     {
       "page_number": 1,
       "id": "p01_v2_ready_set_go",
       "setting": "backyard",
-      "visual_summary": "Morning sunlight warms the backyard obstacle course showing all 4 v2 stations (tan stepping stones, two flat quilted cushions, low warm-wood and muted-teal garden slide, and wide woven wicker basket with two soft striped balls under the shade tree). Maya stands near the bottom porch step gesturing joyfully forward to begin. Leo steps eagerly ahead onto the grass in outdoor sneakers. At right, Silly Duck puffs out its chest and marches proudly forward onto the lawn. Calling Bird perches on the white porch post in its striped coach cap.",
+      "visual_summary": "Morning sunlight warms the backyard showing the complete unobstructed sequential 4-station obstacle course left-to-right across open green grass (NO continuous stone walkway, NO Mom, NO rope): (1) 5 distinct evenly spaced oval tan stepping stones stopping at x=38%; (2) 2 plump quilted outdoor cushions IN LINE (warm ochre-gold then soft terracotta); (3) low warm-wood & muted-teal play slide directly on grass (wooden ladder LEFT, muted-teal chute sloping RIGHT); (4) flat cream-white chalk/light-wood throw-line strip + wide low woven wicker basket with 2 kid-sized coral-and-cream striped balls under the shade tree. At the START on the left: Maya stands by the bottom porch step gesturing rightward down the course, Leo steps eagerly onto Stone 1, and bare-headed Silly Duck marches eagerly forward right beside the start/first stone! Calling Bird perches on the white porch post in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_01.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Wide establishing shot of the sunny morning backyard obstacle course at the start of play, keeping calm open cream sky across y=0-24%. Left-center (x=22-46%): Maya stands near the bottom wooden porch step gesturing warmly rightward toward the course with a welcoming smile; Leo steps eagerly forward beside her in navy-and-cream outdoor sneakers, grinning wide. Calling Bird perches on the white porch post (x=19%, y=34%) in its tiny navy-and-cream striped coach cap. Right-center (x=72-86%): Silly Duck puffs out its white chest proudly, wings lifted slightly, marching forward onto the grass toward the kids. All 4 v2 stations clearly visible across the lawn: tan stepping stones, flat ochre-gold & terracotta cushions, low warm-wood & muted-teal garden slide, and low wide wicker basket with two coral-and-cream striped soft rubber balls under the shade tree. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Wide establishing shot showing the complete 1->2->3->4 left-to-right chain unobstructed across green grass (y=0-24% cream sky; IGNORE ref continuous stone walkway!). Left porch: standard closed sash window, white railing, marigold pot, 2 steps (NO open glass door!). Calling Bird on porch post in striped coach cap. Stations: (1) 5 spaced oval tan stones x=22-38% stopping cleanly at x=38%; (2) 2 cushions IN LINE x=41-55% (ochre-gold, terracotta); (3) L->R wood-and-teal slide x=57-75% (ladder LEFT, teal chute RIGHT); (4) throw-line strip + wide wicker basket w/ 2 striped balls x=78-93% under shade tree. Cast all at START (x=18-36%): Maya gesturing rightward by bottom porch step, Leo stepping eagerly onto Stone 1, bare-headed Silly Duck marching eagerly forward right beside Start/Stone 1 (NOT at finish basket!). ZERO Mom, ZERO rope.",
       "routine_word": {
-        "mr": "चला!",
-        "translit": "Chalā!",
-        "phonetic": "cha-laa!",
-        "en": "Let's go!",
-        "audio_slug": "mr_01_chala",
-        "vocab_card_image": "assets/vocab_cards/card_01_chala.jpg",
-        "vocab_card_visual": "Open sunlit front door leading to a bright green morning path ($0 reuse from Book 1)"
+        "mr": "तयार",
+        "translit": "Tayār",
+        "phonetic": "ta-yaar",
+        "en": "Ready",
+        "audio_slug": "mr_01_tayar",
+        "vocab_card_image": "assets/vocab_cards/card_01_tayar.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) and Leo (strictly one head shorter, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) standing side by side at a flat tan garden starting stone on sunny green grass with eager smiling faces, ready to play, full bodies head-to-sneakers on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
-        "mr": "पुढे ये!",
-        "translit": "Puḍhe ye!",
-        "phonetic": "pu-dhay yay!",
-        "en": "Come forward!",
-        "audio_slug": "mr_01_pudhe_ye",
-        "vocab_card_image": "assets/vocab_cards/card_01_pudhe_ye.jpg",
-        "vocab_card_visual": "Standalone plump white Silly Duck (bare head, curly top feather, bright orange bill and webbed feet) marching eagerly forward onto a flat tan stepping stone with chest puffed out and soft welcoming motion lines on #FAF5EB cream watercolor paper, no text"
+        "mr": "पुढे",
+        "translit": "Puḍhe",
+        "phonetic": "pu-dhay",
+        "en": "Forward / Ahead",
+        "audio_slug": "mr_01_pudhe",
+        "vocab_card_image": "assets/vocab_cards/card_01_pudhe.jpg",
+        "vocab_card_visual": "Full-body plump white Silly Duck (bare head, curly top feather, bright orange bill and webbed feet, rosy cheeks) stepping eagerly forward from one flat tan stepping stone onto the next tan stepping stone ahead on sunny green grass, soft gentle breeze lines behind it, #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
-        "question_en": "When starting the new game, what is Maya doing as she gestures?",
-        "question_mr": "नवा खेळ सुरू करताना माया हात दाखवून काय करतेय?",
-        "question_phonetic": "na-vaa khayl su-roo kar-taa-naa Maya haat daakh-voon kaay kar-tay?",
-        "question_audio_slug": "q_01_v2_start",
-        "correct_sentence_mr": "बरोबर! नवा खेळ सुरू करताना माया हसून 'चला, खेळूया!' म्हणतेय.",
-        "correct_sentence_phonetic": "ba-ro-bar! na-vaa khayl su-roo kar-taa-naa Maya ha-soon 'cha-laa, khay-loo-yaa!' mhan-tay.",
-        "correct_sentence_en": "That's right! Starting the new game, Maya smiles and says 'Let's play!'",
-        "correct_audio_slug": "ans_01_v2_correct",
-        "comedy_sentence_mr": "पंख उंचावून तर आपलं बदक पुढे येतंय! माया सगळ्यांना 'चला!' म्हणतेय.",
-        "comedy_sentence_phonetic": "pankh un-chaa-voon tar aap-la ba-dak pu-dhay yay-tay! Maya sag-lyaan-naa 'cha-laa!' mhan-tay.",
-        "comedy_sentence_en": "It's our Duck lifting its wings and marching forward! Maya is calling everyone with 'Let's go!'",
-        "comedy_audio_slug": "ans_01_v2_comedy",
+        "question_en": "A new game is ready in the backyard! What does Maya say to start the game?",
+        "question_mr": "अंगणात नवा खेळ तयार आहे! खेळ सुरू करताना माया काय म्हणते?",
+        "question_phonetic": "ang-naat na-vaa khayl ta-yaar aa-hay! khayl su-roo kar-taa-naa Maya kaay mhan-tay?",
+        "question_audio_slug": "q_01_v3_start",
+        "correct_sentence_mr": "बरोबर! सकाळचा नवा खेळ सुरू करताना माया हसून 'चला, खेळूया!' म्हणते.",
+        "correct_sentence_phonetic": "ba-ro-bar! sa-kaal-chaa na-vaa khayl su-roo kar-taa-naa Maya ha-soon 'cha-laa, khay-loo-yaa!' mhan-tay.",
+        "correct_sentence_en": "That's right! Starting the morning game, Maya smiles and says 'Let's go, let's play!'",
+        "correct_audio_slug": "ans_01_v3_correct",
+        "comedy_sentence_mr": "झोपण्याची वेळ नाहीये—सकाळ झालीये! माया सगळ्यांना 'चला, खेळूया!' म्हणते.",
+        "comedy_sentence_phonetic": "zhop-nyaa-chee vayl naa-hee-yay—sa-kaal jhaa-lee-yay! Maya sag-lyaan-naa 'cha-laa, khay-loo-yaa!' mhan-tay.",
+        "comedy_sentence_en": "It's not bedtime—it's morning! Maya calls everyone with 'Let's go, let's play!'",
+        "comedy_audio_slug": "ans_01_v3_comedy",
         "routine_choice": {
-          "mr": "'चला!' म्हणतेय",
-          "phonetic": "'cha-laa!' mhan-tay",
-          "en": "Saying 'Let's go!'",
-          "audio_slug": "qz_01_v2_a"
+          "mr": "चला, खेळूया!",
+          "phonetic": "cha-laa, khay-loo-yaa!",
+          "en": "Let's go, let's play!",
+          "audio_slug": "qz_01_v3_a"
         },
         "comedy_choice": {
-          "mr": "पंख पसरतेय!",
-          "phonetic": "pankh pa-sar-tay!",
-          "en": "Spreading wings!",
-          "audio_slug": "qz_01_v2_b"
+          "mr": "आता झोपूया!",
+          "phonetic": "aa-taa zho-poo-yaa!",
+          "en": "Let's sleep now!",
+          "audio_slug": "qz_01_v3_b"
         }
       },
       "sentence_quiz": {
@@ -200,16 +200,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 36,
-          "cy": 60,
-          "rx": 14,
-          "ry": 26
+          "cx": 26,
+          "cy": 64,
+          "rx": 12,
+          "ry": 23
         },
         "comedy": {
-          "cx": 75,
-          "cy": 73,
-          "rx": 8,
-          "ry": 16
+          "cx": 41,
+          "cy": 64,
+          "rx": 6,
+          "ry": 13
         }
       },
       "speech_bubbles": [
@@ -218,8 +218,8 @@
           "beat": "routine",
           "mr": "चला, खेळूया!",
           "en": "Let's play!",
-          "x": 34,
-          "y": 17,
+          "x": 26,
+          "y": 21,
           "tail": "bottom-left"
         }
       ],
@@ -230,10 +230,10 @@
           "scoped": "handoff",
           "label_en": "Maya invites everyone to play",
           "region": {
-            "cx": 31,
-            "cy": 59,
-            "rx": 9,
-            "ry": 27
+            "cx": 21,
+            "cy": 63,
+            "rx": 7,
+            "ry": 22
           },
           "match": {
             "1": "माया म्हणते, \"चला, खेळूया!\"",
@@ -247,10 +247,10 @@
           "scoped": "handoff",
           "label_en": "Leo steps quickly forward",
           "region": {
-            "cx": 44,
+            "cx": 31,
             "cy": 64,
-            "rx": 8,
-            "ry": 21
+            "rx": 6,
+            "ry": 17
           },
           "match": {
             "1": "लिओ पटकन पुढे येतो.",
@@ -264,10 +264,10 @@
           "scoped": "handoff",
           "label_en": "Duck marches forward too",
           "region": {
-            "cx": 75,
-            "cy": 73,
-            "rx": 8,
-            "ry": 16
+            "cx": 41,
+            "cy": 64,
+            "rx": 6,
+            "ry": 13
           },
           "match": {
             "1": "बदक पण पुढे येतं!",
@@ -281,33 +281,33 @@
       "page_number": 2,
       "id": "p02_v2_stones_wobble",
       "setting": "backyard",
-      "visual_summary": "Station 1 stepping stones: Maya walks slowly and steadily along the tan stepping stones, glancing back warmly and encouraging Leo. Right behind/beside her on the stones, Leo rushed too fast and is playfully wobbling—arms stretched wide out for balance, one knee lifted, surprised grinning face (safe, zero fall). Silly Duck stands watchfully on the grass to the right with a bare head (NO marigold!). Calling Bird watches from the white porch post in its striped coach cap.",
+      "visual_summary": "Station 1 stepping stones (5 distinct spaced oval tan stones stopping cleanly before the 2 cushions & L->R wood-and-teal slide, NO stones under slide): Maya stands balanced steadily with BOTH warm brown outdoor sneakers squarely ON Stone 2, turning kindly toward Leo with an encouraging open palm. Ahead on Stone 4, Leo rushed too fast—standing on ONE navy-and-cream sneaker squarely ON Stone 4 while his other leg lifts and both arms pinwheel wide in a playful upright wobble (safe, zero fall). Bare-headed Silly Duck waits eagerly on grass right beside Stone 1 at front-left watching. Calling Bird perches on the white porch post in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_02.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Medium-wide action shot at Station 1 (tan stepping stones). Left-center (x=28-44%): Maya walks smoothly and steadily along a flat tan stepping stone in brown outdoor sneakers, arms softly balanced, turning her head slightly back toward Leo with a calm reassuring smile as she coaches him ('No rush, you can do it!'). Center (x=44-58%): Leo rushed forward too quickly on the next stone—he playfully wobbles sideways with BOTH arms flung wide for balance, one navy-and-cream sneaker slightly lifted off the stone, eyes wide with a funny surprised grin (completely safe, upright, NOT falling). Right (x=72-86%): Silly Duck (bare head, NO marigold flower, NO hat!) watches curiously from the grass near the slide and cushions, tilting its head. Calling Bird watches calmly from the white porch post in its striped coach cap. Low garden slide and wicker basket remain visible in the background. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Medium-wide focus on Station 1 (5 distinct spaced oval tan stones stopping BEFORE cushions & L->R slide; NO stones under slide, NO open glass door!). Maya stands steadily balanced with BOTH warm brown sneakers squarely ON Stone 2, turning kindly toward Leo with an encouraging open palm. Ahead on Stone 4, Leo wobbles playfully upright on ONE navy-and-cream sneaker squarely ON Stone 4 with other leg lifted and arms pinwheeling wide (surprised grinning face, zero fall!). Bare-headed Silly Duck waits eagerly on front-left grass beside Stone 1 watching. Calling Bird on white porch post in striped coach cap. ZERO Mom, ZERO rope.",
       "routine_word": {
-        "mr": "घाई नको!",
-        "translit": "Ghāī nako!",
-        "phonetic": "ghaa-ee na-ko!",
-        "en": "No rush!",
-        "audio_slug": "mr_02_ghaai_nako",
-        "vocab_card_image": "assets/vocab_cards/card_02_ghaai_nako.jpg",
-        "vocab_card_visual": "A calm, warm reassuring open palm held gently upward above a smooth tan stepping stone on sunny green grass with soft floating leaves on #FAF5EB cream watercolor paper, conveying slow gentle pacing, no text"
+        "mr": "हळू हळू",
+        "translit": "Haḷū haḷū",
+        "phonetic": "ha-loo ha-loo",
+        "en": "Slowly",
+        "audio_slug": "mr_02_halu_halu",
+        "vocab_card_image": "assets/vocab_cards/card_02_halu_halu.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) stepping calmly, gently, and slowly across two flat tan stepping stones on green grass with a peaceful balanced smile and arms out slightly for balance, plus a tiny friendly garden snail gliding peacefully on the grass beside the first stone, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
-        "mr": "पटकन",
-        "translit": "Paṭkan",
-        "phonetic": "pat-kan",
-        "en": "Quickly!",
-        "audio_slug": "mr_02_patkan",
-        "vocab_card_image": "assets/vocab_cards/card_02_patkan.jpg",
-        "vocab_card_visual": "A pair of cheerful navy-and-cream cartoon outdoor sneakers dashing briskly rightward across a tan stepping stone with playful airy curved motion lines behind them on #FAF5EB cream watercolor paper, no text"
+        "mr": "डगमगणे",
+        "translit": "Ḍagamagaṇe",
+        "phonetic": "dag-mag-nay",
+        "en": "To Wobble",
+        "audio_slug": "mr_02_dagmagne",
+        "vocab_card_image": "assets/vocab_cards/card_02_dagmagne.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) balancing upright on ONE navy-and-cream sneaker atop a flat tan stepping stone on grass, other knee lifted slightly, both arms stretched wide in a playful safe upright wobble, surprised happy grinning face, subtle curved wobble arcs beside his hands, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
-        "question_en": "Balancing on the stepping stones, how is Maya walking?",
-        "question_mr": "दगडावर तोल सांभाळत माया कशी चालतेय?",
-        "question_phonetic": "dag-daa-var tol saam-bhaa-lat Maya ka-shee chaal-tay?",
-        "question_audio_slug": "q_02_v2_stones",
+        "question_en": "How is Maya going across the stepping stones?",
+        "question_mr": "दगडावरून जाताना माया कशी जातेय?",
+        "question_phonetic": "dag-daa-va-roon jaa-taa-naa Maya ka-shee jaa-tay?",
+        "question_audio_slug": "q_02_v3_stones",
         "correct_sentence_mr": "शाब्बास! माया घाई न करता दगडावरून हळू हळू पुढे जातेय.",
         "correct_sentence_phonetic": "shaab-baas! Maya ghaa-ee na kar-taa dag-daa-va-roon ha-loo ha-loo pu-dhay jaa-tay.",
         "correct_sentence_en": "Well done! Maya takes her time and walks slowly across the stones.",
@@ -396,16 +396,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 35,
+          "cx": 27,
           "cy": 56,
-          "rx": 9,
-          "ry": 26
+          "rx": 7,
+          "ry": 23
         },
         "comedy": {
-          "cx": 54,
-          "cy": 58,
-          "rx": 12,
-          "ry": 21
+          "cx": 44,
+          "cy": 60,
+          "rx": 10,
+          "ry": 20
         }
       },
       "speech_bubbles": [
@@ -414,8 +414,8 @@
           "beat": "routine",
           "mr": "घाई नको, तुला जमेल!",
           "en": "No rush, you can do it!",
-          "x": 36,
-          "y": 16,
+          "x": 34,
+          "y": 17,
           "tail": "bottom-left"
         }
       ],
@@ -426,10 +426,10 @@
           "scoped": "handoff",
           "label_en": "Maya steps slowly over the stones",
           "region": {
-            "cx": 35,
+            "cx": 27,
             "cy": 56,
-            "rx": 9,
-            "ry": 26
+            "rx": 7,
+            "ry": 23
           },
           "match": {
             "1": "माया दगडावरून हळू हळू जाते.",
@@ -443,10 +443,10 @@
           "scoped": "handoff",
           "label_en": "Leo rushes quickly and wobbles",
           "region": {
-            "cx": 54,
-            "cy": 58,
-            "rx": 12,
-            "ry": 21
+            "cx": 44,
+            "cy": 60,
+            "rx": 10,
+            "ry": 20
           },
           "match": {
             "1": "लिओ पटकन जातो आणि डगमगतो!",
@@ -460,10 +460,10 @@
           "scoped": "handoff",
           "label_en": "Maya gently encourages Leo",
           "region": {
-            "cx": 35,
+            "cx": 27,
             "cy": 56,
-            "rx": 9,
-            "ry": 26
+            "rx": 7,
+            "ry": 23
           },
           "match": {
             "1": "माया म्हणते, \"घाई नको, तुला जमेल!\"",
@@ -477,27 +477,27 @@
       "page_number": 3,
       "id": "p03_v2_duck_aerial_loop",
       "setting": "backyard",
-      "visual_summary": "Leo now walks steadily and confidently along the stepping stones with calm balanced posture and a proud smile; Maya stands near him cheering warmly ('Nice, you're getting it!'). High above the lawn at right, showboat Silly Duck flies straight UP into the sunlit sky performing a playful full circular aerial loop-de-loop with a soft dotted cream-and-sage watercolor swoosh trail (completely bare head)! Calling Bird watches amazed from the garden wall in its striped coach cap.",
+      "visual_summary": "Station 1-3 sequential view (5 spaced oval tan stones x=18-50% -> 2 cushions IN LINE -> L->R wood-and-teal slide -> basket): Maya stands beside Stone 1 clapping happily. Leo walks calmly and steadily DIRECTLY ON TOP OF THE STEPPING STONES (back navy-and-cream sneaker squarely ON Stone 2, front sneaker squarely ON Stone 3 — ZERO feet on grass!). Silly Duck flies in a joyful 360-degree loop-de-loop FROM stone to stone, trailed by ONE clear wispy cream-and-sage flight-swoosh launching off Stone 1/2, looping above Stones 3-4, and arcing down toward Stone 5! Calling Bird watches wide-eyed from the low sandstone wall in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_03.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Sunny wide-medium shot featuring an aerial showboat moment! Keep airy open cream sky across y=0-26%. Left-center (x=24-48%): Leo walks smoothly and steadily across the tan stepping stones in navy-and-cream outdoor sneakers, balanced calmly with a proud smile; Maya stands just behind/beside him (x=22-35%) smiling warmly and clapping gently to cheer him on. Upper-right sky over the lawn (x=66-86%, y=22-56%): Silly Duck (bare head, bright orange bill & feet tucked playfully) SOARS through the air performing a comical circular aerial LOOP-DE-LOOP mid-flight, wings wide and triumphant grin, trailed by ONE soft wispy hand-painted circular loop-de-loop breeze swirl (light cream/sage watercolor swoosh, NO text, NO arrows!). Calling Bird perches wide-eyed on the low sandstone garden wall (x=60%, y=46%) in its tiny navy-and-cream striped coach cap watching Duck loop. Cushions, low warm-wood & muted-teal slide, and wicker basket stay anchored in place below. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Wide view of Stations 1->2->3->4 left-to-right (5 distinct oval tan stones x=18-50% stopping before cushions -> 2 cushions IN LINE x=52-64% -> L->R wood-and-teal slide x=66-82% -> basket x=84-95%; NO stones under slide!). Maya stands beside Stone 1 clapping happily. Leo walks calmly DIRECTLY ON TOP OF THE STONES: back navy-and-cream sneaker squarely on Stone 2, front sneaker squarely on Stone 3 (ZERO feet on grass!). ONE wispy cream-and-sage watercolor swoosh launches upward directly off Stone 1/2, curls in a full 360-degree circular loop right over Stones 3-4 (y=26-62%), and arcs down toward Stone 5, with bare-headed Silly Duck swooping along that loop toward Stone 5! Calling Bird perches wide-eyed on the low sandstone wall in its striped coach cap. ZERO arrows, ZERO Mom, ZERO rope.",
       "routine_word": {
-        "mr": "तुला जमतंय!",
-        "translit": "Tulā jamtaẏ!",
-        "phonetic": "tu-laa jam-tay!",
-        "en": "You're getting it!",
-        "audio_slug": "mr_03_tula_jamtay",
-        "vocab_card_image": "assets/vocab_cards/card_03_tula_jamtay.jpg",
-        "vocab_card_visual": "Maya's smiling head and shoulders gently giving one warm thumbs-up beside a tiny stepping-stone doodle on #FAF5EB cream watercolor paper, calm encouraging expression, no text"
+        "mr": "नीट",
+        "translit": "Nīṭ",
+        "phonetic": "neet",
+        "en": "Carefully / Properly",
+        "audio_slug": "mr_03_neet",
+        "vocab_card_image": "assets/vocab_cards/card_03_neet.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) walking steadily and carefully forward with BOTH navy-and-cream sneakers planted squarely on flat tan stepping stones on sunny green grass, calm proud smile, arms relaxed nicely at his sides, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
-        "mr": "गोल गिरकी!",
-        "translit": "Gol girkī!",
-        "phonetic": "gol gir-kee!",
-        "en": "Loop-de-loop!",
-        "audio_slug": "mr_03_gol_girki",
-        "vocab_card_image": "assets/vocab_cards/card_03_gol_girki.jpg",
-        "vocab_card_visual": "Standalone plump white Silly Duck flying happily upside-down at the top of a playful looping watercolor breeze swirl (circular trail in soft sage and cream), bare head, wings spread, joyful face, #FAF5EB cream watercolor paper, no text"
+        "mr": "गिरकी",
+        "translit": "Girkī",
+        "phonetic": "gir-kee",
+        "en": "Spin / Loop",
+        "audio_slug": "mr_03_girki",
+        "vocab_card_image": "assets/vocab_cards/card_03_girki.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck flying happily upside-down at the top of a playful looping watercolor breeze swirl (kept clean from card_03_gol_girki.jpg), bare head, wings spread, joyful face, #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
         "question_en": "Who is walking nicely forward across the stepping stones now?",
@@ -598,16 +598,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 36,
-          "cy": 58,
-          "rx": 14,
-          "ry": 29
+          "cx": 25,
+          "cy": 62,
+          "rx": 12,
+          "ry": 23
         },
         "comedy": {
-          "cx": 61,
-          "cy": 29,
-          "rx": 16,
-          "ry": 17
+          "cx": 50,
+          "cy": 46,
+          "rx": 14,
+          "ry": 21
         }
       },
       "speech_bubbles": [
@@ -616,8 +616,8 @@
           "beat": "routine",
           "mr": "छान, तुला जमतंय!",
           "en": "Nice, you're getting it!",
-          "x": 27,
-          "y": 13,
+          "x": 26,
+          "y": 17,
           "tail": "bottom-left"
         }
       ],
@@ -628,10 +628,10 @@
           "scoped": "handoff",
           "label_en": "Leo walks steadily across stones",
           "region": {
-            "cx": 42,
-            "cy": 63,
-            "rx": 8,
-            "ry": 24
+            "cx": 31,
+            "cy": 62,
+            "rx": 7,
+            "ry": 19
           },
           "match": {
             "1": "आता लिओ नीट पुढे जातो—",
@@ -645,10 +645,10 @@
           "scoped": "handoff",
           "label_en": "Maya cheers Leo on",
           "region": {
-            "cx": 30,
-            "cy": 58,
-            "rx": 8,
-            "ry": 29
+            "cx": 19,
+            "cy": 62,
+            "rx": 6,
+            "ry": 22
           },
           "match": {
             "1": "\"छान, तुला जमतंय!\"",
@@ -662,10 +662,10 @@
           "scoped": "handoff",
           "label_en": "Duck flies up in a loop-de-loop",
           "region": {
-            "cx": 61,
-            "cy": 29,
-            "rx": 16,
-            "ry": 17
+            "cx": 50,
+            "cy": 46,
+            "rx": 14,
+            "ry": 21
           },
           "match": {
             "1": "आणि बदक? बदक वर उडतं आणि हवेत गोल गिरकी घेतं!",
@@ -679,33 +679,33 @@
       "page_number": 4,
       "id": "p04_v2_cushion_cartwheel",
       "setting": "backyard",
-      "visual_summary": "Station 2 floor cushions: Maya does a neat, gentle hop over the warm ochre-gold cushion in brown sneakers; beside her, Leo launches into a big enthusiastic jump with knees tucked high and big grin. At right on top of the plump soft terracotta cushion, Silly Duck performs a hilarious tumbling cartwheel/somersault—upside down with orange webbed feet kicking merrily up in the sky and wings tucked safely! Zero speech bubbles (visual-only comedy). Calling Bird watches amused from the garden wall in its striped coach cap.",
+      "visual_summary": "Station 2 cushions right after the 5 spaced stepping stones (with L->R slide immediately right of cushions): Maya leaps forward gracefully in an airborne hop across the warm ochre-gold cushion; Leo launches a big energetic two-footed forward leap beside her. Right on top of the plump soft terracotta cushion, bare-headed Silly Duck performs an active, dynamic VERTICAL UPSIDE-DOWN SOMERSAULT / CARTWHEEL matching card_04_kolanti_udi.jpg: head/beak tucked down on the cushion, wings fanning out to flip, tail and BOTH orange webbed feet kicking straight UP high in the air, eyes WIDE OPEN grinning gleefully with dynamic curved flip-swoosh arcs (NOT lying flat or sleeping!). Calling Bird watches amused from the sandstone wall in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_04.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Lively wide-medium action shot at Station 2 (two low plump quilted outdoor floor cushions — ochre-gold and soft terracotta — laid flat on the sunny green grass). Left-center (x=24-40%): Maya does a neat, graceful light hop just above the warm ochre-gold cushion in brown outdoor sneakers, arms softly out, calm smile. Center (x=40-54%): Leo springs into a big energetic jump beside her in navy-and-cream outdoor sneakers, knees bent high, big joyful grin! Right-center (x=54-72%): Silly Duck (bare head, rosy cheeks, bright orange bill & webbed feet) performs a hilarious mid-roll SOMERSAULT / CARTWHEEL directly on top of the plump soft terracotta cushion—body playfully upside-down with both orange webbed feet pointing cheerfully up into the air, wings tucked gently for a soft tumble (completely safe, gleeful expression!). Low warm-wood & muted-teal garden slide sits just rightward behind the cushions (x=72-86%); wicker basket and balls under shade tree. Calling Bird perches on the sandstone wall watching amused in its tiny navy-and-cream striped coach cap. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Lively wide-medium shot centered on Station 2 cushions right after the 5 spaced stepping stones (stones stop BEFORE cushions; L->R slide immediately right of cushions!). Maya leaps gracefully in an airborne hop across the warm ochre-gold cushion; Leo launches a big energetic two-footed forward leap beside her. On top of the plump soft terracotta cushion, bare-headed Silly Duck performs an active, dynamic VERTICAL UPSIDE-DOWN SOMERSAULT matching card_04_kolanti_udi.jpg: head/bill tucked down on cushion, wings fanning out to flip over, tail and BOTH bright orange webbed feet kicking straight UP high in the air, eyes WIDE OPEN & grinning gleefully with curved flip-swoosh arcs (STRICTLY NOT lying flat on back or sleeping!). Calling Bird watches amused from the sandstone wall in its striped coach cap. Attach card_04_kolanti_udi.jpg as 4th ref. ZERO Mom, ZERO rope.",
       "routine_word": {
-        "mr": "उडी मार!",
-        "translit": "Uḍī mār!",
-        "phonetic": "u-dee maar!",
-        "en": "Jump!",
-        "audio_slug": "mr_04_udi_mar",
-        "vocab_card_image": "assets/vocab_cards/card_04_udi_mar.jpg",
-        "vocab_card_visual": "Two cheerful brown outdoor sneakers hopping gently upward in a soft arc over a plump ochre-gold floor cushion on #FAF5EB cream watercolor paper (kept clean from Book 11 v1), no text"
+        "mr": "उडी",
+        "translit": "Uḍī",
+        "phonetic": "u-dee",
+        "en": "Jump",
+        "audio_slug": "mr_04_udi",
+        "vocab_card_image": "assets/vocab_cards/card_04_udi.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) springing joyfully mid-air right over a plump warm ochre-gold quilted floor cushion on green grass, knees tucked happily, arms out, wide joyful smile, soft airy dotted jump arc beneath him, full body head-to-sneakers (NO floating disembodied shoes!) on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
-        "mr": "कोलांटी उडी!",
-        "translit": "Kolāṇṭī uḍī!",
-        "phonetic": "ko-laan-tee u-dee!",
-        "en": "Cartwheel / Somersault!",
+        "mr": "कोलांटी उडी",
+        "translit": "Kolāṇṭī uḍī",
+        "phonetic": "ko-laan-tee u-dee",
+        "en": "Somersault",
         "audio_slug": "mr_04_kolanti_udi",
         "vocab_card_image": "assets/vocab_cards/card_04_kolanti_udi.jpg",
         "vocab_card_visual": "Standalone plump white Silly Duck (bare head, curly top feather) doing a joyful upside-down somersault right on top of a plump soft terracotta quilted floor cushion with orange webbed feet happily up in the air and soft swirling tumble lines on #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
-        "question_en": "What are Maya and Leo doing over the soft cushion on the grass?",
-        "question_mr": "गवतावरच्या मऊ उशीवरून माया आणि लिओ काय करतायत?",
-        "question_phonetic": "gav-taa-var-chyaa ma-oo u-shee-va-roon Maya aa-ni Leo kaay kar-taayt?",
-        "question_audio_slug": "q_04_v2_cushion",
+        "question_en": "What are Maya and Leo doing over the soft cushion?",
+        "question_mr": "मऊ उशीवरून माया आणि लिओ काय करतायत?",
+        "question_phonetic": "ma-oo u-shee-va-roon Maya aa-ni Leo kaay kar-taayt?",
+        "question_audio_slug": "q_04_v3_cushion",
         "correct_sentence_mr": "मस्त! माया नीट उडी मारते आणि लिओ उशीवरून मोठी उडी मारतोय.",
         "correct_sentence_phonetic": "mast! Maya neet u-dee maar-tay aa-ni Leo u-shee-va-roon mo-thee u-dee maar-toy.",
         "correct_sentence_en": "Great! Maya jumps neatly and Leo leaps in a big jump over the cushion.",
@@ -800,16 +800,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 38,
-          "cy": 54,
-          "rx": 18,
-          "ry": 28
+          "cx": 41,
+          "cy": 48,
+          "rx": 16,
+          "ry": 25
         },
         "comedy": {
-          "cx": 63,
-          "cy": 68,
-          "rx": 9,
-          "ry": 16
+          "cx": 62,
+          "cy": 67,
+          "rx": 10,
+          "ry": 19
         }
       },
       "speech_bubbles": [],
@@ -820,10 +820,10 @@
           "scoped": "handoff",
           "label_en": "Maya hops neatly over the cushion",
           "region": {
-            "cx": 32,
-            "cy": 53,
-            "rx": 12,
-            "ry": 27
+            "cx": 36,
+            "cy": 47,
+            "rx": 10,
+            "ry": 24
           },
           "match": {
             "1": "माया उशीवरून नीट उडी मारते.",
@@ -837,10 +837,10 @@
           "scoped": "handoff",
           "label_en": "Leo does a big jump",
           "region": {
-            "cx": 49,
-            "cy": 57,
+            "cx": 50,
+            "cy": 50,
             "rx": 8,
-            "ry": 20
+            "ry": 19
           },
           "match": {
             "1": "लिओ मोठी उडी मारतो!",
@@ -854,10 +854,10 @@
           "scoped": "handoff",
           "label_en": "Duck does a somersault on the cushion",
           "region": {
-            "cx": 63,
-            "cy": 68,
-            "rx": 9,
-            "ry": 16
+            "cx": 62,
+            "cy": 67,
+            "rx": 10,
+            "ry": 19
           },
           "match": {
             "1": "आणि बदक? बदक उशीवर कोलांटी उडी मारतं!",
@@ -871,10 +871,10 @@
       "page_number": 5,
       "id": "p05_v2_slide_cushion_sled",
       "setting": "backyard",
-      "visual_summary": "Station 3 backyard play slide (low warm-wood and muted-teal slide on grass, steps on left, gentle chute descending rightward): Maya climbs calmly up the lower slide steps holding the side rail; Leo climbs eagerly just above her near the top grinning ('Nice, you're getting it!'). WHOOSH down the muted-teal slide chute comes Silly Duck sitting blissfully on top of the plump ochre-gold floor cushion like a cozy royal sled, wings lifted joyfully and bare head! Calling Bird watches amazed from the garden wall in its striped coach cap.",
+      "visual_summary": "Station 3 wood-and-teal play slide in exact sequence (5 spaced stones & plump terracotta cushion left x=18-42% leading up to wooden ladder x=42-55%; smooth muted-teal chute sloping RIGHT x=55-78% toward throw-line & wicker basket x=80-94%; ZERO stones under slide!): Maya climbs slowly up the lower wooden ladder steps holding the rails; Leo climbs happily near the top platform. Silly Duck sits proudly upright on top of the plump warm ochre-gold cushion whooshing smoothly down the teal slide chute with wings raised in delight! Calling Bird watches amazed from the low sandstone wall in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_05.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Joyful medium-wide action shot centered on Station 3 — the low, child-safe WARM-WOOD and MUTED-TEAL backyard play slide (matching Book 3's slide palette, ladder steps on left side x=42-56%, smooth gentle chute sloping rightward x=56-78% onto lush green lawn). Left side of slide steps (x=41-52%): Maya climbs slowly and safely up the wooden steps holding the handrail, glancing up encouragingly at Leo. Upper ladder step (x=49-58%): Leo climbs happily right ahead of her grinning with confidence. Sliding down the muted-teal chute (x=62-78%): Silly Duck (bare head, bright orange bill wide in delighted smile, wings out) sits squarely on top of the plump OCHRE-GOLD quilted floor cushion like a royal sled, whooshing smoothly down the slide! The terracotta cushion stays flat near left-center grass; wicker basket and striped balls sit peacefully under the shade tree on the right. Calling Bird perches on the sandstone wall watching amused in its striped coach cap. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Joyful medium-wide shot centered on Station 3 in sequence (5 spaced stones & ONLY terracotta cushion left x=18-42% -> wooden ladder x=42-55% -> muted-teal chute sloping RIGHT x=55-78% -> throw-line & wide basket x=80-94%; ZERO stones under slide!). Maya climbs lower wooden ladder steps holding rails; Leo climbs happily near top platform; bare-headed Silly Duck sits proudly upright on the plump ochre-gold cushion whooshing smoothly down the muted-teal chute with wings raised in delight! Calling Bird watches amazed from the sandstone wall in its striped coach cap. ZERO Mom, ZERO rope.",
       "routine_word": {
         "mr": "घसरगुंडी",
         "translit": "Ghasarguṇḍī",
@@ -885,19 +885,19 @@
         "vocab_card_visual": "A friendly warm-wood and muted-teal elementary school playground slide on plain cream watercolor paper ($0 reuse from Book 3)"
       },
       "comedy_word": {
-        "mr": "खाली घसर!",
-        "translit": "Khālī ghasar!",
-        "phonetic": "khaa-lee gha-sar!",
-        "en": "Slide down!",
-        "audio_slug": "mr_05_khali_ghasar",
-        "vocab_card_image": "assets/vocab_cards/card_05_khali_ghasar.jpg",
-        "vocab_card_visual": "Standalone plump white Silly Duck (bare head, curly top feather, wings raised cheerfully) sitting atop a plump ochre-gold quilted floor cushion sledding smoothly down a muted-teal curved slide chute on #FAF5EB cream watercolor paper, no text"
+        "mr": "घसरणे",
+        "translit": "Ghasaraṇe",
+        "phonetic": "gha-sar-nay",
+        "en": "To Slide",
+        "audio_slug": "mr_05_ghasarne",
+        "vocab_card_image": "assets/vocab_cards/card_05_ghasarne.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck (bare head, curly top feather, wings raised cheerfully) sitting atop a plump ochre-gold quilted floor cushion sledding smoothly down a muted-teal curved slide chute (kept clean from card_05_khali_ghasar.jpg) on #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
-        "question_en": "At the third station, what are Maya and Leo climbing onto?",
-        "question_mr": "तिसऱ्या टप्प्यावर माया आणि लिओ कशावर चढतायत?",
-        "question_phonetic": "tis-ryaa tap-pyaa-var Maya aa-ni Leo ka-shaa-var chadh-taayt?",
-        "question_audio_slug": "q_05_v2_slide",
+        "question_en": "What are Maya and Leo climbing onto now?",
+        "question_mr": "आता माया आणि लिओ कशावर चढतायत?",
+        "question_phonetic": "aa-taa Maya aa-ni Leo ka-shaa-var chadh-taayt?",
+        "question_audio_slug": "q_05_v3_slide",
         "correct_sentence_mr": "छान! माया आणि लिओ छोट्या घसरगुंडीवर पायऱ्यांवरून वर चढतायत.",
         "correct_sentence_phonetic": "chhaan! Maya aa-ni Leo chho-tyaa gha-sar-gun-dee-var paa-ryaan-va-roon var chadh-taayt.",
         "correct_sentence_en": "Nice! Maya and Leo are climbing up the steps of the little slide.",
@@ -986,16 +986,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 35,
-          "cy": 51,
-          "rx": 13,
-          "ry": 34
+          "cx": 49,
+          "cy": 46,
+          "rx": 12,
+          "ry": 28
         },
         "comedy": {
-          "cx": 63,
-          "cy": 53,
-          "rx": 10,
-          "ry": 19
+          "cx": 69,
+          "cy": 55,
+          "rx": 9,
+          "ry": 16
         }
       },
       "speech_bubbles": [
@@ -1004,22 +1004,23 @@
           "beat": "routine",
           "mr": "छान, तुला जमतंय!",
           "en": "Nice, you're getting it!",
-          "x": 22,
-          "y": 13,
-          "tail": "bottom-left"
+          "x": 34,
+          "y": 16,
+          "tail": "bottom-right"
         }
       ],
       "story_beats": [
         {
           "id": "maya_climb",
+          "bubble": null,
           "type": "routine",
           "scoped": "handoff",
           "label_en": "Maya climbs slowly up the slide",
           "region": {
-            "cx": 30,
-            "cy": 59,
-            "rx": 8,
-            "ry": 26
+            "cx": 44,
+            "cy": 54,
+            "rx": 6,
+            "ry": 19
           },
           "match": {
             "1": "माया घसरगुंडीवर हळू हळू चढते.",
@@ -1029,14 +1030,23 @@
         },
         {
           "id": "leo_climb",
+          "bubble": {
+            "speaker": "maya",
+            "beat": "routine",
+            "mr": "छान, तुला जमतंय!",
+            "en": "Nice, you're getting it!",
+            "x": 34,
+            "y": 16,
+            "tail": "bottom-right"
+          },
           "type": "routine",
           "scoped": "handoff",
           "label_en": "Leo climbs quickly up the slide",
           "region": {
-            "cx": 39,
-            "cy": 40,
+            "cx": 54,
+            "cy": 37,
             "rx": 7,
-            "ry": 23
+            "ry": 16
           },
           "match": {
             "1": "लिओ पटकन वर चढतो—\"छान, तुला जमतंय!\"",
@@ -1050,10 +1060,10 @@
           "scoped": "handoff",
           "label_en": "Duck slides down on a cushion",
           "region": {
-            "cx": 63,
-            "cy": 53,
-            "rx": 10,
-            "ry": 19
+            "cx": 69,
+            "cy": 55,
+            "rx": 9,
+            "ry": 16
           },
           "match": {
             "1": "आणि बदक? बदक उशीवर बसतं आणि खाली घसरतं!",
@@ -1067,27 +1077,27 @@
       "page_number": 6,
       "id": "p06_v2_ball_toss_miss",
       "setting": "backyard",
-      "visual_summary": "Station 4 ball toss into the wide woven wicker basket under the shade tree! Maya stands behind a soft chalk/stone throw line on the lawn tossing her striped ball neatly—it arcs smoothly right INTO the wicker basket! Beside her, Leo tossed too fast and looks delightfully surprised ('Oops, it went outside!') as his second striped ball bounces gently PAST/OUTSIDE the basket onto the grass! Silly Duck stands watchfully on the right lawn with a bare head (NO ball on head!), eyeing the basket slyly as if hatching a plan. Calling Bird perches on the sandstone garden wall in its striped coach cap.",
+      "visual_summary": "Station 4 camera pan right (L->R wood-and-teal slide & cushions left background x=6-34%, NO stones under slide; crisp flat cream-white throw-line strip x=44-48%; uncluttered open green throwing lane x=50-76%; wide low wicker basket x=76-90% under shade tree): Behind the throw-line, Maya stands smiling calmly after her neat toss (her kid-sized striped ball rests visibly inside the basket). Right beside her at the throw-line, Leo leans forward hastily in an eager ready-to-throw stance HOLDING his kid-sized coral-and-cream striped ball RIGHT IN HIS HANDS, while a clear continuous dotted watercolor trajectory arc starts DIRECTLY from the ball in Leo's hands, arches HIGH OVER and PAST the basket rim, and lands on the grass OUTSIDE to the right (x=89-96%) with a soft bounce mark! Bare-headed Silly Duck watches curiously from the grass well below the arc; Calling Bird watches from the sandstone wall in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_06.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Clear wide-medium shot of Station 4 (ball toss into the low wide woven natural wicker basket placed under the green shade tree at x=74-86%, y=58-78%). Left-center behind a natural stepping-stone throw mark (x=34-54%): Maya stands calm and balanced after a neat underhand toss; her soft coral-and-cream striped rubber ball lands cleanly RIGHT INSIDE the woven wicker basket (visible resting inside rim!). Right beside Maya (x=46-58%): Leo has just tossed too quickly—arms flung slightly forward with a funny surprised 'oops!' grin, watching his SECOND coral-and-cream striped rubber ball bounce/roll gently just PAST and OUTSIDE the basket onto the sunny green grass (x=88-94%, y=74-82%) with a soft faint arc trail! Wait carefully near the basket's front-left edge (x=66-76%, y=62-78%): Silly Duck (COMPLETELY BARE HEAD — NO ball on head, NO hat!) leans slightly forward staring intently at the basket and ball with a mischievous thoughtful grin. Low warm-wood & muted-teal garden slide and two flat cushions sit peacefully in the left-midground background. Calling Bird watches from the sandstone wall in its striped coach cap. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Camera pan right focusing on Station 4 (left background x=6-34%: cushions & L->R slide, ladder LEFT, teal chute RIGHT, NO stones under slide; center x=44-48%: flat white chalk/wood throw-line; open grass lane x=50-76%; wide wicker basket x=76-90% with Maya's kid-sized striped ball inside!). Behind throw-line: Maya (x=30-42%) smiling calmly empty-handed; Leo (x=43-55%) leaning hastily forward in eager ready-to-throw stance HOLDING his kid-sized striped ball RIGHT IN HIS HANDS! Continuous dotted watercolor trajectory arc (NO arrowheads/text) starts DIRECTLY from the ball in Leo's hands, arches OVER and PAST the basket rim, and lands OUTSIDE to the right on the grass (x=89-96%) with a soft bouncing ball mark. Bare-headed Duck watches curiously from grass (x=62%, below arc). Calling Bird on sandstone wall in striped coach cap. ZERO Mom, ZERO rope.",
       "routine_word": {
-        "mr": "टाक!",
-        "translit": "Ṭāk!",
-        "phonetic": "taak!",
-        "en": "Toss / Throw!",
-        "audio_slug": "mr_06_tak",
-        "vocab_card_image": "assets/vocab_cards/card_06_tak.jpg",
-        "vocab_card_visual": "Two friendly children's hands gently underhand-tossing a coral-and-cream striped ball in a soft dotted arc toward a woven wicker basket on #FAF5EB cream watercolor paper (kept clean from Book 11 v1), no text"
+        "mr": "टाकणे",
+        "translit": "Ṭākaṇe",
+        "phonetic": "taak-nay",
+        "en": "To Toss / Throw",
+        "audio_slug": "mr_06_takne",
+        "vocab_card_image": "assets/vocab_cards/card_06_takne.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) standing calmly on green grass gently underhand-tossing a coral-and-cream striped soft rubber ball in a neat dotted arc right into a low woven wicker basket a short distance ahead, full body head-to-sneakers (NO disembodied arms!) on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
-        "mr": "चेंडू",
-        "translit": "Ceṇḍū",
-        "phonetic": "chayn-doo",
-        "en": "Ball",
-        "audio_slug": "mr_06_chendu",
-        "vocab_card_image": "assets/vocab_cards/card_06_chendu.jpg",
-        "vocab_card_visual": "Chubby cream-white Silly Duck balancing on a big bright striped playground ball ($0 reuse from Book 3)"
+        "mr": "पटकन",
+        "translit": "Paṭkan",
+        "phonetic": "pat-kan",
+        "en": "Quickly",
+        "audio_slug": "mr_06_patkan",
+        "vocab_card_image": "assets/vocab_cards/card_06_patkan.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) dashing briskly rightward in a quick hurried jog leaning forward eagerly with a cheerful grin and soft breezy curved motion lines trailing behind him on green grass, full body head-to-sneakers (NO floating disembodied shoes!) on #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
         "question_en": "Where did the ball go when Maya tossed it carefully?",
@@ -1188,16 +1198,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 26,
-          "cy": 59,
-          "rx": 8,
+          "cx": 21,
+          "cy": 58,
+          "rx": 7,
           "ry": 29
         },
         "comedy": {
-          "cx": 91,
-          "cy": 85,
-          "rx": 7,
-          "ry": 11
+          "cx": 92,
+          "cy": 84,
+          "rx": 6,
+          "ry": 10
         }
       },
       "speech_bubbles": [
@@ -1206,8 +1216,8 @@
           "beat": "comedy",
           "mr": "अरे, बाहेर गेला!",
           "en": "Oops, it went outside!",
-          "x": 49,
-          "y": 24,
+          "x": 42,
+          "y": 23,
           "tail": "bottom-left"
         }
       ],
@@ -1218,9 +1228,9 @@
           "scoped": "handoff",
           "label_en": "Maya tosses the ball neatly into the basket",
           "region": {
-            "cx": 26,
-            "cy": 59,
-            "rx": 8,
+            "cx": 21,
+            "cy": 58,
+            "rx": 7,
             "ry": 29
           },
           "match": {
@@ -1235,10 +1245,10 @@
           "scoped": "handoff",
           "label_en": "Leo rushes and his ball goes outside",
           "region": {
-            "cx": 66,
-            "cy": 68,
-            "rx": 30,
-            "ry": 25
+            "cx": 62,
+            "cy": 60,
+            "rx": 36,
+            "ry": 31
           },
           "match": {
             "1": "लिओ पटकन टाकतो—अरे, चेंडू बाहेर गेला!",
@@ -1252,33 +1262,33 @@
       "page_number": 7,
       "id": "p07_v2_leo_retry_bravo",
       "setting": "backyard",
-      "visual_summary": "Retry & mastery! Maya smiles warmly encouraging Leo ('Try again, you can do it!'). Taking his time, Leo tosses carefully with steady focus—and his striped ball drops straight RIGHT INTO the woven wicker basket beside Maya's ball! Maya claps joyfully celebrating ('Bravo! Now you got it!'). Silly Duck stands at the side peeking curiously toward the basket with bare head and a mischievous glint. Calling Bird watches cheerfully from the garden wall in its striped coach cap.",
+      "visual_summary": "Station 4 camera pan right (same framing as P06: L->R slide left background, clear throw-line at x=46%, open lane x=50-76%, wide wicker basket x=76-90% with Maya's kid-sized ball inside): Behind the throw-line, Maya claps warmly cheering Leo on. Right behind the throw-line, Leo stands calm, balanced, knees slightly bent, aiming carefully in a steady underhand ready-to-throw pose HOLDING his kid-sized coral-and-cream striped ball RIGHT IN HIS HANDS, while a smooth continuous dotted watercolor trajectory arc starts DIRECTLY from the ball in Leo's hands and curves cleanly STRAIGHT INTO the center of the open wide wicker basket beside Maya's ball (zero floating disconnected beach ball!). Bare-headed Silly Duck watches from x=64% with one wing under its chin hatching an idea; Calling Bird nods cheerfully from the sandstone wall in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_07.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Warm joyful medium-wide shot of Leo's retry and success at Station 4! Left-center (x=28-44%): Maya stands behind the throw mark beaming proudly with both hands gently clapping/encouraging Leo. Center (x=42-56%): Leo stands focused and proud right after a calm, careful underhand toss, watching happily with a huge smile. Right side under the shade tree (x=74-86%, y=56-76%): the low wide woven wicker basket now catches Leo's SECOND coral-and-cream striped rubber ball dropping cleanly right IN from a gentle watercolor arc curve beside the first ball inside! Beside/behind the grass line (x=62-72%, y=64-80%): Silly Duck (bare head, bright orange bill) watches Leo's successful shot with wide impressed eyes, one wing tucked under its chin as if thinking up a clever shortcut. Low garden slide and flat cushions in left-midground background. Calling Bird perches on the sandstone wall giving a cheerful little nod in its striped coach cap. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Same Station 4 camera-pan-right framing as P06 (L->R slide left background, clear throw-line x=46%, open lane x=50-76%, wide wicker basket x=76-90% with Maya's kid-sized striped ball inside). Behind throw-line: Maya (x=30-42%) clapping warmly cheering Leo; Leo (x=43-55%) calm, balanced, knees bent, aiming steadily HOLDING his kid-sized striped ball RIGHT IN HIS HANDS! Smooth continuous dotted watercolor trajectory arc (NO arrowheads/text, NO oversized floating mid-air beach ball!) starts DIRECTLY from the ball in Leo's hands and curves cleanly STRAIGHT INTO the center of the open wicker basket beside Maya's ball. Bare-headed Duck watches from x=64% with one wing under its chin hatching an idea. Calling Bird nods from sandstone wall in striped coach cap. ZERO Mom, ZERO rope.",
       "routine_word": {
-        "mr": "तुला जमेल!",
-        "translit": "Tulā jamel!",
-        "phonetic": "tu-laa ja-mayl!",
-        "en": "You can do it!",
-        "audio_slug": "mr_07_tula_jamel",
-        "vocab_card_image": "assets/vocab_cards/card_07_tula_jamel.jpg",
-        "vocab_card_visual": "Two warm friendly hands—an older sister's hand gently gesturing forward in encouragement beside a younger child's hand holding a soft coral-and-cream striped ball on #FAF5EB cream watercolor paper, no text"
+        "mr": "पुन्हा",
+        "translit": "Punhā",
+        "phonetic": "pu-nhaa",
+        "en": "Again",
+        "audio_slug": "mr_07_punha",
+        "vocab_card_image": "assets/vocab_cards/card_07_punha.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) smiling calmly and steadily tossing a coral-and-cream striped soft ball gently toward a low woven wicker basket on green grass, with a soft gentle circular loop breeze curl behind him suggesting trying again, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
         "mr": "शाब्बास!",
         "translit": "Śābbās!",
         "phonetic": "shaab-baas!",
-        "en": "Bravo! Well done!",
+        "en": "Bravo! / Well done!",
         "audio_slug": "mr_07_shabbas",
         "vocab_card_image": "assets/vocab_cards/card_07_shabbas.jpg",
-        "vocab_card_visual": "A pair of cheerful hands clapping gently above a woven wicker basket holding a coral-and-cream striped soft rubber ball with subtle warm golden sparkle dots on #FAF5EB cream watercolor paper, calm celebratory feel, no text"
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) clapping her hands joyfully with a warm proud smile, cheering right beside a woven wicker basket holding a coral-and-cream striped soft ball with tiny subtle warm golden dots above the basket, full body head-to-sneakers (NO floating disembodied hands!) on #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
-        "question_en": "After the ball goes outside, what does Maya say to encourage Leo?",
-        "question_mr": "चेंडू बाहेर गेल्यावर माया लिओला धीर देत काय म्हणते?",
-        "question_phonetic": "chayn-doo baa-hayr gay-lyaa-var Maya Leo-laa dheer dayt kaay mhan-tay?",
-        "question_audio_slug": "q_07_v2_retry",
+        "question_en": "After the ball goes outside, what does Maya say to Leo?",
+        "question_mr": "चेंडू बाहेर गेल्यावर माया लिओला काय म्हणते?",
+        "question_phonetic": "chayn-doo baa-hayr gay-lyaa-var Maya Leo-laa kaay mhan-tay?",
+        "question_audio_slug": "q_07_v3_retry",
         "correct_sentence_mr": "किती छान! माया लिओला प्रेमाने 'पुन्हा टाक, तुला जमेल!' असं म्हणते.",
         "correct_sentence_phonetic": "ki-tee chhaan! Maya Leo-laa pray-maa-nay 'pu-nhaa taak, tu-laa ja-mayl!' a-sa mhan-tay.",
         "correct_sentence_en": "How sweet! Maya lovingly tells Leo 'Toss it again, you can do it!'",
@@ -1367,16 +1377,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 27,
-          "cy": 59,
-          "rx": 9,
-          "ry": 29
+          "cx": 26,
+          "cy": 54,
+          "rx": 7,
+          "ry": 28
         },
         "comedy": {
-          "cx": 79,
-          "cy": 60,
-          "rx": 21,
-          "ry": 35
+          "cx": 83,
+          "cy": 74,
+          "rx": 10,
+          "ry": 13
         }
       },
       "speech_bubbles": [
@@ -1385,7 +1395,7 @@
           "beat": "routine",
           "mr": "पुन्हा टाक, तुला जमेल!",
           "en": "Try again, you can do it!",
-          "x": 26,
+          "x": 19,
           "y": 11,
           "tail": "bottom-left"
         },
@@ -1394,22 +1404,31 @@
           "beat": "comedy",
           "mr": "शाब्बास! आता जमलं!",
           "en": "Bravo! Now you got it!",
-          "x": 51,
-          "y": 22,
+          "x": 55,
+          "y": 16,
           "tail": "bottom-left"
         }
       ],
       "story_beats": [
         {
           "id": "maya_retry",
+          "bubble": {
+            "speaker": "maya",
+            "beat": "routine",
+            "mr": "पुन्हा टाक, तुला जमेल!",
+            "en": "Try again, you can do it!",
+            "x": 19,
+            "y": 11,
+            "tail": "bottom-left"
+          },
           "type": "routine",
           "scoped": "handoff",
           "label_en": "Maya encourages Leo to try again",
           "region": {
-            "cx": 27,
-            "cy": 59,
-            "rx": 9,
-            "ry": 29
+            "cx": 26,
+            "cy": 54,
+            "rx": 7,
+            "ry": 28
           },
           "match": {
             "1": "माया म्हणते, \"पुन्हा टाक, तुला जमेल!\"",
@@ -1419,14 +1438,15 @@
         },
         {
           "id": "leo_toss_in",
+          "bubble": null,
           "type": "comedy",
           "scoped": "handoff",
           "label_en": "Leo tosses neatly into the basket",
           "region": {
-            "cx": 66,
+            "cx": 61,
             "cy": 59,
-            "rx": 29,
-            "ry": 32
+            "rx": 32,
+            "ry": 26
           },
           "match": {
             "1": "लिओ नीट चेंडू टाकतो—चेंडू टोपलीत गेला!",
@@ -1436,14 +1456,23 @@
         },
         {
           "id": "maya_bravo",
+          "bubble": {
+            "speaker": "maya",
+            "beat": "routine",
+            "mr": "शाब्बास! आता जमलं!",
+            "en": "Bravo! Now you got it!",
+            "x": 26,
+            "y": 11,
+            "tail": "bottom-left"
+          },
           "type": "routine",
           "scoped": "handoff",
           "label_en": "Maya cheers Bravo!",
           "region": {
-            "cx": 27,
-            "cy": 59,
-            "rx": 9,
-            "ry": 29
+            "cx": 26,
+            "cy": 54,
+            "rx": 7,
+            "ry": 28
           },
           "match": {
             "1": "\"शाब्बास! आता जमलं!\"",
@@ -1457,18 +1486,18 @@
       "page_number": 8,
       "id": "p08_v2_duck_loophole_flight",
       "setting": "backyard_tree",
-      "visual_summary": "Duck's loophole stunt under the shade tree! Maya and Leo stand far back by the throw line watching in delighted disbelief. Silly Duck refuses to toss from far away—instead, Duck flies straight across the grass right toward and into the wide woven wicker basket holding the soft coral-and-cream striped rubber ball firmly in its bright orange BEAK! Zero speech bubbles (its beak is full!). Calling Bird leans forward wide-eyed from a low green shade-tree branch in its striped coach cap.",
+      "visual_summary": "Station 4 / backyard framing (standard closed sash window & white railing on porch — NO open glass door! L->R slide in left-midground, NO stones under slide): Behind the throw-line (x=34-50%), Maya and Leo watch with wide amazed grins. A clear watercolor flight-swoosh launches from beside the throw-line across the open lane straight into the wide wicker basket (x=72-90%), where bare-headed Silly Duck is landing/settling cozily RIGHT INSIDE the wide basket (orange webbed feet & lower belly inside, wings flaring gently) with the kid-sized coral-and-cream striped ball clamped unmistakably in its bright orange BEAK! Zero speech bubbles. Calling Bird leans forward wide-eyed on a low green tree branch in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_08.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Comedic loophole reveal under the big spreading green shade tree (framing right side x=58-100%)! Left-center far back on the grass (x=24-44%): Maya and Leo stand back by the throw line watching with open-mouthed delighted smiles, hands raised slightly in playful disbelief. Mid-air gliding cleanly downward right into the low wide woven wicker basket under the shade tree (x=66-86%, y=36-74%): Silly Duck (plump white duck, bare head, bright orange webbed feet landing inside/above the basket rim, wings swept wide) HOLDING a soft coral-and-cream striped rubber ball clamped comically in its bright orange BEAK—flying straight INTO the basket with the ball! Make the ball-in-beak silhouette unmistakable and super cute (slightly smaller soft striped ball gripped in beak, zero choking hazard look, playful cartoon exaggeration). Soft curved breeze trail from left grass to basket; Calling Bird perches wide-eyed on a low green tree branch (x=82%, y=28%) in its tiny navy-and-cream striped coach cap. Slide and cushions visible behind left lawn. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Station 4 backyard framing (standard closed sash window & white railing on far-left porch — STRICTLY NO open glass door! L->R slide in left-midground, NO stones under slide!). Behind throw-line (x=34-50%): Maya and Leo watching with wide amazed grins. Clear wispy cream-and-sage watercolor swoosh launches from beside throw-line straight into wide wicker basket (x=72-90%). Bare-headed Silly Duck lands/settles cozily RIGHT INSIDE the wide wicker basket (feet & lower belly inside rim, wings flaring gently) with the kid-sized coral-and-cream striped ball clamped unmistakably in its bright orange BEAK (2nd ball may peek quietly inside bottom of basket). Calling Bird wide-eyed on low green tree branch in striped coach cap. ZERO Mom, ZERO rope, ZERO open glass door.",
       "routine_word": {
-        "mr": "दुरून",
-        "translit": "Durūn",
-        "phonetic": "du-roon",
-        "en": "From far away",
-        "audio_slug": "mr_08_durun",
-        "vocab_card_image": "assets/vocab_cards/card_08_durun.jpg",
-        "vocab_card_visual": "Minimalist aerial watercolor sketch of a tiny child's sneakers standing at a stepping-stone throw mark on the left connected by a long airy dotted arc across green grass to a small woven wicker basket far on the right on #FAF5EB cream paper, clearly showing distance, no text"
+        "mr": "चोच",
+        "translit": "Choch",
+        "phonetic": "choch",
+        "en": "Beak",
+        "audio_slug": "mr_08_choch",
+        "vocab_card_image": "assets/vocab_cards/card_08_choch.jpg",
+        "vocab_card_visual": "Charming close-up waist-up portrait of plump white Silly Duck (bare head, curly top feather, rosy cheeks) proudly holding a soft coral-and-cream striped rubber ball right in its bright orange beak, clear focused beak silhouette, warm friendly eyes, centered cleanly on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
         "mr": "टोपली",
@@ -1480,29 +1509,29 @@
         "vocab_card_visual": "Silly Duck sitting proudly inside a woven wicker basket waving a wing ($0 reuse from Book 2)"
       },
       "interactive_quiz": {
-        "question_en": "By the rules of the game, from where do Maya and Leo toss the ball?",
-        "question_mr": "खेळाच्या नियमाप्रमाणे माया आणि लिओ चेंडू कुठून टाकतात?",
-        "question_phonetic": "khay-laa-chyaa ni-ya-maa-pra-maa-nay Maya aa-ni Leo chayn-doo ku-thoon taak-taat?",
-        "question_audio_slug": "q_08_v2_loophole",
-        "correct_sentence_mr": "अगदी बरोबर! माया आणि लिओ नियमाप्रमाणे रेषेमागून दुरून चेंडू टाकतात.",
-        "correct_sentence_phonetic": "ag-dee ba-ro-bar! Maya aa-ni Leo ni-ya-maa-pra-maa-nay ray-shay-maa-goon du-roon chayn-doo taak-taat.",
-        "correct_sentence_en": "Exactly right! Maya and Leo follow the rules and toss the ball from far back behind the line.",
-        "correct_audio_slug": "ans_08_v2_correct",
-        "comedy_sentence_mr": "चोचीत चेंडू धरून थेट टोपलीत जाऊन तर बदक बसलंय! माया आणि लिओ दुरून चेंडू टाकतात.",
-        "comedy_sentence_phonetic": "cho-cheet chayn-doo dha-roon thayt top-leet jaa-oon tar ba-dak bas-lay! Maya aa-ni Leo du-roon chayn-doo taak-taat.",
-        "comedy_sentence_en": "Flying straight into the basket with the ball in its beak is Duck's silly loophole! Maya and Leo toss from far away.",
-        "comedy_audio_slug": "ans_08_v2_comedy",
+        "question_en": "Sitting in the basket, what does Duck hold the ball in?",
+        "question_mr": "टोपलीत बसताना बदक चेंडू कशात धरतं?",
+        "question_phonetic": "top-leet bas-taa-naa ba-dak chayn-doo ka-shaat dhar-ta?",
+        "question_audio_slug": "q_08_v3_beak",
+        "correct_sentence_mr": "बरोबर! बदक दुरून न टाकता चेंडू आपल्या चोचीत धरून टोपलीत बसतं.",
+        "correct_sentence_phonetic": "ba-ro-bar! ba-dak du-roon na taak-taa chayn-doo aap-lyaa cho-cheet dha-roon top-leet bas-ta.",
+        "correct_sentence_en": "That's right! Instead of tossing from far away, Duck holds the ball in its beak and sits in the basket.",
+        "correct_audio_slug": "ans_08_v3_correct",
+        "comedy_sentence_mr": "हात तर माया आणि लिओला आहेत! बदक चेंडू आपल्या चोचीत धरतं.",
+        "comedy_sentence_phonetic": "haat tar Maya aa-ni Leo-laa aa-hayt! ba-dak chayn-doo aap-lyaa cho-cheet dhar-ta.",
+        "comedy_sentence_en": "Maya and Leo are the ones with hands! Duck holds the ball in its beak.",
+        "comedy_audio_slug": "ans_08_v3_comedy",
         "routine_choice": {
-          "mr": "दुरून",
-          "phonetic": "du-roon",
-          "en": "From far back",
-          "audio_slug": "qz_08_v2_a"
+          "mr": "चोचीत",
+          "phonetic": "cho-cheet",
+          "en": "In its beak",
+          "audio_slug": "qz_08_v3_a"
         },
         "comedy_choice": {
-          "mr": "टोपलीत बसून!",
-          "phonetic": "top-leet ba-soon!",
-          "en": "Sitting inside the basket!",
-          "audio_slug": "qz_08_v2_b"
+          "mr": "हातात!",
+          "phonetic": "haa-taat!",
+          "en": "In its hands!",
+          "audio_slug": "qz_08_v3_b"
         }
       },
       "sentence_quiz": {
@@ -1510,7 +1539,7 @@
         "target_mr": "बदक चोचीत चेंडू धरतं.",
         "target_phonetic": "ba-dak cho-cheet chayn-doo dhar-ta.",
         "audio_slug": "sq_sent_08_v2",
-        "spotlight_type": "comedy",
+        "spotlight_type": "routine",
         "sov_hint_en": "Who (बदक) + where (चोचीत) + object (चेंडू) + verb (धरतं.) matching neuter बदक!",
         "tokens": [
           {
@@ -1578,16 +1607,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 34,
-          "cy": 57,
-          "rx": 9,
-          "ry": 17
+          "cx": 85,
+          "cy": 66,
+          "rx": 10,
+          "ry": 16
         },
         "comedy": {
-          "cx": 74,
-          "cy": 59,
-          "rx": 15,
-          "ry": 26
+          "cx": 34,
+          "cy": 54,
+          "rx": 13,
+          "ry": 21
         }
       },
       "speech_bubbles": [],
@@ -1599,9 +1628,9 @@
           "label_en": "Maya and Leo stand far back",
           "region": {
             "cx": 34,
-            "cy": 57,
-            "rx": 9,
-            "ry": 17
+            "cy": 56,
+            "rx": 13,
+            "ry": 22
           },
           "match": {
             "1": "आणि बदक? बदक दुरून चेंडू टाकत नाही!",
@@ -1615,10 +1644,10 @@
           "scoped": "handoff",
           "label_en": "Duck flies into the basket holding the ball",
           "region": {
-            "cx": 74,
-            "cy": 59,
-            "rx": 15,
-            "ry": 26
+            "cx": 82,
+            "cy": 69,
+            "rx": 12,
+            "ry": 21
           },
           "match": {
             "1": "बदक चोचीत चेंडू धरतं, उडतं आणि टोपलीत बसतं!",
@@ -1632,33 +1661,33 @@
       "page_number": 9,
       "id": "p09_v2_duck_also_did_it",
       "setting": "backyard_tree",
-      "visual_summary": "Payoff under the shade tree! Silly Duck sits smugly right inside the low wide woven wicker basket with the striped ball dropped neatly right beside it inside the basket, raising BOTH wings proudly ('Look, ball in the basket! I did it too!'). Standing/kneeling nearby on the soft shaded grass, Maya and Leo double over laughing warmly with huge joyful grins! Calling Bird chuckles happily on a low tree branch in its striped coach cap.",
+      "visual_summary": "Station 4 under shade tree (consistent NORMAL scale on background cushions & L->R slide at x=14-38%, NO stones under slide, NO open glass door!): Under the shade tree (x=66-90%), bare-headed Silly Duck sits cozily INSIDE the wide wicker basket with BOTH white wings flung up proudly and beak open cheering, while the dropped striped ball sits STRICTLY INSIDE the basket right beside Duck (all balls inside — ZERO stray ball outside on the grass!). At x=38-60% behind the throw-line, Maya and Leo double over laughing heartily together! Calling Bird chuckles happily on a low tree branch in its striped coach cap.",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_09.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Warm joyful payoff scene beneath the big spreading green shade tree! Right side (x=66-86%, y=52-80%): Silly Duck (bare head, rosy cheeks, bright orange bill wide in triumphant proud smile) sits cozily INSIDE the low wide woven wicker basket with BOTH white wings flung triumphantly out/up, while the soft coral-and-cream striped rubber ball sits visibly tucked RIGHT BESIDE IT inside the same basket rim! (It just dropped the ball straight down into the basket!) Left-center under the dappled tree shade (x=34-58%, y=42-80%): Maya and Leo stand/kneel close together on the lush grass laughing heartily with crinkly happy eyes and hands near their bellies at Duck's hilarious loophole! Calling Bird sits happily on a low green tree branch (x=80%, y=28%) in its tiny navy-and-cream striped coach cap. Low garden slide and flat cushions softly frame the sunny background left. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Station 4 comedy payoff beneath the shade tree (keep NORMAL consistent scale on background cushions & L->R slide x=14-38%, NOT miniature! NO stones under slide!). Behind throw-line (x=38-60%): Maya and Leo double over laughing heartily together. Under shade tree (x=66-90%): bare-headed Silly Duck sits cozily INSIDE the wide wicker basket with BOTH white wings flung up proudly and beak open cheering, while ALL striped balls rest STRICTLY INSIDE the basket right beside Duck (dropped ball clearly visible inside rim; ZERO stray ball outside on grass!). Calling Bird chuckles happily on low green tree branch in striped coach cap. ZERO Mom, ZERO rope, ZERO open glass door.",
       "routine_word": {
-        "mr": "खूप हसतात!",
-        "translit": "Khūp hastāt!",
-        "phonetic": "khoop has-taat!",
-        "en": "Laugh a lot!",
-        "audio_slug": "mr_09_khup_hastaat",
-        "vocab_card_image": "assets/vocab_cards/card_09_khup_hastaat.jpg",
-        "vocab_card_visual": "Maya (pine-green sweater, low brown ponytail with muted-red bow) and Leo (one head shorter, cranberry sweater with cream stripe) giggling joyfully side by side on warm #FAF5EB cream watercolor paper, gentle warm smiles and crinkly eyes, no text"
+        "mr": "हसणे",
+        "translit": "Hasaṇe",
+        "phonetic": "has-nay",
+        "en": "To Laugh",
+        "audio_slug": "mr_09_hasne",
+        "vocab_card_image": "assets/vocab_cards/card_09_hasne.jpg",
+        "vocab_card_visual": "Maya (pine-green sweater, low brown ponytail with muted-red bow) and Leo (one head shorter, cranberry sweater with cream stripe) giggling joyfully side by side (kept clean from card_09_khup_hastaat.jpg) on warm #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
-        "mr": "मला पण जमलं!",
-        "translit": "Malā paṇ jamlaṁ!",
-        "phonetic": "ma-laa pan jam-la!",
-        "en": "I did it too!",
-        "audio_slug": "mr_09_mala_pan_jamla",
-        "vocab_card_image": "assets/vocab_cards/card_09_mala_pan_jamla.jpg",
-        "vocab_card_visual": "Standalone plump white Silly Duck (bare head, curly top feather) sitting triumphantly inside a woven wicker basket right beside a coral-and-cream striped ball, raising both white wings high in proud celebration on #FAF5EB cream watercolor paper, no text"
+        "mr": "जमणे",
+        "translit": "Jamaṇe",
+        "phonetic": "jam-nay",
+        "en": "To Succeed / Manage",
+        "audio_slug": "mr_09_jamne",
+        "vocab_card_image": "assets/vocab_cards/card_09_jamne.jpg",
+        "vocab_card_visual": "Standalone plump white Silly Duck (bare head, curly top feather) sitting triumphantly inside a woven wicker basket right beside a coral-and-cream striped ball raising both wings high (kept clean from card_09_mala_pan_jamla.jpg) on #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
-        "question_en": "Seeing Duck's clever trick, what do Maya and Leo do?",
-        "question_mr": "बदकाची भन्नाट युक्ती पाहून माया आणि लिओ काय करतात?",
-        "question_phonetic": "ba-da-kaa-chee bhan-naat yuk-tee paa-hoon Maya aa-ni Leo kaay kar-taat?",
-        "question_audio_slug": "q_09_v2_laugh",
+        "question_en": "Seeing Duck's silly trick, what do Maya and Leo do?",
+        "question_mr": "बदकाची गंमत बघून माया आणि लिओ काय करतात?",
+        "question_phonetic": "ba-da-kaa-chee gam-mat ba-ghoon Maya aa-ni Leo kaay kar-taat?",
+        "question_audio_slug": "q_09_v3_laugh",
         "correct_sentence_mr": "हो ना! बदकाची गमतीशीर युक्ती बघून माया आणि लिओ मनापासून खूप हसतात.",
         "correct_sentence_phonetic": "ho naa! ba-da-kaa-chee gam-tee-sheer yuk-tee ba-ghoon Maya aa-ni Leo ma-naa-paa-soon khoop has-taat.",
         "correct_sentence_en": "Yes! Seeing Duck's funny trick, Maya and Leo laugh heartily.",
@@ -1753,16 +1782,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 55,
-          "cy": 65,
-          "rx": 13,
-          "ry": 29
+          "cx": 70,
+          "cy": 64,
+          "rx": 10,
+          "ry": 18
         },
         "comedy": {
-          "cx": 81,
-          "cy": 72,
-          "rx": 12,
-          "ry": 22
+          "cx": 87,
+          "cy": 68,
+          "rx": 10,
+          "ry": 20
         }
       },
       "speech_bubbles": [
@@ -1771,8 +1800,8 @@
           "beat": "comedy",
           "mr": "मला पण जमलं!",
           "en": "I did it too!",
-          "x": 63,
-          "y": 28,
+          "x": 70,
+          "y": 31,
           "tail": "bottom-right"
         }
       ],
@@ -1783,10 +1812,10 @@
           "scoped": "handoff",
           "label_en": "Duck drops the ball in and cheers I did it too!",
           "region": {
-            "cx": 81,
-            "cy": 72,
-            "rx": 12,
-            "ry": 22
+            "cx": 87,
+            "cy": 68,
+            "rx": 10,
+            "ry": 20
           },
           "match": {
             "1": "मग बदक टोपलीत चेंडू टाकतं! बदक म्हणतं, \"बघ, चेंडू टोपलीत! मला पण जमलं!\"",
@@ -1800,10 +1829,10 @@
           "scoped": "handoff",
           "label_en": "Maya and Leo laugh heartily",
           "region": {
-            "cx": 55,
-            "cy": 65,
-            "rx": 13,
-            "ry": 29
+            "cx": 70,
+            "cy": 64,
+            "rx": 10,
+            "ry": 18
           },
           "match": {
             "1": "माया आणि लिओ खूप हसतात!",
@@ -1817,27 +1846,27 @@
       "page_number": 10,
       "id": "p10_v2_play_like_duck",
       "setting": "backyard",
-      "visual_summary": "Pattern-flip finale — 'Let's play again—now like Duck!' (ZERO Mom, ZERO water tray!). On the low warm-wood & muted-teal garden slide, Maya sits laughing on the ochre-gold floor cushion whooshing straight down just like Duck did! On the plump soft terracotta floor cushion on the lawn, Leo performs a joyful playful somersault/cartwheel with navy-and-cream sneakers kicking merrily upward! High above the sunlit lawn, Silly Duck zooms joyfully in another circular aerial loop-de-loop! Calling Bird cheers from the white porch post in its striped coach cap.",
+      "visual_summary": "Pattern-flip finale — all 3 friends doing Duck's stunts in exact Station 1 -> 2 -> 3 -> 4 left-to-right order (NO Mom, NO water tray, locked closed porch window on left!): Station 1 (x=18-40%, 5 spaced stepping stones): Silly Duck flies in a joyful 360-degree circular loop-de-loop FROM stone to stone above the stepping stones! Station 2 (x=42-58%, plump soft terracotta cushion): Leo performs a joyful vertical upside-down somersault/cartwheel right on the terracotta cushion in his navy-and-cream sneakers! Station 3 (x=58-80%, L->R wood-and-teal slide): Maya sits laughing on the ochre-gold cushion sliding smoothly down the teal slide chute with arms out wide! Station 4 (x=82-95%, wide wicker basket under shade tree): 2 striped balls resting neatly inside basket, Calling Bird cheering in its striped coach cap!",
       "calling_bird_accessory": "Tiny navy-and-cream striped coach cap",
       "image": "assets/scenes/page_10.jpg",
-      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, gentle soft ink linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text baked into scene. Locked v2 backyard stage matching ref_setting_backyard_garden.jpg (NO cotton rope, NO Mom anywhere in book): x=0-24% cream-siding house porch (left) with window, white porch railing & corner post, terracotta marigold pot on deck, two wooden porch steps descending rightward onto sunny grass; x=22-52% Station 1 sunny warm-green grassy lawn with 8-9 flat tan stepping stones curving left-to-right; x=42-58% Station 2 two low plump quilted outdoor floor cushions (warm ochre-gold and soft terracotta) laid flat on grass (ochre-gold cushion doubles as slide sled on P05 and P10); x=56-74% Station 3 low child-safe warm-wood and muted-teal garden play slide on soft green grass (steps on left, smooth gentle chute descending rightward onto soft grass, matching Book 3 slide palette — ZERO rope); x=74-94% Station 4 low warm sandstone garden wall with central gap & terracotta marigold pots, large spreading green shade tree (trunk x=78-84%), low wide woven natural wicker basket (wide enough for plump Silly Duck to sit comfortably inside on P08-P09), and two soft coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump cream-white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NO headband, NO marigold, NO ball on head); Calling Bird (slate-blue songbird with speckled cream chest from ref_comic_duo_birds.jpg wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Joyful sunlit finale panorama — NO MOM, NO water tray, NO adults! Keep airy cream sky across y=0-24%. All three friends now play 'Duck's way' at once! 1) Left-center on the grass over the plump soft TERRACOTTA floor cushion (x=28-46%, y=52-84%): Leo (~6-7yo, cranberry sweater with cream stripe, navy-and-cream outdoor sneakers) does a playful, safe, joyful SOMERSAULT / CARTWHEEL roll on the soft cushion, giggling happily with sneakers up! 2) Center-right on the low WARM-WOOD and MUTED-TEAL backyard play slide (x=52-74%, y=40-78%): Maya (~9yo, pine-green sweater, low brown ponytail with muted-red bow, brown outdoor sneakers) sits blissfully on the OCHRE-GOLD quilted floor cushion sliding smoothly straight down the chute with arms out laughing! 3) Upper-right open sky above the tree and basket (x=72-90%, y=18-48%): Silly Duck (bare head, wings wide, happy face) flies joyfully through another circular aerial LOOP-DE-LOOP trailed by a soft wispy cream-and-sage breeze swirl! Calling Bird perches on the white porch post (x=19%, y=34%) cheering happily in its tiny navy-and-cream striped coach cap. Stepping stones sit peacefully near porch steps; wicker basket with both striped balls rests beneath the shade tree. ZERO rope, ZERO Mom.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft shadows slightly back-left, calm non-overstimulating palette, zero text/arrows baked into scene. Use ref_setting_backyard_garden.jpg ONLY for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing — NO open glass door!), green grass, right sandstone wall with marigold pots, and spreading green shade tree. DO NOT draw the continuous stone walkway across the yard or underneath the slide! Instead, lay out ONE unmistakable sequential 4-station obstacle course left-to-right across open green grass (NO Mom, NO rope): Station 1 (x=18-38%) 5 distinct evenly spaced oval tan stepping stones stopping at x=38% (ZERO stones under cushions/slide/basket); Station 2 (x=40-56%) 2 plump quilted outdoor cushions IN LINE along the course (1st warm ochre-gold, 2nd soft terracotta; ochre-gold doubles as sled on P05/P10); Station 3 (x=58-76%) 1 low child-safe warm-wood & muted-teal play slide directly on green grass (wooden ladder ALWAYS LEFT facing cushions, muted-teal chute sloping RIGHT); Station 4 (x=77-95%) 1 flat cream-white chalk/light-wood throw-line strip + 1 wide low woven wicker basket (wide enough for Silly Duck to sit inside) with 2 kid-sized coral-and-cream striped rubber balls. Wardrobe & cast locks (attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg — plus card_04_kolanti_udi.jpg on P04 — NEVER ref_mom_only.jpg): Maya (~9yo, pine-green knit sweater, camel corduroy, low ponytail + muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly 1 head shorter than Maya, cranberry sweater w/ single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head); Calling Bird (slate-blue songbird w/ speckled cream chest wearing a tiny navy-and-cream striped coach cap across Cover + P01-P10). Joyful sunlit finale panorama — STRICTLY NO Mom, NO adults, NO water tray, locked closed sash window & white railing on far-left porch (NO open glass door!), exact 1->2->3->4 order: Station 1 (x=18-40%, 5 spaced oval tan stones stopping at x=40%): bare-headed Silly Duck flies in a joyful circular 360-degree loop-de-loop FROM stone to stone directly above stones (wispy swoosh from Stone 1/2 looping over 3-4 toward Stone 5)! Station 2 (x=42-58%, plump terracotta cushion): Leo performs a joyful vertical upside-down somersault/cartwheel directly on the terracotta cushion in navy-and-cream sneakers! Station 3 (x=58-80%, L->R warm-wood & muted-teal slide directly on green grass): Maya sits laughing on the ochre-gold cushion sliding smoothly down the teal chute with arms out wide! Station 4 (x=82-95%, wide wicker basket under shade tree): 2 striped balls resting neatly inside; Calling Bird cheering in its striped coach cap! ZERO rope, ZERO stones under slide.",
       "routine_word": {
-        "mr": "पुन्हा खेळूया!",
-        "translit": "Punhā kheḷūyā!",
-        "phonetic": "pu-nhaa khay-loo-yaa!",
-        "en": "Let's play again!",
-        "audio_slug": "mr_10_punha_kheluya",
-        "vocab_card_image": "assets/vocab_cards/card_10_punha_kheluya.jpg",
-        "vocab_card_visual": "Standalone plump white Silly Duck standing playfully on a stepping stone with a gentle circular repeat arrow breeze swirl around it on #FAF5EB cream watercolor paper (kept clean from Book 11 v1), no text"
+        "mr": "खेळणे",
+        "translit": "Kheḷaṇe",
+        "phonetic": "khayl-nay",
+        "en": "To Play",
+        "audio_slug": "mr_10_khelne",
+        "vocab_card_image": "assets/vocab_cards/card_10_khelne.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers), Leo (strictly one head shorter, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers), and plump white Silly Duck (bare head, curly top feather) playing happily together on sunny green grass with a soft coral-and-cream striped rubber ball bouncing gently between them, full bodies head-to-sneakers on #FAF5EB cream watercolor paper, no text"
       },
       "comedy_word": {
-        "mr": "बदकासारखं!",
-        "translit": "Badakāsārkhaṁ!",
-        "phonetic": "ba-da-kaa-saar-kha!",
-        "en": "Like Duck!",
-        "audio_slug": "mr_10_badakasaarkha",
-        "vocab_card_image": "assets/vocab_cards/card_10_badakasaarkha.jpg",
-        "vocab_card_visual": "Playful minimal watercolor icon of Silly Duck leading with one proud orange webbed foot up while a pair of brown and navy-and-cream outdoor sneakers playfully mimic its silly waddle pose right behind on #FAF5EB cream watercolor paper, no text"
+        "mr": "हवा",
+        "translit": "Havā",
+        "phonetic": "ha-vaa",
+        "en": "Air",
+        "audio_slug": "mr_10_hava",
+        "vocab_card_image": "assets/vocab_cards/card_10_hava.jpg",
+        "vocab_card_visual": "Full-body plump white Silly Duck (bare head, curly top feather, bright orange bill and webbed feet) gliding joyfully with wings spread wide high through soft swirling cream-and-sky-blue watercolor air currents and wispy breeze curls on #FAF5EB cream watercolor paper, no text"
       },
       "interactive_quiz": {
         "question_en": "While playing again, what is Maya doing on the soft cushion?",
@@ -1932,16 +1961,16 @@
       },
       "image_regions": {
         "routine": {
-          "cx": 64,
-          "cy": 60,
-          "rx": 11,
+          "cx": 69,
+          "cy": 52,
+          "rx": 10,
           "ry": 20
         },
         "comedy": {
-          "cx": 75,
-          "cy": 28,
-          "rx": 13,
-          "ry": 16
+          "cx": 33,
+          "cy": 45,
+          "rx": 12,
+          "ry": 22
         }
       },
       "speech_bubbles": [
@@ -1950,22 +1979,31 @@
           "beat": "routine",
           "mr": "आता बदकासारखं!",
           "en": "Now like Duck!",
-          "x": 31,
-          "y": 35,
+          "x": 51,
+          "y": 19,
           "tail": "bottom-left"
         }
       ],
       "story_beats": [
         {
           "id": "leo_idea",
+          "bubble": {
+            "speaker": "leo",
+            "beat": "routine",
+            "mr": "आता बदकासारखं!",
+            "en": "Now like Duck!",
+            "x": 51,
+            "y": 19,
+            "tail": "bottom-left"
+          },
           "type": "routine",
           "scoped": "handoff",
           "label_en": "Leo suggests playing like Duck",
           "region": {
-            "cx": 36,
-            "cy": 73,
-            "rx": 12,
-            "ry": 21
+            "cx": 52,
+            "cy": 69,
+            "rx": 10,
+            "ry": 26
           },
           "match": {
             "1": "लिओ म्हणतो, \"पुन्हा खेळूया—आता बदकासारखं!\"",
@@ -1975,13 +2013,14 @@
         },
         {
           "id": "maya_cushion_slide",
+          "bubble": null,
           "type": "routine",
           "scoped": "handoff",
           "label_en": "Maya slides down on a cushion",
           "region": {
-            "cx": 64,
-            "cy": 60,
-            "rx": 11,
+            "cx": 69,
+            "cy": 52,
+            "rx": 10,
             "ry": 20
           },
           "match": {
@@ -1992,14 +2031,15 @@
         },
         {
           "id": "leo_cartwheel",
+          "bubble": null,
           "type": "routine",
           "scoped": "handoff",
           "label_en": "Leo does a somersault on the cushion",
           "region": {
-            "cx": 36,
-            "cy": 73,
-            "rx": 12,
-            "ry": 21
+            "cx": 52,
+            "cy": 69,
+            "rx": 10,
+            "ry": 26
           },
           "match": {
             "1": "लिओ कोलांटी उडी मारतो!",
@@ -2013,10 +2053,10 @@
           "scoped": "handoff",
           "label_en": "Duck flies another aerial loop-de-loop",
           "region": {
-            "cx": 75,
-            "cy": 28,
-            "rx": 13,
-            "ry": 16
+            "cx": 33,
+            "cy": 47,
+            "rx": 12,
+            "ry": 25
           },
           "match": {
             "1": "आणि बदक पुन्हा हवेत गोल गिरकी घेतं!",

@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.5.1"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.5.2"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -2926,7 +2926,7 @@
   function highlightStoryWords(rawMr, routineWord, comedyWord) {
     let out = escapeHtml(rawMr);
     const wrapToken = (text, word, cls) => {
-      const root = word.replace(/[!?.]+$/g, "").trim();
+      const root = (word || "").replace(/[!?.]+$/g, "").trim();
       if (!root) return text;
       const candidates = [root];
       if (root.endsWith("णे") && root.length >= 4) {
@@ -2942,18 +2942,32 @@
       if (root.length >= 3) {
         candidates.push(root.slice(0, -1));
       }
+      const parts = text.split(/(<span\b[^>]*>.*?<\/span>)/g);
       for (const cand of candidates) {
         if (!cand) continue;
         const esc = cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const re = new RegExp(`([\\u0900-\\u097F]*${esc}[\\u0900-\\u097F]*)`);
-        if (re.test(text)) {
-          return text.replace(re, `<span class="${cls}">$1</span>`);
-        }
+        let replaced = false;
+        const nextParts = parts.map((seg) => {
+          if (replaced || seg.startsWith("<span")) return seg;
+          if (re.test(seg)) {
+            replaced = true;
+            return seg.replace(re, `<span class="${cls}">$1</span>`);
+          }
+          return seg;
+        });
+        if (replaced) return nextParts.join("");
       }
       return text;
     };
-    out = wrapToken(out, routineWord, "hl-routine");
-    out = wrapToken(out, comedyWord, "hl-comedy");
+    const rootLen = (w) => (w || "").replace(/[!?.]+$/g, "").trim().length;
+    const pairs = [
+      [routineWord, "hl-routine"],
+      [comedyWord, "hl-comedy"],
+    ].sort((a, b) => rootLen(b[0]) - rootLen(a[0]));
+    for (const [w, cls] of pairs) {
+      out = wrapToken(out, w, cls);
+    }
     return out;
   }
 
