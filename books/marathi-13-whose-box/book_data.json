@@ -1,0 +1,1960 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "season": 2,
+    "season_title_mr": "बोलूया मराठी!",
+    "syllabus_id": "s2_03",
+    "book_number": 13,
+    "next_book_slug": null,
+    "next_book_title_en": null,
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-13-whose-box",
+    "title_mr": "हा खोका कोणाचा?",
+    "title_translit": "Hā khokā koṇāchā?",
+    "title_phonetic": "haa kho-kaa ko-naa-chaa?",
+    "title_en": "Whose Giant Box Is It?",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book · Season 2, Book 3",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Season 2 continues with short, lively Pune Marathi! A giant empty cardboard box arrives in the living room. Leo wants a rocket, Maya wants a castle, and Silly Duck claims the whole box — until a sideways tumble into the blanket teaches everyone that sharing and taking turns is way more fun! Practice ownership and turn-taking words like माझं, तुझा, आपला, पाळी, घेणे, and देणे.",
+    "pdf_meta": {
+      "setting_labels": {
+        "living_room": "Sunny Living Room · दिवाणखाना"
+      },
+      "legend_routine": "Everyday Marathi word Maya and Leo discover around the giant box on each spread!",
+      "legend_comedy": "Silly Duck&rsquo;s playful box-fort surprise and turn-taking twist on every page!",
+      "welcome_tip": "<strong>Read-Aloud Tip:</strong> Cover the English words and read Maya, Leo, and Silly Duck&rsquo;s giant cardboard box adventure right from the pictures and two Marathi word cards!",
+      "dict_heading": "Whose Giant Box Words",
+      "dict_heading_mr": "हा खोका कोणाचा?",
+      "activity_heading": "Giant Box Picture Detective Hunt!",
+      "hunt_items": [
+        "<strong>Track the Giant Box:</strong> Count the pages where the cardboard box stands upright versus lies sideways like a tunnel!",
+        "<strong>Find the Sofa Props:</strong> Watch where the cream pillow and cream-ochre blanket travel from the sofa on page 1 to page 10.",
+        "<strong>Spot Silly Duck&rsquo;s Surprise:</strong> Find the page where Silly Duck gets tangled in the blanket inside the dark sideways box, then say what happens next in Marathi!"
+      ],
+      "answer_key": "Box upright: pages 1&ndash;6 &bull; Box sideways: pages 7&ndash;10 &bull; Sofa bare starting page 6 &bull; Silly Duck tangled in the blanket: page 7!",
+      "bonus_tip": "<strong>Family Bonus:</strong> Next time a cardboard box arrives home, practice <em>माझं</em> (mine), <em>तुझं</em> (yours), <em>आपलं</em> (ours), and <em>पाळी</em> (turn)!",
+      "draw_heading": "Draw Your Own Cardboard-Box Fort!",
+      "back_blurb": "A giant cardboard box arrives in the living room! Leo wants a rocket, Maya wants a castle, and Silly Duck claims the whole box &mdash; until a sideways tumble into the blanket teaches everyone that sharing and taking turns is way more fun! Practice 20 speaking-first Pune Marathi words for ownership and turn-taking together.",
+      "back_art": "assets/scenes/page_10.jpg"
+    }
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "cover_spec": {
+    "title_headroom": "y = 0–26% 100% blank open #FAF5EB cream-wall headroom for Devanagari + English title.",
+    "composition": "Dedicated sunlit living-room giant-box tableau (generated LAST in Gate 2 with approved interior spreads + ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg; NO Mom, NO Calling Bird, ZERO baked text/letters/numbers anywhere in art). Keep top margin y=0-26% completely open #FAF5EB cream wall headroom above the sage-green sofa. Across y=30-94%: cozy living room from ref_setting_living_room.jpg (potted leafy plant, tall floor lamp & wooden wall shelves on LEFT; sage-green sofa against cream back wall; sunny window with long cream curtains on RIGHT; wooden coffee table cleared aside so the cream-and-ochre diamond rug is open center stage). CENTER: one large plain kraft-brown corrugated cardboard box tipped horizontally on its side with top flaps open like a doorway and a cream-ochre throw blanket draped playfully over the back roof corner (hinting at both castle canopy and rocket cabin). Maya (~9yo, pine-green knit sweater, camel corduroy pants, indoor socks, low ponytail + muted-red bow) sits happily inside the left doorway holding a cozy soft pillow; Leo (~6-7yo, strictly one head shorter than Maya, cranberry sweater with single cream chest stripe, dark jeans, indoor socks) sits eagerly beside her smiling and pointing up playfully like a rocket launch; plump white bare-headed Silly Duck (bright orange bill & webbed feet, rosy cheeks, 1 curly top feather) perches proudly atop the cardboard box roof spreading its wings joyfully.",
+    "order": "Generate 10 interior spreads first, inspect Gate 2A/2B contact sheets, then generate Cover last with approved interior scenes attached."
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_big_box_arrives",
+      "setting": "living_room",
+      "visual_summary": "Wide establishing shot of the sunlit living room with coffee table cleared aside. One giant plain kraft-brown corrugated cardboard box stands UPRIGHT with all 4 top flaps folded open right on the center diamond rug. Maya (left), Leo (center-left, one head shorter), and bare-headed Silly Duck (right) gather around peering curiously down into the huge empty box. Leo looks up asking whose box it is. A cozy folded cream-ochre throw blanket and patterned cushion rest neatly on the sage-green sofa behind them.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Wide establishing opening shot (y=0-24% open #FAF5EB cream wall headroom). CENTER (x=36-64%, y=42-86%): One GIANT plain kraft-brown corrugated cardboard box standing UPRIGHT on the woven diamond rug, completely empty inside with all 4 top flaps folded wide open (tall enough that Leo can sit comfortably inside). Behind on the sage-green sofa: a soft oatmeal-cream square pillow on the left cushion and a neatly folded cream-and-ochre knit throw blanket on the right cushion (important props for later pages!). LEFT of box (x=22-36%): Maya leaning gently forward peering curiously into the open box with a delighted smile; Leo (strictly one head shorter than Maya) leaning close beside her with one hand resting on the box rim, tilting his head up playfully asking whose box it is. RIGHT of box (x=66-78%): plump white bare-headed Silly Duck stretching its neck tall on tiptoe-webbed feet peeking eagerly over the right cardboard rim.",
+      "routine_word": {
+        "mr": "खोका",
+        "translit": "Khokā",
+        "phonetic": "kho-kaa",
+        "en": "Box",
+        "audio_slug": "mr_01_khoka",
+        "vocab_card_image": "assets/vocab_cards/card_01_khoka.jpg",
+        "vocab_card_visual": "One large plain kraft-brown corrugated cardboard box standing upright with all four top flaps neatly folded open showing its empty tan interior, soft warm shadows, centered cleanly on #FAF5EB cream watercolor paper, zero text, zero shipping labels, zero arrows"
+      },
+      "comedy_word": {
+        "mr": "कोणाचा?",
+        "translit": "Koṇāchā?",
+        "phonetic": "ko-naa-chaa?",
+        "en": "Whose?",
+        "audio_slug": "mr_01_konacha",
+        "vocab_card_image": "assets/vocab_cards/card_01_konacha.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, indoor socks) standing curiously next to a giant open kraft-brown cardboard box, gently tilting his head with one open palm shrugging in a playful friendly wondering pose and raised eyebrows, looking toward the viewer with a soft smile, full body head-to-socks on #FAF5EB cream watercolor paper, zero text, zero question marks"
+      },
+      "interactive_quiz": {
+        "question_en": "What big thing has arrived in the living room?",
+        "question_mr": "घरात आज काय मोठं आलंय?",
+        "question_phonetic": "gha-raat aaj kaay mo-tha aa-lay?",
+        "question_audio_slug": "q_01_what_arrived",
+        "correct_sentence_mr": "बरोबर! घरात एक मोठा रिकामा खोका आलाय.",
+        "correct_sentence_phonetic": "ba-ro-bar! gha-raat ayk mo-thaa ri-kaa-maa kho-kaa aa-laay.",
+        "correct_sentence_en": "Right! A big empty box has arrived in the house.",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "छोटा चमचा थोडीच मोठा असतो! घरात तर एक मोठा खोका आलाय!",
+        "comedy_sentence_phonetic": "chho-taa cham-chaa tho-deech mo-thaa as-to! gha-raat tar ayk mo-thaa kho-kaa aa-laay!",
+        "comedy_sentence_en": "A little spoon isn't giant! A big box has arrived in the house!",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "मोठा खोका",
+          "phonetic": "mo-thaa kho-kaa",
+          "en": "A big box",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "छोटा चमचा!",
+          "phonetic": "chho-taa cham-chaa!",
+          "en": "A tiny spoon!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "A big box arrived in the house.",
+        "target_mr": "घरात मोठा खोका आलाय.",
+        "target_phonetic": "gha-raat mo-thaa kho-kaa aa-laay.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Where (घरात) + what (मोठा खोका) + arrived (आलाय.) at the end!",
+        "tokens": [
+          {
+            "mr": "घरात",
+            "phonetic": "gha-raat",
+            "en": "in the house",
+            "audio_slug": "sq_gharat"
+          },
+          {
+            "mr": "मोठा",
+            "phonetic": "mo-thaa",
+            "en": "big (m.)",
+            "audio_slug": "sq_motha_m"
+          },
+          {
+            "mr": "खोका",
+            "phonetic": "kho-kaa",
+            "en": "box",
+            "audio_slug": "sq_khoka"
+          },
+          {
+            "mr": "आलाय.",
+            "phonetic": "aa-laay",
+            "en": "has arrived (m.)",
+            "audio_slug": "sq_aalay_m"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "आलीय.",
+            "phonetic": "aa-leey",
+            "en": "has arrived (f.)",
+            "audio_slug": "sq_aaliy_f"
+          },
+          {
+            "mr": "उशीवर",
+            "phonetic": "u-shee-var",
+            "en": "on the pillow",
+            "audio_slug": "sq_ushivar"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "घरात एक मोठा खोका आलाय! सगळे आत बघतात. लिओ विचारतो, \"हा खोका कोणाचा?\"",
+            "story_phonetic": "gha-raat ayk mo-thaa kho-kaa aa-laay! sag-lay aat bagh-taat. Leo vi-chaar-to, \"haa kho-kaa ko-naa-chaa?\"",
+            "story_en": "A big box has arrived in the house! Everyone looks inside. Leo asks, \"Whose box is this?\"",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "दुपारी घरात एक मोठा रिकामा खोका आलाय! माया, लिओ आणि बदक खोक्याजवळ येऊन आत वाकून बघतात. लिओ कुतूहलाने विचारतो, \"अरे, हा खोका कोणाचा?\"",
+            "story_phonetic": "du-paa-ree gha-raat ayk mo-thaa ri-kaa-maa kho-kaa aa-laay! Maya, Leo aa-ni ba-dak kho-kyaa-ja-val yay-oon aat vaa-koon bagh-taat. Leo ku-too-ha-laa-nay vi-chaar-to, \"a-ray, haa kho-kaa ko-naa-chaa?\"",
+            "story_en": "In the afternoon, a big empty box has arrived in the house! Maya, Leo, and Duck come over and peer inside. Leo asks curiously, \"Hey, whose box is this?\"",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "सूर्यप्रकाशाने उजळलेल्या दिवाणखान्यात आज एक छान मोठा, रिकामा खोका आलाय! माया, लिओ आणि आपलं गमतीशीर बदक पटकन त्याच्याभोवती गोळा होऊन आत डोकावून बघतात. खोक्याची चारही दारं उघडी पाहून लिओ हसत विचारतो, \"वा, हा मोठा खोका कोणाचा?\"",
+            "story_phonetic": "soor-ya-pra-kaa-shaa-nay u-jal-lay-lyaa di-vaan-khaa-nyaat aaj ayk chhaan mo-thaa, ri-kaa-maa kho-kaa aa-laay! Maya, Leo aa-ni aap-la gam-tee-sheer ba-dak pat-kan tyaa-chyaa-bho-va-tee go-laa ho-oon aat do-kaa-voon bagh-taat. kho-kyaa-chee chaa-ra-hee daa-ra u-ghad-ee paa-hoon Leo ha-sat vi-chaar-to, \"vaa, haa mo-thaa kho-kaa ko-naa-chaa?\"",
+            "story_en": "Today in the sunlit living room, a wonderfully big, empty cardboard box has arrived! Maya, Leo, and silly Duck quickly gather around and peek inside. Seeing all four flaps wide open, Leo smiles and asks, \"Whoa, whose big box is this?\"",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 51,
+          "cy": 70,
+          "rx": 12,
+          "ry": 19
+        },
+        "comedy": {
+          "cx": 39,
+          "cy": 65,
+          "rx": 7,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "comedy",
+          "mr": "हा खोका कोणाचा?",
+          "en": "Whose box is this?",
+          "x": 46,
+          "y": 16,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "big_box",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Big box arrived in the living room",
+          "region": {
+            "cx": 51,
+            "cy": 70,
+            "rx": 12,
+            "ry": 19
+          },
+          "match": {
+            "1": "घरात एक मोठा खोका आलाय!",
+            "2": "दुपारी घरात एक मोठा रिकामा खोका आलाय!",
+            "3": "सूर्यप्रकाशाने उजळलेल्या दिवाणखान्यात आज एक छान मोठा, रिकामा खोका आलाय!"
+          }
+        },
+        {
+          "id": "all_peek",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya, Leo, and Duck peek inside",
+          "region": {
+            "cx": 48,
+            "cy": 60,
+            "rx": 28,
+            "ry": 27
+          },
+          "match": {
+            "1": "सगळे आत बघतात.",
+            "2": "माया, लिओ आणि बदक खोक्याजवळ येऊन आत वाकून बघतात.",
+            "3": "माया, लिओ आणि आपलं गमतीशीर बदक पटकन त्याच्याभोवती गोळा होऊन आत डोकावून बघतात."
+          }
+        },
+        {
+          "id": "leo_asks",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo asks whose box it is",
+          "region": {
+            "cx": 39,
+            "cy": 65,
+            "rx": 7,
+            "ry": 20
+          },
+          "match": {
+            "1": "लिओ विचारतो, \"हा खोका कोणाचा?\"",
+            "2": "लिओ कुतूहलाने विचारतो, \"अरे, हा खोका कोणाचा?\"",
+            "3": "खोक्याची चारही दारं उघडी पाहून लिओ हसत विचारतो, \"वा, हा मोठा खोका कोणाचा?\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_01.jpg"
+    },
+    {
+      "page_number": 2,
+      "id": "p02_leo_rocket",
+      "setting": "living_room",
+      "visual_summary": "Leo wraps both arms proudly around the upright giant kraft-brown box claiming it as his rocket, smiling wide and pointing one hand playfully upward imagining blast-off. A soft dreamy faint watercolor imagination wisp of a simple toy rocket and tiny stars drifts subtly in the upper-right cream wall space behind him (no text!). Maya stands on the left smiling amusedly while Duck watches eagerly from the right edge of the rug. Sofa still holds the cream pillow and folded cream-ochre blanket.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Medium shot of the living room rug (y=0-24% mostly open #FAF5EB cream wall headroom). CENTER (x=38-64%, y=44-86%): The SAME giant plain kraft-brown cardboard box standing UPRIGHT with 4 open top flaps. Leo (left-front of box, x=26-44%, indoor socks) wraps one arm tightly and proudly hugging the box side while pointing his other hand excitedly upward to the sky with a beaming grin — imagining a rocket ship! Subtle faint pastel watercolor daydream cloud near upper-right wall (x=68-84%, y=25-40%) gently showing a cute simple toy rocket soaring past two tiny pale-gold stars (soft faded dreamy watercolor, zero text/lines). LEFT (x=14-27%): Maya watching with warm amused eyes and hands on hips. RIGHT (x=66-78%): bare-headed Silly Duck looking up curiously at the box. On the sage-green sofa behind them: the oatmeal-cream square pillow (left cushion) and folded cream-and-ochre knit throw blanket (right cushion).",
+      "routine_word": {
+        "mr": "धरणे",
+        "translit": "Dharṇe",
+        "phonetic": "dhar-nay",
+        "en": "To Hold",
+        "audio_slug": "mr_02_dharne",
+        "vocab_card_image": "assets/vocab_cards/card_02_dharne.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, indoor socks) standing happily wrapping both arms warmly around a large plain kraft-brown cardboard box, holding it steady against his side with a proud friendly smile, full body head-to-socks on #FAF5EB cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "रॉकेट",
+        "translit": "Rokeṭ",
+        "phonetic": "ro-ket",
+        "en": "Rocket",
+        "audio_slug": "mr_02_rocket",
+        "vocab_card_image": "assets/vocab_cards/card_02_rocket.jpg",
+        "vocab_card_visual": "One charming hand-painted watercolor toy rocket ship with rounded soft cream body, muted cranberry-red nose cone and fins, one small round porthole window, gentle fluffy watercolor puff beneath, centered cleanly on #FAF5EB cream watercolor paper, zero text, zero numbers, zero letters"
+      },
+      "interactive_quiz": {
+        "question_en": "What does Leo pretend the box is?",
+        "question_mr": "लिओच्या मते खोका काय आहे?",
+        "question_phonetic": "Leo-chyaa ma-tay kho-kaa kaay aa-hay?",
+        "question_audio_slug": "q_02_leo_pretend",
+        "correct_sentence_mr": "बरोबर! लिओ खोका धरून म्हणतो, हे माझं रॉकेट आहे!",
+        "correct_sentence_phonetic": "ba-ro-bar! Leo kho-kaa dha-roon mhan-to, hay maa-zha ro-ket aa-hay!",
+        "correct_sentence_en": "Right! Leo holds the box and says it's his rocket!",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "लांब बस दिवाणखान्यात कशी बसेल? लिओने तर खोक्याचं रॉकेट बनवलंय!",
+        "comedy_sentence_phonetic": "laamb bus di-vaan-khaa-nyaat ka-shee ba-sayl? Leo-nay tar kho-kyaa-cha ro-ket ba-nav-lay!",
+        "comedy_sentence_en": "How could a long bus fit in the living room? Leo turned the box into his rocket!",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "त्याचं रॉकेट",
+          "phonetic": "tyaa-cha ro-ket",
+          "en": "His rocket",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "मोठी बस!",
+          "phonetic": "mo-thee bus!",
+          "en": "A big bus!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "This is my rocket.",
+        "target_mr": "हे माझं रॉकेट आहे.",
+        "target_phonetic": "hay maa-zha ro-ket aa-hay.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "This (हे) + my (माझं) + rocket (रॉकेट) + is (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "हे",
+            "phonetic": "hay",
+            "en": "this (n.)",
+            "audio_slug": "sq_he"
+          },
+          {
+            "mr": "माझं",
+            "phonetic": "maa-zha",
+            "en": "my (n.)",
+            "audio_slug": "sq_mazha_n"
+          },
+          {
+            "mr": "रॉकेट",
+            "phonetic": "ro-ket",
+            "en": "rocket",
+            "audio_slug": "sq_rocket"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माझी",
+            "phonetic": "maa-zhee",
+            "en": "my (f.)",
+            "audio_slug": "sq_mazhi_f"
+          },
+          {
+            "mr": "माझा",
+            "phonetic": "maa-zhaa",
+            "en": "my (m.)",
+            "audio_slug": "sq_mazha_m"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "लिओ खोका धरतो. तो म्हणतो, \"बघ, हे माझं रॉकेट आहे!\"",
+            "story_phonetic": "Leo kho-kaa dhar-to. to mhan-to, \"bagh, hay maa-zha ro-ket aa-hay!\"",
+            "story_en": "Leo holds onto the box. He says, \"Look, this is my rocket!\"",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "लिओ दोन्ही हातांनी मोठा खोका घट्ट धरतो. तो वर बोट दाखवत खूश होऊन म्हणतो, \"बघ, हे माझं रॉकेट आहे!\"",
+            "story_phonetic": "Leo don-hee haa-taan-nee mo-thaa kho-kaa ghat-ta dhar-to. to var bot daa-kha-vat khoosh ho-oon mhan-to, \"bagh, hay maa-zha ro-ket aa-hay!\"",
+            "story_en": "Leo holds the big box tightly with both arms. Pointing happily upward, he says, \"Look, this is my rocket!\"",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "लिओला लगेच एक मस्त कल्पना सुचते! तो दोन्ही हातांनी खोका घट्ट धरतो आणि आकाशाकडे बोट दाखवत चमचमत्या डोळ्यांनी म्हणतो, \"बघ माया, हे माझं भारी रॉकेट आहे—सज्ज हो, आता आकाशात उडूया!\"",
+            "story_phonetic": "Leo-laa la-gaych ayk mast kal-pa-naa such-tay! to don-hee haa-taan-nee kho-kaa ghat-ta dhar-to aa-ni aa-kaa-shaa-ka-day bot daa-kha-vat cham-cham-tyaa dol-yaan-nee mhan-to, \"bagh Maya, hay maa-zha bhaa-ree ro-ket aa-hay—saj-ja ho, aa-taa aa-kaa-shaat u-doo-yaa!\"",
+            "story_en": "Right away, Leo gets a wonderful idea! He hugs the box tightly with both arms and points upward with sparkling eyes, saying, \"Look Maya, this is my awesome rocket—get ready to zoom into the sky!\"",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 40,
+          "cy": 64,
+          "rx": 9,
+          "ry": 21
+        },
+        "comedy": {
+          "cx": 62,
+          "cy": 31,
+          "rx": 9,
+          "ry": 10
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "comedy",
+          "mr": "हे माझं रॉकेट आहे!",
+          "en": "This is my rocket!",
+          "x": 43,
+          "y": 16,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "leo_holds",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo hugs and holds the box",
+          "region": {
+            "cx": 40,
+            "cy": 64,
+            "rx": 9,
+            "ry": 21
+          },
+          "match": {
+            "1": "लिओ खोका धरतो.",
+            "2": "लिओ दोन्ही हातांनी मोठा खोका घट्ट धरतो.",
+            "3": "तो दोन्ही हातांनी खोका घट्ट धरतो"
+          }
+        },
+        {
+          "id": "my_rocket",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo imagines his rocket",
+          "region": {
+            "cx": 62,
+            "cy": 31,
+            "rx": 9,
+            "ry": 10
+          },
+          "match": {
+            "1": "तो म्हणतो, \"बघ, हे माझं रॉकेट आहे!\"",
+            "2": "तो वर बोट दाखवत खूश होऊन म्हणतो, \"बघ, हे माझं रॉकेट आहे!\"",
+            "3": "आणि आकाशाकडे बोट दाखवत चमचमत्या डोळ्यांनी म्हणतो, \"बघ माया, हे माझं भारी रॉकेट आहे—सज्ज हो, आता आकाशात उडूया!\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_02.jpg"
+    },
+    {
+      "page_number": 3,
+      "id": "p03_maya_wants_castle",
+      "setting": "living_room",
+      "visual_summary": "Maya walks briskly from the sage-green sofa carrying the soft oatmeal-cream square sofa pillow in both arms, smiling brightly as she says it's her turn and she wants a castle! A soft faint watercolor daydream cloud of a cozy little blanket-fort castle turret hovers subtly above the left wall. The upright cardboard box stands center with Leo standing slightly back on the right holding one flap, looking surprised/curious. The folded cream-ochre throw blanket remains on the right cushion of the sofa.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Medium living room scene (y=0-24% mostly open #FAF5EB cream wall headroom). LEFT-CENTER (x=18-38%, y=42-86%): Maya (pine-green sweater, camel corduroy trousers, indoor socks, low ponytail + muted-red bow) stepping cheerfully away from the sage-green sofa carrying the soft oatmeal-cream square sofa pillow in both hands, smiling brightly toward Leo saying it's her turn! Notice the left sofa cushion is now bare while the folded cream-and-ochre knit throw blanket STILL rests on the right sofa cushion. Subtle faint pastel watercolor daydream cloud near upper-left wall (x=14-30%, y=25-40%) showing a cozy rounded little fairytale castle turret with a tiny triangular pennant (zero text!). CENTER (x=42-66%, y=44-86%): The SAME giant upright kraft-brown cardboard box with 4 open flaps. Leo (right side of box, x=63-75%, indoor socks) stands with one hand on the box rim glancing over surprised. FAR RIGHT (x=76-88%): bare-headed Silly Duck watching Maya's pillow with curious wide eyes.",
+      "routine_word": {
+        "mr": "सोफा",
+        "translit": "Sophā",
+        "phonetic": "so-faa",
+        "en": "Sofa",
+        "audio_slug": "mr_03_sofa",
+        "vocab_card_image": "assets/vocab_cards/card_03_sofa.jpg",
+        "vocab_card_visual": "One cozy soft sage-green two-cushion living-room sofa with warm wood tapered legs and one cream square throw pillow resting neatly on the seat corner, centered cleanly on #FAF5EB cream watercolor paper, zero text"
+      },
+      "comedy_word": {
+        "mr": "पाळी",
+        "translit": "Pāḷī",
+        "phonetic": "paa-lee",
+        "en": "Turn",
+        "audio_slug": "mr_03_pali",
+        "vocab_card_image": "assets/vocab_cards/card_03_pali.jpg",
+        "vocab_card_visual": "Two-part calm side-by-side sequence illustration on #FAF5EB cream watercolor paper with NO text, NO letters, NO numbers, NO check/X marks, NO dividing black box border: LEFT shows full-body Leo happily looking inside a kraft-brown cardboard box while Maya waits smiling politely beside him; gentle soft curved sage-green dotted arc between panels; RIGHT shows full-body Maya happily taking her turn inside the open box while Leo waits smiling politely beside her, full bodies head-to-socks"
+      },
+      "interactive_quiz": {
+        "question_en": "From where does Maya bring the pillow?",
+        "question_mr": "माया उशी कुठून आणते?",
+        "question_phonetic": "Maya u-shee ku-thoon aan-tay?",
+        "question_audio_slug": "q_03_pillow_from",
+        "correct_sentence_mr": "बरोबर! माया सोफ्यावरची मऊ उशी घेऊन येते.",
+        "correct_sentence_phonetic": "ba-ro-bar! Maya so-phyaa-var-chee ma-oo u-shee ghay-oon yay-tay.",
+        "correct_sentence_en": "Right! Maya brings the soft pillow from the sofa.",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "घराच्या खिडकीवर उशी नव्हती! मायाने ती सोफ्यावरून आणलीय!",
+        "comedy_sentence_phonetic": "gha-raa-chyaa khid-kee-var u-shee navh-tee! Maya-nay tee so-phyaa-va-roon aan-leey!",
+        "comedy_sentence_en": "There wasn't a pillow on the window! Maya brought it from the sofa!",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "सोफ्यावरून",
+          "phonetic": "so-phyaa-va-roon",
+          "en": "From the sofa",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "खिडकीवरून!",
+          "phonetic": "khid-kee-va-roon!",
+          "en": "From the window!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Now it is my turn!",
+        "target_mr": "आता माझी पाळी!",
+        "target_phonetic": "aa-taa maa-zhee paa-lee!",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Now (आता) + my (माझी, feminine!) + turn (पाळी!)",
+        "tokens": [
+          {
+            "mr": "आता",
+            "phonetic": "aa-taa",
+            "en": "now",
+            "audio_slug": "sq_aata"
+          },
+          {
+            "mr": "माझी",
+            "phonetic": "maa-zhee",
+            "en": "my (f.)",
+            "audio_slug": "sq_mazhi_f"
+          },
+          {
+            "mr": "पाळी!",
+            "phonetic": "paa-lee",
+            "en": "turn",
+            "audio_slug": "sq_pali"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "माझा",
+            "phonetic": "maa-zhaa",
+            "en": "my (m.)",
+            "audio_slug": "sq_mazha_m"
+          },
+          {
+            "mr": "माझं",
+            "phonetic": "maa-zha",
+            "en": "my (n.)",
+            "audio_slug": "sq_mazha_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया सोफ्यावरची उशी आणते. ती म्हणते, \"आता माझी पाळी! मला किल्ला हवाय!\"",
+            "story_phonetic": "Maya so-phyaa-var-chee u-shee aan-tay. tee mhan-tay, \"aa-taa maa-zhee paa-lee! ma-laa kil-laa ha-vaay!\"",
+            "story_en": "Maya brings a pillow from the sofa. She says, \"Now it's my turn! I want a castle!\"",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "लगेच माया सोफ्यावरची मऊ उशी उचलून आणते. ती हसून म्हणते, \"आता माझी पाळी! मला छान किल्ला हवाय!\"",
+            "story_phonetic": "la-gaych Maya so-phyaa-var-chee ma-oo u-shee uch-loon aan-tay. tee ha-soon mhan-tay, \"aa-taa maa-zhee paa-lee! ma-laa chhaan kil-laa ha-vaay!\"",
+            "story_en": "Right away, Maya grabs the soft pillow from the sofa. She smiles and says, \"Now it's my turn! I want a lovely castle!\"",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "इकडे मायाला शांत, आरामदायी किल्ल्यात बसायची भारी कल्पना सुचते! ती सोफ्यावरची मऊशार उशी दोन्ही हातांत घेऊन पुढे येते आणि हसून म्हणते, \"लिओ, आता माझी पाळी बरं का! मला या खोक्याचा मस्त किल्ला हवाय!\"",
+            "story_phonetic": "ik-day Maya-laa shaan-ta, aa-raam-daa-yee kil-lyaat ba-saay-chee bhaa-ree kal-pa-naa such-tay! tee so-phyaa-var-chee ma-oo-shaar u-shee don-hee haa-taant ghay-oon pu-dhay yay-tay aa-ni ha-soon mhan-tay, \"Leo, aa-taa maa-zhee paa-lee ba-ra kaa! ma-laa yaa kho-kyaa-chaa mast kil-laa ha-vaay!\"",
+            "story_en": "Meanwhile, Maya gets the wonderful idea of making a calm, cozy castle! Picking up the soft sofa pillow in both hands, she steps forward smiling, \"Leo, now it's my turn! I want to make a cozy castle out of this box!\"",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.48
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 45,
+          "cy": 58,
+          "rx": 10,
+          "ry": 9
+        },
+        "comedy": {
+          "cx": 44,
+          "cy": 29,
+          "rx": 8,
+          "ry": 10
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "comedy",
+          "mr": "आता माझी पाळी!",
+          "en": "Now it's my turn!",
+          "x": 26,
+          "y": 15,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_pillow",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya brings pillow from sofa",
+          "region": {
+            "cx": 31,
+            "cy": 59,
+            "rx": 11,
+            "ry": 25
+          },
+          "match": {
+            "1": "माया सोफ्यावरची उशी आणते.",
+            "2": "लगेच माया सोफ्यावरची मऊ उशी उचलून आणते.",
+            "3": "ती सोफ्यावरची मऊशार उशी दोन्ही हातांत घेऊन पुढे येते"
+          }
+        },
+        {
+          "id": "maya_turn",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Maya asks for her turn and castle",
+          "region": {
+            "cx": 44,
+            "cy": 29,
+            "rx": 8,
+            "ry": 10
+          },
+          "match": {
+            "1": "ती म्हणते, \"आता माझी पाळी! मला किल्ला हवाय!\"",
+            "2": "ती हसून म्हणते, \"आता माझी पाळी! मला छान किल्ला हवाय!\"",
+            "3": "आणि हसून म्हणते, \"लिओ, आता माझी पाळी बरं का! मला या खोक्याचा मस्त किल्ला हवाय!\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_03.jpg"
+    },
+    {
+      "page_number": 4,
+      "id": "p04_gentle_tug_of_turns",
+      "setting": "living_room",
+      "visual_summary": "On the center rug, Maya gently places the cream square pillow inside the open top of the giant upright box. Right across from her, Leo playfully holds onto the right rim of the box with a raised-finger 'wait—first my rocket, then your castle!' expression (gentle friendly sibling debate, never angry!). Behind them on the right, bare-headed Silly Duck crouches low eyeing the open box mischievously like it is about to jump in! Folded cream-ochre throw blanket still sits on the right sofa cushion.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Medium shot of the living room center rug (y=0-24% open #FAF5EB cream wall headroom). CENTER (x=37-63%, y=44-86%): The giant plain kraft-brown cardboard box standing UPRIGHT with 4 open flaps. LEFT (x=21-39%, indoor socks): Maya leaning gently over the left box rim carefully placing the soft oatmeal-cream square sofa pillow down inside the box. RIGHT of box (x=61-74%, indoor socks): Leo (strictly one head shorter than Maya) holding the right cardboard rim with one hand and raising his other index finger gently with a friendly earnest 'wait—first mine, then yours!' expression. FAR RIGHT (x=76-89%): plump white bare-headed Silly Duck crouching playfully low on the diamond rug with wings slightly lifted, sneaky delighted sparkle in its eyes aiming straight toward the open box! Behind on the sage-green sofa: ONLY the folded cream-and-ochre knit throw blanket on the right cushion (pillow is now inside the box).",
+      "routine_word": {
+        "mr": "माझं",
+        "translit": "Māzhaṁ",
+        "phonetic": "maa-zha",
+        "en": "Mine / My",
+        "audio_slug": "mr_04_mazha",
+        "vocab_card_image": "assets/vocab_cards/card_04_mazha.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, indoor socks) gently hugging ONE soft cream pillow warmly against his own chest with both arms and a sweet proud smile, centered cleanly on #FAF5EB cream watercolor paper, zero text, zero arrows",
+        "pair_with_slug": "mr_04_tuzha"
+      },
+      "comedy_word": {
+        "mr": "तुझा",
+        "translit": "Tuzhā",
+        "phonetic": "tu-zhaa",
+        "en": "Yours / Your",
+        "audio_slug": "mr_04_tuzha",
+        "vocab_card_image": "assets/vocab_cards/card_04_tuzha.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, indoor socks, low brown ponytail with muted-red bow) standing facing slightly rightward gently gesturing with an open friendly palm toward a wooden toy crown/castle block held by smiling Leo beside her (clearly meaning 'that one is yours!'), full bodies head-to-socks on #FAF5EB cream watercolor paper, zero text, zero arrows",
+        "paired_into_slug": "mr_04_mazha"
+      },
+      "interactive_quiz": {
+        "question_en": "Which game does Leo want to play first?",
+        "question_mr": "लिओला आधी काय खेळायचंय?",
+        "question_phonetic": "Leo-laa aa-dhee kaay khay-laay-chay?",
+        "question_audio_slug": "q_04_first_game",
+        "correct_sentence_mr": "बरोबर! लिओ म्हणतो, आधी माझं रॉकेट, मग तुझा किल्ला!",
+        "correct_sentence_phonetic": "ba-ro-bar! Leo mhan-to, aa-dhee maa-zha ro-ket, mag tu-zhaa kil-laa!",
+        "correct_sentence_en": "Right! Leo says, first my rocket, then your castle!",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "गाडीचा खेळ कुठे होता! लिओला आधी त्याचं रॉकेट खेळायचंय!",
+        "comedy_sentence_phonetic": "gaa-dee-chaa khayl ku-thay ho-taa! Leo-laa aa-dhee tyaa-cha ro-ket khay-laay-chay!",
+        "comedy_sentence_en": "There wasn't a car game! Leo wants to play rocket first!",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "रॉकेटचा खेळ",
+          "phonetic": "ro-ket-chaa khayl",
+          "en": "Rocket game",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "गाडीचा खेळ!",
+          "phonetic": "gaa-dee-chaa khayl!",
+          "en": "Car game!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "First my rocket, then your castle!",
+        "target_mr": "आधी माझं रॉकेट, मग तुझा किल्ला!",
+        "target_phonetic": "aa-dhee maa-zha ro-ket, mag tu-zhaa kil-laa!",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "routine",
+        "sov_hint_en": "First my (माझं) rocket, then your (तुझा, masc.) castle!",
+        "tokens": [
+          {
+            "mr": "आधी",
+            "phonetic": "aa-dhee",
+            "en": "first",
+            "audio_slug": "sq_aadhi"
+          },
+          {
+            "mr": "माझं",
+            "phonetic": "maa-zha",
+            "en": "my (n.)",
+            "audio_slug": "sq_mazha_n"
+          },
+          {
+            "mr": "रॉकेट,",
+            "phonetic": "ro-ket",
+            "en": "rocket",
+            "audio_slug": "sq_rocket_c"
+          },
+          {
+            "mr": "मग",
+            "phonetic": "mag",
+            "en": "then",
+            "audio_slug": "sq_mag"
+          },
+          {
+            "mr": "तुझा",
+            "phonetic": "tu-zhaa",
+            "en": "your (m.)",
+            "audio_slug": "sq_tuzha_m"
+          },
+          {
+            "mr": "किल्ला!",
+            "phonetic": "kil-laa",
+            "en": "castle",
+            "audio_slug": "sq_killa"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "तुझी",
+            "phonetic": "tu-zhee",
+            "en": "your (f.)",
+            "audio_slug": "sq_tuzhi_f"
+          },
+          {
+            "mr": "माझा",
+            "phonetic": "maa-zhaa",
+            "en": "my (m.)",
+            "audio_slug": "sq_mazha_m"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया खोक्यात उशी ठेवते. लिओ म्हणतो, \"थांब! आधी माझं रॉकेट, मग तुझा किल्ला!\"",
+            "story_phonetic": "Maya kho-kyaat u-shee thayv-tay. Leo mhan-to, \"thaamb! aa-dhee maa-zha ro-ket, mag tu-zhaa kil-laa!\"",
+            "story_en": "Maya puts the pillow in the box. Leo says, \"Wait! First my rocket, then your castle!\"",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "माया हळूच खोक्याच्या आत उशी ठेवते. लिओ खोक्याची कड धरून म्हणतो, \"थांब जरा! आधी माझं रॉकेट होईल, मग तुझा किल्ला!\"",
+            "story_phonetic": "Maya ha-looch kho-kyaa-chyaa aat u-shee thayv-tay. Leo kho-kyaa-chee kad dha-roon mhan-to, \"thaamb ja-raa! aa-dhee maa-zha ro-ket ho-eel, mag tu-zhaa kil-laa!\"",
+            "story_en": "Maya gently sets the pillow inside the box. Holding the rim of the box, Leo says, \"Wait a moment! First we'll do my rocket, then your castle!\"",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "माया आपली मऊ उशी अलगत खोक्यात आत ठेवते. तेवढ्यात लिओ खोक्याला हात लावून लाडिकपणे म्हणतो, \"थांब जरा दीदी! आधी माझं रॉकेट उडेल, आणि मग तुझा छान किल्ला बनवूया!\" आणि मागे बदक मात्र गपचूप खोक्याकडेच बघतंय!",
+            "story_phonetic": "Maya aap-lee ma-oo u-shee al-gat kho-kyaat aat thayv-tay. tayv-dhyaat Leo kho-kyaa-laa haat laa-voon laa-dik-pa-nay mhan-to, \"thaamb ja-raa dee-dee! aa-dhee maa-zha ro-ket u-dayl, aa-ni mag tu-zhaa chhaan kil-laa ba-na-voo-yaa!\" aa-ni maa-gay ba-dak maa-tra gap-choop kho-kyaa-ka-daych bagh-tay!",
+            "story_en": "Maya softly tucks her pillow inside the box. Just then, Leo puts a hand on the box and says playfully, \"Wait a sec, Didi! First my rocket blasts off, and then we'll build your cozy castle!\" And right behind them, Duck quietly eyes the box!",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 42,
+          "cy": 59,
+          "rx": 11,
+          "ry": 24
+        },
+        "comedy": {
+          "cx": 62,
+          "cy": 64,
+          "rx": 8,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "comedy",
+          "mr": "आधी माझं रॉकेट!",
+          "en": "First my rocket!",
+          "x": 62,
+          "y": 20,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_places_pillow",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya places the pillow inside",
+          "region": {
+            "cx": 42,
+            "cy": 59,
+            "rx": 11,
+            "ry": 24
+          },
+          "match": {
+            "1": "माया खोक्यात उशी ठेवते.",
+            "2": "माया हळूच खोक्याच्या आत उशी ठेवते.",
+            "3": "माया आपली मऊ उशी अलगत खोक्यात आत ठेवते."
+          }
+        },
+        {
+          "id": "leo_waits",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo says first rocket then castle",
+          "region": {
+            "cx": 62,
+            "cy": 64,
+            "rx": 8,
+            "ry": 20
+          },
+          "match": {
+            "1": "लिओ म्हणतो, \"थांब! आधी माझं रॉकेट, मग तुझा किल्ला!\"",
+            "2": "लिओ खोक्याची कड धरून म्हणतो, \"थांब जरा! आधी माझं रॉकेट होईल, मग तुझा किल्ला!\"",
+            "3": "तेवढ्यात लिओ खोक्याला हात लावून लाडिकपणे म्हणतो, \"थांब जरा दीदी! आधी माझं रॉकेट उडेल, आणि मग तुझा छान किल्ला बनवूया!\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_04.jpg"
+    },
+    {
+      "page_number": 5,
+      "id": "p05_duck_claims_box",
+      "setting": "living_room",
+      "visual_summary": "Comedy ambush! Before Maya or Leo can finish debating, bare-headed Silly Duck leaps straight into the upright open box and plops proudly right onto Maya's soft cream pillow inside, spreading its wings dramatically like it owns the whole house! Soft faint curved motion dots trail Duck's jump arc from the right. Maya (left) and Leo (right-front) stare wide-eyed in gentle amused disbelief. Folded cream-ochre blanket remains on the sofa.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Medium comic living room shot (y=0-24% open #FAF5EB cream wall headroom). CENTER (x=37-63%, y=44-86%): The giant plain kraft-brown cardboard box standing UPRIGHT with 4 open flaps. RIGHT INSIDE the open top of the box, plump white bare-headed Silly Duck (bright orange bill & webbed feet, rosy cheeks, 1 curly top feather) sits proudly plopped smack in the center of the soft oatmeal-cream square pillow (pillow edges peeking visibly beneath Duck!), puffing its chest out and spreading both wings wide in dramatic triumph proclaiming 'This is MY box!'. Faint curved muted-sage dotted hop arc drifts from the right rug edge up into the box showing Duck just jumped in! LEFT (x=20-36%, indoor socks): Maya leaning back mildly surprised with hands open. RIGHT (x=66-78%, indoor socks): Leo (one head shorter) smiling in amused shock with both hands raised slightly. On the sage-green sofa behind them: ONLY the folded cream-and-ochre knit throw blanket rests on the right cushion.",
+      "routine_word": {
+        "mr": "उशी",
+        "translit": "Ushī",
+        "phonetic": "u-shee",
+        "en": "Pillow",
+        "audio_slug": "mr_05_ushi",
+        "vocab_card_image": "assets/vocab_cards/card_05_ushi.jpg",
+        "vocab_card_visual": "One soft puffy oatmeal-cream square sofa pillow with subtle hand-stitched corner piping and warm watercolor folds (reused $0 from Book 4 marathi-04-back-home if crisp), centered cleanly on #FAF5EB cream paper, no text"
+      },
+      "comedy_word": {
+        "mr": "बसणे",
+        "translit": "Basṇe",
+        "phonetic": "bas-nay",
+        "en": "To Sit",
+        "audio_slug": "mr_05_basne",
+        "vocab_card_image": "assets/vocab_cards/card_05_basne.jpg",
+        "vocab_card_visual": "Plump white bare-headed Silly Duck sitting proudly plopped comfortably on a soft cream pillow (reused $0 from Book 10 marathi-10-badkache-moje if crisp), centered cleanly on #FAF5EB cream paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Where does Duck jump and sit?",
+        "question_mr": "बदक उडी मारून कुठे बसतं?",
+        "question_phonetic": "ba-dak u-dee maa-roon ku-thay bas-ta?",
+        "question_audio_slug": "q_05_duck_where",
+        "correct_sentence_mr": "बरोबर! बदक थेट खोक्यातील उशीवर बसतं!",
+        "correct_sentence_phonetic": "ba-ro-bar! ba-dak thayt kho-kyaa-teel u-shee-var bas-ta!",
+        "correct_sentence_en": "Right! Duck jumps straight into the box and sits on the pillow!",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "हिरवा सोफा तर रिकामा आहे! बदक मस्त उशीवरच जाऊन बसलंय!",
+        "comedy_sentence_phonetic": "hir-vaa so-phaa tar ri-kaa-maa aa-hay! ba-dak mast u-shee-va-rach jaa-oon bas-lay!",
+        "comedy_sentence_en": "The sofa is right behind them! Duck plopped straight onto the pillow!",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "खोक्यातील उशीवर",
+          "phonetic": "kho-kyaa-teel u-shee-var",
+          "en": "On the pillow in the box",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "छोट्या खुर्चीवर!",
+          "phonetic": "chho-tyaa khur-chee-var!",
+          "en": "On a tiny chair!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck sits on the pillow.",
+        "target_mr": "बदक उशीवर बसतं.",
+        "target_phonetic": "ba-dak u-shee-var bas-ta.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Duck (बदक, neuter) + on pillow (उशीवर) + sits (बसतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck (n.)",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "उशीवर",
+            "phonetic": "u-shee-var",
+            "en": "on the pillow",
+            "audio_slug": "sq_ushivar"
+          },
+          {
+            "mr": "बसतं.",
+            "phonetic": "bas-ta",
+            "en": "sits (n.)",
+            "audio_slug": "sq_basta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बसतो.",
+            "phonetic": "bas-to",
+            "en": "sits (m.)",
+            "audio_slug": "sq_basto_m"
+          },
+          {
+            "mr": "बसते.",
+            "phonetic": "bas-tay",
+            "en": "sits (f.)",
+            "audio_slug": "sq_baste_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक तेवढ्यात खोक्यात उडी मारतं आणि उशीवर बसतं — \"हा माझा खोका आहे!\"",
+            "story_phonetic": "ba-dak tayv-dhyaat kho-kyaat u-dee maar-ta aa-ni u-shee-var bas-ta — \"haa maa-zhaa kho-kaa aa-hay!\"",
+            "story_en": "Just then Duck jumps into the box and sits on the pillow — \"This is MY box!\"",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "बदक तेवढ्यात पटकन खोक्यात उडी मारतं आणि मऊ उशीवर ऐटीत बसतं! पंख पसरून ते म्हणतं, \"हा माझा खोका आहे!\"",
+            "story_phonetic": "ba-dak tayv-dhyaat pat-kan kho-kyaat u-dee maar-ta aa-ni ma-oo u-shee-var ay-teet bas-ta! pan-kha pas-roon tay mhan-ta, \"haa maa-zhaa kho-kaa aa-hay!\"",
+            "story_en": "Right then, Duck hops swiftly into the box and sits proudly on the soft pillow! Spreading its wings, it declares, \"This is MY box!\"",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "माया आणि लिओ बोलण्यात दंग असताना बदक तेवढ्यात टुणकन खोक्यात उडी मारतं आणि मायाच्या मऊशार उशीवर छान पसरून बसतं! दोन्ही पंख अभिमानाने उंचावत ते म्हणालं, \"माझं ऐका—हा फक्त माझा खोका आहे!\"",
+            "story_phonetic": "Maya aa-ni Leo bol-nyaat dan-ga as-taa-naa ba-dak tayv-dhyaat tun-kan kho-kyaat u-dee maar-ta aa-ni Maya-chyaa ma-oo-shaar u-shee-var chhaan pas-roon bas-ta! don-hee pan-kha a-bhi-maa-naa-nay un-chaa-vat tay mha-naa-la, \"maa-zha ay-kaa—haa phak-ta maa-zhaa kho-kaa aa-hay!\"",
+            "story_en": "While Maya and Leo are busy talking, Duck leaps boing right into the box and settles snugly on Maya's soft pillow! Lifting both wings proudly, it announces, \"Listen up—this is only MY box!\"",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.42
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50,
+          "cy": 63,
+          "rx": 10,
+          "ry": 6
+        },
+        "comedy": {
+          "cx": 50,
+          "cy": 51,
+          "rx": 9,
+          "ry": 14
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "हा माझा खोका आहे!",
+          "en": "This is MY box!",
+          "x": 50,
+          "y": 20,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_jumps_sits",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck jumps inside and sits on the pillow",
+          "region": {
+            "cx": 54,
+            "cy": 58,
+            "rx": 15,
+            "ry": 20
+          },
+          "match": {
+            "1": "बदक तेवढ्यात खोक्यात उडी मारतं आणि उशीवर बसतं",
+            "2": "बदक तेवढ्यात पटकन खोक्यात उडी मारतं आणि मऊ उशीवर ऐटीत बसतं!",
+            "3": "बदक तेवढ्यात टुणकन खोक्यात उडी मारतं आणि मायाच्या मऊशार उशीवर छान पसरून बसतं!"
+          }
+        },
+        {
+          "id": "duck_claims",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck declares the box is mine",
+          "region": {
+            "cx": 50,
+            "cy": 51,
+            "rx": 9,
+            "ry": 14
+          },
+          "match": {
+            "1": "— \"हा माझा खोका आहे!\"",
+            "2": "पंख पसरून ते म्हणतं, \"हा माझा खोका आहे!\"",
+            "3": "दोन्ही पंख अभिमानाने उंचावत ते म्हणालं, \"माझं ऐका—हा फक्त माझा खोका आहे!\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_05.jpg"
+    },
+    {
+      "page_number": 6,
+      "id": "p06_duck_takes_blanket_closes_box",
+      "setting": "living_room",
+      "visual_summary": "Maya reaches out politely asking for her pillow back, while Leo watches amusedly beside her. Inside the box, bare-headed Silly Duck has yanked the cream-and-ochre knit throw blanket straight off the sage-green sofa (leaving the sofa completely bare behind!) and is dragging the trailing edge of the blanket down inside while pulling the 4 cardboard top flaps almost shut over its own cheeky peeking head!",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Medium comic living room scene (y=0-24% open #FAF5EB cream wall headroom). BACKGROUND SOFA: The sage-green sofa cushions are now COMPLETELY EMPTY (both the pillow AND the cream-and-ochre knit throw blanket have been taken!). CENTER (x=38-64%, y=44-86%): The giant upright kraft-brown cardboard box, its 4 top flaps folded mostly CLOSED inward over the top! Just one cheeky wingtip of Silly Duck pokes out pulling the final corner of the cream-and-ochre knit throw blanket down into the gap between the closing flaps, with one bright mischievous duck eye peeking through the narrow slit! LEFT (x=20-36%, indoor socks): Maya stepping forward with one open palm politely outstretched asking for her pillow back, mild puzzled smile. RIGHT (x=66-78%, indoor socks): Leo smiling wryly with hands on his waist watching the blanket disappear.",
+      "routine_word": {
+        "mr": "पांघरूण",
+        "translit": "Pāṅgharūṇ",
+        "phonetic": "paan-gha-roon",
+        "en": "Blanket",
+        "audio_slug": "mr_06_panghrun",
+        "vocab_card_image": "assets/vocab_cards/card_06_panghrun.jpg",
+        "vocab_card_visual": "One cozy neatly folded cream-and-ochre soft knit throw blanket (reused $0 from Book 5 marathi-05-night-routine if crisp), centered cleanly on #FAF5EB cream paper, no text"
+      },
+      "comedy_word": {
+        "mr": "घेणे",
+        "translit": "Gheṇe",
+        "phonetic": "ghay-nay",
+        "en": "To Take",
+        "audio_slug": "mr_06_ghene",
+        "vocab_card_image": "assets/vocab_cards/card_06_ghene.jpg",
+        "vocab_card_visual": "Full-body bare-headed Silly Duck (plump white duck, bright orange bill & webbed feet, 1 curly top feather) happily tucking and grabbing a folded cream-and-ochre soft knit blanket inward toward itself with both wings, cheeky proud grin, full body head-to-feet on #FAF5EB cream watercolor paper (NO disembodied floating hands!), zero text, zero arrows",
+        "pair_with_slug": "mr_08_dene"
+      },
+      "interactive_quiz": {
+        "question_en": "What does Duck pull inside the box?",
+        "question_mr": "बदक खोक्यात अजून काय आत ओढतं?",
+        "question_phonetic": "ba-dak kho-kyaat a-joon kaay aat odh-ta?",
+        "question_audio_slug": "q_06_duck_pulls",
+        "correct_sentence_mr": "बरोबर! बदक सोफ्यावरचं पांघरूण आत घेऊन खोका बंद करतं!",
+        "correct_sentence_phonetic": "ba-ro-bar! ba-dak so-phyaa-var-cha paan-gha-roon aat ghay-oon kho-kaa ban-da kar-ta!",
+        "correct_sentence_en": "Right! Duck pulls the blanket inside and closes the box!",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "मोठी टोपली इथे कुठे आहे? बदकाने तर मऊ पांघरूण आत घेतलंय!",
+        "comedy_sentence_phonetic": "mo-thee top-lee i-thay ku-thay aa-hay? ba-da-kaa-nay tar ma-oo paan-gha-roon aat ghayt-lay!",
+        "comedy_sentence_en": "There isn't a big basket here! Duck pulled the soft blanket inside!",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "मऊ पांघरूण",
+          "phonetic": "ma-oo paan-gha-roon",
+          "en": "The soft blanket",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "मोठी टोपली!",
+          "phonetic": "mo-thee top-lee!",
+          "en": "A big basket!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck takes the blanket inside.",
+        "target_mr": "बदक पांघरूण आत घेतं.",
+        "target_phonetic": "ba-dak paan-gha-roon aat ghay-ta.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Duck (बदक) + blanket (पांघरूण) + inside (आत) + takes (घेतं.)",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck (n.)",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "पांघरूण",
+            "phonetic": "paan-gha-roon",
+            "en": "blanket",
+            "audio_slug": "sq_panghrun"
+          },
+          {
+            "mr": "आत",
+            "phonetic": "aat",
+            "en": "inside",
+            "audio_slug": "sq_aat"
+          },
+          {
+            "mr": "घेतं.",
+            "phonetic": "ghay-ta",
+            "en": "takes (n.)",
+            "audio_slug": "sq_gheta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "घेतो.",
+            "phonetic": "ghay-to",
+            "en": "takes (m.)",
+            "audio_slug": "sq_gheto_m"
+          },
+          {
+            "mr": "घेते.",
+            "phonetic": "ghay-tay",
+            "en": "takes (f.)",
+            "audio_slug": "sq_ghete_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया म्हणते, \"माझी उशी दे ना!\" पण बदक पांघरूण आत घेतं. ते खोका बंद करतं!",
+            "story_phonetic": "Maya mhan-tay, \"maa-zhee u-shee day naa!\" pan ba-dak paan-gha-roon aat ghay-ta. tay kho-kaa ban-da kar-ta!",
+            "story_en": "Maya says, \"Please give me my pillow!\" But Duck pulls the blanket inside. It closes the box!",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "माया हात पुढे करून म्हणते, \"अरे, माझी उशी परत दे ना!\" पण बदक ऐकत नाही—ते सोफ्यावरचं पांघरूण आत घेतं आणि खोका वरून बंद करतं!",
+            "story_phonetic": "Maya haat pu-dhay ka-roon mhan-tay, \"a-ray, maa-zhee u-shee pa-rat day naa!\" pan ba-dak ay-kat naa-hee—tay so-phyaa-var-cha paan-gha-roon aat ghay-ta aa-ni kho-kaa va-roon ban-da kar-ta!",
+            "story_en": "Maya holds out her hand and says, \"Hey, please give my pillow back!\" But Duck doesn't listen—it pulls the sofa blanket inside and closes the box shut!",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "माया हसून हात पुढे करते आणि म्हणते, \"अरे बदका, माझी उशी दे ना!\" पण हट्टी बदकाने काही ऐकलं नाही! ते सोफ्यावरचं लांब पांघरूण हळूच आत ओढून घेतं आणि खोक्याची चारही झाकणं धपकन बंद करतं!",
+            "story_phonetic": "Maya ha-soon haat pu-dhay kar-tay aa-ni mhan-tay, \"a-ray bad-kaa, maa-zhee u-shee day naa!\" pan hat-tee ba-da-kaa-nay kaa-hee ayk-la naa-hee! tay so-phyaa-var-cha laamb paan-gha-roon ha-looch aat o-dhoon ghay-ta aa-ni kho-kyaa-chee chaa-ra-hee jhaa-kna dhap-kan ban-da kar-ta!",
+            "story_en": "Maya smiles, reaches out her hand, and says, \"Hey Duck, please give my pillow!\" But stubborn Duck doesn't listen one bit! It sneaks the long sofa blanket inside and pulls all four box flaps shut!",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 57,
+          "cy": 74,
+          "rx": 8,
+          "ry": 14
+        },
+        "comedy": {
+          "cx": 51,
+          "cy": 68,
+          "rx": 13,
+          "ry": 19
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "माझी उशी दे ना!",
+          "en": "Give my pillow!",
+          "x": 40,
+          "y": 16,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_asks_pillow",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya asks for her pillow back",
+          "region": {
+            "cx": 30,
+            "cy": 59,
+            "rx": 9,
+            "ry": 25
+          },
+          "match": {
+            "1": "माया म्हणते, \"माझी उशी दे ना!\"",
+            "2": "माया हात पुढे करून म्हणते, \"अरे, माझी उशी परत दे ना!\"",
+            "3": "माया हसून हात पुढे करते आणि म्हणते, \"अरे बदका, माझी उशी दे ना!\""
+          }
+        },
+        {
+          "id": "duck_takes_blanket",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck pulls blanket inside and closes box",
+          "region": {
+            "cx": 52,
+            "cy": 68,
+            "rx": 13,
+            "ry": 19
+          },
+          "match": {
+            "1": "पण बदक पांघरूण आत घेतं. ते खोका बंद करतं!",
+            "2": "पण बदक ऐकत नाही—ते सोफ्यावरचं पांघरूण आत घेतं आणि खोका वरून बंद करतं!",
+            "3": "ते सोफ्यावरचं लांब पांघरूण हळूच आत ओढून घेतं आणि खोक्याची चारही झाकणं धपकन बंद करतं!"
+          }
+        }
+      ],
+      "image": "assets/scenes/page_06.jpg"
+    },
+    {
+      "page_number": 7,
+      "id": "p07_box_tips_dark_tangle",
+      "setting": "living_room",
+      "visual_summary": "Tip-over comedy crisis! The giant cardboard box has tipped HORIZONTALLY onto its side ('आडवा खोका') on the diamond rug! Its open end faces front-right revealing a deep soft charcoal-indigo SHADOWY DARK interior. Silly Duck is comically tangled/wrapped right inside the cream-and-ochre knit throw blanket at the edge of the dark opening, only its wide surprised orange bill, eyes, and one fluttering wingtip sticking out! Gentle soft curved tip-motion arcs show the box just rolled sideways. Maya (left) and Leo (right) step forward concerned yet gentle ready to help.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Medium comic living room scene (y=0-24% open #FAF5EB cream wall headroom). BACKGROUND SOFA: completely bare sage-green sofa cushions. CENTER (x=30-69%, y=52-87%): The giant plain kraft-brown corrugated cardboard box has TIPPED HORIZONTALLY ONTO ITS SIDE resting lengthwise on the woven diamond rug! The box's flaps face front-right slightly ajar around a DEEP DARK cozy charcoal-indigo shadowy interior cavern (clearly darker than the sunny living room!). Tucked right inside the dark cavern mouth, plump white bare-headed Silly Duck is hilariously tangled/burrito-wrapped inside the twisted cream-and-ochre knit throw blanket with only its startled wide eyes, bright orange bill, and one little fluttering wingtip peeking out — calling out that it's dark inside! Faint soft motion arc above the box corner hints it just tipped sideways. LEFT (x=13-29%, indoor socks): Maya leaning kindly toward the box ready to help; RIGHT (x=72-86%, indoor socks): Leo (one head shorter) stepping gently closer reaching toward the box flap.",
+      "routine_word": {
+        "mr": "अंधार",
+        "translit": "Andhār",
+        "phonetic": "an-dhaar",
+        "en": "Darkness / Dark",
+        "audio_slug": "mr_07_andhar",
+        "vocab_card_image": "assets/vocab_cards/card_07_andhar.jpg",
+        "vocab_card_visual": "Calm cozy dark night-blue shadowy bedroom/interior corner (reused $0 from Book 5 marathi-05-night-routine if crisp — warm gentle watercolor twilight darkness, NOT scary), centered cleanly on #FAF5EB paper, no text"
+      },
+      "comedy_word": {
+        "mr": "अडकणे",
+        "translit": "Aḍakṇe",
+        "phonetic": "a-dak-nay",
+        "en": "To Get Stuck / Tangled",
+        "audio_slug": "mr_07_adakne",
+        "vocab_card_image": "assets/vocab_cards/card_07_adakne.jpg",
+        "vocab_card_visual": "Full-body plump white bare-headed Silly Duck hilariously wrapped and tangled in a cozy twisted cream-and-ochre knit blanket with only its wide comical surprised eyes, bright orange bill, and webbed feet poking out gently, mild silly stuck pose (NOT scary or hurt!), centered on #FAF5EB cream watercolor paper, zero text, zero arrows"
+      },
+      "interactive_quiz": {
+        "question_en": "In what does Duck get tangled when the box tips over?",
+        "question_mr": "खोका पडल्यावर बदक कशात अडकतं?",
+        "question_phonetic": "kho-kaa pad-lyaa-var ba-dak ka-shaat a-dak-ta?",
+        "question_audio_slug": "q_07_duck_tangled",
+        "correct_sentence_mr": "बरोबर! आतल्या मऊ पांघरुणात बदक चांगलंच अडकलंय!",
+        "correct_sentence_phonetic": "ba-ro-bar! aat-lyaa ma-oo paan-gha-ru-naat ba-dak chaang-lach a-dak-lay!",
+        "correct_sentence_en": "Right! Duck gets completely tangled in the soft blanket inside!",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "खोक्यात मोठं दप्तर कुठून आलं? बदक तर पांघरुणात अडकलंय!",
+        "comedy_sentence_phonetic": "kho-kyaat mo-tha dap-tar ku-thoon aa-la? ba-dak tar paan-gha-ru-naat a-dak-lay!",
+        "comedy_sentence_en": "Where would a big backpack come from? Duck got tangled in the blanket!",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "पांघरुणात",
+          "phonetic": "paan-gha-ru-naat",
+          "en": "In the blanket",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "दप्तरात!",
+          "phonetic": "dap-ta-raat!",
+          "en": "In a backpack!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "It is dark inside!",
+        "target_mr": "आत अंधार आहे!",
+        "target_phonetic": "aat an-dhaar aa-hay!",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Inside (आत) + darkness (अंधार) + is (आहे!) at the end!",
+        "tokens": [
+          {
+            "mr": "आत",
+            "phonetic": "aat",
+            "en": "inside",
+            "audio_slug": "sq_aat"
+          },
+          {
+            "mr": "अंधार",
+            "phonetic": "an-dhaar",
+            "en": "dark",
+            "audio_slug": "sq_andhar"
+          },
+          {
+            "mr": "आहे!",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "आहेत.",
+            "phonetic": "aa-hayt",
+            "en": "are (pl.)",
+            "audio_slug": "sq_aahet_pl"
+          },
+          {
+            "mr": "मोठी",
+            "phonetic": "mo-thee",
+            "en": "big (f.)",
+            "audio_slug": "sq_mothi_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "खोका आडवा पडतो! बदक पांघरुणात अडकतं. ते म्हणतं, \"बापरे! आत अंधार आहे!\"",
+            "story_phonetic": "kho-kaa aad-vaa pad-to! ba-dak paan-gha-ru-naat a-dak-ta. tay mhan-ta, \"baap-ray! aat an-dhaar aa-hay!\"",
+            "story_en": "The box tips onto its side! Duck gets tangled in the blanket. It says, \"Oh dear! It's dark inside!\"",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "हलता हलता खोका धाडकन आडवा पडतो! आत बदक पांघरुणात गुंडाळून अडकतं. डोळे मोठे करून ते म्हणतं, \"बापरे! आत खूप अंधार आहे!\"",
+            "story_phonetic": "hal-taa hal-taa kho-kaa dhaad-kan aad-vaa pad-to! aat ba-dak paan-gha-ru-naat gun-daa-loon a-dak-ta. do-lay mo-thay ka-roon tay mhan-ta, \"baap-ray! aat khoop an-dhaar aa-hay!\"",
+            "story_en": "Wobbling, the box tips sideways onto the rug! Inside, Duck gets wrapped and tangled in the blanket. Wide-eyed, it cries, \"Oh dear! It's so dark inside!\"",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "बदक आत फिरत असताना मोठा खोका डगमगतो आणि हळूच आडवा पडतो! लांब पांघरुणात बदकाचे पंख अडकतात आणि झाकणं बंद असल्याने आत सगळा काळोख होतो. गोंधळून ते हळूच म्हणतं, \"बापरे! आत खूपच अंधार आहे—माया, लिओ, मला बाहेर काढा!\"",
+            "story_phonetic": "ba-dak aat phi-rat as-taa-naa mo-thaa kho-kaa dag-mag-to aa-ni ha-looch aad-vaa pad-to! laamb paan-gha-ru-naat ba-da-kaa-chay pan-kha a-dak-taat aa-ni jhaa-kna ban-da as-lyaa-nay aat sag-laa kaa-lokh ho-to. gondh-loon tay ha-looch mhan-ta, \"baap-ray! aat khoo-pach an-dhaar aa-hay—Maya, Leo, ma-laa baa-hayr kaa-dhaa!\"",
+            "story_en": "As Duck spins inside, the big box wobbles and gently tips onto its side! Its wings get tangled in the long blanket, and with the flaps closed it gets totally dark inside. Flustered, it softly calls, \"Oh dear! It's really dark in here—Maya, Leo, help me out!\"",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.48
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 54,
+          "cy": 70,
+          "rx": 13,
+          "ry": 15
+        },
+        "comedy": {
+          "cx": 58,
+          "cy": 75,
+          "rx": 9,
+          "ry": 13
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "routine",
+          "mr": "बापरे! आत अंधार आहे!",
+          "en": "Oh dear! It's dark!",
+          "x": 55,
+          "y": 21,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "box_tips",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Box tips sideways showing dark interior",
+          "region": {
+            "cx": 53,
+            "cy": 70,
+            "rx": 15,
+            "ry": 17
+          },
+          "match": {
+            "1": "खोका आडवा पडतो!",
+            "2": "हलता हलता खोका धाडकन आडवा पडतो!",
+            "3": "बदक आत फिरत असताना मोठा खोका डगमगतो आणि हळूच आडवा पडतो!"
+          }
+        },
+        {
+          "id": "duck_stuck_dark",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck tangled in blanket calling it's dark",
+          "region": {
+            "cx": 58,
+            "cy": 75,
+            "rx": 9,
+            "ry": 13
+          },
+          "match": {
+            "1": "बदक पांघरुणात अडकतं. ते म्हणतं, \"बापरे! आत अंधार आहे!\"",
+            "2": "आत बदक पांघरुणात गुंडाळून अडकतं. डोळे मोठे करून ते म्हणतं, \"बापरे! आत खूप अंधार आहे!\"",
+            "3": "लांब पांघरुणात बदकाचे पंख अडकतात आणि झाकणं बंद असल्याने आत सगळा काळोख होतो. गोंधळून ते हळूच म्हणतं, \"बापरे! आत खूपच अंधार आहे—माया, लिओ, मला बाहेर काढा!\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_07.jpg"
+    },
+    {
+      "page_number": 8,
+      "id": "p08_open_and_give_back",
+      "setting": "living_room",
+      "visual_summary": "Warm resolution begins! The giant cardboard box remains SIDEWAYS ('आडवा') on the diamond rug, with Maya (left) and Leo (right) gently folding the top/front flaps WIDE OPEN so warm sunlight floods inside. Bare-headed Silly Duck steps happily out of the box doorway onto the rug carrying Maya's oatmeal-cream square pillow in both wings and offering it politely back to Maya with a sheepish friendly smile! The cream-and-ochre knit throw blanket rests loosely inside the bottom doorway of the sideways box.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Medium warm living room scene (y=0-24% open #FAF5EB cream wall headroom). BACKGROUND SOFA: completely bare sage-green sofa cushions. CENTER (x=34-67%, y=47-84%): The giant kraft-brown cardboard box remains HORIZONTALLY ON ITS SIDE, now with all front flaps folded WIDE OPEN letting bright golden sunlight pour into the cozy empty box tunnel! The cream-and-ochre knit throw blanket sits loosely folded inside the bottom edge of the open box. Maya (left, x=18-33%, indoor socks) and Leo (right, x=69-82%, one head shorter, indoor socks) hold open the left and right cardboard flaps smiling gently and welcomingly. CENTER-LEFT foreground right in front of the box doorway (x=36-50%): plump white bare-headed Silly Duck standing happily on its orange webbed feet holding the soft oatmeal-cream square sofa pillow politely out toward Maya with both wings and a sweet sheepish grin — happy to share now!",
+      "routine_word": {
+        "mr": "उघडणे",
+        "translit": "Ughaḍṇe",
+        "phonetic": "u-ghad-nay",
+        "en": "To Open",
+        "audio_slug": "mr_08_ughadne",
+        "vocab_card_image": "assets/vocab_cards/card_08_ughadne.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, indoor socks) happily pulling wide OPEN the flaps of a large plain kraft-brown cardboard box with both hands so warm bright light shines inside, smiling brightly, full body head-to-socks on #FAF5EB cream watercolor paper (NO disembodied floating hands! NO holiday gift wrap!), zero text, zero arrows",
+        "opposite_word": {
+          "mr": "बंद करणे",
+          "translit": "Band karṇe",
+          "phonetic": "band kar-nay",
+          "en": "To Close",
+          "audio_slug": "opp_08_band_karne",
+          "vocab_card_image": "assets/vocab_cards/card_08_band_karne.jpg",
+          "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, indoor socks) gently folding and pushing SHUT the flaps of a large plain kraft-brown cardboard box tightly closed with both hands, calm focused smile, full body head-to-socks on #FAF5EB cream watercolor paper (NO disembodied floating hands!), zero text, zero arrows",
+          "position": "left"
+        }
+      },
+      "comedy_word": {
+        "mr": "देणे",
+        "translit": "Deṇe",
+        "phonetic": "day-nay",
+        "en": "To Give",
+        "audio_slug": "mr_08_dene",
+        "vocab_card_image": "assets/vocab_cards/card_08_dene.jpg",
+        "vocab_card_visual": "Full-body bare-headed Silly Duck (plump white duck, bright orange bill & webbed feet, 1 curly top feather) kindly offering a soft oatmeal-cream square pillow forward with both wings toward smiling full-body Maya (pine-green knit sweater, camel corduroy trousers, indoor socks, low brown ponytail with muted-red bow) who reaches warmly to receive it, full bodies head-to-feet on #FAF5EB cream watercolor paper (NO disembodied floating hands!), zero text, zero arrows",
+        "paired_into_slug": "mr_06_ghene"
+      },
+      "interactive_quiz": {
+        "question_en": "What does Duck politely give back to Maya?",
+        "question_mr": "बदक मायाला काय परत देतं?",
+        "question_phonetic": "ba-dak Maya-laa kaay pa-rat day-ta?",
+        "question_audio_slug": "q_08_duck_gives_back",
+        "correct_sentence_mr": "छान! बदक बाहेर येऊन मायाला तिची उशी परत देतं!",
+        "correct_sentence_phonetic": "chhaan! ba-dak baa-hayr yay-oon Maya-laa ti-chee u-shee pa-rat day-ta!",
+        "correct_sentence_en": "Lovely! Duck comes out and gives Maya her pillow back!",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "बदकाकडे पुस्तक नव्हतं! ते तर मायाची मऊ उशी परत देतंय!",
+        "comedy_sentence_phonetic": "ba-da-kaa-ka-day pus-tak navh-ta! tay tar Maya-chee ma-oo u-shee pa-rat day-tay!",
+        "comedy_sentence_en": "Duck didn't have a book! It's giving Maya her soft pillow back!",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "तिची उशी",
+          "phonetic": "ti-chee u-shee",
+          "en": "Her pillow",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "जुनं पुस्तक!",
+          "phonetic": "ju-na pus-tak!",
+          "en": "An old book!",
+          "audio_slug": "qz_08_b"
+        },
+        "spotlight_type": "comedy"
+      },
+      "sentence_quiz": {
+        "prompt_en": "Here, take your pillow!",
+        "target_mr": "घे, ही तुझी उशी!",
+        "target_phonetic": "ghay, hee tu-zhee u-shee!",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Take (घे,) + this (ही, f.) + your (तुझी, f.) + pillow (उशी!)",
+        "tokens": [
+          {
+            "mr": "घे,",
+            "phonetic": "ghay",
+            "en": "take",
+            "audio_slug": "sq_ghe"
+          },
+          {
+            "mr": "ही",
+            "phonetic": "hee",
+            "en": "this (f.)",
+            "audio_slug": "sq_hi_f"
+          },
+          {
+            "mr": "तुझी",
+            "phonetic": "tu-zhee",
+            "en": "your (f.)",
+            "audio_slug": "sq_tuzhi_f"
+          },
+          {
+            "mr": "उशी!",
+            "phonetic": "u-shee",
+            "en": "pillow",
+            "audio_slug": "sq_ushi"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "तुझा",
+            "phonetic": "tu-zhaa",
+            "en": "your (m.)",
+            "audio_slug": "sq_tuzha_m"
+          },
+          {
+            "mr": "हा",
+            "phonetic": "haa",
+            "en": "this (m.)",
+            "audio_slug": "sq_ha_m"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया आणि लिओ खोका उघडतात. बदक उशी देतं — \"घे, ही तुझी उशी! एकटं खेळायला मजा नाही!\"",
+            "story_phonetic": "Maya aa-ni Leo kho-kaa u-ghad-taat. ba-dak u-shee day-ta — \"ghay, hee tu-zhee u-shee! ayk-ta khay-laa-ya-laa ma-jaa naa-hee!\"",
+            "story_en": "Maya and Leo open the box. Duck gives the pillow back — \"Here, take your pillow! Playing alone is no fun!\"",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "माया आणि लिओ पटकन खोक्याची झाकणं उघडतात. उजेड येताच बदक बाहेर येतं आणि उशी परत देतं — \"घे, ही तुझी उशी! एकटं खेळायला मजा नाही!\"",
+            "story_phonetic": "Maya aa-ni Leo pat-kan kho-kyaa-chee jhaa-kna u-ghad-taat. u-jayd yay-taach ba-dak baa-hayr yay-ta aa-ni u-shee pa-rat day-ta — \"ghay, hee tu-zhee u-shee! ayk-ta khay-laa-ya-laa ma-jaa naa-hee!\"",
+            "story_en": "Maya and Leo quickly open the box flaps. As sunlight shines in, Duck steps out and returns the pillow — \"Here, take your pillow! Playing alone isn't fun!\"",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "आवाज ऐकताच माया आणि लिओ हळूच पुढे होऊन खोक्याची झाकणं मोठी उघडतात! आत छान प्रकाश पडतो. बदक पांघरुणातून सुटून बाहेर येतं आणि ओशाळून मायाला उशी देतं — \"घे, ही तुझी उशी! एकटं अंधारात खेळायला अजिबात मजा नाही!\"",
+            "story_phonetic": "aa-vaaj ayk-taach Maya aa-ni Leo ha-looch pu-dhay ho-oon kho-kyaa-chee jhaa-kna mo-thee u-ghad-taat! aat chhaan pra-kaash pad-to. ba-dak paan-gha-ru-naa-toon su-toon baa-hayr yay-ta aa-ni o-shaa-loon Maya-laa u-shee day-ta — \"ghay, hee tu-zhee u-shee! ayk-ta an-dhaa-raat khay-laa-ya-laa a-ji-baat ma-jaa naa-hee!\"",
+            "story_en": "Hearing Duck call, Maya and Leo gently swing the box flaps wide open! Warm light fills the box. Untangled from the blanket, Duck pops out and shyly hands Maya her pillow — \"Here, take your pillow! Playing alone in the dark is no fun at all!\"",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 57,
+          "cy": 72,
+          "rx": 12,
+          "ry": 16
+        },
+        "comedy": {
+          "cx": 42,
+          "cy": 72,
+          "rx": 10,
+          "ry": 15
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "घे, ही तुझी उशी!",
+          "en": "Here, your pillow!",
+          "x": 49,
+          "y": 20,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "open_box",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo open the box flaps",
+          "region": {
+            "cx": 60,
+            "cy": 71,
+            "rx": 15,
+            "ry": 16
+          },
+          "match": {
+            "1": "माया आणि लिओ खोका उघडतात.",
+            "2": "माया आणि लिओ पटकन खोक्याची झाकणं उघडतात.",
+            "3": "आवाज ऐकताच माया आणि लिओ हळूच पुढे होऊन खोक्याची झाकणं मोठी उघडतात!"
+          }
+        },
+        {
+          "id": "duck_gives_pillow",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck hands back Maya's pillow",
+          "region": {
+            "cx": 42,
+            "cy": 72,
+            "rx": 10,
+            "ry": 15
+          },
+          "match": {
+            "1": "बदक उशी देतं — \"घे, ही तुझी उशी! एकटं खेळायला मजा नाही!\"",
+            "2": "उजेड येताच बदक बाहेर येतं आणि उशी परत देतं — \"घे, ही तुझी उशी! एकटं खेळायला मजा नाही!\"",
+            "3": "बदक पांघरुणातून सुटून बाहेर येतं आणि ओशाळून मायाला उशी देतं — \"घे, ही तुझी उशी! एकटं अंधारात खेळायला अजिबात मजा नाही!\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_08.jpg"
+    },
+    {
+      "page_number": 9,
+      "id": "p09_our_shared_castle",
+      "setting": "living_room",
+      "visual_summary": "Cozy shared castle! Maya has draped the cream-and-ochre knit throw blanket smoothly over the top of the SIDEWAYS ('आडवा') kraft-brown cardboard box like a charming royal castle canopy/roof! All THREE friends — Maya (left, sitting by the oatmeal-cream pillow), Leo (middle, smiling warmly), and bare-headed Silly Duck (right, beaming happily!) — sit cozily together inside the wide sunny front doorway of their shared castle fort! Maya smiles saying 'Let's play together—this is OUR castle!'",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Warm joyful living room scene (y=0-24% open #FAF5EB cream wall headroom). BACKGROUND SOFA: completely bare sage-green sofa cushions. CENTER (x=28-72%, y=46-86%): The giant plain kraft-brown cardboard box rests HORIZONTALLY ON ITS SIDE with front flaps swung wide open like a cozy little palace archway. Draped gracefully across the TOP ROOF and back corners of the box is the soft cream-and-ochre knit throw blanket like a charming soft castle canopy tent! The oatmeal-cream square pillow sits snugly inside the left corner. Sitting happily SIDE BY SIDE inside the wide sunny front doorway of their shared fort castle: Maya (left, pine-green sweater, camel corduroy, indoor socks, smiling warmly leaning gently on the pillow), Leo (center, strictly one head shorter, cranberry sweater w/ cream stripe, dark jeans, indoor socks, grinning happily), and plump white bare-headed Silly Duck (right, bright orange bill & webbed feet, smiling joyfully beside Leo!). Golden warm afternoon light streams from the right window illuminating all three cozy friends!",
+      "routine_word": {
+        "mr": "किल्ला",
+        "translit": "Killā",
+        "phonetic": "kil-laa",
+        "en": "Castle / Fort",
+        "audio_slug": "mr_09_killa",
+        "vocab_card_image": "assets/vocab_cards/card_09_killa.jpg",
+        "vocab_card_visual": "One charming cozy cardboard-box & blanket play castle fort with a draped cream-and-ochre knit blanket roof canopy and soft cream pillow peeking out of the sunny open archway, centered cleanly on #FAF5EB cream watercolor paper, zero text, zero numbers"
+      },
+      "comedy_word": {
+        "mr": "आपला",
+        "translit": "Āplā",
+        "phonetic": "aap-laa",
+        "en": "Ours / Our",
+        "audio_slug": "mr_09_apla",
+        "vocab_card_image": "assets/vocab_cards/card_09_apla.jpg",
+        "vocab_card_visual": "Full-body trio together — Maya (pine-green sweater, camel corduroy, indoor socks), Leo (one head shorter, cranberry sweater w/ cream stripe, dark jeans, indoor socks), and bare-headed Silly Duck (white duck, orange bill & feet) — sitting happily side by side hugging their shared kraft-brown cardboard box fort, warm joyful smiles, full bodies on #FAF5EB cream watercolor paper, zero text, zero arrows"
+      },
+      "interactive_quiz": {
+        "question_en": "What do all three friends turn the box into first together?",
+        "question_mr": "तिघे मिळून आधी खोक्याचं काय बनवतात?",
+        "question_phonetic": "ti-ghay mi-loon aa-dhee kho-kyaa-cha kaay ba-nav-taat?",
+        "question_audio_slug": "q_09_shared_fort",
+        "correct_sentence_mr": "बरोबर! खोक्यावर पांघरूण घालून त्यांचा छान आपला किल्ला तयार झाला!",
+        "correct_sentence_phonetic": "ba-ro-bar! kho-kyaa-var paan-gha-roon ghaa-loon tyaan-chaa chhaan aap-laa kil-laa ta-yaar jhaa-laa!",
+        "correct_sentence_en": "Right! Draping the blanket over the box made their cozy shared castle!",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "रस्त्यावरची आगगाडी घरात कशी येईल? त्यांनी तर आपला मस्त किल्ला बनवलाय!",
+        "comedy_sentence_phonetic": "ras-tyaa-var-chee aag-gaa-dee gha-raat ka-shee yay-eel? tyaan-nee tar aap-laa mast kil-laa ba-nav-laay!",
+        "comedy_sentence_en": "How could a train fit in the house? They built their cozy castle together!",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "आपला किल्ला",
+          "phonetic": "aap-laa kil-laa",
+          "en": "Our castle",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "लांब आगगाडी!",
+          "phonetic": "laamb aag-gaa-dee!",
+          "en": "A long train!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "This is our castle!",
+        "target_mr": "हा आपला किल्ला आहे!",
+        "target_phonetic": "haa aap-laa kil-laa aa-hay!",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "This (हा, m.) + our (आपला, m.) + castle (किल्ला) + is (आहे!)",
+        "tokens": [
+          {
+            "mr": "हा",
+            "phonetic": "haa",
+            "en": "this (m.)",
+            "audio_slug": "sq_ha_m"
+          },
+          {
+            "mr": "आपला",
+            "phonetic": "aap-laa",
+            "en": "our (m.)",
+            "audio_slug": "sq_apla_m"
+          },
+          {
+            "mr": "किल्ला",
+            "phonetic": "kil-laa",
+            "en": "castle",
+            "audio_slug": "sq_killa"
+          },
+          {
+            "mr": "आहे!",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "आपलं",
+            "phonetic": "aap-la",
+            "en": "our (n.)",
+            "audio_slug": "sq_apla_n"
+          },
+          {
+            "mr": "आपली",
+            "phonetic": "aap-lee",
+            "en": "our (f.)",
+            "audio_slug": "sq_apli_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया खोक्यावर पांघरूण घालते. तिघे आत बसतात. माया म्हणते, \"आपण मिळून खेळूया—हा आपला किल्ला आहे!\"",
+            "story_phonetic": "Maya kho-kyaa-var paan-gha-roon ghaal-tay. ti-ghay aat bas-taat. Maya mhan-tay, \"aa-pan mi-loon khay-loo-yaa—haa aap-laa kil-laa aa-hay!\"",
+            "story_en": "Maya puts the blanket over the box. All three sit inside. Maya says, \"Let's play together—this is our castle!\"",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "मग माया आडव्या खोक्यावर छान पांघरूण घालून छत बनवते! तिघे आत मऊ उशीजवळ बसतात. माया हसत म्हणते, \"बघ, आपण मिळून खेळूया—हा आपला किल्ला आहे!\"",
+            "story_phonetic": "mag Maya aad-vyaa kho-kyaa-var chhaan paan-gha-roon ghaa-loon chhat ba-nav-tay! ti-ghay aat ma-oo u-shee-ja-val bas-taat. Maya ha-sat mhan-tay, \"bagh, aa-pan mi-loon khay-loo-yaa—haa aap-laa kil-laa aa-hay!\"",
+            "story_en": "Then Maya drapes the blanket across the sideways box like a cozy roof! All three snuggle inside by the soft pillow. Maya smiles, \"Look, let's play together—this is our castle!\"",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "लगेच माया आडव्या खोक्यावर मऊ पांघरूण छतासारखं छान पसरवते आणि आत उशी ठेवून देते! त्या उबदार दारातून आत येत तिघेही मजेत शेजारी बसतात. आनंदी होऊन माया म्हणते, \"चला, आपण सगळे मिळून खेळूया—आता हा आपला मस्त किल्ला आहे!\"",
+            "story_phonetic": "la-gaych Maya aad-vyaa kho-kyaa-var ma-oo paan-gha-roon chha-taa-saar-kha chhaan pas-rav-tay aa-ni aat u-shee thay-voon day-tay! tyaa ub-daar daa-raa-toon aat yayt ti-ghay-hee ma-jayt shay-jaa-ree bas-taat. aa-nan-dee ho-oon Maya mhan-tay, \"cha-laa, aa-pan sag-lay mi-loon khay-loo-yaa—aa-taa haa aap-laa mast kil-laa aa-hay!\"",
+            "story_en": "Right away, Maya gracefully drapes the soft blanket over the sideways box like a snug canopy and tucks the pillow inside! Crawling into the warm doorway, all three sit happily side by side. Beaming, Maya says, \"Let's all play together—now this is our wonderful castle!\"",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50,
+          "cy": 66,
+          "rx": 24,
+          "ry": 20
+        },
+        "comedy": {
+          "cx": 50,
+          "cy": 69,
+          "rx": 16,
+          "ry": 15
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "comedy",
+          "mr": "हा आपला किल्ला आहे!",
+          "en": "This is our castle!",
+          "x": 49,
+          "y": 20,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "blanket_castle",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Blanket draped on box as shared castle",
+          "region": {
+            "cx": 50,
+            "cy": 64,
+            "rx": 23,
+            "ry": 19
+          },
+          "match": {
+            "1": "माया खोक्यावर पांघरूण घालते.",
+            "2": "मग माया आडव्या खोक्यावर छान पांघरूण घालून छत बनवते!",
+            "3": "लगेच माया आडव्या खोक्यावर मऊ पांघरूण छतासारखं छान पसरवते आणि आत उशी ठेवून देते!"
+          }
+        },
+        {
+          "id": "all_three_inside",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Maya, Leo, and Duck sit together inside",
+          "region": {
+            "cx": 50,
+            "cy": 69,
+            "rx": 16,
+            "ry": 15
+          },
+          "match": {
+            "1": "तिघे आत बसतात. माया म्हणते, \"आपण मिळून खेळूया—हा आपला किल्ला आहे!\"",
+            "2": "तिघे आत मऊ उशीजवळ बसतात. माया हसत म्हणते, \"बघ, आपण मिळून खेळूया—हा आपला किल्ला आहे!\"",
+            "3": "त्या उबदार दारातून आत येत तिघेही मजेत शेजारी बसतात. आनंदी होऊन माया म्हणते, \"चला, आपण सगळे मिळून खेळूया—आता हा आपला मस्त किल्ला आहे!\""
+          }
+        }
+      ],
+      "image": "assets/scenes/page_09.jpg"
+    },
+    {
+      "page_number": 10,
+      "id": "p10_switch_to_rocket",
+      "setting": "living_room",
+      "visual_summary": "Joyful full-circle finale! Same sideways ('आडवा') kraft-brown cardboard box on the diamond rug, with its side flaps angled slightly outward like rocket wings and the cream-and-ochre knit throw blanket tucked neatly inside as a cozy padded seat rug alongside the cream pillow! Maya (left) and Leo (right, pointing playfully upward beaming!) sit happily inside the open rocket cabin together. Plump white bare-headed Silly Duck climbs right UP ON TOP of the cardboard box roof, wings spread proudly like a cheerful rooftop co-pilot! A subtle faint watercolor wisp of tiny pale-gold stars floats high in the right sunlit cream wall.",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, warm sunlit afternoon daylight through the right window, calm non-overstimulating palette, ZERO baked text, letters, numbers, logos, or labels anywhere in art. Use ref_setting_living_room.jpg for watercolor brushwork, #FAF5EB cream walls, warm honey-wood floorboards, cream-and-ochre diamond rug, left potted leafy plant + tall wooden floor lamp + recessed wooden wall shelves (bowls/books), back-wall sage-green 2-cushion sofa, and right sunny double-hung window with long cream curtains. Note: the low wooden coffee table from the reference has been moved aside off-stage so the diamond rug center floor is open play space for the giant cardboard box. Attach ref_setting_living_room.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (USE ONLY Silly Duck from ref_comic_duo_birds.jpg — NEVER draw Calling Bird and NEVER draw Mom!). Locked wardrobe & heights: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, cozy cream-gray indoor socks, low brown ponytail with muted-red bow); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, cozy indoor socks); Silly Duck (plump white bare-headed duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather). Indoor socks only — NO outdoor shoes! Warm joyful finale living room scene (y=0-24% mostly open #FAF5EB cream wall headroom). BACKGROUND SOFA: completely bare sage-green sofa cushions. CENTER (x=28-72%, y=49-86%): The giant plain kraft-brown cardboard box stays HORIZONTALLY ON ITS SIDE on the diamond rug, now playfully turned into a shared rocket ship! Its wide side flaps angle out diagonally like rocket wings; the cream-and-ochre knit throw blanket and oatmeal-cream square pillow are tucked smoothly INSIDE the bottom cabin floor as a cozy seat pad! Inside the sunny open cabin: Maya (left, pine-green sweater, camel corduroy, indoor socks, laughing happily lifting both hands playfully) and Leo (right, strictly one head shorter, cranberry sweater w/ cream stripe, dark jeans, indoor socks, beaming wide pointing joyfully up toward the sky saying 'Now it's our rocket!'). RIGHT ON TOP of the cardboard box roof (x=49-64%, y=31-51%): plump white bare-headed Silly Duck actively climbing/perched proudly on top of the flat box roof spreading both wings wide like a proud rocket pilot! Subtle faint pastel-gold twinkling stars near the upper-right wall (y=26-38%, zero text!). Warm golden sunlight fills the living room.",
+      "routine_word": {
+        "mr": "बदलणे",
+        "translit": "Badalṇe",
+        "phonetic": "ba-dal-nay",
+        "en": "To Switch / Trade",
+        "audio_slug": "mr_10_badalne",
+        "vocab_card_image": "assets/vocab_cards/card_10_badalne.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green sweater, camel corduroy, indoor socks) and Leo (one head shorter, cranberry sweater w/ cream stripe, dark jeans, indoor socks) smiling warmly as they happily trade a cream pillow and a small wooden toy rocket back and forth between each other with gentle soft curved cream-sage swap arcs between the objects (NO text, NO letters, NO digits), full bodies on #FAF5EB cream watercolor paper"
+      },
+      "comedy_word": {
+        "mr": "चढणे",
+        "translit": "Chaḍhṇe",
+        "phonetic": "chadh-nay",
+        "en": "To Climb Up",
+        "audio_slug": "mr_10_chadhne",
+        "vocab_card_image": "assets/vocab_cards/card_10_chadhne.jpg",
+        "vocab_card_visual": "Full-body child/Leo climbing up happily onto low playground steps (reused $0 from Book 10 marathi-10-badkache-moje if crisp), centered cleanly on #FAF5EB cream paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Where does Duck climb when they switch to the rocket game?",
+        "question_mr": "रॉकेटचा खेळ सुरू झाल्यावर बदक कुठे चढतं?",
+        "question_phonetic": "ro-ket-chaa khayl su-roo jhaa-lyaa-var ba-dak ku-thay chadh-ta?",
+        "question_audio_slug": "q_10_duck_climbs",
+        "correct_sentence_mr": "बरोबर! माया आणि लिओ आत बसतात आणि बदक मजेत खोक्यावर चढतं!",
+        "correct_sentence_phonetic": "ba-ro-bar! Maya aa-ni Leo aat bas-taat aa-ni ba-dak ma-jayt kho-kyaa-var chadh-ta!",
+        "correct_sentence_en": "Right! Maya and Leo sit inside and Duck climbs up on top of the box!",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "पांढऱ्या छतावर नाही! बदक तर आपल्या मस्त खोक्यावरच चढलंय!",
+        "comedy_sentence_phonetic": "paan-dhryaa chha-taa-var naa-hee! ba-dak tar aap-lyaa mast kho-kyaa-va-rach chadh-lay!",
+        "comedy_sentence_en": "Not on the ceiling! Duck climbed right onto their awesome box!",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "खोक्यावर",
+          "phonetic": "kho-kyaa-var",
+          "en": "On top of the box",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "छतावर!",
+          "phonetic": "chha-taa-var!",
+          "en": "On the ceiling!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "This is our rocket!",
+        "target_mr": "हे आपलं रॉकेट आहे!",
+        "target_phonetic": "hay aap-la ro-ket aa-hay!",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "routine",
+        "sov_hint_en": "This (हे, n.) + our (आपलं, n.) + rocket (रॉकेट) + is (आहे!)",
+        "tokens": [
+          {
+            "mr": "हे",
+            "phonetic": "hay",
+            "en": "this (n.)",
+            "audio_slug": "sq_he"
+          },
+          {
+            "mr": "आपलं",
+            "phonetic": "aap-la",
+            "en": "our (n.)",
+            "audio_slug": "sq_apla_n"
+          },
+          {
+            "mr": "रॉकेट",
+            "phonetic": "ro-ket",
+            "en": "rocket",
+            "audio_slug": "sq_rocket"
+          },
+          {
+            "mr": "आहे!",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "आपला",
+            "phonetic": "aap-laa",
+            "en": "our (m.)",
+            "audio_slug": "sq_apla_m"
+          },
+          {
+            "mr": "आपली",
+            "phonetic": "aap-lee",
+            "en": "our (f.)",
+            "audio_slug": "sq_apli_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "थोड्या वेळाने लिओ म्हणतो, \"आता पाळी बदलूया—हे आपलं रॉकेट आहे!\" बदक पण खोक्यावर चढतं!",
+            "story_phonetic": "tho-dyaa vay-laa-nay Leo mhan-to, \"aa-taa paa-lee bad-loo-yaa—hay aap-la ro-ket aa-hay!\" ba-dak pan kho-kyaa-var chadh-ta!",
+            "story_en": "After a little while Leo says, \"Now let's switch turns—this is our rocket!\" Duck climbs on top of the box too!",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "थोड्या वेळाने लिओ खूश होऊन म्हणतो, \"आता पाळी बदलूया—हे आपलं रॉकेट आहे!\" माया आणि लिओ आत बसतात, आणि बदक मात्र मजेत खोक्यावर चढतं!",
+            "story_phonetic": "tho-dyaa vay-laa-nay Leo khoosh ho-oon mhan-to, \"aa-taa paa-lee bad-loo-yaa—hay aap-la ro-ket aa-hay!\" Maya aa-ni Leo aat bas-taat, aa-ni ba-dak maa-tra ma-jayt kho-kyaa-var chadh-ta!",
+            "story_en": "After a little while, Leo beams happily, \"Now let's switch turns—this is our rocket!\" Maya and Leo sit inside, and Duck cheerfully climbs up on top of the box!",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "थोड्या वेळाने किल्ल्यात खेळून झाल्यावर लिओ हसून म्हणतो, \"चला, आता पाळी बदलूया—हे आपलं छान रॉकेट आहे!\" माया आत उशीवर बसून हसते, लिओ उंच बोट दाखवतो, आणि आपलं बदक पंख पसरून थेट खोक्याच्या छतावर चढतं!",
+            "story_phonetic": "tho-dyaa vay-laa-nay kil-lyaat khay-loon jhaa-lyaa-var Leo ha-soon mhan-to, \"cha-laa, aa-taa paa-lee bad-loo-yaa—hay aap-la chhaan ro-ket aa-hay!\" Maya aat u-shee-var ba-soon has-tay, Leo un-cha bot daa-khav-to, aa-ni aap-la ba-dak pan-kha pas-roon thayt kho-kyaa-chyaa chha-taa-var chadh-ta!",
+            "story_en": "After playing in the castle for a while, Leo smiles and says, \"Come on, now let's switch turns—this is our awesome rocket!\" Maya laughs sitting on the pillow inside, Leo points high toward the sky, and Duck spreads its wings and climbs right onto the rocket roof!",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.56
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50,
+          "cy": 67,
+          "rx": 21,
+          "ry": 20
+        },
+        "comedy": {
+          "cx": 51,
+          "cy": 38,
+          "rx": 9,
+          "ry": 13
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "routine",
+          "mr": "हे आपलं रॉकेट आहे!",
+          "en": "This is our rocket!",
+          "x": 48,
+          "y": 12,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "switch_to_rocket",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo and Maya switch turns to rocket",
+          "region": {
+            "cx": 50,
+            "cy": 68,
+            "rx": 20,
+            "ry": 18
+          },
+          "match": {
+            "1": "थोड्या वेळाने लिओ म्हणतो, \"आता पाळी बदलूया—हे आपलं रॉकेट आहे!\"",
+            "2": "थोड्या वेळाने लिओ खूश होऊन म्हणतो, \"आता पाळी बदलूया—हे आपलं रॉकेट आहे!\" माया आणि लिओ आत बसतात,",
+            "3": "थोड्या वेळाने किल्ल्यात खेळून झाल्यावर लिओ हसून म्हणतो, \"चला, आता पाळी बदलूया—हे आपलं छान रॉकेट आहे!\" माया आत उशीवर बसून हसते, लिओ उंच बोट दाखवतो,"
+          }
+        },
+        {
+          "id": "duck_climbs_roof",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck climbs onto the top of the box",
+          "region": {
+            "cx": 51,
+            "cy": 38,
+            "rx": 9,
+            "ry": 13
+          },
+          "match": {
+            "1": "बदक पण खोक्यावर चढतं!",
+            "2": "आणि बदक मात्र मजेत खोक्यावर चढतं!",
+            "3": "आणि आपलं बदक पंख पसरून थेट खोक्याच्या छतावर चढतं!"
+          }
+        }
+      ],
+      "image": "assets/scenes/page_10.jpg"
+    }
+  ]
+}

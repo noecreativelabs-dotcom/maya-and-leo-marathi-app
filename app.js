@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.6.1"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.7.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -3207,7 +3207,8 @@
       }
     });
 
-    renderVisualOverlays("story", sp, choiceType);
+    const overlayType = choiceType === "routine" && qz.spotlight_type ? qz.spotlight_type : choiceType;
+    renderVisualOverlays("story", sp, overlayType);
     renderOutcomeBox();
 
     const replayBtn = document.getElementById("btn-outcome-replay");
@@ -3227,9 +3228,10 @@
       return;
     }
 
-    renderVisualOverlays("story", sp, state.storyPickedType);
     const qz = sp.interactive_quiz;
     const isRoutine = state.storyPickedType === "routine";
+    const overlayType = isRoutine && qz.spotlight_type ? qz.spotlight_type : state.storyPickedType;
+    renderVisualOverlays("story", sp, overlayType);
 
     box.classList.remove("hidden", "outcome-routine", "outcome-comedy");
     box.classList.add(isRoutine ? "outcome-routine" : "outcome-comedy");

@@ -1,5 +1,5 @@
 {
-  "app_version": "3.6.1",
+  "app_version": "3.7.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -172,6 +172,20 @@
       "asset_base": "books/marathi-12-pretend-cafe/",
       "cover_image": "books/marathi-12-pretend-cafe/assets/scenes/cover.jpg",
       "description": "Season 2, Book 2! Maya and Leo open a sunny backyard pretend cafe for calm Bird and picky Silly Duck—hot milk, a sour lemon bite, a sweet overload, and a cozy cooled-milk payoff with real spoken Marathi like तुम्हाला काय हवंय? and आई गं!"
+    },
+    {
+      "id": "marathi-13-whose-box",
+      "book_number": 13,
+      "status": "available",
+      "title_mr": "हा खोका कोणाचा?",
+      "title_translit": "Hā khokā koṇāchā?",
+      "title_en": "Whose Giant Box Is It?",
+      "word_count": 20,
+      "spread_count": 10,
+      "data_path": "books/marathi-13-whose-box/book_data.json",
+      "asset_base": "books/marathi-13-whose-box/",
+      "cover_image": "books/marathi-13-whose-box/assets/scenes/cover.jpg",
+      "description": "Season 2, Book 3! A giant empty cardboard box lands in the living room—Leo wants a rocket, Maya wants a castle, and Silly Duck claims the whole box until a blanket tumble turns mine vs. yours into ours! Practice 20 ownership and turn-taking Marathi words with side-by-side pairs like माझं ↔ तुझा, घेणे ↔ देणे, and बंद करणे ↔ उघडणे."
     }
   ]
 }
