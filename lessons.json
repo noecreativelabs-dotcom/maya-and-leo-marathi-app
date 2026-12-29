@@ -1,5 +1,5 @@
 {
-  "app_version": "3.7.0",
+  "app_version": "3.8.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -186,6 +186,35 @@
       "asset_base": "books/marathi-13-whose-box/",
       "cover_image": "books/marathi-13-whose-box/assets/scenes/cover.jpg",
       "description": "Season 2, Book 3! A giant empty cardboard box lands in the living room—Leo wants a rocket, Maya wants a castle, and Silly Duck claims the whole box until a blanket tumble turns mine vs. yours into ours! Practice 20 ownership and turn-taking Marathi words with side-by-side pairs like माझं ↔ तुझा, घेणे ↔ देणे, and बंद करणे ↔ उघडणे."
+    },
+    {
+      "id": "marathi-14-kite-challenge",
+      "book_number": 14,
+      "status": "available",
+      "title_mr": "कागदी विमान उडेल का?",
+      "title_translit": "Kāgdī Vimān Uḍel Kā?",
+      "title_en": "The Paper Plane Challenge",
+      "word_count": 20,
+      "spread_count": 10,
+      "data_path": "books/marathi-14-kite-challenge/book_data.json",
+      "asset_base": "books/marathi-14-kite-challenge/",
+      "cover_image": "books/marathi-14-kite-challenge/assets/scenes/cover.jpg",
+      "description": "Season 2, Book 4! Maya and Leo fold and launch paper planes across the sunny backyard lawn while boastful Silly Duck flops three hilarious ways—then softly asks for help to turn a rescued yellow sheet into a soaring triumph! Practice 20 ability, trying, and helping words with side-by-side pairs like रिकामी ↔ भरलेली, सोपे ↔ कठीण, and वाकडे ↔ सरळ."
+    },
+    {
+      "id": "marathi-15-mystery-bag",
+      "book_number": 15,
+      "status": "available",
+      "title_mr": "पिशवीत काय आहे?",
+      "title_translit": "Pishvīt Kāy Āhe?",
+      "title_phonetic": "pish-veet kaay aa-hay?",
+      "title_en": "What's in the Mystery Bag?",
+      "word_count": 20,
+      "spread_count": 10,
+      "data_path": "books/marathi-15-mystery-bag/book_data.json",
+      "asset_base": "books/marathi-15-mystery-bag/",
+      "cover_image": "books/marathi-15-mystery-bag/assets/scenes/cover.jpg",
+      "description": "Season 2, Book 5! Maya, Leo, Calling Bird, and Silly Duck play a calm guessing game on the living room rug: small or big? Round or long? Soft or hard? Heavy or light? Silly Duck's secret stash—including Leo's striped sock!—makes every clue giggle-worthy. Practice 20 descriptive opposite words with side-by-side pairs like लहान ↔ मोठा, जड ↔ हलका, and कडक ↔ मऊ."
     }
   ]
 }

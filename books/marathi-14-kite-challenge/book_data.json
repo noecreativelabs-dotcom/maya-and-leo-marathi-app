@@ -1,0 +1,1947 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "season": 2,
+    "season_title_mr": "बोलूया मराठी!",
+    "syllabus_id": "s2_04",
+    "book_number": 14,
+    "next_book_slug": null,
+    "next_book_title_en": null,
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-14-kite-challenge",
+    "title_mr": "कागदी विमान उडेल का?",
+    "title_translit": "Kāgdī Vimān Uḍel Kā?",
+    "title_phonetic": "kaag-dee vi-maan u-dayl kaa?",
+    "title_en": "The Paper Plane Challenge",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book · Season 2, Book 4",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Season 2 continues with warm, speaking-first Pune Marathi! Maya and Leo fold and launch paper planes across the sunny backyard lawn. Boastful Silly Duck thinks it knows everything, flops three hilarious ways (a flat sheet blown onto the bench, a crumpled paper ball, and a crooked plane), and softly asks for help once the basket is empty—turning the rescued yellow bench sheet into a soaring triumph! Learn 20 extractable Marathi core words for ability, trying, and helping (7 reused at $0 from Books 2–11 + 13 bespoke primary cards + 1 companion opposite card)."
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "cover_spec": {
+    "title_headroom": "y = 0–26% 100% blank open #FAF5EB cream-sky headroom for Devanagari + English title.",
+    "composition": "Dedicated sunlit backyard lawn tableau (generated LAST in Gate 2 with approved interior spreads + ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg; NO Mom, ZERO baked text/letters/numbers/arrows). Keep sky/top margin y=0-26% completely blank open #FAF5EB cream headroom. Across y=30-94%: LEFT (x=12-34%) low warm-wood backyard park bench with an empty woven wicker basket resting beside it; Maya (pine-green sweater, camel corduroy, brown sneakers) and Leo (strictly one head shorter, cranberry sweater w/ cream stripe, dark jeans, navy-and-cream sneakers) standing warmly together clapping and cheering rightward. CENTER (x=46-66%) bare-headed Silly Duck leaping excitedly in joyful pride right after launching a crisp pale-yellow paper airplane! UPPER-RIGHT (x=60-88%, strictly below y=29%) the crisp pale-yellow paper airplane soars gracefully along a delicate curling cream-and-gold watercolor breeze trail toward the spreading green shade tree on the far right, while Calling Bird (tiny sage-green aviator cap) flutters cheerfully alongside the plane.",
+    "order": "Generate 10 interior spreads first, inspect Gate 2A/2B contact sheets, then generate Cover last with approved interior scenes attached."
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_folding_start",
+      "setting": "backyard_lawn",
+      "visual_summary": "Sunlit morning on the backyard lawn beside the warm-wood park bench (baak) and woven wicker craft basket (topli) holding crisp cream sheets plus one bright pale-yellow sheet of paper. Maya sits/stands calmly folding a neat crisp cream paper plane. Leo (one head shorter) watches eagerly holding a flat cream sheet. Calling Bird perches on the bench armrest in its sage-green aviator cap. On center lawn, bare-headed Silly Duck puffs out its chest proudly with wings on hips, boasting that it knows how to do everything.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_01.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Wide establishing opening shot (y=0-24% open #FAF5EB cream sky headroom). Beside the LEFT warm-wood park bench (seat empty!), the woven wicker craft basket sits FULL of 5 neat flat sheets of paper (4 cream-white sheets and 1 bright pale-yellow sheet clearly visible!). Maya stands calmly beside the bench folding a crisp, symmetrical cream-white paper airplane with smooth neat creases and a focused gentle smile. Leo (strictly one head shorter) watches eagerly beside her holding one flat cream sheet ready to fold. Calling Bird (tiny sage-green aviator cap) perches calmly on the bench backrest watching. On CENTER lawn (x=54-72%), bare-headed Silly Duck stands proudly with chest puffed out and one wing raised confidently beaming toward the kids as if bragging it knows everything!",
+      "routine_word": {
+        "mr": "कागद",
+        "translit": "Kāgad",
+        "phonetic": "kaa-gad",
+        "en": "Paper",
+        "audio_slug": "mr_01_kagad",
+        "vocab_card_image": "assets/vocab_cards/card_01_kagad.jpg",
+        "vocab_card_visual": "One neat fanned stack of crisp blank warm cream-white and soft pale-yellow craft paper sheets resting slightly angled on #FAF5EB cream watercolor paper, delicate charcoal-pencil edges and soft shadow, ZERO text, ZERO letters, ZERO drawings on paper"
+      },
+      "comedy_word": {
+        "mr": "सोपं",
+        "translit": "Sopaṁ",
+        "phonetic": "so-pa",
+        "en": "Easy",
+        "audio_slug": "mr_01_sopa",
+        "vocab_card_image": "assets/vocab_cards/card_01_sopa.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) sitting relaxed beside a sunny wooden park bench smiling effortlessly while smoothly holding a crisp neatly folded cream paper plane she folded with total ease, soft calm sunlit breeze curl, full body head-to-sneakers on #FAF5EB cream watercolor paper, zero text, zero symbols",
+        "pair_with_slug": "mr_02_kathin"
+      },
+      "interactive_quiz": {
+        "question_en": "What is Maya making from paper?",
+        "question_mr": "माया कागदाचं काय बनवते?",
+        "question_phonetic": "Maya kaag-daa-cha kaay ba-nav-tay?",
+        "question_audio_slug": "q_01_making_what",
+        "correct_sentence_mr": "बरोबर! माया कागदाचं छानसं विमान बनवते.",
+        "correct_sentence_phonetic": "ba-ro-bar! Maya kaag-daa-cha chhaan-sa vi-maan ba-nav-tay.",
+        "correct_sentence_en": "That's right! Maya is making a neat paper airplane.",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "अंगणात कागदाची नाव पाण्यात कशी चालेल? माया तर कागदाचं विमान बनवते!",
+        "comedy_sentence_phonetic": "ang-naat kaag-daa-chee naav paa-nyaat ka-shee chaa-layl? Maya tar kaag-daa-cha vi-maan ba-nav-tay!",
+        "comedy_sentence_en": "How would a paper boat sail on the dry lawn? Maya is making a paper airplane!",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "विमान",
+          "phonetic": "vi-maan",
+          "en": "An airplane",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "नाव!",
+          "phonetic": "naav!",
+          "en": "A boat!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya makes a paper plane.",
+        "target_mr": "माया कागदाचं विमान बनवते.",
+        "target_phonetic": "Maya kaag-daa-cha vi-maan ba-nav-tay.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (कागदाचं विमान) + makes (बनवते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "कागदाचं",
+            "phonetic": "kaag-daa-cha",
+            "en": "of paper (n.)",
+            "audio_slug": "sq_kagdacha_n"
+          },
+          {
+            "mr": "विमान",
+            "phonetic": "vi-maan",
+            "en": "plane",
+            "audio_slug": "sq_vimaan"
+          },
+          {
+            "mr": "बनवते.",
+            "phonetic": "ba-nav-tay",
+            "en": "makes (f.)",
+            "audio_slug": "sq_banavte_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "बनवतो.",
+            "phonetic": "ba-nav-to",
+            "en": "makes (m.)",
+            "audio_slug": "sq_banavto_m"
+          },
+          {
+            "mr": "बनवतं.",
+            "phonetic": "ba-nav-ta",
+            "en": "makes (n.)",
+            "audio_slug": "sq_banavta_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया कागदाचं विमान बनवते. बदक म्हणतं, \"हे सोपं आहे! मला सगळं येतं!\"",
+            "story_phonetic": "Maya kaag-daa-cha vi-maan ba-nav-tay. ba-dak mhan-ta, \"hay so-pa aa-hay! ma-laa sag-la yay-ta!\"",
+            "story_en": "Maya makes a paper plane. Duck says, \"This is easy! I know how to do everything!\"",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "सकाळच्या उन्हात अंगणातली टोपली कोऱ्या कागदांनी भरलीय. माया नीट घडी घालून कागदाचं विमान बनवते. बदक छाती फुगवून म्हणतं, \"अरे, हे सोपं आहे! मला सगळं येतं!\"",
+            "story_phonetic": "sa-kaal-chyaa un-haat ang-naat-lee top-lee kor-yaa kaag-daan-nee bhar-leey. Maya neet gha-dee ghaa-loon kaag-daa-cha vi-maan ba-nav-tay. ba-dak chhaa-tee phug-voon mhan-ta, \"a-ray, hay so-pa aa-hay! ma-laa sag-la yay-ta!\"",
+            "story_en": "In the morning sun, the backyard basket is full of blank sheets of paper. Folding neatly, Maya makes a paper plane. Duck puffs out its chest and says, \"Oh, this is easy! I know how to do everything!\"",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "आज सकाळी हिरव्यागार अंगणात बाकाजवळच्या टोपलीत छान कोरे आणि पिवळे कागद ठेवले आहेत. माया शांतपणे एक कागद घेऊन मस्त सुबक कागदी विमान बनवते. बाजूला उभं असलेलं बदक मात्र मोठ्या ऐटीत पंख हलवत म्हणतं, \"हं, हे तर अगदीच सोपं आहे! मला सगळं काही येतं!\"",
+            "story_phonetic": "aaj sa-kaa-lee hir-vyaa-gaar ang-naat baa-kaa-ja-val-chyaa top-leet chhaan ko-ray aa-ni piv-lay kaa-gad thayv-lay aa-hayt. Maya shaan-ta-pa-nay ayk kaa-gad ghay-oon mast su-bak kaag-dee vi-maan ba-nav-tay. baa-joo-laa u-bha as-lay-la ba-dak maa-tra mo-thyaa ay-teet pankh hal-vat mhan-ta, \"ha, hay tar ag-deech so-pa aa-hay! ma-laa sag-la kaa-hee yay-ta!\"",
+            "story_en": "This morning on the lush green lawn, crisp blank and pale-yellow paper sheets sit in the basket beside the bench. Maya calmly picks one up and folds a sleek little paper plane. Standing nearby, Duck waves its wings grandly and boasts, \"Hmph, that looks super easy! I know how to do everything!\"",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.52
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 43,
+          "cy": 56,
+          "rx": 9.5,
+          "ry": 28
+        },
+        "comedy": {
+          "cx": 72.5,
+          "cy": 66,
+          "rx": 11.5,
+          "ry": 22
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "हे सोपं आहे!",
+          "en": "This is easy!",
+          "x": 58,
+          "y": 15,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_folds",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya folds a paper plane",
+          "region": {
+            "cx": 43,
+            "cy": 56,
+            "rx": 9.5,
+            "ry": 28
+          },
+          "match": {
+            "1": "माया कागदाचं विमान बनवते.",
+            "2": "माया नीट घडी घालून कागदाचं विमान बनवते.",
+            "3": "माया शांतपणे एक कागद घेऊन मस्त सुबक कागदी विमान बनवते."
+          }
+        },
+        {
+          "id": "duck_boasts",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck proudly boasts it knows everything",
+          "region": {
+            "cx": 72.5,
+            "cy": 66,
+            "rx": 11.5,
+            "ry": 22
+          },
+          "match": {
+            "1": "बदक म्हणतं, \"हे सोपं आहे! मला सगळं येतं!\"",
+            "2": "बदक छाती फुगवून म्हणतं, \"अरे, हे सोपं आहे! मला सगळं येतं!\"",
+            "3": "बाजूला उभं असलेलं बदक मात्र मोठ्या ऐटीत पंख हलवत म्हणतं, \"हं, हे तर अगदीच सोपं आहे! मला सगळं काही येतं!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_maya_flies_leo_tricky",
+      "setting": "backyard_lawn",
+      "visual_summary": "Maya's crisp cream paper plane glides smoothly rightward across the sunny green lawn right near the spreading green shade tree (delicate cream flight trail behind it). Beside the left wooden park bench (empty seat; basket holds 3 sheets incl. pale-yellow), Leo frowns mildly holding his lopsided crooked paper fold with both hands. Calling Bird watches from the bench backrest in its sage-green aviator cap; bare-headed Silly Duck peeks curiously toward the tree.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_02.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Medium-wide backyard lawn view (y=0-24% cream sky headroom). LEFT (x=14-34%): Empty wooden park bench; woven wicker basket beside it holds 3 flat sheets (2 cream, 1 bright pale-yellow clearly visible!). Maya (smiling proudly with launch arm outstretched) stands near center-left having just launched her crisp cream paper plane — ONE delicate wispy pale-sage watercolor glide trail curves rightward across the lawn showing Maya's crisp cream plane gliding right NEAR the leafy green shade tree (x=74-90%, y=40-56%)! Beside the bench at left-center, Leo (strictly one head shorter) looks mildly puzzled holding a visibly CROOKED, lopsided, crinkled cream paper fold with both hands. Calling Bird (sage-green aviator cap) watches from the bench backrest; bare-headed Silly Duck gazes rightward admiring the gliding plane.",
+      "routine_word": {
+        "mr": "झाड",
+        "translit": "Jhāḍ",
+        "phonetic": "jhaad",
+        "en": "Tree",
+        "audio_slug": "mr_02_jhad",
+        "vocab_card_image": "assets/vocab_cards/card_02_jhad.jpg",
+        "vocab_card_visual": "A friendly leafy green watercolor tree with warm brown trunk and soft sunlight (reused $0 from Book 2 marathi-02-journey-to-school), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "कठीण",
+        "translit": "Kaṭhīṇ",
+        "phonetic": "ka-theen",
+        "en": "Hard / Tricky",
+        "audio_slug": "mr_02_kathin",
+        "vocab_card_image": "assets/vocab_cards/card_02_kathin.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers) furrowing his brow mildly puzzled while holding a noticeably crooked, crumpled, lopsided cream paper fold with both hands beside a wooden garden bench, soft tiny scratchy pencil puzzle-squiggles nearby (zero letters/words/symbols), full body head-to-sneakers on #FAF5EB cream watercolor paper, no text",
+        "paired_into_slug": "mr_01_sopa"
+      },
+      "interactive_quiz": {
+        "question_en": "Where does Maya's paper plane fly?",
+        "question_mr": "मायाचं विमान कुठे उडतं?",
+        "question_phonetic": "Maya-cha vi-maan ku-thay ud-ta?",
+        "question_audio_slug": "q_02_maya_plane_where",
+        "correct_sentence_mr": "शाब्बास! मायाचं सुबक विमान मस्त झाडाजवळ उडतं.",
+        "correct_sentence_phonetic": "shaab-baas! Maya-cha su-bak vi-maan mast jhaa-daa-ja-val ud-ta.",
+        "correct_sentence_en": "Well done! Maya's neat plane flies nicely near the tree.",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "अरेच्चा, ढगात तर ते अजून गेलं नाही! ते अंगणातल्या झाडाजवळ उडतं.",
+        "comedy_sentence_phonetic": "a-raych-chaa, dha-gaat tar tay a-joon gay-la naa-hee! tay ang-naat-lyaa jhaa-daa-ja-val ud-ta.",
+        "comedy_sentence_en": "Oh my, it hasn't gone up into the clouds! It flies near the backyard tree.",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "झाडाजवळ",
+          "phonetic": "jhaa-daa-ja-val",
+          "en": "Near the tree",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "ढगावर!",
+          "phonetic": "dha-gaa-var!",
+          "en": "On a cloud!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo's fold turns out crooked.",
+        "target_mr": "लिओची घडी वाकडी होते.",
+        "target_phonetic": "Leo-chee gha-dee vaak-dee ho-tay.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Whose fold (लिओची घडी) + crooked (वाकडी) + turns out (होते.) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओची",
+            "phonetic": "Leo-chee",
+            "en": "Leo's (f.)",
+            "audio_slug": "sq_leochi_f"
+          },
+          {
+            "mr": "घडी",
+            "phonetic": "gha-dee",
+            "en": "fold (f.)",
+            "audio_slug": "sq_ghadi_f"
+          },
+          {
+            "mr": "वाकडी",
+            "phonetic": "vaak-dee",
+            "en": "crooked (f.)",
+            "audio_slug": "sq_vakdi_f"
+          },
+          {
+            "mr": "होते.",
+            "phonetic": "ho-tay",
+            "en": "turns out (f.)",
+            "audio_slug": "sq_hote_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "वाकडं",
+            "phonetic": "vaak-da",
+            "en": "crooked (n.)",
+            "audio_slug": "sq_vakda_n"
+          },
+          {
+            "mr": "होतो.",
+            "phonetic": "ho-to",
+            "en": "turns out (m.)",
+            "audio_slug": "sq_hoto_m"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मायाचं विमान झाडाजवळ उडतं! लिओची घडी वाकडी होते. \"हे कठीण आहे, नाही जमतंय!\"",
+            "story_phonetic": "Maya-cha vi-maan jhaa-daa-ja-val ud-ta! Leo-chee gha-dee vaak-dee ho-tay. \"hay ka-theen aa-hay, naa-hee jam-tay!\"",
+            "story_en": "Maya's plane flies near the tree! Leo's fold turns out crooked. \"This is hard, I can't get it!\"",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "माया हळूच विमान सोडते आणि ते थेट झाडाजवळ उडतं! लिओपण घडी घालतो, पण त्याची घडी वाकडी होते. तो चेहरा पाडून म्हणतो, \"हे कठीण आहे, मला नाही जमतंय!\"",
+            "story_phonetic": "Maya ha-looch vi-maan sod-tay aa-ni tay thayt jhaa-daa-ja-val ud-ta! Leo-pan gha-dee ghaal-to, pan tyaa-chee gha-dee vaak-dee ho-tay. to chayh-raa paa-doon mhan-to, \"hay ka-theen aa-hay, ma-laa naa-hee jam-tay!\"",
+            "story_en": "Maya gently launches her plane and it glides right near the tree! Leo folds one too, but his fold turns out crooked. Dropping his shoulders, he says, \"This is hard, I can't get it!\"",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "मायाने अलगद सोडलेलं कागदी विमान हवेत तरंगत थेट उंच झाडाजवळ उडतं! ते पाहून उत्साही लिओ घाईने कागद दुमडतो, पण त्याची घडी अगदीच वाकडी होते. दोन्ही हातांनी चुरगळलेला कागद धरून तो थोडा नाराज होऊन म्हणतो, \"अरेरे, हे फारच कठीण आहे, मला काही नाही जमतंय!\"",
+            "story_phonetic": "Maya-nay al-gad sod-lay-la kaag-dee vi-maan ha-vayt ta-ran-gat thayt un-cha jhaa-daa-ja-val ud-ta! tay paa-hoon ut-saa-hee Leo ghaa-ee-nay kaa-gad du-mad-to, pan tyaa-chee gha-dee ag-deech vaak-dee ho-tay. don-hee haa-taan-nee chur-gal-lay-laa kaa-gad dha-roon to tho-daa naa-raaj ho-oon mhan-to, \"a-ray-ray, hay phaa-rach ka-theen aa-hay, ma-laa kaa-hee naa-hee jam-tay!\"",
+            "story_en": "Maya's softly launched paper plane floats through the air straight toward the tall shade tree! Eagerly copying her, Leo hurries his fold, yet it comes out crooked and lopsided. Holding the crumpled sheet in both hands, he frowns slightly, \"Oh no, this is really tricky—I just can't get it!\"",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.42
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 82,
+          "cy": 31,
+          "rx": 11,
+          "ry": 14
+        },
+        "comedy": {
+          "cx": 42,
+          "cy": 62,
+          "rx": 7.5,
+          "ry": 24
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "comedy",
+          "mr": "नाही जमतंय!",
+          "en": "I can't get it!",
+          "x": 42,
+          "y": 16,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_plane_tree",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya's plane glides near the tree",
+          "region": {
+            "cx": 82,
+            "cy": 31,
+            "rx": 11,
+            "ry": 14
+          },
+          "match": {
+            "1": "मायाचं विमान झाडाजवळ उडतं!",
+            "2": "माया हळूच विमान सोडते आणि ते थेट झाडाजवळ उडतं!",
+            "3": "मायाने अलगद सोडलेलं कागदी विमान हवेत तरंगत थेट उंच झाडाजवळ उडतं!"
+          }
+        },
+        {
+          "id": "leo_crooked_fold",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo struggles with a crooked fold",
+          "region": {
+            "cx": 42,
+            "cy": 62,
+            "rx": 7.5,
+            "ry": 24
+          },
+          "match": {
+            "1": "लिओची घडी वाकडी होते. \"हे कठीण आहे, नाही जमतंय!\"",
+            "2": "लिओपण घडी घालतो, पण त्याची घडी वाकडी होते. तो चेहरा पाडून म्हणतो, \"हे कठीण आहे, मला नाही जमतंय!\"",
+            "3": "दोन्ही हातांनी चुरगळलेला कागद धरून तो थोडा नाराज होऊन म्हणतो, \"अरेरे, हे फारच कठीण आहे, मला काही नाही जमतंय!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_maya_helps_leo",
+      "setting": "backyard_lawn",
+      "visual_summary": "Warm coaching beat right beside the left wooden park bench: Leo asks kindly for help looking up at Maya. Maya leans close beside him smiling warmly, pressing the wings of Leo's cream paper plane flat and crisp along the center crease. Basket still holds 3 sheets (2 cream + 1 pale-yellow). Calling Bird (sage-green aviator cap) watches attentively from the bench backrest; bare-headed Silly Duck peeks from the grass.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_03.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Warm medium-close coaching scene beside the LEFT wooden park bench (y=0-24% cream sky headroom). The woven wicker basket beside the bench still holds 3 flat sheets (2 cream, 1 bright pale-yellow sheet clearly visible!). Leo (strictly one head shorter) looks up at his big sister with a hopeful polite smile asking for help. Maya leans warmly beside Leo at the wooden bench seat, gently pressing BOTH hands flat and smooth down along the crisp wings of Leo's cream paper airplane so the fold is neat and straight! Calling Bird (tiny sage-green aviator cap) leans attentively on the bench backrest watching the wing fold. At right-center (x=68-82%), bare-headed Silly Duck watches casually from the green lawn.",
+      "routine_word": {
+        "mr": "मदत",
+        "translit": "Madat",
+        "phonetic": "ma-dat",
+        "en": "Help",
+        "audio_slug": "mr_03_madat",
+        "vocab_card_image": "assets/vocab_cards/card_03_madat.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) kindly kneeling beside younger Leo (strictly one head shorter, cranberry sweater w/ cream stripe, dark jeans, navy-and-cream sneakers), both smiling warmly as Maya gently guides Leo's hands to fold a neat cream paper plane together on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "दाबणे",
+        "translit": "Dābaṇe",
+        "phonetic": "daab-nay",
+        "en": "To Press",
+        "audio_slug": "mr_03_dabne",
+        "vocab_card_image": "assets/vocab_cards/card_03_dabne.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) leaning calmly over a low warm-wood garden bench pressing BOTH hands firmly flat straight down onto the crisp center fold and wings of a cream paper airplane to smooth the crease, peaceful focused smile, zero disembodied hands, full body head-to-sneakers on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "Which part of the plane does Maya press neatly?",
+        "question_mr": "माया विमानाचा कोणता भाग नीट दाबते?",
+        "question_phonetic": "Maya vi-maa-naa-chaa kon-taa bhaag neet daab-tay?",
+        "question_audio_slug": "q_03_which_part",
+        "correct_sentence_mr": "अगदी बरोबर! विमान छान उडावं म्हणून माया त्याचे पंख नीट दाबते.",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! vi-maan chhaan u-daa-va mha-noon Maya tyaa-chay pankh neet daab-tay.",
+        "correct_sentence_en": "Exactly right! Maya presses the plane's wings neatly so it flies well.",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "बदकाची चोच तर विमान नाहीये! माया कागदी विमानाचे पंख नीट दाबते.",
+        "comedy_sentence_phonetic": "ba-da-kaa-chee choch tar vi-maan naa-hee-yay! Maya kaag-dee vi-maa-naa-chay pankh neet daab-tay.",
+        "comedy_sentence_en": "Duck's beak isn't part of the plane! Maya neatly presses the paper plane's wings.",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "विमानाचे पंख",
+          "phonetic": "vi-maa-naa-chay pankh",
+          "en": "The plane's wings",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "बदकाची चोच!",
+          "phonetic": "ba-da-kaa-chee choch!",
+          "en": "Duck's beak!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya presses the plane's wings.",
+        "target_mr": "माया विमानाचे पंख दाबते.",
+        "target_phonetic": "Maya vi-maa-naa-chay pankh daab-tay.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (माया) + what (विमानाचे पंख) + presses (दाबते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "विमानाचे",
+            "phonetic": "vi-maa-naa-chay",
+            "en": "plane's (pl.)",
+            "audio_slug": "sq_vimanache"
+          },
+          {
+            "mr": "पंख",
+            "phonetic": "pankh",
+            "en": "wings",
+            "audio_slug": "sq_pankh"
+          },
+          {
+            "mr": "दाबते.",
+            "phonetic": "daab-tay",
+            "en": "presses (f.)",
+            "audio_slug": "sq_dabte_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "दाबतो.",
+            "phonetic": "daab-to",
+            "en": "presses (m.)",
+            "audio_slug": "sq_dabto_m"
+          },
+          {
+            "mr": "दाबतं.",
+            "phonetic": "daab-ta",
+            "en": "presses (n.)",
+            "audio_slug": "sq_dabta_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "लिओ विचारतो, \"जरा मदत करशील का?\" माया विमानाचे पंख नीट दाबते.",
+            "story_phonetic": "Leo vi-chaar-to, \"ja-raa ma-dat kar-sheel kaa?\" Maya vi-maa-naa-chay pankh neet daab-tay.",
+            "story_en": "Leo asks, \"Will you help me a little?\" Maya presses the plane's wings neatly.",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "लिओ वाकडा कागद घेऊन मायाजवळ येतो आणि हळूच विचारतो, \"ताई, जरा मदत करशील का?\" माया प्रेमाने त्याच्याशेजारी बसते आणि दोन्ही हातांनी विमानाचे पंख नीट दाबते.",
+            "story_phonetic": "Leo vaak-daa kaa-gad ghay-oon Maya-ja-val yay-to aa-ni ha-looch vi-chaar-to, \"taa-ee, ja-raa ma-dat kar-sheel kaa?\" Maya pray-maa-nay tyaa-chyaa-shay-jaa-ree bas-tay aa-ni don-hee haa-taan-nee vi-maa-naa-chay pankh neet daab-tay.",
+            "story_en": "Leo brings the crooked paper over to Maya and asks gently, \"Big sister, will you help me a little?\" Maya sits kindly beside him and presses both wings of the plane flat and neat.",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "शेवटी लिओ शांतपणे आपला वाकडा कागद घेऊन मायाकडे जातो आणि लाघवी स्वरात विचारतो, \"माया, जरा मदत करशील का?\" माया लगेच हसत मान डोलवते—ती बाकावर कागद ठेवून त्याची घडी सरळ करते आणि विमानाचे दोन्ही पंख एकसारखे नीट दाबते!",
+            "story_phonetic": "shayv-tee Leo shaan-ta-pa-nay aap-laa vaak-daa kaa-gad ghay-oon Maya-ka-day jaa-to aa-ni laagh-vee sva-raat vi-chaar-to, \"Maya, ja-raa ma-dat kar-sheel kaa?\" Maya la-gaych ha-sat maan do-lav-tay—tee baa-kaa-var kaa-gad thay-voon tyaa-chee gha-dee sa-ral kar-tay aa-ni vi-maa-naa-chay don-hee pankh ayk-saar-khay neet daab-tay!",
+            "story_en": "Finally Leo calmly brings his crooked sheet over to Maya and asks warmly, \"Maya, will you help me a little?\" Maya nods with a big smile—laying the paper on the bench, she straightens the crease and presses both wings down smoothly and evenly!",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.5
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 23,
+          "cy": 61,
+          "rx": 8,
+          "ry": 25
+        },
+        "comedy": {
+          "cx": 49,
+          "cy": 61,
+          "rx": 14,
+          "ry": 25
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "routine",
+          "mr": "मदत करशील का?",
+          "en": "Will you help?",
+          "x": 32,
+          "y": 15,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "leo_asks_help",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo politely asks Maya for help",
+          "region": {
+            "cx": 23,
+            "cy": 61,
+            "rx": 8,
+            "ry": 25
+          },
+          "match": {
+            "1": "लिओ विचारतो, \"जरा मदत करशील का?\"",
+            "2": "लिओ वाकडा कागद घेऊन मायाजवळ येतो आणि हळूच विचारतो, \"ताई, जरा मदत करशील का?\"",
+            "3": "शेवटी लिओ शांतपणे आपला वाकडा कागद घेऊन मायाकडे जातो आणि लाघवी स्वरात विचारतो, \"माया, जरा मदत करशील का?\""
+          }
+        },
+        {
+          "id": "maya_presses_wings",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Maya neatly presses the wings flat",
+          "region": {
+            "cx": 49,
+            "cy": 61,
+            "rx": 14,
+            "ry": 25
+          },
+          "match": {
+            "1": "माया विमानाचे पंख नीट दाबते.",
+            "2": "माया प्रेमाने त्याच्याशेजारी बसते आणि दोन्ही हातांनी विमानाचे पंख नीट दाबते.",
+            "3": "ती बाकावर कागद ठेवून त्याची घडी सरळ करते आणि विमानाचे दोन्ही पंख एकसारखे नीट दाबते!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_leo_plane_soars",
+      "setting": "backyard_lawn",
+      "visual_summary": "Success beat! Leo launches his repaired crisp cream paper plane AGAIN — a delicate curling cream-and-sage launch swoosh rises high from Leo's outstretched hand, carrying the plane soaring HIGH across the sunny sky below y=27%! Maya claps joyfully smiling beside him ('Yes! Bravo, now you got it!'). Basket still holds 3 sheets (2 cream + 1 pale-yellow). Calling Bird (sage-green aviator cap) flutters happily near the bench; bare-headed Silly Duck watches amazed from center lawn.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_04.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Wide uplifting backyard lawn view (y=0-25% open #FAF5EB cream sky headroom!). LEFT (x=14-34%): Empty wooden park bench; woven wicker basket beside it holds 3 flat sheets (2 cream, 1 bright pale-yellow sheet visible!). CENTER-LEFT: Leo (strictly one head shorter) leans forward grinning with launch arm outstretched having just thrown his repaired plane AGAIN — ONE delicate curling cream-and-sage watercolor swoosh trail traces cleanly from Leo's hand high upward across the sunny sky (strictly y=28-44%, staying below top 26%!) to his crisp cream paper plane soaring HIGH above the spreading green shade tree! Maya's earlier cream plane rests small and neat on the lawn near the tree base for continuity. Maya stands beside Leo clapping both hands joyfully smiling. Calling Bird (sage-green aviator cap) perches beaming on the bench backrest. Bare-headed Silly Duck cranes its neck upward watching the high plane amazed.",
+      "routine_word": {
+        "mr": "उडणे",
+        "translit": "Uḍaṇe",
+        "phonetic": "u-da-nay",
+        "en": "To Fly",
+        "audio_slug": "mr_04_udne",
+        "vocab_card_image": "assets/vocab_cards/card_04_udne.jpg",
+        "vocab_card_visual": "Chubby cream-white Silly Duck cheerfully flapping both white wings flying upward (reused $0 from Book 9 marathi-09-chandrachi-sobat), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "पुन्हा",
+        "translit": "Punhā",
+        "phonetic": "pun-haa",
+        "en": "Again",
+        "audio_slug": "mr_04_punha",
+        "vocab_card_image": "assets/vocab_cards/card_04_punha.jpg",
+        "vocab_card_visual": "2-step watercolor replay sequence showing Leo throwing a ball again (reused $0 from Book 11 marathi-11-obstacle-course), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "What does Leo's plane do when he launches it again?",
+        "question_mr": "पुन्हा सोडल्यावर लिओचं विमान काय करतं?",
+        "question_phonetic": "pun-haa sod-lyaa-var Leo-cha vi-maan kaay kar-ta?",
+        "question_audio_slug": "q_04_relaunch_what",
+        "correct_sentence_mr": "हो! मायाने मदत केल्यावर लिओचं विमान आकाशात खूप उंच उडतं!",
+        "correct_sentence_phonetic": "ho! Maya-nay ma-dat kay-lyaa-var Leo-cha vi-maan aa-kaa-shaat khoop un-cha ud-ta!",
+        "correct_sentence_en": "Yes! After Maya helped, Leo's plane flies really high in the sky!",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "अंगणात ते पाण्यात थोडंच बुडणार आहे! ते तर हवेत खूप उंच उडतं.",
+        "comedy_sentence_phonetic": "ang-naat tay paa-nyaat tho-dach bud-naar aa-hay! tay tar ha-vayt khoop un-cha ud-ta.",
+        "comedy_sentence_en": "It wouldn't sink in water on the lawn! It flies high up in the air.",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "उंच उडतं",
+          "phonetic": "un-cha ud-ta",
+          "en": "It flies high",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "पाण्यात बुडतं!",
+          "phonetic": "paa-nyaat bud-ta!",
+          "en": "It sinks in water!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Leo launches the plane again.",
+        "target_mr": "लिओ पुन्हा विमान सोडतो.",
+        "target_phonetic": "Leo pun-haa vi-maan sod-to.",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (लिओ) + again (पुन्हा) + plane (विमान) + launches (सोडतो.) at the end!",
+        "tokens": [
+          {
+            "mr": "लिओ",
+            "phonetic": "Leo",
+            "en": "Leo",
+            "audio_slug": "sq_leo"
+          },
+          {
+            "mr": "पुन्हा",
+            "phonetic": "pun-haa",
+            "en": "again",
+            "audio_slug": "sq_punha"
+          },
+          {
+            "mr": "विमान",
+            "phonetic": "vi-maan",
+            "en": "plane",
+            "audio_slug": "sq_vimaan"
+          },
+          {
+            "mr": "सोडतो.",
+            "phonetic": "sod-to",
+            "en": "launches (m.)",
+            "audio_slug": "sq_sodto_m"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "सोडते.",
+            "phonetic": "sod-tay",
+            "en": "launches (f.)",
+            "audio_slug": "sq_sodte_f"
+          },
+          {
+            "mr": "सोडतं.",
+            "phonetic": "sod-ta",
+            "en": "launches (n.)",
+            "audio_slug": "sq_sodta_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "लिओ पुन्हा विमान सोडतो. विमान आकाशात उंच उडतं! \"हो! शाब्बास, आता जमलं!\"",
+            "story_phonetic": "Leo pun-haa vi-maan sod-to. vi-maan aa-kaa-shaat un-cha ud-ta! \"ho! shaab-baas, aa-taa jam-la!\"",
+            "story_en": "Leo launches the plane again. The plane flies high in the sky! \"Yes! Bravo, now you got it!\"",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "आता लिओ आनंदाने पुन्हा विमान सोडतो. वा! त्याचं विमान सरळ आकाशात खूप उंच उडतं! माया टाळ्या वाजवत हसून म्हणते, \"हो! शाब्बास, आता जमलं!\"",
+            "story_phonetic": "aa-taa Leo aa-nan-daa-nay pun-haa vi-maan sod-to. vaa! tyaa-cha vi-maan sa-ral aa-kaa-shaat khoop un-cha ud-ta! Maya taa-lyaa vaaj-vat ha-soon mhan-tay, \"ho! shaab-baas, aa-taa jam-la!\"",
+            "story_en": "Now Leo happily launches his plane again. Wow! It sails straight and high into the sky! Clapping her hands, Maya beams, \"Yes! Bravo, now you got it!\"",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "पंख नीट दाबल्यावर लिओ आत्मविश्वासाने पुन्हा आपलं विमान हवेत सोडतो. भुर्रर्र करून ते निळ्या आकाशात झाडापेक्षाही उंच उडतं! माया दोन्ही हातांनी टाळ्या वाजवून म्हणते, \"हो! शाब्बास लिओ, आता अगदी छान जमलं!\"",
+            "story_phonetic": "pankh neet daab-lyaa-var Leo aat-ma-vish-vaa-saa-nay pun-haa aap-la vi-maan ha-vayt sod-to. bhurr-rr ka-roon tay ni-lyaa aa-kaa-shaat jhaa-daa-payk-shaa-hee un-cha ud-ta! Maya don-hee haa-taan-nee taa-lyaa vaaj-voon mhan-tay, \"ho! shaab-baas Leo, aa-taa ag-dee chhaan jam-la!\"",
+            "story_en": "With the wings pressed crisp, Leo confidently launches his plane again. Whoosh! It glides high into the pale morning sky, higher than the shade tree! Clapping happily, Maya cheers, \"Yes! Bravo Leo, now you really got it!\"",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 79,
+          "cy": 25,
+          "rx": 11.5,
+          "ry": 12
+        },
+        "comedy": {
+          "cx": 54,
+          "cy": 63,
+          "rx": 10.5,
+          "ry": 25
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "शाब्बास, आता जमलं!",
+          "en": "Bravo, now you got it!",
+          "x": 41,
+          "y": 12,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "leo_relaunches",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Leo launches his repaired plane again",
+          "region": {
+            "cx": 54,
+            "cy": 63,
+            "rx": 10.5,
+            "ry": 25
+          },
+          "match": {
+            "1": "लिओ पुन्हा विमान सोडतो.",
+            "2": "आता लिओ आनंदाने पुन्हा विमान सोडतो.",
+            "3": "पंख नीट दाबल्यावर लिओ आत्मविश्वासाने पुन्हा आपलं विमान हवेत सोडतो."
+          }
+        },
+        {
+          "id": "plane_soars_high",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Plane soars high in the sky",
+          "region": {
+            "cx": 79,
+            "cy": 25,
+            "rx": 11.5,
+            "ry": 12
+          },
+          "match": {
+            "1": "विमान आकाशात उंच उडतं!",
+            "2": "वा! त्याचं विमान सरळ आकाशात खूप उंच उडतं!",
+            "3": "भुर्रर्र करून ते निळ्या आकाशात झाडापेक्षाही उंच उडतं!"
+          }
+        },
+        {
+          "id": "maya_cheers",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya cheers Bravo!",
+          "region": {
+            "cx": 42,
+            "cy": 57,
+            "rx": 8,
+            "ry": 29
+          },
+          "match": {
+            "1": "\"हो! शाब्बास, आता जमलं!\"",
+            "2": "माया टाळ्या वाजवत हसून म्हणते, \"हो! शाब्बास, आता जमलं!\"",
+            "3": "माया दोन्ही हातांनी टाळ्या वाजवून म्हणते, \"हो! शाब्बास लिओ, आता अगदी छान जमलं!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_duck_flat_sheet",
+      "setting": "backyard_lawn",
+      "visual_summary": "Duck's Turn #1! Bare-headed Silly Duck tosses a completely FLAT, UNFOLDED pale-yellow sheet of paper without folding it at all. Swirling watercolor wind gusts (vara) gently blow the flat pale-yellow sheet backward RIGHT onto the wooden park bench (baak) seat at left! Woven basket beside the bench now holds 2 cream sheets left. Maya and Leo watch amused from near center lawn; Calling Bird (sage-green aviator cap) watches wide-eyed from the bench armrest.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_05.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Humorous wide backyard lawn shot (y=0-24% open #FAF5EB cream sky headroom). LEFT (x=12-34%): Wooden park bench (baak); the woven wicker basket beside it now holds only 2 flat cream sheets left. CHEKHOV'S GUN BEAT: A delicate curling pale-sage watercolor WIND swirl (vara breeze wisps) gently lifts and carries an UNFOLDED FLAT PALE-YELLOW SHEET OF PAPER leftward, settling the flat pale-yellow sheet squarely onto the LEFT WOODEN PARK BENCH SEAT! CENTER (x=48-68%): Bare-headed Silly Duck stands on tiptoe looking hilariously surprised after boldly tossing the unfolded flat paper! Calling Bird (tiny sage-green aviator cap) tilts its head on the bench backrest watching the breeze carry the yellow sheet. Maya and Leo stand calmly near center-right smiling in gentle amusement.",
+      "routine_word": {
+        "mr": "वारा",
+        "translit": "Vārā",
+        "phonetic": "vaa-raa",
+        "en": "Wind",
+        "audio_slug": "mr_05_vara",
+        "vocab_card_image": "assets/vocab_cards/card_05_vara.jpg",
+        "vocab_card_visual": "Swirling watercolor wind gusts flipping a tiny umbrella upside-down (reused $0 from Book 2 marathi-02-journey-to-school), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "बाक",
+        "translit": "Bāk",
+        "phonetic": "baak",
+        "en": "Bench",
+        "audio_slug": "mr_05_bak",
+        "vocab_card_image": "assets/vocab_cards/card_05_bak.jpg",
+        "vocab_card_visual": "One cozy warm-wood backyard park bench with smooth slats and soft sage-iron armrests standing slightly angled on a tiny patch of green grass, centered cleanly on #FAF5EB cream watercolor paper, zero text, zero people"
+      },
+      "interactive_quiz": {
+        "question_en": "Where does the flat paper land in the wind?",
+        "question_mr": "वाऱ्याने सपाट कागद कशावर पडतो?",
+        "question_phonetic": "vaa-ryaa-nay sa-paat kaa-gad ka-shaa-var pad-to?",
+        "question_audio_slug": "q_05_paper_lands_where",
+        "correct_sentence_mr": "बरोबर! वाऱ्याने भिरभिरत तो पिवळा सपाट कागद बाकावर पडतो!",
+        "correct_sentence_phonetic": "ba-ro-bar! vaa-ryaa-nay bhir-bhi-rat to piv-laa sa-paat kaa-gad baa-kaa-var pad-to!",
+        "correct_sentence_en": "That's right! Carried by the breeze, the flat yellow sheet lands on the bench!",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "मायाच्या डोक्यावर थोडाच बसला! तो तर बाजूच्या बाकावर जाऊन पडतो.",
+        "comedy_sentence_phonetic": "Maya-chyaa do-kyaa-var tho-daach bas-laa! to tar baa-joo-chyaa baa-kaa-var jaa-oon pad-to.",
+        "comedy_sentence_en": "It didn't land on Maya's head! It floated right onto the bench beside them.",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "बाकावर",
+          "phonetic": "baa-kaa-var",
+          "en": "On the bench",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "मायाच्या डोक्यावर!",
+          "phonetic": "Maya-chyaa do-kyaa-var!",
+          "en": "On Maya's head!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck throws a flat paper.",
+        "target_mr": "बदक सपाट कागद फेकतं.",
+        "target_phonetic": "ba-dak sa-paat kaa-gad phayk-ta.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + what (सपाट कागद) + throws (फेकतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck (n.)",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "सपाट",
+            "phonetic": "sa-paat",
+            "en": "flat",
+            "audio_slug": "sq_sapat"
+          },
+          {
+            "mr": "कागद",
+            "phonetic": "kaa-gad",
+            "en": "paper",
+            "audio_slug": "sq_kagad"
+          },
+          {
+            "mr": "फेकतं.",
+            "phonetic": "phayk-ta",
+            "en": "throws (n.)",
+            "audio_slug": "sq_phekta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "फेकतो.",
+            "phonetic": "phayk-to",
+            "en": "throws (m.)",
+            "audio_slug": "sq_phekto_m"
+          },
+          {
+            "mr": "फेकते.",
+            "phonetic": "phayk-tay",
+            "en": "throws (f.)",
+            "audio_slug": "sq_phekte_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक म्हणतं, \"आता माझी पाळी!\" ते सपाट कागद फेकतं. वाऱ्याने कागद बाकावर पडतो!",
+            "story_phonetic": "ba-dak mhan-ta, \"aa-taa maa-zhee paa-lee!\" tay sa-paat kaa-gad phayk-ta. vaa-ryaa-nay kaa-gad baa-kaa-var pad-to!",
+            "story_en": "Duck says, \"Now it's my turn!\" It throws a flat sheet of paper. In the wind, the paper lands on the bench!",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "आता बदक ऐटीत म्हणतं, \"आता माझी पाळी!\" ते घडी न घालता एक सपाट पिवळा कागद फेकतं. वाऱ्याची झुळूक येते आणि तो कागद बाकावर पडतो!",
+            "story_phonetic": "aa-taa ba-dak ay-teet mhan-ta, \"aa-taa maa-zhee paa-lee!\" tay gha-dee na ghaal-taa ayk sa-paat piv-laa kaa-gad phayk-ta. vaa-ryaa-chee zhu-look yay-tay aa-ni to kaa-gad baa-kaa-var pad-to!",
+            "story_en": "Now Duck says proudly, \"Now it's my turn!\" Without folding it at all, it tosses a flat yellow sheet of paper. A gentle gust of wind blows it right onto the bench!",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "मग बदक पंख पसरून पुढे सरसावतं आणि म्हणतं, \"आता माझी पाळी!\" ते कसलीही घडी न घालता टोपलीतला सपाट पिवळा कागदच सरळ फेकतं! पण मंद वाऱ्याने तो कागद भिरभिरत बाजूच्या लाकडी बाकावर जाऊन पडतो!",
+            "story_phonetic": "mag ba-dak pankh pa-sroon pu-dhay sar-saav-ta aa-ni mhan-ta, \"aa-taa maa-zhee paa-lee!\" tay kas-lee-hee gha-dee na ghaal-taa top-leet-laa sa-paat piv-laa kaa-ga-dach sa-ral phayk-ta! pan man-da vaa-ryaa-nay to kaa-gad bhir-bhi-rat baa-joo-chyaa laak-dee baa-kaa-var jaa-oon pad-to!",
+            "story_en": "Then Duck spreads its wings stepping forward and announces, \"Now it's my turn!\" Without making a single fold, it flings a flat yellow sheet straight from the basket! A soft breeze sends it fluttering gently onto the wooden bench!",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 40,
+          "cy": 53,
+          "rx": 12,
+          "ry": 11
+        },
+        "comedy": {
+          "cx": 22,
+          "cy": 67,
+          "rx": 15,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "आता माझी पाळी!",
+          "en": "Now my turn!",
+          "x": 49,
+          "y": 16,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_flat_toss",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck tosses a flat unfolded sheet",
+          "region": {
+            "cx": 53,
+            "cy": 65,
+            "rx": 10.5,
+            "ry": 21
+          },
+          "match": {
+            "1": "बदक म्हणतं, \"आता माझी पाळी!\" ते सपाट कागद फेकतं.",
+            "2": "आता बदक ऐटीत म्हणतं, \"आता माझी पाळी!\" ते घडी न घालता एक सपाट पिवळा कागद फेकतं.",
+            "3": "मग बदक पंख पसरून पुढे सरसावतं आणि म्हणतं, \"आता माझी पाळी!\" ते कसलीही घडी न घालता टोपलीतला सपाट पिवळा कागदच सरळ फेकतं!"
+          }
+        },
+        {
+          "id": "wind_to_bench",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Wind blows the flat paper onto the bench",
+          "region": {
+            "cx": 27,
+            "cy": 62,
+            "rx": 19,
+            "ry": 20
+          },
+          "match": {
+            "1": "वाऱ्याने कागद बाकावर पडतो!",
+            "2": "वाऱ्याची झुळूक येते आणि तो कागद बाकावर पडतो!",
+            "3": "पण मंद वाऱ्याने तो कागद भिरभिरत बाजूच्या लाकडी बाकावर जाऊन पडतो!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_duck_paper_ball",
+      "setting": "backyard_lawn",
+      "visual_summary": "Duck's Turn #2! The flat pale-yellow paper sheet from P05 STILL rests visibly on the left wooden park bench (baak)! The woven basket now holds only 1 final cream sheet! On center lawn, bare-headed Silly Duck crumples a cream sheet into a round paper ball (gola) and tosses it — a short arcing watercolor trail shows the ball plopping straight down onto the green grass! Maya and Leo watch warmly amused; Calling Bird (sage-green aviator cap) watches from the bench backrest.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_06.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Humorous wide backyard lawn view (y=0-24% open #FAF5EB cream sky headroom). LEFT (x=12-34%): Wooden park bench (baak). CHEKHOV'S GUN CONTINUITY: the unfolded FLAT PALE-YELLOW PAPER SHEET from P05 STILL rests visibly on the wooden bench seat! Right beside the bench leg, the woven wicker basket holds ONLY 1 final cream sheet left! CENTER (x=46-70%): Bare-headed Silly Duck leans forward beaming proudly after tossing a plump ROUND crumpled cream paper ball (gola) — a short curved pale-sage watercolor flop-arc shows the paper ball plopping gently straight down onto the green lawn grass right ahead of Duck! Calling Bird (tiny sage-green aviator cap) watches puzzled from the bench backrest. Maya and Leo smile gently watching from near center-left.",
+      "routine_word": {
+        "mr": "गोळा",
+        "translit": "Goḷā",
+        "phonetic": "go-laa",
+        "en": "Ball / Crumpled Wad",
+        "audio_slug": "mr_06_gola",
+        "vocab_card_image": "assets/vocab_cards/card_06_gola.jpg",
+        "vocab_card_visual": "One plump crumpled round cream-white paper ball showing soft creased folds and gentle shading, centered cleanly on #FAF5EB cream watercolor paper, zero text, zero hands"
+      },
+      "comedy_word": {
+        "mr": "फेकणे",
+        "translit": "Phekaṇe",
+        "phonetic": "phayk-nay",
+        "en": "To Throw / Toss",
+        "audio_slug": "mr_06_phekne",
+        "vocab_card_image": "assets/vocab_cards/card_06_phekne.jpg",
+        "vocab_card_visual": "Full-body bare-headed plump white Silly Duck (rosy cheeks, bright orange bill & webbed feet, 1 curly top feather) playfully swinging one wing forward tossing a round crumpled cream paper ball into a soft low watercolor arc, joyful earnest face, centered on #FAF5EB cream watercolor paper, zero text, zero arrows"
+      },
+      "interactive_quiz": {
+        "question_en": "What shape does Duck crumple the paper into?",
+        "question_mr": "बदक कागदाचा काय बनवतं?",
+        "question_phonetic": "ba-dak kaag-daa-chaa kaay ba-nav-ta?",
+        "question_audio_slug": "q_06_duck_makes_what",
+        "correct_sentence_mr": "अगदी बरोबर! बदकाने घडी घालायच्या ऐवजी कागदाचा गोल गोळा केलाय!",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! ba-da-kaa-nay gha-dee ghaa-laa-ya-chyaa ay-va-jee kaag-daa-chaa gol go-laa kay-laay!",
+        "correct_sentence_en": "Exactly right! Instead of folding, Duck crumpled the paper into a round ball!",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "कागदाचा गोड लाडू कसा बनेल? ते तर फक्त कागदाचा गोल गोळा करतं!",
+        "comedy_sentence_phonetic": "kaag-daa-chaa god laa-doo ka-saa ba-nayl? tay tar phak-ta kaag-daa-chaa gol go-laa kar-ta!",
+        "comedy_sentence_en": "How could paper become a sweet laddu? Duck just crumpled it into a round ball!",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "गोल गोळा",
+          "phonetic": "gol go-laa",
+          "en": "A round ball",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "गोड लाडू!",
+          "phonetic": "god laa-doo!",
+          "en": "A sweet laddu!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The round ball falls on the grass.",
+        "target_mr": "तो गोळा गवतावर पडतो.",
+        "target_phonetic": "to go-laa gav-taa-var pad-to.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (तो गोळा) + where (गवतावर) + falls (पडतो.) at the end!",
+        "tokens": [
+          {
+            "mr": "तो",
+            "phonetic": "to",
+            "en": "that (m.)",
+            "audio_slug": "sq_to_m"
+          },
+          {
+            "mr": "गोळा",
+            "phonetic": "go-laa",
+            "en": "ball (m.)",
+            "audio_slug": "sq_gola_m"
+          },
+          {
+            "mr": "गवतावर",
+            "phonetic": "gav-taa-var",
+            "en": "on the grass",
+            "audio_slug": "sq_gavtavar"
+          },
+          {
+            "mr": "पडतो.",
+            "phonetic": "pad-to",
+            "en": "falls (m.)",
+            "audio_slug": "sq_padto_m"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "पडते.",
+            "phonetic": "pad-tay",
+            "en": "falls (f.)",
+            "audio_slug": "sq_padte_f"
+          },
+          {
+            "mr": "पडतं.",
+            "phonetic": "pad-ta",
+            "en": "falls (n.)",
+            "audio_slug": "sq_padta_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक कागदाचा गोल गोळा करतं. ते गोळा फेकतं, पण तो गवतावर पडतो!",
+            "story_phonetic": "ba-dak kaag-daa-chaa gol go-laa kar-ta. tay go-laa phayk-ta, pan to gav-taa-var pad-to!",
+            "story_en": "Duck makes a round ball of paper. It throws the ball, but it falls on the grass!",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "मग बदक दुसरा कागद चुरगळून गोल गोळा करतं. मोठ्या जोशात ते गोळा फेकतं, पण तो लांब न जाता टप्पकन गवतावर पडतो!",
+            "story_phonetic": "mag ba-dak du-sraa kaa-gad chur-ga-loon gol go-laa kar-ta. mo-thyaa jo-shaat tay go-laa phayk-ta, pan to laamb na jaa-taa tap-pa-kan gav-taa-var pad-to!",
+            "story_en": "Then Duck crumples another sheet into a round ball. With big excitement it tosses the ball, yet instead of gliding far it plops right onto the grass!",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "तेवढ्यात बदकाला नवी युक्ती सुचते—ते टोपलीतला पुढचा कागद दोन्ही पंखांनी चुरगळून मस्त गोल गोळा करतं. मोठ्या विश्वासाने ते गोळा पुढे फेकतं, पण उडण्याऐवजी तो टप्पकन समोरच्या हिरव्या गवतावरच पडतो!",
+            "story_phonetic": "tayv-dhyaat ba-da-kaa-laa na-vee yuk-tee such-tay—tay top-leet-laa pudh-chaa kaa-gad don-hee pan-khaan-nee chur-ga-loon mast gol go-laa kar-ta. mo-thyaa vish-vaa-saa-nay tay go-laa pu-dhay phayk-ta, pan ud-nyaa-ay-va-jee to tap-pa-kan sa-mor-chyaa hir-vyaa gav-taa-va-rach pad-to!",
+            "story_en": "Just then Duck gets a brand-new idea—crumpling the next sheet in both wings into a neat round ball. Full of confidence it tosses the ball forward, yet instead of flying it plops straight down onto the green grass right in front of it!",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.48
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 66,
+          "cy": 83,
+          "rx": 5.5,
+          "ry": 7
+        },
+        "comedy": {
+          "cx": 71,
+          "cy": 60,
+          "rx": 11.5,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "duck_ball_toss",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck makes and tosses a paper ball",
+          "region": {
+            "cx": 71,
+            "cy": 60,
+            "rx": 11.5,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदक कागदाचा गोल गोळा करतं. ते गोळा फेकतं,",
+            "2": "मग बदक दुसरा कागद चुरगळून गोल गोळा करतं. मोठ्या जोशात ते गोळा फेकतं,",
+            "3": "ते टोपलीतला पुढचा कागद दोन्ही पंखांनी चुरगळून मस्त गोल गोळा करतं. मोठ्या विश्वासाने ते गोळा पुढे फेकतं,"
+          }
+        },
+        {
+          "id": "ball_on_grass",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Ball plops onto the green grass",
+          "region": {
+            "cx": 66,
+            "cy": 83,
+            "rx": 5.5,
+            "ry": 7
+          },
+          "match": {
+            "1": "पण तो गवतावर पडतो!",
+            "2": "पण तो लांब न जाता टप्पकन गवतावर पडतो!",
+            "3": "पण उडण्याऐवजी तो टप्पकन समोरच्या हिरव्या गवतावरच पडतो!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_duck_crooked_spin",
+      "setting": "backyard_lawn",
+      "visual_summary": "Duck's Turn #3 — final sheet from the basket! The flat pale-yellow paper sheet from P05 STILL rests visibly on the left wooden bench (baak)! The woven wicker basket beside the bench is now EMPTY because Duck took the last cream sheet! Crumpled paper ball sits on the grass nearby. Duck has tossed a hilariously lopsided, crooked cream paper plane: a spiraling corkscrew pale-sage swoosh shows the crooked plane spinning and tumbling right back down toward the green grass! Calling Bird (sage-green aviator cap) watches wide-eyed.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_07.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Humorous wide backyard lawn view (y=0-24% open #FAF5EB cream sky headroom). LEFT (x=12-34%): Wooden park bench (baak). CHEKHOV'S GUN CONTINUITY: the unfolded FLAT PALE-YELLOW PAPER SHEET from P05 STILL rests clearly visible on the wooden bench seat! Right beside the bench, the woven wicker basket now looks completely empty (Duck just took the last cream sheet!). The crumpled cream paper ball from P06 sits visibly on the lawn grass near center. CENTER-RIGHT (x=48-78%): Bare-headed Silly Duck flings a visibly CROOKED, lopsided, bent-wing cream paper plane — ONE delicate spiraling loop-de-loop corkscrew watercolor swoosh trail curls downward showing the crooked plane spinning wildly and tumbling gently right down toward the grass! Maya and Leo watch with warm sympathetic smiles. Calling Bird (tiny sage-green aviator cap) watches wide-eyed from the bench backrest.",
+      "routine_word": {
+        "mr": "टोपली",
+        "translit": "Ṭoplī",
+        "phonetic": "top-lee",
+        "en": "Basket",
+        "audio_slug": "mr_07_topli",
+        "vocab_card_image": "assets/vocab_cards/card_07_topli.jpg",
+        "vocab_card_visual": "Silly Duck sitting proudly inside a woven wicker basket waving a wing (reused $0 from Book 2 marathi-02-journey-to-school), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "वाकडं",
+        "translit": "Vākaḍaṁ",
+        "phonetic": "vaak-da",
+        "en": "Crooked / Lopsided",
+        "audio_slug": "mr_07_vakda",
+        "vocab_card_image": "assets/vocab_cards/card_07_vakda.jpg",
+        "vocab_card_visual": "One hilariously lopsided, bent, asymmetrically folded cream-white paper airplane with one droopy crinkled wing and skewed nose resting slightly askew on #FAF5EB cream watercolor paper, delicate charcoal linework, zero text, zero hands, zero symbols",
+        "pair_with_slug": "mr_09_saral"
+      },
+      "interactive_quiz": {
+        "question_en": "Which paper sheet is left in the basket now?",
+        "question_mr": "आता टोपलीतला कोणता कागद उरलाय?",
+        "question_phonetic": "aa-taa top-leet-laa kon-taa kaa-gad ur-laay?",
+        "question_audio_slug": "q_07_which_sheet",
+        "correct_sentence_mr": "हो! टोपलीतला तो शेवटचा कागद उरलाय—त्यानंतर टोपली रिकामी होणार!",
+        "correct_sentence_phonetic": "ho! top-leet-laa to shay-vat-chaa kaa-gad ur-laay—tyaa-nan-tar top-lee ri-kaa-mee ho-naar!",
+        "correct_sentence_en": "Yes! That's the very last sheet left in the basket—after it, the basket will be empty!",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "पहिलेच दोन कागद तर बदकाने वापरलेत! आता शेवटचा कागद उरलाय.",
+        "comedy_sentence_phonetic": "pa-hi-laych don kaa-gad tar ba-da-kaa-nay vaa-par-layt! aa-taa shay-vat-chaa kaa-gad ur-laay.",
+        "comedy_sentence_en": "Duck already used up the earlier sheets! Now only the very last sheet is left.",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "शेवटचा कागद",
+          "phonetic": "shay-vat-chaa kaa-gad",
+          "en": "The last sheet",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "पहिला कागद!",
+          "phonetic": "pa-hi-laa kaa-gad!",
+          "en": "The first sheet!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The plane spins and falls down.",
+        "target_mr": "विमान फिरतं आणि खाली पडतं.",
+        "target_phonetic": "vi-maan phir-ta aa-ni khaa-lee pad-ta.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "What (विमान) + spins (फिरतं) + and down (आणि खाली) + falls (पडतं.)!",
+        "tokens": [
+          {
+            "mr": "विमान",
+            "phonetic": "vi-maan",
+            "en": "plane (n.)",
+            "audio_slug": "sq_vimaan"
+          },
+          {
+            "mr": "फिरतं",
+            "phonetic": "phir-ta",
+            "en": "spins (n.)",
+            "audio_slug": "sq_phirta_n"
+          },
+          {
+            "mr": "आणि",
+            "phonetic": "aa-ni",
+            "en": "and",
+            "audio_slug": "sq_aani"
+          },
+          {
+            "mr": "खाली",
+            "phonetic": "khaa-lee",
+            "en": "down",
+            "audio_slug": "sq_khali"
+          },
+          {
+            "mr": "पडतं.",
+            "phonetic": "pad-ta",
+            "en": "falls (n.)",
+            "audio_slug": "sq_padta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "पडतो.",
+            "phonetic": "pad-to",
+            "en": "falls (m.)",
+            "audio_slug": "sq_padto_m"
+          },
+          {
+            "mr": "पडते.",
+            "phonetic": "pad-tay",
+            "en": "falls (f.)",
+            "audio_slug": "sq_padte_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आता टोपलीतला शेवटचा कागद उरलाय. बदक वाकडं विमान फेकतं. विमान फिरतं आणि खाली पडतं!",
+            "story_phonetic": "aa-taa top-leet-laa shay-vat-chaa kaa-gad ur-laay. ba-dak vaak-da vi-maan phayk-ta. vi-maan phir-ta aa-ni khaa-lee pad-ta!",
+            "story_en": "Now the last sheet in the basket is left. Duck throws a crooked plane. The plane spins and falls down!",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "आता टोपलीतला फक्त शेवटचा एक कागद उरलाय. बदक जसं-तसं वाकडं विमान बनवून फेकतं. ते विमान गोल गोल फिरतं आणि खाली पडतं!",
+            "story_phonetic": "aa-taa top-leet-laa phak-ta shay-vat-chaa ayk kaa-gad ur-laay. ba-dak ja-sa-ta-sa vaak-da vi-maan ban-voon phayk-ta. tay vi-maan gol gol phir-ta aa-ni khaa-lee pad-ta!",
+            "story_en": "Now only the very last sheet is left in the basket. Duck hastily folds a crooked plane and throws it. The plane spins round and round and falls down!",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "बघता बघता आता टोपलीतला शेवटचा कोरा कागद उरलाय. बदक घाईघाईत एक विचित्र वाकडं विमान दुमडून जोरात हवेत फेकतं. पण ते सरळ उडण्याऐवजी भिर्रर्र गोल फिरतं आणि सरळ खाली गवतावर पडतं!",
+            "story_phonetic": "bagh-taa bagh-taa aa-taa top-leet-laa shay-vat-chaa ko-raa kaa-gad ur-laay. ba-dak ghaa-ee-ghaa-eet ayk vi-chi-tra vaak-da vi-maan dum-doon jo-raat ha-vayt phayk-ta. pan tay sa-ral ud-nyaa-ay-va-jee bhirr-rr gol phir-ta aa-ni sa-ral khaa-lee gav-taa-var pad-ta!",
+            "story_en": "Before anyone notices, only the final blank sheet remains in the basket. Hurrying excitedly, Duck folds a terribly crooked plane and flings it up—yet instead of gliding straight, it corkscrews round in dizzy circles and tumbles straight back down onto the grass!",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.44
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 28.5,
+          "cy": 83,
+          "rx": 8.5,
+          "ry": 10.5
+        },
+        "comedy": {
+          "cx": 78,
+          "cy": 65,
+          "rx": 12.5,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "last_sheet_basket",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Basket now down to its very last sheet",
+          "region": {
+            "cx": 28.5,
+            "cy": 83,
+            "rx": 8.5,
+            "ry": 10.5
+          },
+          "match": {
+            "1": "आता टोपलीतला शेवटचा कागद उरलाय.",
+            "2": "आता टोपलीतला फक्त शेवटचा एक कागद उरलाय.",
+            "3": "बघता बघता आता टोपलीतला शेवटचा कोरा कागद उरलाय."
+          }
+        },
+        {
+          "id": "crooked_plane_spins",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck's crooked plane spins and falls",
+          "region": {
+            "cx": 78,
+            "cy": 65,
+            "rx": 12.5,
+            "ry": 17
+          },
+          "match": {
+            "1": "बदक वाकडं विमान फेकतं. विमान फिरतं आणि खाली पडतं!",
+            "2": "बदक जसं-तसं वाकडं विमान बनवून फेकतं. ते विमान गोल गोल फिरतं आणि खाली पडतं!",
+            "3": "बदक घाईघाईत एक विचित्र वाकडं विमान दुमडून जोरात हवेत फेकतं. पण ते सरळ उडण्याऐवजी भिर्रर्र गोल फिरतं आणि सरळ खाली गवतावर पडतं!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_empty_basket_duck_asks",
+      "setting": "backyard_lawn",
+      "visual_summary": "Quiet heartfelt turning point! Beside the left wooden park bench (baak), the woven wicker basket sits tilted slightly toward the viewer showing its completely EMPTY bottom! CHEKHOV'S GUN CONTINUITY: the unfolded FLAT PALE-YELLOW SHEET from P05 STILL waits clearly visible on the wooden bench seat! On the lawn sit the crumpled cream paper ball and lopsided crooked plane. Bare-headed Silly Duck stands humbly with softly drooping wings looking politely at Maya and Leo to ask for help! Maya and Leo listen kindly ready to help; Calling Bird (sage-green aviator cap) tilts its head gently.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_08.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Gentle heartfelt medium-wide backyard lawn scene (y=0-24% open #FAF5EB cream sky headroom). LEFT (x=12-34%): Wooden park bench (baak). CHEKHOV'S GUN CONTINUITY: the unfolded FLAT PALE-YELLOW PAPER SHEET from P05 STILL waits clearly visible on the wooden bench seat! Right beside the bench, the open woven wicker basket is tilted slightly forward unmistakably showing its 100% EMPTY woven interior bottom (ZERO sheets inside!). On the green grass nearby rest Duck's crumpled cream paper ball (P06) and lopsided crooked plane (P07). CENTER (x=46-66%): Bare-headed Silly Duck stands meekly with slightly drooping shoulders, soft shy polite eyes, and one wing lifted gently toward Maya and Leo, asking softly for help! Maya and Leo (standing warm and kind on the left-center lawn) smile reassuringly back at Duck. Calling Bird (tiny sage-green aviator cap) tilts its head kindly from the bench backrest.",
+      "routine_word": {
+        "mr": "रिकामी",
+        "translit": "Rikāmī",
+        "phonetic": "ri-kaa-mee",
+        "en": "Empty",
+        "audio_slug": "mr_08_rikami",
+        "vocab_card_image": "assets/vocab_cards/card_08_rikami.jpg",
+        "vocab_card_visual": "One open round woven wicker craft basket tilted gently toward the viewer unmistakably revealing its completely EMPTY clean woven interior bottom (zero paper sheets inside!), centered neatly on #FAF5EB cream watercolor paper, delicate charcoal linework, zero text, zero symbols",
+        "opposite_word": {
+          "mr": "भरलेली",
+          "translit": "Bharlelī",
+          "phonetic": "bhar-lay-lee",
+          "en": "Full",
+          "audio_slug": "opp_08_bharleli",
+          "vocab_card_image": "assets/vocab_cards/card_08_bharleli.jpg",
+          "vocab_card_visual": "One open round woven wicker craft basket brim-FULL and neatly overflowing with crisp folded warm cream-white and soft pale-yellow blank craft paper sheets, centered neatly on #FAF5EB cream watercolor paper, delicate charcoal linework, zero text, zero symbols",
+          "position": "left"
+        }
+      },
+      "comedy_word": {
+        "mr": "विचारणे",
+        "translit": "Vichāraṇe",
+        "phonetic": "vi-chaar-nay",
+        "en": "To Ask",
+        "audio_slug": "mr_08_vicharne",
+        "vocab_card_image": "assets/vocab_cards/card_08_vicharne.jpg",
+        "vocab_card_visual": "Full-body bare-headed plump white Silly Duck (rosy cheeks, bright orange bill & webbed feet, 1 curly top feather) tilting its head gently upward with hopeful polite eyes and one wing softly raised toward the right in a calm gentle asking gesture, centered on #FAF5EB cream watercolor paper, strictly ZERO text, ZERO letters, ZERO question-mark punctuation glyph"
+      },
+      "interactive_quiz": {
+        "question_en": "How does Duck ask for help this time?",
+        "question_mr": "बदक आता कसं विचारतं?",
+        "question_phonetic": "ba-dak aa-taa ka-sa vi-chaar-ta?",
+        "question_audio_slug": "q_08_duck_asks_how",
+        "correct_sentence_mr": "बरोबर! टोपली रिकामी झाल्यावर बदक हळूच प्रेमाने मदत विचारतं.",
+        "correct_sentence_phonetic": "ba-ro-bar! top-lee ri-kaa-mee jhaa-lyaa-var ba-dak ha-looch pray-maa-nay ma-dat vi-chaar-ta.",
+        "correct_sentence_en": "That's right! Once the basket is empty, Duck politely asks for help softly.",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "आता बदकाने मोठा तोरा सोडलाय! ते तर अगदी हळूच मदत विचारतं.",
+        "comedy_sentence_phonetic": "aa-taa ba-da-kaa-nay mo-thaa to-raa sod-laay! tay tar ag-dee ha-looch ma-dat vi-chaar-ta.",
+        "comedy_sentence_en": "Duck has dropped the big boasting now! It asks for help super gently.",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "हळूच",
+          "phonetic": "ha-looch",
+          "en": "Softly / Gently",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "रागावून!",
+          "phonetic": "raa-gaa-voon!",
+          "en": "Grumpily!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Now the basket is empty.",
+        "target_mr": "आता टोपली रिकामी आहे.",
+        "target_phonetic": "aa-taa top-lee ri-kaa-mee aa-hay.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Time (आता) + what (टोपली) + empty (रिकामी आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "आता",
+            "phonetic": "aa-taa",
+            "en": "now",
+            "audio_slug": "sq_aata"
+          },
+          {
+            "mr": "टोपली",
+            "phonetic": "top-lee",
+            "en": "basket (f.)",
+            "audio_slug": "sq_topli_f"
+          },
+          {
+            "mr": "रिकामी",
+            "phonetic": "ri-kaa-mee",
+            "en": "empty (f.)",
+            "audio_slug": "sq_rikami_f"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "रिकामा",
+            "phonetic": "ri-kaa-maa",
+            "en": "empty (m.)",
+            "audio_slug": "sq_rikama_m"
+          },
+          {
+            "mr": "रिकामं",
+            "phonetic": "ri-kaa-ma",
+            "en": "empty (n.)",
+            "audio_slug": "sq_rikama_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आता टोपली रिकामी आहे! बदक हळूच विचारतं, \"मला नाही जमतंय. मदत करशील का?\"",
+            "story_phonetic": "aa-taa top-lee ri-kaa-mee aa-hay! ba-dak ha-looch vi-chaar-ta, \"ma-laa naa-hee jam-tay. ma-dat kar-sheel kaa?\"",
+            "story_en": "Now the basket is empty! Duck asks softly, \"I can't get it. Will you help me?\"",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "अरेच्चा, आता टोपली पूर्ण रिकामी आहे! बदक आपले पंख खाली टाकतं आणि हळूच विचारतं, \"मला खरंच नाही जमतंय. तुम्ही मदत कराल का?\"",
+            "story_phonetic": "a-raych-chaa, aa-taa top-lee poor-na ri-kaa-mee aa-hay! ba-dak aap-lay pankh khaa-lee taak-ta aa-ni ha-looch vi-chaar-ta, \"ma-laa kha-rach naa-hee jam-tay. tum-hee ma-dat ka-raal kaa?\"",
+            "story_en": "Oh my, now the basket is completely empty! Duck lowers its wings and asks softly, \"I really can't get it. Will you help me?\"",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "सगळे कागद संपल्यामुळे आता टोपली अगदीच रिकामी आहे! मगाचचा सगळा ऐट सोडून बदक शांतपणे माया आणि लिओकडे बघतं आणि हळूच विचारतं, \"खरं सांगू का? मला काही नाही जमतंय. जरा मदत करशील का?\"",
+            "story_phonetic": "sag-lay kaa-gad samp-lyaa-mu-lay aa-taa top-lee ag-deech ri-kaa-mee aa-hay! ma-gaach-chaa sag-laa ayt so-doon ba-dak shaan-ta-pa-nay Maya aa-ni Leo-ka-day bagh-ta aa-ni ha-looch vi-chaar-ta, \"kha-ra saan-goo kaa? ma-laa kaa-hee naa-hee jam-tay. ja-raa ma-dat kar-sheel kaa?\"",
+            "story_en": "With all the sheets used up, the basket is completely empty! Dropping all its earlier boasting, Duck gazes gently at Maya and Leo and asks softly, \"To tell the truth, I can't manage it. Will you help me a little?\"",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.44
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 28.5,
+          "cy": 83,
+          "rx": 8.5,
+          "ry": 10.5
+        },
+        "comedy": {
+          "cx": 72.5,
+          "cy": 66,
+          "rx": 9.5,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "मदत करशील का?",
+          "en": "Will you help me?",
+          "x": 52,
+          "y": 16,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "empty_basket",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Empty wicker basket beside the bench",
+          "region": {
+            "cx": 28.5,
+            "cy": 83,
+            "rx": 8.5,
+            "ry": 10.5
+          },
+          "match": {
+            "1": "आता टोपली रिकामी आहे!",
+            "2": "अरेच्चा, आता टोपली पूर्ण रिकामी आहे!",
+            "3": "सगळे कागद संपल्यामुळे आता टोपली अगदीच रिकामी आहे!"
+          }
+        },
+        {
+          "id": "duck_asks_politely",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck softly asks for help",
+          "region": {
+            "cx": 72.5,
+            "cy": 66,
+            "rx": 9.5,
+            "ry": 20
+          },
+          "match": {
+            "1": "बदक हळूच विचारतं, \"मला नाही जमतंय. मदत करशील का?\"",
+            "2": "बदक आपले पंख खाली टाकतं आणि हळूच विचारतं, \"मला खरंच नाही जमतंय. तुम्ही मदत कराल का?\"",
+            "3": "मगाचचा सगळा ऐट सोडून बदक शांतपणे माया आणि लिओकडे बघतं आणि हळूच विचारतं, \"खरं सांगू का? मला काही नाही जमतंय. जरा मदत करशील का?\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_teamwork_yellow_plane",
+      "setting": "backyard_lawn",
+      "visual_summary": "Heartwarming Chekhov's-gun rescue & teamwork! Maya bends smiling at the left wooden park bench (baak) picking up the flat pale-yellow sheet of paper from P05 (now lifting it off the bench seat!). Leo (one head shorter) stands right beside her carefully smoothing and folding crisp straight creases into the yellow sheet while bare-headed Silly Duck leans in happily learning! Empty basket rests beside the bench. Calling Bird (sage-green aviator cap) beams from the bench backrest.",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_09.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Warm joyful teamwork scene centered around the LEFT wooden park bench (y=0-24% open #FAF5EB cream sky headroom). CHEKHOV'S GUN PAYOFF: Beside the empty woven wicker basket, Maya leans smiling warmly at the wooden park bench (baak) holding and lifting the flat pale-yellow sheet of paper from P05 cleanly off the bench seat! Right beside her, Leo (strictly one head shorter) works eagerly smoothing crisp straight even folds along the pale-yellow sheet (turning it into a sleek straight yellow paper airplane!). Bare-headed Silly Duck leans close beaming warmly with bright attentive eyes as both Maya and Leo help it learn! Calling Bird (tiny sage-green aviator cap) chirps cheerfully from the bench backrest. Crumpled cream ball & crooked plane rest small on far-right lawn.",
+      "routine_word": {
+        "mr": "घेणे",
+        "translit": "Gheṇe",
+        "phonetic": "ghay-nay",
+        "en": "To Take / Pick Up",
+        "audio_slug": "mr_09_ghene",
+        "vocab_card_image": "assets/vocab_cards/card_09_ghene.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, warm brown outdoor sneakers) bending kindly beside a warm-wood garden bench picking up a crisp flat pale-yellow sheet of paper gently with both hands, warm smile, full body head-to-sneakers on #FAF5EB cream watercolor paper, zero text, zero disembodied hands"
+      },
+      "comedy_word": {
+        "mr": "सरळ",
+        "translit": "Saraḷ",
+        "phonetic": "sa-ral",
+        "en": "Straight / Neat",
+        "audio_slug": "mr_09_saral",
+        "vocab_card_image": "assets/vocab_cards/card_09_saral.jpg",
+        "vocab_card_visual": "One crisply folded, perfectly symmetrical straight pale-yellow paper airplane with sharp aligned center crease and even balanced wings pointing cleanly forward on #FAF5EB cream watercolor paper, delicate charcoal linework, zero text, zero hands, zero symbols",
+        "paired_into_slug": "mr_07_vakda"
+      },
+      "interactive_quiz": {
+        "question_en": "Who helps Duck straighten the paper from the bench?",
+        "question_mr": "बदकाला कोण मदत करतात?",
+        "question_phonetic": "ba-da-kaa-laa kon ma-dat kar-taat?",
+        "question_audio_slug": "q_09_who_helps",
+        "correct_sentence_mr": "शाब्बास! माया बाकावरचा कागद घेते आणि लिओ तो सरळ करतो—दोघे बदकाला मदत करतात!",
+        "correct_sentence_phonetic": "shaab-baas! Maya baa-kaa-var-chaa kaa-gad ghay-tay aa-ni Leo to sa-ral kar-to—do-ghay ba-da-kaa-laa ma-dat kar-taat!",
+        "correct_sentence_en": "Well done! Maya grabs the bench paper and Leo straightens it—both kids help Duck!",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "झाड तर जागचं हलत नाही! माया आणि लिओ दोघे बदकाला मदत करतात.",
+        "comedy_sentence_phonetic": "jhaad tar jaag-cha ha-lat naa-hee! Maya aa-ni Leo do-ghay ba-da-kaa-laa ma-dat kar-taat.",
+        "comedy_sentence_en": "The tree can't walk over to help! Maya and Leo both help Duck together.",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "माया आणि लिओ",
+          "phonetic": "Maya aa-ni Leo",
+          "en": "Maya and Leo",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "अंगणातलं झाड!",
+          "phonetic": "ang-naat-la jhaad!",
+          "en": "The backyard tree!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya picks up the paper from the bench.",
+        "target_mr": "माया बाकावरचा कागद घेते.",
+        "target_phonetic": "Maya baa-kaa-var-chaa kaa-gad ghay-tay.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + which paper (बाकावरचा कागद) + takes (घेते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "बाकावरचा",
+            "phonetic": "baa-kaa-var-chaa",
+            "en": "on-the-bench (m.)",
+            "audio_slug": "sq_bakavarcha_m"
+          },
+          {
+            "mr": "कागद",
+            "phonetic": "kaa-gad",
+            "en": "paper (m.)",
+            "audio_slug": "sq_kagad"
+          },
+          {
+            "mr": "घेते.",
+            "phonetic": "ghay-tay",
+            "en": "takes (f.)",
+            "audio_slug": "sq_ghete_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "घेतो.",
+            "phonetic": "ghay-to",
+            "en": "takes (m.)",
+            "audio_slug": "sq_gheto_m"
+          },
+          {
+            "mr": "घेतं.",
+            "phonetic": "ghay-ta",
+            "en": "takes (n.)",
+            "audio_slug": "sq_gheta_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया बाकावरचा कागद घेते. लिओ कागद सरळ करतो. दोघे बदकाला मदत करतात.",
+            "story_phonetic": "Maya baa-kaa-var-chaa kaa-gad ghay-tay. Leo kaa-gad sa-ral kar-to. do-ghay ba-da-kaa-laa ma-dat kar-taat.",
+            "story_en": "Maya picks up the paper from the bench. Leo straightens the paper. Both of them help Duck.",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "लगेच माया मगाशी उडालेला बाकावरचा पिवळा कागद घेते. लिओ प्रेमाने तो कागद सरळ करतो आणि छान घडी घालतो. दोघे मिळून बदकाला मदत करतात!",
+            "story_phonetic": "la-gaych Maya ma-gaa-shee u-daa-lay-laa baa-kaa-var-chaa piv-laa kaa-gad ghay-tay. Leo pray-maa-nay to kaa-gad sa-ral kar-to aa-ni chhaan gha-dee ghaal-to. do-ghay mi-loon ba-da-kaa-laa ma-dat kar-taat!",
+            "story_en": "Right away Maya picks up the yellow sheet that drifted onto the bench earlier. Leo kindly smooths the paper straight and folds it neatly. Together they both help Duck!",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "मग मायाला बाकावर पडलेला मगाचा पिवळा कागद दिसतो आणि ती तो पटकन घेते. लिओ पुढे येऊन तो कागद एकसारखा सरळ करतो आणि त्याचे पंख नीट दाबतो! माया आणि लिओ दोघेही आनंदाने बदकाला मदत करतात.",
+            "story_phonetic": "mag Maya-laa baa-kaa-var pad-lay-laa ma-gaa-chaa piv-laa kaa-gad dis-to aa-ni tee to pat-kan ghay-tay. Leo pu-dhay yay-oon to kaa-gad ayk-saar-khaa sa-ral kar-to aa-ni tyaa-chay pankh neet daab-to! Maya aa-ni Leo do-ghay-hee aa-nan-daa-nay ba-da-kaa-laa ma-dat kar-taat.",
+            "story_en": "Then Maya spots the yellow sheet resting on the bench from earlier and picks it right up. Leo steps forward to straighten it evenly and press the wings crisp! Maya and Leo happily work together to help Duck.",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 47.5,
+          "cy": 58,
+          "rx": 10.5,
+          "ry": 27
+        },
+        "comedy": {
+          "cx": 60.5,
+          "cy": 63,
+          "rx": 11,
+          "ry": 23
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "maya_gets_paper",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya picks up the bench paper",
+          "region": {
+            "cx": 47.5,
+            "cy": 58,
+            "rx": 10.5,
+            "ry": 27
+          },
+          "match": {
+            "1": "माया बाकावरचा कागद घेते.",
+            "2": "लगेच माया मगाशी उडालेला बाकावरचा पिवळा कागद घेते.",
+            "3": "मग मायाला बाकावर पडलेला मगाचा पिवळा कागद दिसतो आणि ती तो पटकन घेते."
+          }
+        },
+        {
+          "id": "leo_straightens_team",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo straightens the yellow plane as both help Duck",
+          "region": {
+            "cx": 60.5,
+            "cy": 63,
+            "rx": 11,
+            "ry": 23
+          },
+          "match": {
+            "1": "लिओ कागद सरळ करतो. दोघे बदकाला मदत करतात.",
+            "2": "लिओ प्रेमाने तो कागद सरळ करतो आणि छान घडी घालतो. दोघे मिळून बदकाला मदत करतात!",
+            "3": "लिओ पुढे येऊन तो कागद एकसारखा सरळ करतो आणि त्याचे पंख नीट दाबतो! माया आणि लिओ दोघेही आनंदाने बदकाला मदत करतात."
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_yellow_plane_payoff",
+      "setting": "backyard_lawn",
+      "visual_summary": "Joyful full-circle payoff! Wooden park bench (baak) seat at left is now EMPTY (no yellow sheet left!). Empty basket rests neatly beside it; crumpled cream ball and crooked plane sit small on the left lawn. Bare-headed Silly Duck beams blissfully with crinkled eyes having just launched the crisp folded PALE-YELLOW paper plane — a long graceful sunlit cream-and-gold watercolor flight swoosh carries the yellow plane soaring far across the lawn past the green shade tree! Maya and Leo clap joyfully cheering together; Calling Bird (sage-green aviator cap) flutters happily right alongside the soaring yellow plane!",
+      "calling_bird_accessory": "Tiny sage-green aviator cap",
+      "image": "assets/scenes/page_10.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, sunlit morning daylight casting soft warm shadows back-left, calm non-overstimulating palette, ZERO baked text, letters, numbers, arrows, checkmarks, or X symbols anywhere in art. Use ref_setting_backyard_garden.jpg for watercolor brushwork, #FAF5EB palette, left porch (closed sash window & white railing), wide sunlit green lawn, low sandstone garden wall with marigold pots, and spreading green shade tree on the far right. Attach ONLY ref_setting_backyard_garden.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg (NEVER ref_mom_only.jpg — Mom does not appear!). 3D backyard lawn stage (Left to Right): LEFT (x=12-34%): One warm-wood backyard park bench (baak) with smooth slats and soft sage-iron armrests on the green lawn, with one low round woven wicker paper-craft basket (topli) sitting right beside its front-right leg. CENTER (x=36-74%): Wide open sunlit green lawn launch zone for folding and throwing paper planes rightward toward the far-right tree. RIGHT (x=76-95%): Spreading green leafy shade tree by the low sandstone wall with marigold pots. Wardrobe & cast locks: Maya (~9yo, pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red velvet bow, warm brown outdoor sneakers); Leo (~6-7yo, strictly one head shorter than Maya, cranberry knit sweater with single cream chest stripe, dark jeans, navy-and-cream outdoor sneakers); Calling Bird (slate-blue songbird with speckled cream chest wearing a locked tiny sage-green aviator cap with tiny rounded ear-flaps across Cover + ALL 10 spreads); bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head). Warm joyful golden-morning finale backyard lawn view (y=0-25% open #FAF5EB cream sky headroom!). LEFT (x=12-34%): Wooden park bench (baak) seat is now COMPLETELY EMPTY (the yellow sheet is now folded and flying!). Empty woven wicker basket rests beside the bench. Crumpled cream ball (P06) and crooked cream plane (P07) rest small on the left lawn. CENTER-LEFT: Maya and Leo (strictly one head shorter) stand together clapping and cheering warmly with big joyful smiles. CENTER: Bare-headed Silly Duck stands beaming with blissful happy eyes and one wing outstretched in triumph right after launching the plane AGAIN! RIGHT (x=54-92%, y=29-48%): ONE long graceful curving golden-cream watercolor swoosh trail sweeps far rightward past the spreading green shade tree, carrying the bright crisp folded PALE-YELLOW paper airplane soaring FAR across the sky! Calling Bird (tiny sage-green aviator cap) flutters joyfully alongside the soaring pale-yellow plane!",
+      "routine_word": {
+        "mr": "धन्यवाद!",
+        "translit": "Dhanyavād!",
+        "phonetic": "dhan-ya-vaad",
+        "en": "Thank you!",
+        "audio_slug": "mr_10_dhanyavad",
+        "vocab_card_image": "assets/vocab_cards/card_10_dhanyavad.jpg",
+        "vocab_card_visual": "A smiling child gently placing one hand over their heart in a warm polite grateful little bow (reused $0 from Book 7 marathi-07-christmas), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "जमणे",
+        "translit": "Jamaṇe",
+        "phonetic": "jam-nay",
+        "en": "To Succeed / Manage",
+        "audio_slug": "mr_10_jamne",
+        "vocab_card_image": "assets/vocab_cards/card_10_jamne.jpg",
+        "vocab_card_visual": "Full-body Leo beaming proudly celebrating succeeding (reused $0 from Book 11 marathi-11-obstacle-course), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "After getting help, what does the yellow plane do?",
+        "question_mr": "मदत घेतल्यावर पिवळं विमान काय करतं?",
+        "question_phonetic": "ma-dat ghayt-lyaa-var piv-la vi-maan kaay kar-ta?",
+        "question_audio_slug": "q_10_yellow_plane_what",
+        "correct_sentence_mr": "शाब्बास! मदत घेतल्यामुळे बदकाचं पिवळं विमान मस्त लांब उडतं!",
+        "correct_sentence_phonetic": "shaab-baas! ma-dat ghayt-lyaa-mu-lay ba-da-kaa-cha piv-la vi-maan mast laamb ud-ta!",
+        "correct_sentence_en": "Bravo! Because it asked for help, Duck's yellow plane flies really far!",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "आता काही ते खाली पडलं नाही! सरळ घडीमुळे ते खूप लांब उडतं!",
+        "comedy_sentence_phonetic": "aa-taa kaa-hee tay khaa-lee pad-la naa-hee! sa-ral gha-dee-mu-lay tay khoop laamb ud-ta!",
+        "comedy_sentence_en": "It didn't fall straight down this time! With neat straight folds, it flies really far!",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "लांब उडतं",
+          "phonetic": "laamb ud-ta",
+          "en": "It flies far",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "खाली पडतं!",
+          "phonetic": "khaa-lee pad-ta!",
+          "en": "It falls down!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck launches the plane again.",
+        "target_mr": "बदक पुन्हा विमान सोडतं.",
+        "target_phonetic": "ba-dak pun-haa vi-maan sod-ta.",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + again (पुन्हा) + plane (विमान) + launches (सोडतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck (n.)",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "पुन्हा",
+            "phonetic": "pun-haa",
+            "en": "again",
+            "audio_slug": "sq_punha"
+          },
+          {
+            "mr": "विमान",
+            "phonetic": "vi-maan",
+            "en": "plane",
+            "audio_slug": "sq_vimaan"
+          },
+          {
+            "mr": "सोडतं.",
+            "phonetic": "sod-ta",
+            "en": "launches (n.)",
+            "audio_slug": "sq_sodta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "सोडतो.",
+            "phonetic": "sod-to",
+            "en": "launches (m.)",
+            "audio_slug": "sq_sodto_m"
+          },
+          {
+            "mr": "सोडते.",
+            "phonetic": "sod-tay",
+            "en": "launches (f.)",
+            "audio_slug": "sq_sodte_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक पुन्हा विमान सोडतं. पिवळं विमान लांब उडतं! \"धन्यवाद! आता मला पण जमलं!\"",
+            "story_phonetic": "ba-dak pun-haa vi-maan sod-ta. piv-la vi-maan laamb ud-ta! \"dhan-ya-vaad! aa-taa ma-laa pan jam-la!\"",
+            "story_en": "Duck launches the plane again. The yellow plane flies far! \"Thank you! Now I got it too!\"",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "आता बदक खूश होऊन पुन्हा विमान सोडतं. वा! ते पिवळं विमान हवेत खूप लांब उडतं! बदक हसत म्हणतं, \"धन्यवाद! आता मला पण जमलं!\"",
+            "story_phonetic": "aa-taa ba-dak khoosh ho-oon pun-haa vi-maan sod-ta. vaa! tay piv-la vi-maan ha-vayt khoop laamb ud-ta! ba-dak ha-sat mhan-ta, \"dhan-ya-vaad! aa-taa ma-laa pan jam-la!\"",
+            "story_en": "Now Duck happily launches the plane again. Wow! That yellow plane flies really far through the air! Duck smiles warmly, \"Thank you! Now I got it too!\"",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "दोन्ही पंख छान दाबलेले असल्यामुळे बदक मोठ्या आनंदाने पुन्हा आपलं विमान सोडतं. आणि काय गंमत—पिवळं विमान मस्त वाऱ्यावर तरंगत खूप लांब उडतं! पक्षी त्याच्यामागे उडतो आणि बदक आनंदाने म्हणतं, \"खूप धन्यवाद मित्रांनो! आता मला पण जमलं!\"",
+            "story_phonetic": "don-hee pankh chhaan daab-lay-lay as-lyaa-mu-lay ba-dak mo-thyaa aa-nan-daa-nay pun-haa aap-la vi-maan sod-ta. aa-ni kaay gam-mat—piv-la vi-maan mast vaa-ryaa-var ta-ran-gat khoop laamb ud-ta! pak-shee tyaa-chyaa-maa-gay ud-to aa-ni ba-dak aa-nan-daa-nay mhan-ta, \"khoop dhan-ya-vaad mi-traan-no! aa-taa ma-laa pan jam-la!\"",
+            "story_en": "With both wings pressed crisp and neat, Duck launches its plane again full of joy. And what a delight—the pale-yellow plane catches the morning breeze and glides far across the yard! Calling Bird flutters happily alongside it as Duck beams, \"Thank you so much, friends! Now I got it too!\"",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 73,
+          "cy": 68,
+          "rx": 10,
+          "ry": 20
+        },
+        "comedy": {
+          "cx": 83,
+          "cy": 28,
+          "rx": 12,
+          "ry": 15
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "धन्यवाद! जमलं!",
+          "en": "Thanks! Got it!",
+          "x": 54,
+          "y": 14,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_launches_yellow",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck launches the yellow plane again",
+          "region": {
+            "cx": 73,
+            "cy": 68,
+            "rx": 10,
+            "ry": 20
+          },
+          "match": {
+            "1": "बदक पुन्हा विमान सोडतं.",
+            "2": "आता बदक खूश होऊन पुन्हा विमान सोडतं.",
+            "3": "दोन्ही पंख छान दाबलेले असल्यामुळे बदक मोठ्या आनंदाने पुन्हा आपलं विमान सोडतं."
+          }
+        },
+        {
+          "id": "yellow_plane_far",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Yellow plane glides far past the tree",
+          "region": {
+            "cx": 83,
+            "cy": 28,
+            "rx": 12,
+            "ry": 15
+          },
+          "match": {
+            "1": "पिवळं विमान लांब उडतं!",
+            "2": "वा! ते पिवळं विमान हवेत खूप लांब उडतं!",
+            "3": "आणि काय गंमत—पिवळं विमान मस्त वाऱ्यावर तरंगत खूप लांब उडतं!"
+          }
+        },
+        {
+          "id": "duck_thanks",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck thanks Maya and Leo happily",
+          "region": {
+            "cx": 73,
+            "cy": 68,
+            "rx": 10,
+            "ry": 20
+          },
+          "match": {
+            "1": "\"धन्यवाद! आता मला पण जमलं!\"",
+            "2": "बदक हसत म्हणतं, \"धन्यवाद! आता मला पण जमलं!\"",
+            "3": "बदक आनंदाने म्हणतं, \"खूप धन्यवाद मित्रांनो! आता मला पण जमलं!\""
+          }
+        }
+      ]
+    }
+  ]
+}

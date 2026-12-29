@@ -1,0 +1,1910 @@
+{
+  "schema_version": "1.5.0",
+  "series": {
+    "id": "maya-and-leo-learn-marathi",
+    "title_en": "Maya and Leo Learn Marathi",
+    "title_mr": "माया आणि लिओ मराठी शिकतात",
+    "season": 2,
+    "season_title_mr": "बोलूया मराठी!",
+    "syllabus_id": "s2_05",
+    "book_number": 15,
+    "next_book_slug": null,
+    "next_book_title_en": null,
+    "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
+    "language_code": "mr-IN",
+    "target_age": "6-8",
+    "layout_mode": "two_word_minimal"
+  },
+  "book": {
+    "slug": "marathi-15-mystery-bag",
+    "title_mr": "पिशवीत काय आहे?",
+    "title_translit": "Pishvīt Kāy Āhe?",
+    "title_phonetic": "pish-veet kaay aa-hay?",
+    "title_en": "What's in the Mystery Bag?",
+    "subtitle": "A Maya and Leo Learn Marathi Picture Book · Season 2, Book 5",
+    "cover_image": "assets/scenes/cover.jpg",
+    "welcome_note": "Season 2 continues with natural speaking-first Pune Marathi! Maya, Leo, Calling Bird, and Silly Duck play a calm guessing game on the living room rug: small or big? Round or long? Soft or hard? Heavy or light? When Silly Duck secretly stuffs every rug prop — and one of Leo's striped socks! — into the mystery bag, the silly clues make total sense in a giggle-filled reveal. Learn 20 extractable core words plus companion opposite मऊ (8 reused at $0 from Books 1–10 + 13 new bespoke cards)."
+  },
+  "app_flow": {
+    "sensory_guidelines": {
+      "philosophy": "calm_non_overstimulating",
+      "no_disruptive_noises": true,
+      "no_buzzers_or_alarms": true,
+      "no_flashing_or_confetti_explosions": true,
+      "audio_style": "Gentle, unhurried warm Marathi speech; zero loud or frantic noises.",
+      "pacing": "Child-led tap pacing with zero countdown timers and warm gentle transitions."
+    },
+    "stage_1_vocab_intro": {
+      "mode": "single_image_cards",
+      "cards_dir": "assets/vocab_cards/"
+    },
+    "stage_2_interactive_story": {
+      "mode": "choice_with_comedy_branch"
+    },
+    "stage_3_full_story_readaloud": {
+      "mode": "calm_leveled_readaloud_with_spotlights",
+      "default_level": "1",
+      "levels_meta": [
+        {
+          "id": "1",
+          "label": "Level 1 · Beginner",
+          "sub": "Short first sentences"
+        },
+        {
+          "id": "2",
+          "label": "Level 2 · Everyday",
+          "sub": "Simple spoken Marathi"
+        },
+        {
+          "id": "3",
+          "label": "Level 3 · Rich",
+          "sub": "Expressive storybook"
+        }
+      ]
+    }
+  },
+  "cover_spec": {
+    "title_headroom": "y = 0–26% 100% blank open #FAF5EB cream-wall headroom for Devanagari + English title.",
+    "composition": "Dedicated cozy living-room rug tableau (generated LAST in Gate 2 with approved interior spreads + ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, ref_comic_duo_birds.jpg; NO Christmas tree, NO fairy lights, NO snow, NO Mom, NO outdoor shoes, ZERO baked text/letters/question marks). Keep upper cream wall y=0-26% completely open #FAF5EB headroom. Across y=30-95% on the oval terracotta-rose braided rug: FAR LEFT (x=12-22%) Calling Bird perched alertly on the low round honey-wood side stool wearing its tiny mustard-yellow detective cap. CENTER-LEFT (x=24-44%) Maya (pine-green sweater, camel corduroy, cream ribbed socks) smiling warmly beside the roomy plain oatmeal-cream drawstring cloth bag (cinched slightly so the end of the long wooden spoon, edge of the muted-teal book, and curve of the soft red ball gently bulge inside!). CENTER-RIGHT (x=56-76%) Leo (one head shorter, cranberry sweater with cream stripe, dark jeans, wearing BOTH matching cranberry-and-cream striped indoor socks on cover!) leaning in curiously with a joyful smile pointing gently toward the mystery bag. RIGHT (x=76-90%) bare-headed Silly Duck tilting its head mischievously with wings spread eagerly beside the bag. Left window shows calm bright daylight (zero snow!).",
+    "order": "Generate 10 interior spreads first, inspect Gate 2A/2B contact sheets, then generate Cover last with approved interior scenes attached."
+  },
+  "spreads": [
+    {
+      "page_number": 1,
+      "id": "p01_hiding_toy",
+      "setting": "living_room",
+      "visual_summary": "Cozy living-room guessing game begins on the oval terracotta-rose rug (calm morning window, NO Christmas tree/lights/snow). Maya slips the soft red round cloth ball discreetly into the plain oatmeal-cream drawstring mystery bag while holding the bag open. Leo (wearing BOTH matching cranberry-and-cream striped indoor socks) leans in curiously asking what's inside. On the rug beside them sit the plain muted-teal hardcover picture book and long wooden spoon. Calling Bird (tiny mustard-yellow detective cap) observes calmly from the left honey-wood stool; bare-headed Silly Duck watches eagerly from the right.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_01.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Wide establishing opening shot (y=0-24% open #FAF5EB cream wall headroom). On the oval terracotta-rose braided rug: Maya (cream ribbed socks on both feet) kneels calmly on the center-left, gently slipping the plump soft red round cloth ball partway inside the open plain oatmeal-cream drawstring cloth bag so Leo cannot clearly see it. Leo (strictly one head shorter; WEARING BOTH matching cranberry-and-cream striped indoor socks clearly visible!) sits cross-legged on the center-right leaning forward curiously with raised eyebrows and an inquisitive smile, gesturing gently toward the bag. Plain muted-teal hardcover picture book (zero text) and long warm-wood kitchen spoon rest neatly on the rug nearby. Calling Bird (tiny mustard-yellow detective cap) perches calmly on the low round honey-wood side stool at far left. Bare-headed Silly Duck sits eagerly at right edge of rug watching intently.",
+      "routine_word": {
+        "mr": "पिशवी",
+        "translit": "Pishvī",
+        "phonetic": "pish-vee",
+        "en": "Bag",
+        "audio_slug": "mr_01_pishvi",
+        "vocab_card_image": "assets/vocab_cards/card_01_pishvi.jpg",
+        "vocab_card_visual": "One clean sturdy paper bag (reused $0 from Book 7 marathi-07-christmas), centered cleanly on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "लपवणे",
+        "translit": "Lapavaṇe",
+        "phonetic": "la-pav-nay",
+        "en": "To Hide",
+        "audio_slug": "mr_01_lapavne",
+        "vocab_card_image": "assets/vocab_cards/card_01_lapavne.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, cream ribbed indoor socks) kneeling softly on warm #FAF5EB cream watercolor paper with a playful gentle secret smile, tucking one plump soft red round cloth ball out of sight inside a plain oatmeal-cream drawstring cloth bag, full body head-to-socks, zero text, zero numbers"
+      },
+      "interactive_quiz": {
+        "question_en": "Who is hiding a toy inside the bag?",
+        "question_mr": "पिशवीत खेळणं कोण लपवतंय?",
+        "question_phonetic": "pish-veet khayl-na kon la-pav-tay?",
+        "question_audio_slug": "q_01_who_hides",
+        "correct_sentence_mr": "बरोबर! खेळ सुरू करताना माया पिशवीत एक खेळणं लपवतेय.",
+        "correct_sentence_phonetic": "ba-ro-bar! khayl su-roo kar-taa-naa Maya pish-veet ayk khayl-na la-pav-tay.",
+        "correct_sentence_en": "That's right! Starting the game, Maya is hiding a toy inside the bag.",
+        "correct_audio_slug": "ans_01_correct",
+        "comedy_sentence_mr": "छोट्या पक्ष्याला खेळणं पिशवीत कसं उचलता येईल? मायाच खेळणं लपवतेय!",
+        "comedy_sentence_phonetic": "chho-tyaa pak-shyaa-laa khayl-na pish-veet ka-sa u-chal-taa yay-eel? Maya-ch khayl-na la-pav-tay!",
+        "comedy_sentence_en": "How could tiny Bird lift a toy into the bag? Maya is the one hiding the toy!",
+        "comedy_audio_slug": "ans_01_comedy",
+        "routine_choice": {
+          "mr": "माया",
+          "phonetic": "Maya",
+          "en": "Maya",
+          "audio_slug": "qz_01_a"
+        },
+        "comedy_choice": {
+          "mr": "पक्षी!",
+          "phonetic": "pak-shee!",
+          "en": "Bird!",
+          "audio_slug": "qz_01_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya hides a toy in the bag.",
+        "target_mr": "माया पिशवीत खेळणं लपवते.",
+        "target_phonetic": "Maya pish-veet khayl-na la-pav-tay.",
+        "audio_slug": "sq_sent_01",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + where (पिशवीत) + what (खेळणं) + hides (लपवते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "पिशवीत",
+            "phonetic": "pish-veet",
+            "en": "in the bag",
+            "audio_slug": "sq_pishvit"
+          },
+          {
+            "mr": "खेळणं",
+            "phonetic": "khayl-na",
+            "en": "toy (n.)",
+            "audio_slug": "sq_khelna_n"
+          },
+          {
+            "mr": "लपवते.",
+            "phonetic": "la-pav-tay",
+            "en": "hides (f.)",
+            "audio_slug": "sq_lapvate_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "लपवतो.",
+            "phonetic": "la-pav-to",
+            "en": "hides (m.)",
+            "audio_slug": "sq_lapvato_m"
+          },
+          {
+            "mr": "लपवतं.",
+            "phonetic": "la-pav-ta",
+            "en": "hides (n.)",
+            "audio_slug": "sq_lapvata_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया पिशवीत एक खेळणं लपवते. लिओ विचारतो, \"आत काय आहे? मोठं की छोटं?\"",
+            "story_phonetic": "Maya pish-veet ayk khayl-na la-pav-tay. Leo vi-chaar-to, \"aat kaay aa-hay? mo-tha kee chho-ta?\"",
+            "story_en": "Maya hides a toy in the bag. Leo asks, \"What is inside? Big or small?\"",
+            "story_audio_slug": "story_l1_01"
+          },
+          "2": {
+            "story_mr": "सकाळी दिवाणखान्यातल्या गोल चटईवर मस्त खेळ सुरू झालाय! माया एका कापडी पिशवीत गुपचूप एक खेळणं लपवते. लिओ उत्सुकतेने पुढे वाकून विचारतो, \"आत काय आहे? ते मोठं आहे की छोटं?\"",
+            "story_phonetic": "sa-kaa-lee di-vaan-khaa-nyaat-lyaa gol cha-ta-ee-var mast khayl su-roo jhaa-laay! Maya ay-kaa kaap-dee pish-veet gup-choop ayk khayl-na la-pav-tay. Leo ut-suk-tay-nay pu-dhay vaa-koon vi-chaar-to, \"aat kaay aa-hay? tay mo-tha aa-hay kee chho-ta?\"",
+            "story_en": "This morning a fun guessing game begins on the round living-room rug! Maya quietly hides a toy inside a cloth bag. Leaning forward curiously, Leo asks, \"What is inside? Is it big or small?\"",
+            "story_audio_slug": "story_l2_01"
+          },
+          "3": {
+            "story_mr": "शांत सकाळी दिवाणखान्यातल्या मऊ चटईवर माया, लिओ आणि त्यांचे दोन्ही पंखवाले मित्र कोडी ओळखायचा खेळ खेळायला बसलेत! चटईवर एक पुस्तक आणि लांब लाकडी चमचा पडलाय. माया हसत पिशवीत गुपचूप एक खेळणं लपवते. डोळे चमकवत लिओ विचारतो, \"जरा सांग ना, आत काय आहे? ते मोठं आहे की छोटं?\"",
+            "story_phonetic": "shaan-ta sa-kaa-lee di-vaan-khaa-nyaat-lyaa ma-oo cha-ta-ee-var Maya, Leo aa-ni tyaan-chay don-hee pankh-vaa-lay mi-tra ko-dee o-lakh-aa-ya-chaa khayl khay-laa-ya-laa bas-layt! cha-ta-ee-var ayk pus-tak aa-ni laamb laak-dee cham-chaa pad-laay. Maya ha-sat pish-veet gup-choop ayk khayl-na la-pav-tay. do-lay cha-mak-vat Leo vi-chaar-to, \"ja-raa saang naa, aat kaay aa-hay? tay mo-tha aa-hay kee chho-ta?\"",
+            "story_en": "On a calm morning across the cozy living-room rug, Maya, Leo, and their two feathered friends gather for a guessing game! A hardcover book and long wooden spoon rest on the rug. Smiling, Maya secretly slips a toy into the cloth bag. Eyes sparkling, Leo asks, \"Give me a clue, what is inside? Is it big or small?\"",
+            "story_audio_slug": "story_l3_01"
+          }
+        },
+        "comedy_split": 0.5
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 47.5,
+          "cy": 69,
+          "rx": 9.5,
+          "ry": 17
+        },
+        "comedy": {
+          "cx": 41,
+          "cy": 52,
+          "rx": 13.5,
+          "ry": 20
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "comedy",
+          "mr": "आत काय आहे?",
+          "en": "What's inside?",
+          "x": 65,
+          "y": 15,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_hides_toy",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya hides a toy inside the bag",
+          "region": {
+            "cx": 40,
+            "cy": 56,
+            "rx": 15.5,
+            "ry": 28
+          },
+          "match": {
+            "1": "माया पिशवीत एक खेळणं लपवते.",
+            "2": "माया एका कापडी पिशवीत गुपचूप एक खेळणं लपवते.",
+            "3": "माया हसत पिशवीत गुपचूप एक खेळणं लपवते."
+          }
+        },
+        {
+          "id": "leo_asks_clue",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo asks big or small",
+          "region": {
+            "cx": 64,
+            "cy": 57,
+            "rx": 11,
+            "ry": 26
+          },
+          "match": {
+            "1": "लिओ विचारतो, \"आत काय आहे? मोठं की छोटं?\"",
+            "2": "लिओ उत्सुकतेने पुढे वाकून विचारतो, \"आत काय आहे? ते मोठं आहे की छोटं?\"",
+            "3": "डोळे चमकवत लिओ विचारतो, \"जरा सांग ना, आत काय आहे? ते मोठं आहे की छोटं?\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "id": "p02_small_round_soft",
+      "setting": "living_room",
+      "visual_summary": "Maya gently holds the drawn-shut plain oatmeal mystery bag in her lap, giving it a soft gentle squeeze so its small round shape dimples softly beneath her fingers (visible soft-and-round clue!). Leo (WEARING BOTH matching cranberry-and-cream striped indoor socks) thinks thoughtfully with one finger to his chin. The plain muted-teal picture book and long wooden spoon remain resting on the rug. Calling Bird (tiny mustard-yellow detective cap) watches knowingly from the left stool; bare-headed Silly Duck peeks closer eagerly.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_02.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Medium-wide view of the oval terracotta-rose rug (y=0-24% cream wall headroom). Maya (cream ribbed socks on both feet) sits calmly at center-left gently squeezing the drawn-shut plain oatmeal-cream drawstring cloth bag with both hands so the cloth visibly dimples and hugs one SMALL, ROUND, soft cushioned bulge inside (showing clearly it is soft and round, not boxy/hard!). Leo (one head shorter; WEARING BOTH matching cranberry-and-cream striped indoor socks clearly visible!) sits at center-right resting his chin thoughtfully on one hand as he guesses. Plain muted-teal hardcover picture book (zero text) and long warm-wood spoon rest untouched on the rug edge. Calling Bird (tiny mustard-yellow detective cap) perches attentively on the left honey-wood stool; bare-headed Silly Duck leans forward intently on the right.",
+      "routine_word": {
+        "mr": "छोटं",
+        "translit": "Chhoṭaṁ",
+        "phonetic": "chho-ta",
+        "en": "Small",
+        "audio_slug": "mr_02_chhota",
+        "vocab_card_image": "assets/vocab_cards/card_02_chhota.jpg",
+        "vocab_card_visual": "Full-body bare-headed Silly Duck holding one tiny small soft round red cloth ball gently beside a soft small cream pillow on warm #FAF5EB cream watercolor paper, placing one tiny acorn or pebble right beside the tiny ball so its SMALL size reads immediately and warmly, zero text, zero numbers, zero arrows",
+        "pair_with_slug": "mr_05_motha"
+      },
+      "comedy_word": {
+        "mr": "गोल",
+        "translit": "Gol",
+        "phonetic": "gol",
+        "en": "Round",
+        "audio_slug": "mr_02_gol",
+        "vocab_card_image": "assets/vocab_cards/card_02_gol.jpg",
+        "vocab_card_visual": "One clean crisp plump round soft coral-red cloth toy ball resting peacefully with a warm soft watercolor shadow on #FAF5EB cream paper, simple unmistakably circular ROUND silhouette, zero text, zero numbers, zero extra clutter"
+      },
+      "interactive_quiz": {
+        "question_en": "According to Maya, how does the toy inside the bag feel?",
+        "question_mr": "मायाच्या मते पिशवीतलं खेळणं कसं आहे?",
+        "question_phonetic": "Maya-chyaa ma-tay pish-veet-la khayl-na ka-sa aa-hay?",
+        "question_audio_slug": "q_02_how_feels",
+        "correct_sentence_mr": "शाब्बास! ते खेळणं छोटं, गोल आणि छान मऊ आहे.",
+        "correct_sentence_phonetic": "shaab-baas! tay khayl-na chho-ta, gol aa-ni chhaan ma-oo aa-hay.",
+        "correct_sentence_en": "Well done! That toy is small, round, and wonderfully soft.",
+        "correct_audio_slug": "ans_02_correct",
+        "comedy_sentence_mr": "अरेच्चा, ते मोठं आणि कडक मुळीच नाही! ते तर छोटं, गोल आणि मऊ आहे.",
+        "comedy_sentence_phonetic": "a-raych-chaa, tay mo-tha aa-ni ka-dak mu-leech naa-hee! tay tar chho-ta, gol aa-ni ma-oo aa-hay.",
+        "comedy_sentence_en": "Oh no, it isn't big and hard at all! It is small, round, and soft.",
+        "comedy_audio_slug": "ans_02_comedy",
+        "routine_choice": {
+          "mr": "छोटं आणि मऊ",
+          "phonetic": "chho-ta aa-ni ma-oo",
+          "en": "Small and soft",
+          "audio_slug": "qz_02_a"
+        },
+        "comedy_choice": {
+          "mr": "मोठं आणि कडक!",
+          "phonetic": "mo-tha aa-ni ka-dak!",
+          "en": "Big and hard!",
+          "audio_slug": "qz_02_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "It is small and round.",
+        "target_mr": "ते छोटं आणि गोल आहे.",
+        "target_phonetic": "tay chho-ta aa-ni gol aa-hay.",
+        "audio_slug": "sq_sent_02",
+        "spotlight_type": "routine",
+        "sov_hint_en": "It (ते) + clues (छोटं आणि गोल) + is (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "ते",
+            "phonetic": "te",
+            "en": "it (n.)",
+            "audio_slug": "sq_te_n"
+          },
+          {
+            "mr": "छोटं",
+            "phonetic": "chho-ta",
+            "en": "small (n.)",
+            "audio_slug": "sq_chhota_n"
+          },
+          {
+            "mr": "आणि",
+            "phonetic": "aa-ni",
+            "en": "and",
+            "audio_slug": "sq_aani"
+          },
+          {
+            "mr": "गोल",
+            "phonetic": "gol",
+            "en": "round",
+            "audio_slug": "sq_gol"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "छोटा",
+            "phonetic": "chho-taa",
+            "en": "small (m.)",
+            "audio_slug": "sq_chhota_m"
+          },
+          {
+            "mr": "मोठी",
+            "phonetic": "mo-thee",
+            "en": "big (f.)",
+            "audio_slug": "sq_mothi_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "माया सांगते, \"ते छोटं आणि गोल आहे. कडक नाही, मऊ आहे!\"",
+            "story_phonetic": "Maya saang-tay, \"tay chho-ta aa-ni gol aa-hay. ka-dak naa-hee, ma-oo aa-hay!\"",
+            "story_en": "Maya says, \"It is small and round. Not hard, it is soft!\"",
+            "story_audio_slug": "story_l1_02"
+          },
+          "2": {
+            "story_mr": "माया पिशवी हळूच दाबून पाहते आणि हसून सांगते, \"ते छोटं आणि गोल आहे. हाताला कडक अजिबात लागत नाही, छान मऊ आहे!\" लिओ विचार करायला लागतो.",
+            "story_phonetic": "Maya pish-vee ha-looch daa-boon paa-ha-tay aa-ni ha-soon saang-tay, \"tay chho-ta aa-ni gol aa-hay. haa-taa-laa ka-dak a-ji-baat laa-gat naa-hee, chhaan ma-oo aa-hay!\" Leo vi-chaar ka-raa-ya-laa laa-ga-to.",
+            "story_en": "Maya gently squeezes the bag and smiles, \"It is small and round. It doesn't feel hard at all, it's nice and soft!\" Leo starts thinking hard.",
+            "story_audio_slug": "story_l2_02"
+          },
+          "3": {
+            "story_mr": "माया आपल्या दोन्ही हातांनी पिशवी हलकेच दाबते, तेव्हा आतला छोटा गोल आकार छान दबतो. ती हसत लिओला क्लू देत सांगते, \"नीट ऐक हं—ते छोटं आणि अगदी गोल आहे. लाकडासारखं कडक नाही, कापसासारखं मऊ मऊ आहे!\" शेजारीच चटईवर पुस्तक आणि चमचा शांत पडून आहेत, तर लिओ हनुवटीवर बोट ठेवून विचार करू लागतो.",
+            "story_phonetic": "Maya aap-lyaa don-hee haa-taan-nee pish-vee hal-kaych daa-ba-tay, tay-vhaa aat-laa chho-taa gol aa-kaar chhaan dab-to. tee ha-sat Leo-laa kloo dayt saang-tay, \"neet ayk ha—tay chho-ta aa-ni ag-dee gol aa-hay. laak-daa-saar-kha ka-dak naa-hee, kaap-saa-saar-kha ma-oo ma-oo aa-hay!\" shay-jaa-reech cha-ta-ee-var pus-tak aa-ni cham-chaa shaan-ta pa-doon aa-hayt, tar Leo ha-nu-va-tee-var bot thay-voon vi-chaar ka-roo laa-ga-to.",
+            "story_en": "Maya softly presses the cloth bag with both hands, and the small round shape gently squishes inside. Smiling, she gives Leo a clue, \"Listen carefully—it is small and nicely round. Not hard like wood, soft like cotton!\" Nearby on the rug the book and spoon rest untouched, while Leo taps his chin in thought.",
+            "story_audio_slug": "story_l3_02"
+          }
+        },
+        "comedy_split": 0.55
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 46.5,
+          "cy": 64,
+          "rx": 10,
+          "ry": 15
+        },
+        "comedy": {
+          "cx": 46,
+          "cy": 67,
+          "rx": 6,
+          "ry": 8
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "छोटं, गोल आणि मऊ!",
+          "en": "Small, round & soft!",
+          "x": 54,
+          "y": 13,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "maya_clue_soft",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya gives the small, round, soft clue",
+          "region": {
+            "cx": 40,
+            "cy": 55,
+            "rx": 15.5,
+            "ry": 29
+          },
+          "match": {
+            "1": "माया सांगते, \"ते छोटं आणि गोल आहे. कडक नाही, मऊ आहे!\"",
+            "2": "माया पिशवी हळूच दाबून पाहते आणि हसून सांगते, \"ते छोटं आणि गोल आहे. हाताला कडक अजिबात लागत नाही, छान मऊ आहे!\"",
+            "3": "ती हसत लिओला क्लू देत सांगते, \"नीट ऐक हं—ते छोटं आणि अगदी गोल आहे. लाकडासारखं कडक नाही, कापसासारखं मऊ मऊ आहे!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "id": "p03_red_ball_reveal",
+      "setting": "living_room",
+      "visual_summary": "Maya pulls the soft red round cloth ball cleanly out of the plain oatmeal drawstring mystery bag! Leo (WEARING BOTH matching cranberry-and-cream striped indoor socks!) beams happily celebrating his right guess. The plain muted-teal hardcover picture book and long wooden spoon rest on the rug beside the open bag. Calling Bird (tiny mustard-yellow detective cap) nods warmly from the left stool; bare-headed Silly Duck raises one wing proudly ready for its turn.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_03.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Medium-wide cheerful view on the oval terracotta-rose rug (y=0-24% cream wall headroom). Maya (cream ribbed socks on both feet) sits smiling warmly at center-left holding the plump soft RED round cloth ball clearly high as she pulls it out of the open plain oatmeal-cream drawstring cloth bag! Leo (one head shorter; WEARING BOTH matching cranberry-and-cream striped indoor socks clearly visible!) claps softly with a delighted grin at center-right. The plain muted-teal hardcover picture book (zero text) and long warm-wood spoon rest clearly on the rug right in front of the bag. Calling Bird (tiny mustard-yellow detective cap) perches calmly on the left honey-wood stool; bare-headed Silly Duck raises one white wing eagerly at right.",
+      "routine_word": {
+        "mr": "चेंडू",
+        "translit": "Cheṇḍū",
+        "phonetic": "chen-doo",
+        "en": "Ball",
+        "audio_slug": "mr_03_chendu",
+        "vocab_card_image": "assets/vocab_cards/card_03_chendu.jpg",
+        "vocab_card_visual": "One clean playful toy ball (reused $0 from Book 3 marathi-03-at-school), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "काढणे",
+        "translit": "Kāḍhaṇe",
+        "phonetic": "kaadh-nay",
+        "en": "To Take Out / Pull Out",
+        "audio_slug": "mr_03_kaadhane",
+        "vocab_card_image": "assets/vocab_cards/card_03_kaadhane.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low brown ponytail with muted-red bow, cream ribbed indoor socks) sitting happily on warm #FAF5EB cream watercolor paper, lifting one plump coral-red round cloth toy ball high up and cleanly OUT of an open plain oatmeal-cream cotton drawstring cloth bag sitting in front of her, both hands holding the ball clearly above the bag rim with subtle gentle upward watercolor motion lines to show pulling out (distinct from hiding inside), full body head-to-socks, zero disembodied hands, zero text, zero numbers"
+      },
+      "interactive_quiz": {
+        "question_en": "What does Maya pull out of the bag?",
+        "question_mr": "माया पिशवीतून बाहेर काय काढते?",
+        "question_phonetic": "Maya pish-vee-toon baa-hayr kaay kaadh-tay?",
+        "question_audio_slug": "q_03_what_out",
+        "correct_sentence_mr": "अगदी बरोबर! माया पिशवीतून मऊ, गोल, लाल चेंडू काढते.",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! Maya pish-vee-toon ma-oo, gol, laal chen-doo kaadh-tay.",
+        "correct_sentence_en": "Exactly right! Maya pulls the soft, round, red ball out of the bag.",
+        "correct_audio_slug": "ans_03_correct",
+        "comedy_sentence_mr": "चमचा तर बाहेर चटईवरच पडलाय! पिशवीतून माया लाल चेंडू काढते.",
+        "comedy_sentence_phonetic": "cham-chaa tar baa-hayr cha-ta-ee-va-rach pad-laay! pish-vee-toon Maya laal chen-doo kaadh-tay.",
+        "comedy_sentence_en": "The spoon is lying right outside on the rug! Maya pulls the red ball out of the bag.",
+        "comedy_audio_slug": "ans_03_comedy",
+        "routine_choice": {
+          "mr": "लाल चेंडू",
+          "phonetic": "laal chen-doo",
+          "en": "A red ball",
+          "audio_slug": "qz_03_a"
+        },
+        "comedy_choice": {
+          "mr": "लाकडी चमचा!",
+          "phonetic": "laak-dee cham-chaa!",
+          "en": "A wooden spoon!",
+          "audio_slug": "qz_03_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Maya takes out the red ball.",
+        "target_mr": "माया लाल चेंडू काढते.",
+        "target_phonetic": "Maya laal chen-doo kaadh-tay.",
+        "audio_slug": "sq_sent_03",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (माया) + what (लाल चेंडू) + takes out (काढते.) at the end!",
+        "tokens": [
+          {
+            "mr": "माया",
+            "phonetic": "Maya",
+            "en": "Maya",
+            "audio_slug": "sq_maya"
+          },
+          {
+            "mr": "लाल",
+            "phonetic": "laal",
+            "en": "red",
+            "audio_slug": "sq_laal"
+          },
+          {
+            "mr": "चेंडू",
+            "phonetic": "chen-doo",
+            "en": "ball",
+            "audio_slug": "sq_chendu"
+          },
+          {
+            "mr": "काढते.",
+            "phonetic": "kaadh-tay",
+            "en": "takes out (f.)",
+            "audio_slug": "sq_kaadhte_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "काढतो.",
+            "phonetic": "kaadh-to",
+            "en": "takes out (m.)",
+            "audio_slug": "sq_kaadhto_m"
+          },
+          {
+            "mr": "काढतं.",
+            "phonetic": "kaadh-ta",
+            "en": "takes out (n.)",
+            "audio_slug": "sq_kaadhta_n"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "लिओ विचारतो, \"लाल चेंडू आहे का?\" माया पिशवीतून लाल चेंडू काढते—बरोबर!",
+            "story_phonetic": "Leo vi-chaar-to, \"laal chen-doo aa-hay kaa?\" Maya pish-vee-toon laal chen-doo kaadh-tay—ba-ro-bar!",
+            "story_en": "Leo asks, \"Is it the red ball?\" Maya pulls the red ball out of the bag—correct!",
+            "story_audio_slug": "story_l1_03"
+          },
+          "2": {
+            "story_mr": "डोळे चमकवून लिओ लगेच विचारतो, \"तो लाल चेंडू आहे का?\" माया हसून पिशवीतून तो मऊ, गोल, लाल चेंडू बाहेर काढते—\"बरोबर! छान ओळखलंस!\"",
+            "story_phonetic": "do-lay cha-mak-voon Leo la-gaych vi-chaar-to, \"to laal chen-doo aa-hay kaa?\" Maya ha-soon pish-veet-oon to ma-oo, gol, laal chen-doo baa-hayr kaadh-tay—\"ba-ro-bar! chhaan o-lakh-las!\"",
+            "story_en": "Eyes lighting up, Leo quickly asks, \"Is it the red ball?\" Maya smiles and pulls that soft, round, red ball right out of the bag—\"Correct! Great guess!\"",
+            "story_audio_slug": "story_l2_03"
+          },
+          "3": {
+            "story_mr": "मऊ आणि गोल हा क्लू ऐकताच लिओचे डोळे लख्ख चमकतात! तो आनंदाने विचारतो, \"आत तो आपला लाल चेंडू आहे का?\" माया हसतच पिशवी उघडून त्यातून तो गोल, मऊ, लाल चेंडू अलगद बाहेर काढते—\"अगदी बरोबर, लिओ! तू पटकन ओळखलंस!\" आणि लाल चेंडू चटईवरल्या पुस्तकाजवळ आणि चमच्याजवळ ठेवते.",
+            "story_phonetic": "ma-oo aa-ni gol haa kloo ay-ka-taach Leo-chay do-lay lakh-kha cha-mak-taat! to aa-nan-daa-nay vi-chaar-to, \"aat to aap-laa laal chen-doo aa-hay kaa?\" Maya ha-sa-tach pish-vee u-gha-doon tyaa-toon to gol, ma-oo, laal chen-doo al-gad baa-hayr kaadh-tay—\"ag-dee ba-ro-bar, Leo! too pat-kan o-lakh-las!\" aa-ni laal chen-doo cha-ta-ee-var-lyaa pus-ta-kaa-ja-val aa-ni cham-chyaa-ja-val thayv-tay.",
+            "story_en": "Hearing the clues soft and round, Leo's eyes light right up! He asks happily, \"Is our red ball inside?\" Smiling, Maya opens the bag and lifts out the soft, round, red ball—\"Exactly right, Leo! You guessed it fast!\" She sets the red ball down on the rug beside the book and spoon.",
+            "story_audio_slug": "story_l3_03"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 48.5,
+          "cy": 49.5,
+          "rx": 6.5,
+          "ry": 8.5
+        },
+        "comedy": {
+          "cx": 45,
+          "cy": 61,
+          "rx": 11.5,
+          "ry": 22
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "बरोबर!",
+          "en": "That's right!",
+          "x": 52,
+          "y": 13,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "leo_guesses_ball",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo guesses the red ball",
+          "region": {
+            "cx": 66,
+            "cy": 57,
+            "rx": 10.5,
+            "ry": 26
+          },
+          "match": {
+            "1": "लिओ विचारतो, \"लाल चेंडू आहे का?\"",
+            "2": "डोळे चमकवून लिओ लगेच विचारतो, \"तो लाल चेंडू आहे का?\"",
+            "3": "तो आनंदाने विचारतो, \"आत तो आपला लाल चेंडू आहे का?\""
+          }
+        },
+        {
+          "id": "maya_reveals_ball",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya pulls out the red ball",
+          "region": {
+            "cx": 41,
+            "cy": 56,
+            "rx": 15.5,
+            "ry": 29
+          },
+          "match": {
+            "1": "माया पिशवीतून लाल चेंडू काढते—बरोबर!",
+            "2": "माया हसून पिशवीतून तो मऊ, गोल, लाल चेंडू बाहेर काढते—\"बरोबर! छान ओळखलंस!\"",
+            "3": "माया हसतच पिशवी उघडून त्यातून तो गोल, मऊ, लाल चेंडू अलगद बाहेर काढते—\"अगदी बरोबर, लिओ! तू पटकन ओळखलंस!\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "id": "p04_duck_stuffs_everything",
+      "setting": "living_room",
+      "visual_summary": "Comedy turn! Maya and Leo both have their eyes tightly squeezed shut (hands gently covering their eyes / folded patiently). While they peek at nothing, bare-headed Silly Duck joyfully stuffs EVERYTHING from the oval terracotta-rose rug into the wide-open plain oatmeal mystery bag using its white wings: the plain muted-teal picture book, the long wooden spoon, and the soft red ball — AND mischievously tugs ONE cranberry-and-cream striped sock right off Leo's outstretched right foot toward the bag! Leo's left foot still wears its matching striped sock. Calling Bird (tiny mustard-yellow detective cap) watches wide-eyed from the left stool.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_04.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Lively humorous wide rug view (y=0-24% cream wall headroom). At center-left, Maya (cream ribbed socks on both feet) and Leo (one head shorter) sit side-by-side facing slightly away from the bag with BOTH children's EYES TIGHTLY CLOSED (hands gently pressed over their closed eyes, smiling patiently as they wait for Duck's turn!). SOCK CONTINUITY KEY MOMENT: Leo's LEFT foot still wears its cranberry-and-cream striped indoor sock, while his RIGHT foot is now bare because bare-headed Silly Duck at center-right is mischievously stuffing EVERYTHING from the rug into the wide-open oatmeal-cream drawstring bag with its white wings (NEVER human hands!): the plain muted-teal hardcover picture book (zero text), the long warm-wood kitchen spoon, the soft red round cloth ball, AND Leo's matching cranberry-and-cream striped sock dangling playfully right into the bag's mouth! Calling Bird (tiny mustard-yellow detective cap) perches on the left honey-wood stool watching Silly Duck with wide amused eyes.",
+      "routine_word": {
+        "mr": "चटई",
+        "translit": "Chaṭaī",
+        "phonetic": "cha-ta-ee",
+        "en": "Rug / Mat",
+        "audio_slug": "mr_04_chatai",
+        "vocab_card_image": "assets/vocab_cards/card_04_chatai.jpg",
+        "vocab_card_visual": "One clean cozy oval terracotta-rose braided woven rug with delicate herringbone stitching and soft cream fringed edges, angled slightly in warm sunlit watercolor view, centered cleanly on #FAF5EB cream paper, zero text, zero toys or people"
+      },
+      "comedy_word": {
+        "mr": "मिटणे",
+        "translit": "Miṭaṇe",
+        "phonetic": "mit-nay",
+        "en": "To Close (Eyes)",
+        "audio_slug": "mr_04_mitane",
+        "vocab_card_image": "assets/vocab_cards/card_04_mitane.jpg",
+        "vocab_card_visual": "Full-body Maya (pine-green knit sweater, camel corduroy trousers, low ponytail with muted-red bow, cream ribbed indoor socks) and Leo (strictly one head shorter, cranberry sweater with cream chest stripe, dark jeans, BOTH striped socks) sitting calmly side by side with eyes squeezed playfully shut and hands gently resting near their knees, peaceful honest smiling faces, #FAF5EB cream watercolor paper, zero text"
+      },
+      "interactive_quiz": {
+        "question_en": "Where does Duck stuff everything from the rug?",
+        "question_mr": "बदक चटईवरचं सगळंच कशात भरतं?",
+        "question_phonetic": "ba-dak cha-ta-ee-var-cha sag-lach ka-shaat bhar-ta?",
+        "question_audio_slug": "q_04_duck_fills",
+        "correct_sentence_mr": "बरोबर! दोघांचे डोळे मिटलेले पाहून बदक सगळं सामान पिशवीत भरतं.",
+        "correct_sentence_phonetic": "ba-ro-bar! do-ghaan-chay do-lay mit-lay-lay paa-hoon ba-dak sag-la saa-maan pish-veet bhar-ta.",
+        "correct_sentence_en": "That's right! Seeing both of their eyes shut, Duck stuffs all the items into the bag.",
+        "correct_audio_slug": "ans_04_correct",
+        "comedy_sentence_mr": "बदकाला कुठून असणार खिसा? ते तर चटईवरचं सगळं मोठ्या पिशवीत भरतं!",
+        "comedy_sentence_phonetic": "ba-da-kaa-laa ku-thoon as-naar khi-saa? tay tar cha-ta-ee-var-cha sag-la mo-thyaa pish-veet bhar-ta!",
+        "comedy_sentence_en": "Where would a duck even have a pocket? It stuffs everything from the rug into the big bag!",
+        "comedy_audio_slug": "ans_04_comedy",
+        "routine_choice": {
+          "mr": "पिशवीत",
+          "phonetic": "pish-veet",
+          "en": "Into the bag",
+          "audio_slug": "qz_04_a"
+        },
+        "comedy_choice": {
+          "mr": "खिशात!",
+          "phonetic": "khi-shaat!",
+          "en": "Into a pocket!",
+          "audio_slug": "qz_04_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Both of them close their eyes.",
+        "target_mr": "दोघे डोळे मिटतात.",
+        "target_phonetic": "do-ghay do-lay mit-taat.",
+        "audio_slug": "sq_sent_04",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (दोघे) + what (डोळे) + close (मिटतात.) at the end!",
+        "tokens": [
+          {
+            "mr": "दोघे",
+            "phonetic": "do-ghay",
+            "en": "both",
+            "audio_slug": "sq_doghe"
+          },
+          {
+            "mr": "डोळे",
+            "phonetic": "do-lay",
+            "en": "eyes",
+            "audio_slug": "sq_dole"
+          },
+          {
+            "mr": "मिटतात.",
+            "phonetic": "mit-taat",
+            "en": "close (pl.)",
+            "audio_slug": "sq_mitataat"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "मिटते.",
+            "phonetic": "mit-tay",
+            "en": "closes (f.)",
+            "audio_slug": "sq_mitate_f"
+          },
+          {
+            "mr": "मिटतो.",
+            "phonetic": "mit-to",
+            "en": "closes (m.)",
+            "audio_slug": "sq_mitato_m"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक म्हणतं, \"आता माझी पाळी!\" दोघे डोळे मिटतात. बदक चटईवरचं सगळंच पिशवीत भरतं!",
+            "story_phonetic": "ba-dak mhan-ta, \"aa-taa maa-zhee paa-lee!\" do-ghay do-lay mit-taat. ba-dak cha-ta-ee-var-cha sag-lach pish-veet bhar-ta!",
+            "story_en": "Duck says, \"Now it's my turn!\" Both close their eyes. Duck stuffs everything on the rug into the bag!",
+            "story_audio_slug": "story_l1_04"
+          },
+          "2": {
+            "story_mr": "छाती फुगवून बदक म्हणतं, \"आता माझी पाळी!\" माया आणि लिओ दोघे आपले डोळे घट्ट मिटतात. लगेचच बदक गुपचूप चटईवरचं सगळंच—पुस्तक, चमचा, चेंडू आणि लिओचा एक मोजाही—पिशवीत भरतं!",
+            "story_phonetic": "chhaa-tee phug-voon ba-dak mhan-ta, \"aa-taa maa-zhee paa-lee!\" Maya aa-ni Leo do-ghay aap-lay do-lay ghat-ta mit-taat. la-gay-chach ba-dak gup-choop cha-ta-ee-var-cha sag-lach—pus-tak, cham-chaa, chen-doo aa-ni Leo-chaa ayk mo-jaa-hee—pish-veet bhar-ta!",
+            "story_en": "Puffing out its chest, Duck announces, \"Now it's my turn!\" Maya and Leo both squeeze their eyes tightly shut. Right away Duck secretly stuffs everything from the rug—the book, spoon, ball, and even one of Leo's socks—into the bag!",
+            "story_audio_slug": "story_l2_04"
+          },
+          "3": {
+            "story_mr": "पंख उंचावून मोठ्या ऐटीत बदक म्हणतं, \"आता माझी पाळी! कोणीही बघायचं नाही हं!\" माया आणि लिओ दोघे इमानदारीने आपले डोळे घट्ट मिटतात. तेवढ्यातच बदक हळूच खोडी करतं—चटईवर पडलेलं पुस्तक, लाकडी चमचा, लाल चेंडू आणि लिओच्या पायातून ओढलेला एक पट्ट्यांचा मोजासुद्धा ते भराभर पिशवीत भरतं! स्टुलावरचा टोपीवाला पक्षी मात्र सगळं पाहत राहतो.",
+            "story_phonetic": "pankh un-chaa-voon mo-thyaa ay-teet ba-dak mhan-ta, \"aa-taa maa-zhee paa-lee! ko-nee-hee ba-ghaa-ya-cha naa-hee ha!\" Maya aa-ni Leo do-ghay i-maan-daa-ree-nay aap-lay do-lay ghat-ta mit-taat. tayv-dhyaa-tach ba-dak ha-looch kho-dee kar-ta—cha-ta-ee-var pad-lay-la pus-tak, laak-dee cham-chaa, laal chen-doo aa-ni Leo-chyaa paa-yaa-toon odh-lay-laa ayk pat-tyaan-chaa mo-jaa-sud-dhaa tay bha-raa-bhar pish-veet bhar-ta! stoo-laa-var-chaa to-pee-vaa-laa pak-shee maa-tra sag-la paa-hat raa-ha-to.",
+            "story_en": "Raising its wings proudly, Duck declares, \"Now it's my turn! Nobody peek!\" Maya and Leo honestly squeeze their eyes tight shut. While they wait, Duck sneaks a silly trick—quickly stuffing the book, wooden spoon, red ball, and even one striped sock tugged right off Leo's foot into the bag! Meanwhile, Detective Bird on the stool sees everything.",
+            "story_audio_slug": "story_l3_04"
+          }
+        },
+        "comedy_split": 0.52
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50,
+          "cy": 82,
+          "rx": 36,
+          "ry": 13.5
+        },
+        "comedy": {
+          "cx": 42,
+          "cy": 43,
+          "rx": 13,
+          "ry": 17
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "comedy",
+          "mr": "आता माझी पाळी!",
+          "en": "Now it's my turn!",
+          "x": 78,
+          "y": 15,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_turn",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck claims its turn",
+          "region": {
+            "cx": 80,
+            "cy": 60,
+            "rx": 11.5,
+            "ry": 25
+          },
+          "match": {
+            "1": "बदक म्हणतं, \"आता माझी पाळी!\"",
+            "2": "छाती फुगवून बदक म्हणतं, \"आता माझी पाळी!\"",
+            "3": "पंख उंचावून मोठ्या ऐटीत बदक म्हणतं, \"आता माझी पाळी! कोणीही बघायचं नाही हं!\""
+          }
+        },
+        {
+          "id": "kids_close_eyes",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya and Leo squeeze their eyes shut",
+          "region": {
+            "cx": 41,
+            "cy": 54,
+            "rx": 17,
+            "ry": 30
+          },
+          "match": {
+            "1": "दोघे डोळे मिटतात.",
+            "2": "माया आणि लिओ दोघे आपले डोळे घट्ट मिटतात.",
+            "3": "माया आणि लिओ दोघे इमानदारीने आपले डोळे घट्ट मिटतात."
+          }
+        },
+        {
+          "id": "duck_stuffs_bag",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Duck stuffs everything into the bag",
+          "region": {
+            "cx": 74,
+            "cy": 63,
+            "rx": 18,
+            "ry": 26
+          },
+          "match": {
+            "1": "बदक चटईवरचं सगळंच पिशवीत भरतं!",
+            "2": "लगेचच बदक गुपचूप चटईवरचं सगळंच—पुस्तक, चमचा, चेंडू आणि लिओचा एक मोजाही—पिशवीत भरतं!",
+            "3": "चटईवर पडलेलं पुस्तक, लाकडी चमचा, लाल चेंडू आणि लिओच्या पायातून ओढलेला एक पट्ट्यांचा मोजासुद्धा ते भराभर पिशवीत भरतं!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "id": "p05_huge_bulging_bag",
+      "setting": "living_room",
+      "visual_summary": "Maya and Leo open their eyes and stare in gentle amazed amusement at the plain oatmeal mystery bag — it is now HUGE, lumpy, and bulging (clearly showing a rectangular book bump + long skinny wooden spoon handle poking up under the cloth!). The oval terracotta-rose rug around it is suddenly completely bare (no book, no spoon, no ball!). SOCK CONTINUITY: Leo sits cross-legged with 1 cranberry-and-cream striped sock on his left foot; his right foot is bare and casually tucked half-behind his ankle (early visual Easter egg before he notices on P08!). Calling Bird (tiny mustard-yellow detective cap) tilts its head on the left stool; bare-headed Silly Duck stands proudly beaming beside the gigantic lumpy bag.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_05.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Medium-wide comedic rug view (y=0-24% cream wall headroom). In the CENTER of the now completely BARE oval terracotta-rose rug (NO book, NO spoon, NO ball on the rug!), the plain oatmeal-cream drawstring cloth bag is now HUGE, plump, and comically lumpy with a clear rectangular book edge pushing out one side and a long straight handle bump pushing softly up inside the cloth! Maya (cream ribbed socks on both feet) sits at center-left with wide amused eyes asking what toy is inside. Leo (one head shorter) sits slightly closer looking amazed — SOCK CONTINUITY: Leo wears strictly ONE cranberry-and-cream striped indoor sock on his LEFT foot, while his RIGHT foot is BARE and casually half-tucked beneath his crossed leg (NO second striped sock!). Bare-headed Silly Duck stands proudly at right with wings on hips beside the giant lumpy bag. Calling Bird (tiny mustard-yellow detective cap) perches on the left honey-wood stool tilting its head knowingly.",
+      "routine_word": {
+        "mr": "मोठं",
+        "translit": "Moṭhaṁ",
+        "phonetic": "mo-tha",
+        "en": "Big",
+        "audio_slug": "mr_05_motha",
+        "vocab_card_image": "assets/vocab_cards/card_05_motha.jpg",
+        "vocab_card_visual": "Full-body bare-headed Silly Duck standing proudly beside a HUGE oversized plump bulging oatmeal-cream cloth drawstring bag (taller and wider than the duck!) on warm #FAF5EB cream watercolor paper, clear unmistakable BIG size, zero text, zero numbers, zero arrows",
+        "paired_into_slug": "mr_02_chhota"
+      },
+      "comedy_word": {
+        "mr": "जड",
+        "translit": "Jaḍ",
+        "phonetic": "jad",
+        "en": "Heavy",
+        "audio_slug": "mr_05_jad",
+        "vocab_card_image": "assets/vocab_cards/card_05_jad.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with cream chest stripe, dark jeans, BOTH striped socks) leaning backward slightly with a playful determined effort using both arms to tug and lift a big stuffed bulging oatmeal-cream cloth bag that sits firmly grounded on warm #FAF5EB cream watercolor paper, subtle soft effort lines near his shoulders, zero text, zero numbers",
+        "pair_with_slug": "mr_06_halka"
+      },
+      "interactive_quiz": {
+        "question_en": "How does the bag look now?",
+        "question_mr": "आता पिशवी कशी दिसतेय?",
+        "question_phonetic": "aa-taa pish-vee ka-shee dis-tay?",
+        "question_audio_slug": "q_05_bag_looks",
+        "correct_sentence_mr": "अगदी बरोबर! सगळं सामान आत भरल्यामुळे पिशवी खूप मोठी आणि फुगलेली दिसतेय.",
+        "correct_sentence_phonetic": "ag-dee ba-ro-bar! sag-la saa-maan aat bhar-lyaa-mu-lay pish-vee khoop mo-thee aa-ni phug-lay-lee dis-tay.",
+        "correct_sentence_en": "Exactly right! With everything stuffed inside, the bag looks very big and bulging.",
+        "correct_audio_slug": "ans_05_correct",
+        "comedy_sentence_mr": "अशी फुगलेली पिशवी चपटी कशी दिसेल? ती तर खूप मोठी दिसतेय!",
+        "comedy_sentence_phonetic": "a-shee phug-lay-lee pish-vee chap-tee ka-shee di-sayl? tee tar khoop mo-thee dis-tay!",
+        "comedy_sentence_en": "How could such a bulging bag look flat? It looks really huge!",
+        "comedy_audio_slug": "ans_05_comedy",
+        "routine_choice": {
+          "mr": "खूप मोठी",
+          "phonetic": "khoop mo-thee",
+          "en": "Very big",
+          "audio_slug": "qz_05_a"
+        },
+        "comedy_choice": {
+          "mr": "खूप चपटी!",
+          "phonetic": "khoop chap-tee!",
+          "en": "Very flat!",
+          "audio_slug": "qz_05_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Now the bag looks very big.",
+        "target_mr": "आता पिशवी खूप मोठी दिसतेय.",
+        "target_phonetic": "aa-taa pish-vee khoop mo-thee dis-tay.",
+        "audio_slug": "sq_sent_05",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Now (आता) + bag (पिशवी) + very big (खूप मोठी) + looks (दिसतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "आता",
+            "phonetic": "aa-taa",
+            "en": "now",
+            "audio_slug": "sq_aata"
+          },
+          {
+            "mr": "पिशवी",
+            "phonetic": "pish-vee",
+            "en": "bag",
+            "audio_slug": "sq_pishvi"
+          },
+          {
+            "mr": "खूप",
+            "phonetic": "khoop",
+            "en": "very",
+            "audio_slug": "sq_khup"
+          },
+          {
+            "mr": "मोठी",
+            "phonetic": "mo-thee",
+            "en": "big (f.)",
+            "audio_slug": "sq_mothi_f"
+          },
+          {
+            "mr": "दिसतेय.",
+            "phonetic": "dis-tay",
+            "en": "looks (f.)",
+            "audio_slug": "sq_distey_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "मोठा",
+            "phonetic": "mo-thaa",
+            "en": "big (m.)",
+            "audio_slug": "sq_motha_m"
+          },
+          {
+            "mr": "दिसतोय.",
+            "phonetic": "dis-toy",
+            "en": "looks (m.)",
+            "audio_slug": "sq_distoy_m"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "आता पिशवी खूप मोठी दिसतेय! माया विचारते, \"आत कोणतं खेळणं आहे? जड की हलकं?\"",
+            "story_phonetic": "aa-taa pish-vee khoop mo-thee dis-tay! Maya vi-chaar-tay, \"aat kon-ta khayl-na aa-hay? jad kee hal-ka?\"",
+            "story_en": "Now the bag looks very big! Maya asks, \"Which toy is inside? Heavy or light?\"",
+            "story_audio_slug": "story_l1_05"
+          },
+          "2": {
+            "story_mr": "दोघांनी डोळे उघडून पाहिलं तर काय! आता पिशवी खूपच मोठी आणि टम्म फुगलेली दिसतेय! बदक तिच्याशेजारी ऐटीत उभं आहे. माया हसून विचारते, \"अरे वा, आत कोणतं खेळणं आहे? जड आहे की हलकं?\"",
+            "story_phonetic": "do-ghaan-nee do-lay u-gha-doon paa-hi-la tar kaay! aa-taa pish-vee khoo-pach mo-thee aa-ni tamm phug-lay-lee dis-tay! ba-dak ti-chyaa-shay-jaa-ree ay-teet u-bha aa-hay. Maya ha-soon vi-chaar-tay, \"a-ray vaa, aat kon-ta khayl-na aa-hay? jad aa-hay kee hal-ka?\"",
+            "story_en": "When both kids open their eyes, what a sight! Now the bag looks huge and puffed up! Duck stands proudly beside it. Smiling, Maya asks, \"Whoa, which toy is inside? Is it heavy or light?\"",
+            "story_audio_slug": "story_l2_05"
+          },
+          "3": {
+            "story_mr": "दोघांनी डोळे उघडताच समोरचं चित्र पाहून दोघेही आश्चर्याने हसले! आधीची छोटीशी पिशवी आता खूपच मोठी आणि वेडीवाकडी फुगलेली दिसतेय. एका बाजूला पुस्तक फुगलेलं दिसतंय आणि वर काहीतरी टोकदार उंचावलंय! त्या मोठ्या पिशवीशेजारी बदक मस्त रुबाबात उभं आहे. माया भुवया उंचावून विचारते, \"आत कोणतं खेळणं लपवलंयस? ते जड आहे की हलकं?\"",
+            "story_phonetic": "do-ghaan-nee do-lay u-gha-da-taach sa-mor-cha chi-tra paa-hoon do-ghay-hee aash-char-yaa-nay has-lay! aa-dhee-chee chho-tee-shee pish-vee aa-taa khoo-pach mo-thee aa-ni vay-dee-vaa-ka-dee phug-lay-lee dis-tay. ay-kaa baa-joo-laa pus-tak phug-lay-la dis-tay aa-ni var kaa-hee-ta-ree tok-daar un-chaav-lay! tyaa mo-thyaa pish-vee-shay-jaa-ree ba-dak mast ru-baa-baat u-bha aa-hay. Maya bhu-va-yaa un-chaa-voon vi-chaar-tay, \"aat kon-ta khayl-na la-pav-la-yas? tay jad aa-hay kee hal-ka?\"",
+            "story_en": "The moment they open their eyes, both kids laugh in surprise at what sits before them! That little bag now looks gigantic and hilariously lumpy. One corner juts out like a book, and something slender pokes softly upward inside! Duck stands proudly beside its giant mystery bag. Raising her eyebrows, Maya asks, \"Which toy did you hide inside? Is it heavy or light?\"",
+            "story_audio_slug": "story_l3_05"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50.5,
+          "cy": 67,
+          "rx": 10.5,
+          "ry": 20
+        },
+        "comedy": {
+          "cx": 50.5,
+          "cy": 72,
+          "rx": 10,
+          "ry": 14
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "maya",
+          "beat": "routine",
+          "mr": "जड की हलकं?",
+          "en": "Heavy or light?",
+          "x": 49,
+          "y": 13,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "bag_looks_huge",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "The bag looks huge and lumpy",
+          "region": {
+            "cx": 50.5,
+            "cy": 67,
+            "rx": 10.5,
+            "ry": 20
+          },
+          "match": {
+            "1": "आता पिशवी खूप मोठी दिसतेय!",
+            "2": "आता पिशवी खूपच मोठी आणि टम्म फुगलेली दिसतेय!",
+            "3": "आधीची छोटीशी पिशवी आता खूपच मोठी आणि वेडीवाकडी फुगलेली दिसतेय."
+          }
+        },
+        {
+          "id": "maya_asks_weight",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Maya asks heavy or light",
+          "region": {
+            "cx": 33,
+            "cy": 54,
+            "rx": 11.5,
+            "ry": 28
+          },
+          "match": {
+            "1": "माया विचारते, \"आत कोणतं खेळणं आहे? जड की हलकं?\"",
+            "2": "माया हसून विचारते, \"अरे वा, आत कोणतं खेळणं आहे? जड आहे की हलकं?\"",
+            "3": "माया भुवया उंचावून विचारते, \"आत कोणतं खेळणं लपवलंयस? ते जड आहे की हलकं?\""
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "id": "p06_heavy_and_light",
+      "setting": "living_room",
+      "visual_summary": "Bare-headed Silly Duck grips the huge lumpy mystery bag in both white wings and lifts it slightly with exaggerated puffed-cheek effort (heavy book pulling the bottom down while the lightweight cloth corner puffs softly upward!). Leo scratches his tousled hair looking hilariously confused! SOCK CONTINUITY: Leo sits cross-legged with strictly 1 cranberry-and-cream striped sock on his left foot and 1 bare right foot half-tucked beneath him. The rug stays bare. Calling Bird (tiny mustard-yellow detective cap) watches amused from the left stool.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_06.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Medium-wide humorous shot on the completely bare oval terracotta-rose rug (y=0-24% cream wall headroom). CENTER: bare-headed Silly Duck uses BOTH white wings (NEVER human hands!) to heft the HUGE lumpy oatmeal-cream drawstring cloth bag a couple inches off the rug — Duck's cheeks puff slightly from the heavy weight at the bottom while the top corner of the bag floats lightly! Maya (cream ribbed socks on both feet) watches calmly smiling at left. RIGHT: Leo (one head shorter) gently scratches his tousled head with wide puzzled eyebrows, completely confused by Duck's riddle! SOCK CONTINUITY: Leo wears strictly ONE cranberry-and-cream striped indoor sock on his LEFT foot and his RIGHT foot is BARE (half-tucked, NO second sock!). Calling Bird (tiny mustard-yellow detective cap) perches calmly on the left honey-wood stool observing the silliness.",
+      "routine_word": {
+        "mr": "हलकं",
+        "translit": "Halkaṁ",
+        "phonetic": "hal-ka",
+        "en": "Light (weight)",
+        "audio_slug": "mr_06_halka",
+        "vocab_card_image": "assets/vocab_cards/card_06_halka.jpg",
+        "vocab_card_visual": "Full-body bare-headed Silly Duck effortlessly holding up one delicate airy white feather and one tiny soft red cloth ball lightly on its wingtip with a serene breezy smile on warm #FAF5EB cream watercolor paper, unmistakable LIGHT weight feeling, zero text, zero numbers",
+        "paired_into_slug": "mr_05_jad"
+      },
+      "comedy_word": {
+        "mr": "गोंधळणे",
+        "translit": "Goṁdhaḷaṇe",
+        "phonetic": "gondh-al-nay",
+        "en": "To Get Confused",
+        "audio_slug": "mr_06_gondhalane",
+        "vocab_card_image": "assets/vocab_cards/card_06_gondhalane.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with cream chest stripe, dark jeans, BOTH striped socks) gently scratching his tousled brown hair with one hand, head tilted to the side, eyebrows adorably puzzled in calm friendly confusion on #FAF5EB cream watercolor paper, zero question-mark symbols baked into art, zero text, zero numbers"
+      },
+      "interactive_quiz": {
+        "question_en": "Who gets confused hearing Duck's funny answers?",
+        "question_mr": "बदकाची विचित्र उत्तरं ऐकून कोण गोंधळतो?",
+        "question_phonetic": "ba-da-kaa-chee vi-chi-tra ut-ta-ra ay-koon kon gon-dhal-to?",
+        "question_audio_slug": "q_06_who_confused",
+        "correct_sentence_mr": "शाब्बास! जड आणि हलकं एकत्र कसं असेल, याचा विचार करून लिओ गोंधळतो.",
+        "correct_sentence_phonetic": "shaab-baas! jad aa-ni hal-ka ay-ka-tra ka-sa a-sayl, yaa-chaa vi-chaar ka-roon Leo gon-dhal-to.",
+        "correct_sentence_en": "Well done! Trying to figure out how something is heavy and light at once, Leo gets confused.",
+        "correct_audio_slug": "ans_06_correct",
+        "comedy_sentence_mr": "पक्षी तर डोक्यावरची टोपी सावरून शांतपणे बसलाय! गोंधळणारा तर लिओ आहे.",
+        "comedy_sentence_phonetic": "pak-shee tar do-kyaa-var-chee to-pee saa-va-roon shaan-ta-pa-nay bas-laay! gon-dhal-naa-raa tar Leo aa-hay.",
+        "comedy_sentence_en": "Bird is sitting calmly in its cap! The confused one is Leo.",
+        "comedy_audio_slug": "ans_06_comedy",
+        "routine_choice": {
+          "mr": "लिओ",
+          "phonetic": "Leo",
+          "en": "Leo",
+          "audio_slug": "qz_06_a"
+        },
+        "comedy_choice": {
+          "mr": "पक्षी!",
+          "phonetic": "pak-shee!",
+          "en": "Bird!",
+          "audio_slug": "qz_06_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck lifts the bag.",
+        "target_mr": "बदक पिशवी उचलतं.",
+        "target_phonetic": "ba-dak pish-vee u-chal-ta.",
+        "audio_slug": "sq_sent_06",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + what (पिशवी) + lifts (उचलतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck (n.)",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "पिशवी",
+            "phonetic": "pish-vee",
+            "en": "bag",
+            "audio_slug": "sq_pishvi"
+          },
+          {
+            "mr": "उचलतं.",
+            "phonetic": "u-chal-ta",
+            "en": "lifts (n.)",
+            "audio_slug": "sq_uchalta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "उचलतो.",
+            "phonetic": "u-chal-to",
+            "en": "lifts (m.)",
+            "audio_slug": "sq_uchalto_m"
+          },
+          {
+            "mr": "उचलते.",
+            "phonetic": "u-chal-tay",
+            "en": "lifts (f.)",
+            "audio_slug": "sq_uchalte_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक पिशवी उचलतं. \"ते जड आहे, आणि हलकं पण आहे!\" लिओ गोंधळतो.",
+            "story_phonetic": "ba-dak pish-vee u-chal-ta. \"tay jad aa-hay, aa-ni hal-ka pan aa-hay!\" Leo gon-dhal-to.",
+            "story_en": "Duck lifts the bag. \"It is heavy, and it is light too!\" Leo gets confused.",
+            "story_audio_slug": "story_l1_06"
+          },
+          "2": {
+            "story_mr": "बदक दोन्ही पंखांनी जड पिशवी थोडीशी उचलतं. मग गंभीर चेहरा करून म्हणतं, \"ते खूप जड आहे, आणि हलकं पण आहे!\" हे ऐकून लिओ डोकं खाजवत पूर्ण गोंधळतो.",
+            "story_phonetic": "ba-dak don-hee pan-khaan-nee jad pish-vee tho-dee-shee u-chal-ta. mag gam-bheer chay-ha-raa ka-roon mhan-ta, \"tay khoop jad aa-hay, aa-ni hal-ka pan aa-hay!\" hay ay-koon Leo do-ka khaaj-vat poor-na gon-dhal-to.",
+            "story_en": "Duck lifts the heavy bag slightly with both wings. Then with a very serious face it announces, \"It is really heavy, and it is light too!\" Hearing that, Leo scratches his head in total confusion.",
+            "story_audio_slug": "story_l2_06"
+          },
+          "3": {
+            "story_mr": "बदक गाल फुगवून दोन्ही पंखांनी ती अवाढव्य पिशवी चटईवरून इंचभर वर उचलतं. खाली पुस्तकामुळे ती जड लागतेय, आणि वरच्या भागात मोजा-चेंडू असल्याने हलकीही वाटतेय! बदक अगदी शास्त्रीय स्वरात म्हणतं, \"हं! ते जड आहे, आणि हलकं पण आहे!\" एकाच वेळी जड आणि हलकं कसं काय, याचा विचार करता करता लिओ पार गोंधळतो!",
+            "story_phonetic": "ba-dak gaal phug-voon don-hee pan-khaan-nee tee a-vaadh-vya pish-vee cha-ta-ee-va-roon in-cha-bhar var u-chal-ta. khaa-lee pus-ta-kaa-mu-lay tee jad laa-ga-tay, aa-ni var-chyaa bhaa-gaat mo-jaa-chen-doo as-lyaa-nay hal-kee-hee vaa-ta-tay! ba-dak ag-dee shaas-tree-ya sva-raat mhan-ta, \"ha! tay jad aa-hay, aa-ni hal-ka pan aa-hay!\" ay-kaach vay-lee jad aa-ni hal-ka ka-sa kaay, yaa-chaa vi-chaar kar-taa kar-taa Leo paar gon-dhal-to!",
+            "story_en": "Puffing its cheeks, Duck lifts that oversized bag an inch off the rug in both wings. The book weighs the bottom down heavy while the ball and sock float light at the top! Duck declares solemnly, \"Hmm! It is heavy, and light too!\" Wondering how anything can be heavy and light at the very same time, Leo gets completely confused!",
+            "story_audio_slug": "story_l3_06"
+          }
+        },
+        "comedy_split": 0.62
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 52,
+          "cy": 64,
+          "rx": 10.5,
+          "ry": 19
+        },
+        "comedy": {
+          "cx": 82,
+          "cy": 60,
+          "rx": 11,
+          "ry": 25
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "routine",
+          "mr": "जड, आणि हलकं पण!",
+          "en": "Heavy, and light too!",
+          "x": 61,
+          "y": 15,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_lifts_bag",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck lifts the bag and gives conflicting weight clues",
+          "region": {
+            "cx": 57,
+            "cy": 60,
+            "rx": 15.5,
+            "ry": 26
+          },
+          "match": {
+            "1": "बदक पिशवी उचलतं. \"ते जड आहे, आणि हलकं पण आहे!\"",
+            "2": "बदक दोन्ही पंखांनी जड पिशवी थोडीशी उचलतं. मग गंभीर चेहरा करून म्हणतं, \"ते खूप जड आहे, आणि हलकं पण आहे!\"",
+            "3": "बदक गाल फुगवून दोन्ही पंखांनी ती अवाढव्य पिशवी चटईवरून इंचभर वर उचलतं."
+          }
+        },
+        {
+          "id": "leo_confused",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo scratches his head in confusion",
+          "region": {
+            "cx": 82,
+            "cy": 60,
+            "rx": 11,
+            "ry": 25
+          },
+          "match": {
+            "1": "लिओ गोंधळतो.",
+            "2": "हे ऐकून लिओ डोकं खाजवत पूर्ण गोंधळतो.",
+            "3": "एकाच वेळी जड आणि हलकं कसं काय, याचा विचार करता करता लिओ पार गोंधळतो!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "id": "p07_long_hard_and_soft",
+      "setting": "living_room",
+      "visual_summary": "Bare-headed Silly Duck plunges one white wing deep inside the plain oatmeal mystery bag (NEVER human hands!), eyes squeezed shut in dramatic concentration! Inside the cloth bag, the long straight outline of the wooden spoon pushes unmistakably up against the side cloth (visible LONG and HARD evidence!), while the soft round cloth ball pushes out gently beside it! Maya and Leo lean closer with delighted puzzled grins. SOCK CONTINUITY: Leo keeps strictly 1 cranberry-and-cream striped sock on left foot + 1 bare right foot half-tucked. Calling Bird (tiny mustard-yellow detective cap) leans forward alertly from the left stool.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_07.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Medium-close humorous view on the bare oval terracotta-rose rug (y=0-24% cream wall headroom). CENTER: bare-headed Silly Duck plunges one plump white WING deep down inside the neck of the bulging plain oatmeal-cream drawstring cloth bag (NEVER human hands on the duck!), eyes shut in dramatic pretend-detective concentration! VISIBLE EVIDENCE THROUGH CLOTH: One long straight hard wooden spoon outline stretches visibly up along the inner wall of the cloth bag, while a plump soft round curve bulges softly beside it! Maya (cream ribbed socks on both feet) watches smiling warmly on the left; Leo (one head shorter) leans forward puzzled on the right (SOCK CONTINUITY: Leo wears strictly ONE cranberry-and-cream striped indoor sock on his LEFT foot and his RIGHT foot is BARE, half-tucked!). Calling Bird (tiny mustard-yellow detective cap) watches closely from the left honey-wood stool.",
+      "routine_word": {
+        "mr": "लांब",
+        "translit": "Lāṁb",
+        "phonetic": "laamb",
+        "en": "Long",
+        "audio_slug": "mr_07_laamb",
+        "vocab_card_image": "assets/vocab_cards/card_07_laamb.jpg",
+        "vocab_card_visual": "Silly Duck humorously wearing overly long striped pants (reused $0 from Book 5 marathi-05-night-routine), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "कडक",
+        "translit": "Kaḍak",
+        "phonetic": "ka-dak",
+        "en": "Hard / Firm",
+        "audio_slug": "mr_07_kadak",
+        "vocab_card_image": "assets/vocab_cards/card_07_kadak.jpg",
+        "vocab_card_visual": "One clean sturdy solid warm-wood kitchen spoon and one plain muted-teal hardcover wooden block/book resting firmly side by side on #FAF5EB cream watercolor paper, crisp rigid solid HARD edges with gentle watercolor shading, zero text, zero numbers, zero floating hands",
+        "opposite_word": {
+          "mr": "मऊ",
+          "translit": "Maū",
+          "phonetic": "ma-oo",
+          "en": "Soft",
+          "audio_slug": "opp_07_mau",
+          "vocab_card_image": "assets/vocab_cards/card_07_mau.jpg",
+          "vocab_card_visual": "Silly Duck snuggled blissfully inside a puffy cloud-soft cream blanket (reused $0 from Book 5 marathi-05-night-routine), centered on #FAF5EB cream watercolor paper, no text",
+          "position": "left"
+        }
+      },
+      "interactive_quiz": {
+        "question_en": "When Duck reaches inside, how does the mystery thing feel?",
+        "question_mr": "आत हात घातल्यावर बदकाला काय जाणवतं?",
+        "question_phonetic": "aat haat ghaat-lyaa-var ba-da-kaa-laa kaay jaa-nav-ta?",
+        "question_audio_slug": "q_07_inside_feel",
+        "correct_sentence_mr": "बरोबर! आत चमचा आणि पुस्तक असल्यामुळे बदकाला लांब आणि कडक लागतं.",
+        "correct_sentence_phonetic": "ba-ro-bar! aat cham-chaa aa-ni pus-tak as-lyaa-mu-lay ba-da-kaa-laa laamb aa-ni ka-dak laa-ga-ta.",
+        "correct_sentence_en": "That's right! With the spoon and book inside, it feels long and hard.",
+        "correct_audio_slug": "ans_07_correct",
+        "comedy_sentence_mr": "कोरड्या पिशवीत गरम आणि ओलं कुठून येणार? आत तर लांब आणि कडक चमचा-पुस्तक आहेत!",
+        "comedy_sentence_phonetic": "kor-dyaa pish-veet ga-ram aa-ni o-la ku-thoon yay-naar? aat tar laamb aa-ni ka-dak cham-chaa-pus-tak aa-hayt!",
+        "comedy_sentence_en": "How could something warm and wet be inside a dry bag? Inside are the long, hard spoon and book!",
+        "comedy_audio_slug": "ans_07_comedy",
+        "routine_choice": {
+          "mr": "लांब आणि कडक",
+          "phonetic": "laamb aa-ni ka-dak",
+          "en": "Long and hard",
+          "audio_slug": "qz_07_a"
+        },
+        "comedy_choice": {
+          "mr": "गरम आणि ओलं!",
+          "phonetic": "ga-ram aa-ni o-la!",
+          "en": "Warm and wet!",
+          "audio_slug": "qz_07_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "It is long and hard.",
+        "target_mr": "ते लांब आणि कडक आहे.",
+        "target_phonetic": "tay laamb aa-ni ka-dak aa-hay.",
+        "audio_slug": "sq_sent_07",
+        "spotlight_type": "routine",
+        "sov_hint_en": "It (ते) + clues (लांब आणि कडक) + is (आहे.) at the end!",
+        "tokens": [
+          {
+            "mr": "ते",
+            "phonetic": "te",
+            "en": "it (n.)",
+            "audio_slug": "sq_te_n"
+          },
+          {
+            "mr": "लांब",
+            "phonetic": "laamb",
+            "en": "long",
+            "audio_slug": "sq_laamb"
+          },
+          {
+            "mr": "आणि",
+            "phonetic": "aa-ni",
+            "en": "and",
+            "audio_slug": "sq_aani"
+          },
+          {
+            "mr": "कडक",
+            "phonetic": "ka-dak",
+            "en": "hard",
+            "audio_slug": "sq_kadak"
+          },
+          {
+            "mr": "आहे.",
+            "phonetic": "aa-hay",
+            "en": "is",
+            "audio_slug": "sq_aahe"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "ओली",
+            "phonetic": "o-lee",
+            "en": "wet (f.)",
+            "audio_slug": "sq_oli_f"
+          },
+          {
+            "mr": "छोटी",
+            "phonetic": "chho-tee",
+            "en": "small (f.)",
+            "audio_slug": "sq_chhoti_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक पिशवीत हात घालतं. \"ते लांब आणि कडक आहे. मऊ पण आहे!\"",
+            "story_phonetic": "ba-dak pish-veet haat ghaal-ta. \"tay laamb aa-ni ka-dak aa-hay. ma-oo pan aa-hay!\"",
+            "story_en": "Duck reaches inside the bag. \"It is long and hard. It is soft too!\"",
+            "story_audio_slug": "story_l1_07"
+          },
+          "2": {
+            "story_mr": "आता बदक डोळे मिटून पिशवीत हात घालतं आणि चाचपून म्हणतं, \"ते लांब आणि कडक आहे! आणि बाजूला मऊ मऊ पण आहे!\" माया आणि लिओ आश्चर्याने एकमेकांकडे बघतात.",
+            "story_phonetic": "aa-taa ba-dak do-lay mi-toon pish-veet haat ghaal-ta aa-ni chaach-poon mhan-ta, \"tay laamb aa-ni ka-dak aa-hay! aa-ni baa-joo-laa ma-oo ma-oo pan aa-hay!\" Maya aa-ni Leo aash-char-yaa-nay ayk-may-kaan-ka-day bagh-taat.",
+            "story_en": "Now Duck closes its eyes, reaches into the bag, and says, \"It is long and hard! And soft on the side too!\" Maya and Leo glance at each other in surprise.",
+            "story_audio_slug": "story_l2_07"
+          },
+          "3": {
+            "story_mr": "अगदी मोठ्या गुप्तहेरासारखे डोळे मिटून बदक आपला पांढरा पंख खोल पिशवीत घालतं! आत एकीकडे लांब लाकडी चमचा आणि पुस्तक लागतंय, तर दुसरीकडे मऊ चेंडू आणि पट्ट्यांचा मोजा! बदक आनंदाने म्हणतं, \"वा वा! ते तर लांब आणि कडक आहे, आणि त्याच वेळी मऊ मऊ पण आहे!\" मायाला हसू आवरेनासं होतं!",
+            "story_phonetic": "ag-dee mo-thyaa gup-ta-hay-raa-saar-khay do-lay mi-toon ba-dak aap-laa paan-dhraa pankh khol pish-veet ghaal-ta! aat ay-kee-ka-day laamb laak-dee cham-chaa aa-ni pus-tak laa-ga-tay, tar dus-ree-ka-day ma-oo chen-doo aa-ni pat-tyaan-chaa mo-jaa! ba-dak aa-nan-daa-nay mhan-ta, \"vaa vaa! tay tar laamb aa-ni ka-dak aa-hay, aa-ni tyaach vay-lee ma-oo ma-oo pan aa-hay!\" Maya-laa ha-soo aav-ray-naa-sa ho-ta!",
+            "story_en": "Shutting its eyes like a grand detective, Duck reaches one white wing deep inside the bag! One side touches the long wooden spoon and book, while the other touches the soft ball and sock! Duck says happily, \"Oh my! It is long and hard, and at the very same time wonderfully soft!\" Maya can barely hold back a giggle!",
+            "story_audio_slug": "story_l3_07"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 50,
+          "cy": 68,
+          "rx": 11,
+          "ry": 19
+        },
+        "comedy": {
+          "cx": 58,
+          "cy": 61,
+          "rx": 13,
+          "ry": 24
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "duck",
+          "beat": "routine",
+          "mr": "लांब, कडक आणि मऊ!",
+          "en": "Long, hard & soft!",
+          "x": 61,
+          "y": 15,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_reaches_in",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck reaches inside the bag and gives wild clues",
+          "region": {
+            "cx": 56,
+            "cy": 61,
+            "rx": 16,
+            "ry": 26
+          },
+          "match": {
+            "1": "बदक पिशवीत हात घालतं. \"ते लांब आणि कडक आहे. मऊ पण आहे!\"",
+            "2": "आता बदक डोळे मिटून पिशवीत हात घालतं आणि चाचपून म्हणतं, \"ते लांब आणि कडक आहे! आणि बाजूला मऊ मऊ पण आहे!\"",
+            "3": "अगदी मोठ्या गुप्तहेरासारखे डोळे मिटून बदक आपला पांढरा पंख खोल पिशवीत घालतं!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 8,
+      "id": "p08_empty_rug_missing_sock",
+      "setting": "living_room",
+      "visual_summary": "The big reveal clue! The oval terracotta-rose rug is visibly COMPLETELY EMPTY (zero book, zero spoon, zero ball anywhere on the floor!). Leo stretches both legs forward looking down in hilarious surprise: STRICTLY 1 cranberry-and-cream striped sock on his LEFT foot + 1 completely BARE RIGHT foot! Maya laughs gently pointing at the empty rug and Leo's bare foot. Bare-headed Silly Duck holds the huge lumpy bag tightly behind its chest with an innocent wide-eyed grin. Calling Bird (tiny mustard-yellow detective cap) points a wing downward knowingly from the left stool.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_08.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Wide comedic aha-moment view of the oval terracotta-rose rug (y=0-24% cream wall headroom). The entire oval terracotta-rose rug is unmistakably EMPTY (NO book, NO spoon, NO ball anywhere!). CRITICAL SOCK CONTINUITY: Leo (center-right, cranberry sweater w/ cream stripe, dark jeans) stretches BOTH feet forward right onto the bare rug looking down with wide surprised smiling eyes — his LEFT foot clearly wears ONE cranberry-and-cream striped indoor sock, and his RIGHT foot is completely BARE (strictly 1 socked foot + 1 bare foot, crystal clear!). Maya (center-left, cream ribbed socks on both feet) looks warmly at the empty rug and Leo's bare foot shrugging gently with a smiling puzzle face. Bare-headed Silly Duck (far right) hugs the bulging plain oatmeal-cream drawstring cloth bag looking innocently pleased with itself. Calling Bird (tiny mustard-yellow detective cap) perches on the left honey-wood stool looking right toward the bag.",
+      "routine_word": {
+        "mr": "रिकामी",
+        "translit": "Rikāmī",
+        "phonetic": "ri-kaa-mee",
+        "en": "Empty",
+        "audio_slug": "mr_08_rikaami",
+        "vocab_card_image": "assets/vocab_cards/card_08_rikaami.jpg",
+        "vocab_card_visual": "One clean wide-open empty woven wicker basket sitting alone on warm #FAF5EB cream watercolor paper with clearly NOTHING inside and soft clean shadows showing the bare bottom inside, unmistakably EMPTY, zero text, zero numbers, zero toys"
+      },
+      "comedy_word": {
+        "mr": "गायब",
+        "translit": "Gāyab",
+        "phonetic": "gaa-yab",
+        "en": "Missing / Disappeared",
+        "audio_slug": "mr_08_gayab",
+        "vocab_card_image": "assets/vocab_cards/card_08_gayab.jpg",
+        "vocab_card_visual": "Full-body Leo (cranberry knit sweater with cream chest stripe, dark jeans) sitting calmly on #FAF5EB cream watercolor paper stretching both feet forward with surprised amused eyes: his LEFT foot wears ONE cranberry-and-cream striped indoor sock and his RIGHT foot is completely BARE (strictly 1 socked foot + 1 bare foot!), pointing playfully at his missing-sock bare foot, zero text, zero question-mark symbols"
+      },
+      "interactive_quiz": {
+        "question_en": "What is missing from Leo's foot?",
+        "question_mr": "लिओच्या पायावरचं काय गायब आहे?",
+        "question_phonetic": "Leo-chyaa paa-yaa-var-cha kaay gaa-yab aa-hay?",
+        "question_audio_slug": "q_08_missing_what",
+        "correct_sentence_mr": "बरोबर! बदकानं चटईवरच्या सामानासोबत लिओचा एक मोजाही पिशवीत भरलाय.",
+        "correct_sentence_phonetic": "ba-ro-bar! ba-da-kaa-na cha-ta-ee-var-chyaa saa-maa-naa-so-bat Leo-chaa ayk mo-jaa-hee pish-veet bhar-laay.",
+        "correct_sentence_en": "That's right! Along with everything from the rug, Duck stuffed one of Leo's socks in the bag.",
+        "correct_audio_slug": "ans_08_correct",
+        "comedy_sentence_mr": "अरे, टोपी तर पक्ष्याच्या डोक्यावर छान बसलीय! गायब आहे लिओचा एक मोजा.",
+        "comedy_sentence_phonetic": "a-ray, to-pee tar pak-shyaa-chyaa do-kyaa-var chhaan bas-leey! gaa-yab aa-hay Leo-chaa ayk mo-jaa.",
+        "comedy_sentence_en": "Oh, the cap is sitting nicely right on Bird's head! What's missing is one of Leo's socks.",
+        "comedy_audio_slug": "ans_08_comedy",
+        "routine_choice": {
+          "mr": "एक मोजा",
+          "phonetic": "ayk mo-jaa",
+          "en": "One sock",
+          "audio_slug": "qz_08_a"
+        },
+        "comedy_choice": {
+          "mr": "एक टोपी!",
+          "phonetic": "ayk to-pee!",
+          "en": "One hat!",
+          "audio_slug": "qz_08_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "The rug looks empty.",
+        "target_mr": "चटई रिकामी दिसतेय.",
+        "target_phonetic": "cha-ta-ee ri-kaa-mee dis-tay.",
+        "audio_slug": "sq_sent_08",
+        "spotlight_type": "routine",
+        "sov_hint_en": "What (चटई) + empty (रिकामी) + looks (दिसतेय.) at the end!",
+        "tokens": [
+          {
+            "mr": "चटई",
+            "phonetic": "cha-ta-ee",
+            "en": "rug",
+            "audio_slug": "sq_chatai"
+          },
+          {
+            "mr": "रिकामी",
+            "phonetic": "ri-kaa-mee",
+            "en": "empty (f.)",
+            "audio_slug": "sq_rikaami_f"
+          },
+          {
+            "mr": "दिसतेय.",
+            "phonetic": "dis-tay",
+            "en": "looks (f.)",
+            "audio_slug": "sq_distey_f"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "रिकामा",
+            "phonetic": "ri-kaa-maa",
+            "en": "empty (m.)",
+            "audio_slug": "sq_rikaama_m"
+          },
+          {
+            "mr": "दिसतोय.",
+            "phonetic": "dis-toy",
+            "en": "looks (m.)",
+            "audio_slug": "sq_distoy_m"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "चटई रिकामी दिसतेय. लिओचा एक मोजाही गायब आहे! \"हे कसं कोडं? आम्हाला नाही जमतंय!\"",
+            "story_phonetic": "cha-ta-ee ri-kaa-mee dis-tay. Leo-chaa ayk mo-jaa-hee gaa-yab aa-hay! \"hay ka-sa ko-da? aam-haa-laa naa-hee jam-tay!\"",
+            "story_en": "The rug looks empty. One of Leo's socks is missing too! \"What kind of riddle is this? We can't figure it out!\"",
+            "story_audio_slug": "story_l1_08"
+          },
+          "2": {
+            "story_mr": "माया आजूबाजूला बघते—अरेच्चा, सगळी चटई अगदी रिकामी दिसतेय! तेवढ्यात लिओ पायांकडे बघतो—त्याचा एक पट्ट्यांचा मोजाही गायब आहे! दोघे हसून म्हणतात, \"हे कसं कोडं? आम्हाला नाही जमतंय!\"",
+            "story_phonetic": "Maya aa-joo-baa-joo-laa bagh-tay—a-raych-chaa, sag-lee cha-ta-ee ag-dee ri-kaa-mee dis-tay! tayv-dhyaat Leo paa-yaan-ka-day bagh-to—tyaa-chaa ayk pat-tyaan-chaa mo-jaa-hee gaa-yab aa-hay! do-ghay ha-soon mhan-taat, \"hay ka-sa ko-da? aam-haa-laa naa-hee jam-tay!\"",
+            "story_en": "Maya looks around—oh my, the entire rug looks completely empty! Just then Leo glances at his feet—one of his striped socks is missing too! Both laugh, \"What kind of riddle is this? We can't solve it!\"",
+            "story_audio_slug": "story_l2_08"
+          },
+          "3": {
+            "story_mr": "तेवढ्यात मायाचं लक्ष जमिनीकडे जातं—पुस्तक नाही, चमचा नाही, लाल चेंडूही नाही! संपूर्ण चटई एकदम रिकामी रिकामी दिसतेय! इतक्यात लिओ पाय सरळ करतो आणि डोळे मोठे करत हसत दाखवतो—त्याच्या उजव्या पायावरचा मोजाही गायब आहे! बदक अगदी भोळ्या चेहऱ्याने मोठी पिशवी सांभाळून बसलंय. दोघेही गमतीने म्हणतात, \"अरे बापरे, हे कसं कोडं? आम्हाला नाही जमतंय!\"",
+            "story_phonetic": "tayv-dhyaat Maya-cha lak-sha ja-mi-nee-ka-day jaa-ta—pus-tak naa-hee, cham-chaa naa-hee, laal chen-doo-hee naa-hee! sam-poor-na cha-ta-ee ayk-dam ri-kaa-mee ri-kaa-mee dis-tay! it-kyaat Leo paay sa-ral kar-to aa-ni do-lay mo-thay ka-rat ha-sat daa-khav-to—tyaa-chyaa uj-vyaa paa-yaa-var-chaa mo-jaa-hee gaa-yab aa-hay! ba-dak ag-dee bho-lyaa chay-ha-ryaa-nay mo-thee pish-vee saam-bhaa-loon bas-lay. do-ghay-hee gam-tee-nay mhan-taat, \"a-ray baap-ray, hay ka-sa ko-da? aam-haa-laa naa-hee jam-tay!\"",
+            "story_en": "Just then Maya glances down at the floor—no book, no spoon, not even the red ball! The entire rug looks totally bare! Leo stretches his legs out and giggles in amazement—the sock from his right foot is missing too! Duck sits there wearing the most innocent face while hugging the huge bag. Both chuckle warmly, \"Oh my, what kind of riddle is this? We give up!\"",
+            "story_audio_slug": "story_l3_08"
+          }
+        },
+        "comedy_split": 0.42
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 31,
+          "cy": 82,
+          "rx": 18,
+          "ry": 10
+        },
+        "comedy": {
+          "cx": 57,
+          "cy": 79,
+          "rx": 9.5,
+          "ry": 10
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "comedy",
+          "mr": "माझा मोजा गायब!",
+          "en": "My sock is missing!",
+          "x": 64,
+          "y": 15,
+          "tail": "bottom-left"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "empty_rug",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "The rug looks completely empty",
+          "region": {
+            "cx": 31,
+            "cy": 82,
+            "rx": 18,
+            "ry": 10
+          },
+          "match": {
+            "1": "चटई रिकामी दिसतेय.",
+            "2": "सगळी चटई अगदी रिकामी दिसतेय!",
+            "3": "संपूर्ण चटई एकदम रिकामी रिकामी दिसतेय!"
+          }
+        },
+        {
+          "id": "leo_missing_sock",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo notices one sock is missing",
+          "region": {
+            "cx": 62,
+            "cy": 60,
+            "rx": 13,
+            "ry": 28
+          },
+          "match": {
+            "1": "लिओचा एक मोजाही गायब आहे!",
+            "2": "त्याचा एक पट्ट्यांचा मोजाही गायब आहे!",
+            "3": "त्याच्या उजव्या पायावरचा मोजाही गायब आहे!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 9,
+      "id": "p09_bag_tips_spill",
+      "setting": "living_room",
+      "visual_summary": "The big comedic spill! Bare-headed Silly Duck tugs the heavy oatmeal mystery bag with its white wings and the whole bag tips cleanly upside down on the oval terracotta-rose rug! Tumbling right out onto the rug in clear readable separation are ALL 4 exact items: (1) plain muted-teal hardcover picture book (zero text), (2) long warm-wood kitchen spoon, (3) plump soft red round cloth ball, and (4) Leo's single cranberry-and-cream striped indoor sock landing right near Silly Duck's head! Maya and Leo clap/laugh warmly watching the reveal (SOCK CONTINUITY: Leo strictly has 1 striped sock on left foot + 1 bare right foot!). Calling Bird (tiny mustard-yellow detective cap) leans forward gleefully from the left stool.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_09.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Dynamic cheerful picture-book reveal on the oval terracotta-rose rug (y=0-24% cream wall headroom). CENTER: bare-headed Silly Duck tugs the heavy plain oatmeal-cream drawstring cloth bag with both white wings (NEVER human hands!), and the bag tips upside down! Spilling clearly and neatly out onto the rug in front of the bag are ALL 4 EXACT DISTINCT ITEMS (zero extras!): (1) plain muted-teal hardcover picture book (zero text), (2) long warm-wood kitchen spoon, (3) plump soft red round cloth ball, and (4) Leo's single cranberry-and-cream striped indoor sock flying open near Silly Duck's face! LEFT: Maya (cream ribbed socks on both feet) laughs warmly with delight. RIGHT: Leo (one head shorter) leans in grinning wide — CRITICAL SOCK CONTINUITY: Leo wears strictly ONE cranberry-and-cream striped sock on his LEFT foot and his RIGHT foot is BARE! Calling Bird (tiny mustard-yellow detective cap) watches delighted from the left honey-wood stool.",
+      "routine_word": {
+        "mr": "उलटणे",
+        "translit": "Ulaṭaṇe",
+        "phonetic": "u-lat-nay",
+        "en": "To Tip Over / Turn Upside Down",
+        "audio_slug": "mr_09_ulatane",
+        "vocab_card_image": "assets/vocab_cards/card_09_ulatane.jpg",
+        "vocab_card_visual": "One roomy plain oatmeal-cream woven cotton drawstring cloth bag playfully tipped completely upside down on warm #FAF5EB cream watercolor paper with a plain muted-teal book, long wooden spoon, and plump red cloth ball gently tumbling out the open mouth, soft gentle tumble arcs, zero text, zero numbers"
+      },
+      "comedy_word": {
+        "mr": "चमचा",
+        "translit": "Chamchā",
+        "phonetic": "cham-chaa",
+        "en": "Spoon",
+        "audio_slug": "mr_09_chamcha",
+        "vocab_card_image": "assets/vocab_cards/card_09_chamcha.jpg",
+        "vocab_card_visual": "One clean simple wooden spoon (reused $0 from Book 1 marathi-01-morning-routine), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "When the bag tips over, what else falls out with the book?",
+        "question_mr": "पिशवी उलटल्यावर पुस्तकासोबत अजून काय बाहेर पडतं?",
+        "question_phonetic": "pish-vee u-lat-lyaa-var pus-ta-kaa-so-bat a-joon kaay baa-hayr pad-ta?",
+        "question_audio_slug": "q_09_spills_what",
+        "correct_sentence_mr": "शाब्बास! पिशवी उलटताच पुस्तक, चमचा, चेंडू आणि लिओचा मोजा बाहेर पडतात.",
+        "correct_sentence_phonetic": "shaab-baas! pish-vee u-lat-taach pus-tak, cham-chaa, chen-doo aa-ni Leo-chaa mo-jaa baa-hayr pad-taat.",
+        "correct_sentence_en": "Bravo! The moment the bag tips over, the book, spoon, ball, and Leo's sock spill out.",
+        "correct_audio_slug": "ans_09_correct",
+        "comedy_sentence_mr": "पिशवीत स्वयंपाकघर थोडंच भरलं होतं? त्यातून तर चमचा, चेंडू आणि मोजा बाहेर पडतात!",
+        "comedy_sentence_phonetic": "pish-veet sva-yam-paak-ghar tho-dach bhar-la ho-ta? tyaa-toon tar cham-chaa, chen-doo aa-ni mo-jaa baa-hayr pad-taat!",
+        "comedy_sentence_en": "It wasn't stuffed with the whole kitchen! Out spill the spoon, ball, and sock!",
+        "comedy_audio_slug": "ans_09_comedy",
+        "routine_choice": {
+          "mr": "चमचा आणि मोजा",
+          "phonetic": "cham-chaa aa-ni mo-jaa",
+          "en": "Spoon and sock",
+          "audio_slug": "qz_09_a"
+        },
+        "comedy_choice": {
+          "mr": "तवा आणि कढई!",
+          "phonetic": "ta-vaa aa-ni ka-dha-ee!",
+          "en": "Pan and wok!",
+          "audio_slug": "qz_09_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck pulls the heavy bag.",
+        "target_mr": "बदक जड पिशवी ओढतं.",
+        "target_phonetic": "ba-dak jad pish-vee odh-ta.",
+        "audio_slug": "sq_sent_09",
+        "spotlight_type": "routine",
+        "sov_hint_en": "Who (बदक) + what (जड पिशवी) + pulls (ओढतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck (n.)",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "जड",
+            "phonetic": "jad",
+            "en": "heavy",
+            "audio_slug": "sq_jad"
+          },
+          {
+            "mr": "पिशवी",
+            "phonetic": "pish-vee",
+            "en": "bag",
+            "audio_slug": "sq_pishvi"
+          },
+          {
+            "mr": "ओढतं.",
+            "phonetic": "odh-ta",
+            "en": "pulls (n.)",
+            "audio_slug": "sq_odhta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "ओढतो.",
+            "phonetic": "odh-to",
+            "en": "pulls (m.)",
+            "audio_slug": "sq_odhto_m"
+          },
+          {
+            "mr": "ओढते.",
+            "phonetic": "odh-tay",
+            "en": "pulls (f.)",
+            "audio_slug": "sq_odhte_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "बदक जड पिशवी ओढतं. पिशवी उलटते! पुस्तक, चमचा, चेंडू आणि मोजा बाहेर पडतात!",
+            "story_phonetic": "ba-dak jad pish-vee odh-ta. pish-vee u-lat-tay! pus-tak, cham-chaa, chen-doo aa-ni mo-jaa baa-hayr pad-taat!",
+            "story_en": "Duck pulls the heavy bag. The bag tips upside down! The book, spoon, ball, and sock fall out!",
+            "story_audio_slug": "story_l1_09"
+          },
+          "2": {
+            "story_mr": "बदक जोर लावून ती जड पिशवी ओढतं. धाडकन पिशवी उलटते! मग आतलं पुस्तक, लाकडी चमचा, लाल चेंडू आणि लिओचा मोजा चटईवर बाहेर पडतात! सगळं गुपित उघड झालं!",
+            "story_phonetic": "ba-dak jor laa-voon tee jad pish-vee odh-ta. dhaad-kan pish-vee u-lat-tay! mag aat-la pus-tak, laak-dee cham-chaa, laal chen-doo aa-ni Leo-chaa mo-jaa cha-ta-ee-var baa-hayr pad-taat! sag-la gu-pit u-ghad jhaa-la!",
+            "story_en": "Duck tugs the heavy bag hard. Flop—the bag tips upside down! Out tumble the book, wooden spoon, red ball, and Leo's sock onto the rug! The big mystery is out!",
+            "story_audio_slug": "story_l2_09"
+          },
+          "3": {
+            "story_mr": "आता आपल्या उत्तराचा अभिमान दाखवत बदक दोन्ही पंखांनी ती जड पिशवी जोर लावून ओढतं. आणि काय गंमत—पिशवीच टपकन उलटते! क्षणात त्यातून जड पुस्तक, लांब लाकडी चमचा, मऊ लाल चेंडू आणि लिओचा पट्ट्यांचा मोजा अशा चारही वस्तू घरंगळत बाहेर पडतात! आता कळलं जड, हलकं, लांब, कडक आणि मऊ का होतं!",
+            "story_phonetic": "aa-taa aap-lyaa ut-ta-raa-chaa a-bhi-maan daa-khvat ba-dak don-hee pan-khaan-nee tee jad pish-vee jor laa-voon odh-ta. aa-ni kaay gam-mat—pish-veech tap-kan u-lat-tay! ksha-naat tyaa-toon jad pus-tak, laamb laak-dee cham-chaa, ma-oo laal chen-doo aa-ni Leo-chaa pat-tyaan-chaa mo-jaa a-shaa chaa-ra-hee vas-too gha-ran-ga-lat baa-hayr pad-taat! aa-taa kal-la jad, hal-ka, laamb, ka-dak aa-ni ma-oo kaa ho-ta!",
+            "story_en": "Proud to show its mystery, Duck pulls that heavy bag hard with both wings. And what a laugh—the bag tips completely upside down! In a blink, out roll all four things—the heavy book, long wooden spoon, soft red ball, and Leo's striped sock! Now everyone knows why it felt heavy, light, long, hard, and soft all at once!",
+            "story_audio_slug": "story_l3_09"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 62,
+          "cy": 46,
+          "rx": 11,
+          "ry": 20
+        },
+        "comedy": {
+          "cx": 55,
+          "cy": 87,
+          "rx": 9,
+          "ry": 6.5
+        }
+      },
+      "speech_bubbles": [],
+      "story_beats": [
+        {
+          "id": "duck_pulls_tips_bag",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck tugs the heavy bag and it tips upside down",
+          "region": {
+            "cx": 58,
+            "cy": 55,
+            "rx": 15,
+            "ry": 30
+          },
+          "match": {
+            "1": "बदक जड पिशवी ओढतं. पिशवी उलटते!",
+            "2": "बदक जोर लावून ती जड पिशवी ओढतं. धाडकन पिशवी उलटते!",
+            "3": "आता आपल्या उत्तराचा अभिमान दाखवत बदक दोन्ही पंखांनी ती जड पिशवी जोर लावून ओढतं. आणि काय गंमत—पिशवीच टपकन उलटते!"
+          }
+        },
+        {
+          "id": "four_items_spill",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Book, spoon, ball, and sock spill onto the rug",
+          "region": {
+            "cx": 60,
+            "cy": 78,
+            "rx": 14.5,
+            "ry": 15
+          },
+          "match": {
+            "1": "पुस्तक, चमचा, चेंडू आणि मोजा बाहेर पडतात!",
+            "2": "मग आतलं पुस्तक, लाकडी चमचा, लाल चेंडू आणि लिओचा मोजा चटईवर बाहेर पडतात!",
+            "3": "क्षणात त्यातून जड पुस्तक, लांब लाकडी चमचा, मऊ लाल चेंडू आणि लिओचा पट्ट्यांचा मोजा अशा चारही वस्तू घरंगळत बाहेर पडतात!"
+          }
+        }
+      ]
+    },
+    {
+      "page_number": 10,
+      "id": "p10_duck_pops_from_sock",
+      "setting": "living_room",
+      "visual_summary": "Heartwarming joyful payoff! Right on the oval terracotta-rose rug beside the spilled plain muted-teal picture book, long wooden spoon, soft red cloth ball, and flattened empty oatmeal bag, bare-headed Silly Duck pops its cute plump white head (rosy cheeks, smiling orange bill, 1 curly top feather) straight out through the cuff/opening of Leo's cranberry-and-cream striped indoor sock like a cozy floppy hood! Maya laughs warmly clapping softly on the left (both cream ribbed socks on). Leo laughs gleefully holding up his bare right foot while his left foot wears the matching cranberry-and-cream striped sock! Calling Bird (tiny mustard-yellow detective cap) happily flaps tiny wings on the left honey-wood stool.",
+      "calling_bird_accessory": "Tiny mustard-yellow detective cap",
+      "image": "assets/scenes/page_10.jpg",
+      "image_prompt": "Warm hand-painted watercolor picture-book illustration on #FAF5EB cream paper, delicate charcoal-pencil linework, calm soft morning daylight coming gently through the left living-room window, calm non-overstimulating palette, ZERO baked text, letters, numbers, printed words, or question marks anywhere in art (the mystery cloth bag and picture book cover are completely plain and unmarked!). Use ref_setting_living_room.jpg and ref_rug_backdrop.jpg ONLY for watercolor brushwork, #FAF5EB cream plaster walls, warm honey-wood plank flooring, left window trim (showing calm sunny green leaves/soft daylight outside — NO snow!), and the signature oval terracotta-rose braided woven rug with delicate herringbone stitching and fringed edges. STRICT EXCLUSIONS: NO Christmas tree, NO ornaments, NO fairy lights, NO snow, NO Mom (do NOT attach ref_mom_only.jpg!), and NO outdoor shoes indoors! Attach ONLY ref_setting_living_room.jpg, ref_rug_backdrop.jpg, ref_cast_maya_leo.jpg, and ref_comic_duo_birds.jpg. 3D living-room rug stage (Left to Right): FAR LEFT (x=10-22%): Low round honey-wood side stool near the rug edge where Calling Bird (slate-blue songbird with speckled cream chest) perches calmly wearing a locked tiny mustard-yellow detective cap across Cover + ALL 10 spreads. CENTER-LEFT (x=22-46%): Maya (~9yo, dark-brown low ponytail with muted-red velvet bow, pine-green knit sweater, camel corduroy trousers, cream ribbed indoor socks on BOTH feet) seated/kneeling calmly on the oval terracotta-rose rug. CENTER (x=42-64%): Roomy plain oatmeal-cream woven cotton drawstring mystery cloth bag (no text, no question-mark print!). CENTER-RIGHT (x=54-76%): Leo (~6-7yo, strictly one head shorter than Maya, tousled brown hair, cranberry knit sweater with single cream chest stripe, dark charcoal jeans, cozy indoor socks — NEVER shoes!). RIGHT (x=68-90%): Bare-headed Silly Duck (plump white duck, rosy cheeks, bright orange bill & webbed feet, 1 curly top feather, strictly bare head — NEVER wearing a hat; uses white wings, NEVER human hands!). Story prop set (4 items ONLY, no extra clutter): (1) plump soft red round cloth ball, (2) plain muted-teal hardcover picture book (zero text), (3) long warm-wood kitchen spoon, (4) ONE of Leo's cranberry-and-cream striped indoor socks. Warm joyful finale shot on the oval terracotta-rose rug (y=0-24% cream wall headroom). CENTER: bare-headed Silly Duck pops its happy plump white head (rosy cheeks, bright orange bill smiling warmly, 1 curly top feather) straight OUT through the ribbed cuff opening of Leo's cranberry-and-cream striped indoor sock like a hilarious cozy floppy hood/tube around its neck! Neatly visible beside Duck on the rug: flattened empty plain oatmeal-cream drawstring cloth bag, plain muted-teal hardcover picture book (zero text), long warm-wood kitchen spoon, and plump soft red round cloth ball. LEFT: Maya (cream ribbed socks on both feet) giggles warmly clapping softly. RIGHT: Leo (one head shorter) laughs happily reaching out toward Duck — CRITICAL SOCK CONTINUITY: Leo wears strictly ONE cranberry-and-cream striped indoor sock on his LEFT foot and his RIGHT foot is clearly BARE (strictly 1 socked foot + 1 bare foot!). Calling Bird (tiny mustard-yellow detective cap) beams approvingly from the left honey-wood stool.",
+      "routine_word": {
+        "mr": "मोजा",
+        "translit": "Mojā",
+        "phonetic": "mo-jaa",
+        "en": "Sock",
+        "audio_slug": "mr_10_moja",
+        "vocab_card_image": "assets/vocab_cards/card_10_moja.jpg",
+        "vocab_card_visual": "One clean cranberry-and-cream striped indoor sock (reused $0 from Book 1 marathi-01-morning-routine), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "comedy_word": {
+        "mr": "सापडणे",
+        "translit": "Sāpaḍaṇe",
+        "phonetic": "saa-pad-nay",
+        "en": "To Be Found",
+        "audio_slug": "mr_10_saapadane",
+        "vocab_card_image": "assets/vocab_cards/card_10_saapadane.jpg",
+        "vocab_card_visual": "Joyful discovery moment when the missing item is found (reused $0 from Book 10 marathi-10-badkache-moje), centered on #FAF5EB cream watercolor paper, no text"
+      },
+      "interactive_quiz": {
+        "question_en": "In the end, what does Duck pop its head out of?",
+        "question_mr": "शेवटी बदक कशातून डोकं बाहेर काढतं?",
+        "question_phonetic": "shayv-tee ba-dak ka-shaa-toon do-ka baa-hayr kaadh-ta?",
+        "question_audio_slug": "q_10_duck_head",
+        "correct_sentence_mr": "बरोबर! बदक लिओच्या पट्ट्यांच्या मोज्यातून हसत डोकं बाहेर काढतं.",
+        "correct_sentence_phonetic": "ba-ro-bar! ba-dak Leo-chyaa pat-tyaan-chyaa mo-jyaa-toon ha-sat do-ka baa-hayr kaadh-ta.",
+        "correct_sentence_en": "That's right! Duck smilingly pops its head out of Leo's striped sock.",
+        "correct_audio_slug": "ans_10_correct",
+        "comedy_sentence_mr": "छोट्या कपात बदक मावेल का? ते तर लिओच्या मोज्यातून डोकं बाहेर काढतं!",
+        "comedy_sentence_phonetic": "chho-tyaa ka-paat ba-dak maa-vayl kaa? tay tar Leo-chyaa mo-jyaa-toon do-ka baa-hayr kaadh-ta!",
+        "comedy_sentence_en": "Could a duck fit inside a little cup? It pops its head right out of Leo's sock!",
+        "comedy_audio_slug": "ans_10_comedy",
+        "routine_choice": {
+          "mr": "मोज्यातून",
+          "phonetic": "mo-jyaa-toon",
+          "en": "Out of the sock",
+          "audio_slug": "qz_10_a"
+        },
+        "comedy_choice": {
+          "mr": "कपातून!",
+          "phonetic": "ka-paa-toon!",
+          "en": "Out of a cup!",
+          "audio_slug": "qz_10_b"
+        }
+      },
+      "sentence_quiz": {
+        "prompt_en": "Duck pokes its head out.",
+        "target_mr": "बदक डोकं बाहेर काढतं.",
+        "target_phonetic": "ba-dak do-ka baa-hayr kaadh-ta.",
+        "audio_slug": "sq_sent_10",
+        "spotlight_type": "comedy",
+        "sov_hint_en": "Who (बदक) + what (डोकं) + out (बाहेर) + pokes (काढतं.) at the end!",
+        "tokens": [
+          {
+            "mr": "बदक",
+            "phonetic": "ba-dak",
+            "en": "Duck (n.)",
+            "audio_slug": "sq_badak"
+          },
+          {
+            "mr": "डोकं",
+            "phonetic": "do-ka",
+            "en": "head (n.)",
+            "audio_slug": "sq_doka_n"
+          },
+          {
+            "mr": "बाहेर",
+            "phonetic": "baa-hayr",
+            "en": "out",
+            "audio_slug": "sq_baaher"
+          },
+          {
+            "mr": "काढतं.",
+            "phonetic": "kaadh-ta",
+            "en": "pokes out (n.)",
+            "audio_slug": "sq_kaadhta_n"
+          }
+        ],
+        "distractors": [
+          {
+            "mr": "काढतो.",
+            "phonetic": "kaadh-to",
+            "en": "pokes out (m.)",
+            "audio_slug": "sq_kaadhto_m"
+          },
+          {
+            "mr": "काढते.",
+            "phonetic": "kaadh-tay",
+            "en": "pokes out (f.)",
+            "audio_slug": "sq_kaadhte_f"
+          }
+        ]
+      },
+      "full_story": {
+        "levels": {
+          "1": {
+            "story_mr": "मोज्यातून बदक डोकं बाहेर काढतं! लिओ हसतो, \"सगळं सापडलं! तुझं उत्तर बरोबर आहे!\"",
+            "story_phonetic": "mo-jyaa-toon ba-dak do-ka baa-hayr kaadh-ta! Leo has-to, \"sag-la saa-pad-la! tu-zha ut-tar ba-ro-bar aa-hay!\"",
+            "story_en": "Out of the sock Duck pokes its head! Leo laughs, \"Everything is found! Your answer is right!\"",
+            "story_audio_slug": "story_l1_10"
+          },
+          "2": {
+            "story_mr": "अचानक लिओच्या पट्ट्यांच्या मोज्यातून बदक आपलं डोकं बाहेर काढतं! ते पाहून माया आणि लिओ खळाळून हसतात. लिओ हसून म्हणतो, \"वा, सगळं सापडलं! आता तुझं उत्तर बरोबर आहे!\"",
+            "story_phonetic": "a-chaa-nak Leo-chyaa pat-tyaan-chyaa mo-jyaa-toon ba-dak aap-la do-ka baa-hayr kaadh-ta! tay paa-hoon Maya aa-ni Leo kha-laa-loon has-taat. Leo ha-soon mhan-to, \"vaa, sag-la saa-pad-la! aa-taa tu-zha ut-tar ba-ro-bar aa-hay!\"",
+            "story_en": "Suddenly Duck pokes its head right out of Leo's striped sock! Seeing that, Maya and Leo burst into warm laughter. Leo laughs, \"Yay, everything is found! Now your answer is right!\"",
+            "story_audio_slug": "story_l2_10"
+          },
+          "3": {
+            "story_mr": "आणि शेवटची सगळ्यात मोठी गंमत—त्या लाल-पांढऱ्या पट्ट्यांच्या मोज्यातून बदक हसत हसत आपलं डोकं बाहेर काढतं! डोक्यावरची मोज्याची टोपी पाहून माया टाळ्या वाजवत हसते आणि स्टुलावरचा टोपीवाला पक्षीही आनंदानं पंख हलवतो. लिओ आपला उघडा पाय दाखवत गोड हसतो, \"वाह, सगळं सापडलं! माझा मोजाही सापडला आणि तुझं उत्तर अगदी बरोबर आहे!\"",
+            "story_phonetic": "aa-ni shay-vat-chee sag-lyaat mo-thee gam-mat—tyaa laal-paan-dhryaa pat-tyaan-chyaa mo-jyaa-toon ba-dak ha-sat ha-sat aap-la do-ka baa-hayr kaadh-ta! do-kyaa-var-chee mo-jyaa-chee to-pee paa-hoon Maya taa-lyaa vaaj-vat has-tay aa-ni stoo-laa-var-chaa to-pee-vaa-laa pak-shee-hee aa-nan-daa-na pankh ha-lav-to. Leo aap-laa u-ghdaa paay daa-khvat god has-to, \"vaah, sag-la saa-pad-la! maa-zhaa mo-jaa-hee saa-pad-laa aa-ni tu-zha ut-tar ag-dee ba-ro-bar aa-hay!\"",
+            "story_en": "And the funniest surprise of all—right out of that striped sock, Duck pokes its smiling head! Seeing Duck's silly sock hood, Maya claps softly giggling, and Detective Bird flutters cheerfully on the stool. Holding up his bare foot, Leo laughs warmly, \"Everything is found! My sock is found too, and your answer is completely right!\"",
+            "story_audio_slug": "story_l3_10"
+          }
+        },
+        "comedy_split": 0.45
+      },
+      "image_regions": {
+        "routine": {
+          "cx": 60,
+          "cy": 52,
+          "rx": 7.5,
+          "ry": 13
+        },
+        "comedy": {
+          "cx": 79,
+          "cy": 61,
+          "rx": 12,
+          "ry": 24
+        }
+      },
+      "speech_bubbles": [
+        {
+          "speaker": "leo",
+          "beat": "comedy",
+          "mr": "सगळं सापडलं!",
+          "en": "Everything is found!",
+          "x": 77,
+          "y": 15,
+          "tail": "bottom-right"
+        }
+      ],
+      "story_beats": [
+        {
+          "id": "duck_pops_sock",
+          "type": "routine",
+          "scoped": "handoff",
+          "label_en": "Duck pops its head out of Leo's striped sock",
+          "region": {
+            "cx": 60,
+            "cy": 61,
+            "rx": 11,
+            "ry": 23
+          },
+          "match": {
+            "1": "मोज्यातून बदक डोकं बाहेर काढतं!",
+            "2": "अचानक लिओच्या पट्ट्यांच्या मोज्यातून बदक आपलं डोकं बाहेर काढतं!",
+            "3": "त्या लाल-पांढऱ्या पट्ट्यांच्या मोज्यातून बदक हसत हसत आपलं डोकं बाहेर काढतं!"
+          }
+        },
+        {
+          "id": "leo_laughs_found",
+          "type": "comedy",
+          "scoped": "handoff",
+          "label_en": "Leo laughs that everything is found",
+          "region": {
+            "cx": 80,
+            "cy": 60,
+            "rx": 12,
+            "ry": 25
+          },
+          "match": {
+            "1": "लिओ हसतो, \"सगळं सापडलं! तुझं उत्तर बरोबर आहे!\"",
+            "2": "लिओ हसून म्हणतो, \"वा, सगळं सापडलं! आता तुझं उत्तर बरोबर आहे!\"",
+            "3": "लिओ आपला उघडा पाय दाखवत गोड हसतो, \"वाह, सगळं सापडलं!"
+          }
+        }
+      ]
+    }
+  ]
+}
