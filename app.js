@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.9.1"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.10.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -1560,6 +1560,10 @@
     const hubPlayBtn = document.getElementById("hub-btn-play");
     if (hubPlayBtn) {
       hubPlayBtn.classList.toggle("hidden", !lesson.game_path);
+      const playSubEl = hubPlayBtn.querySelector(".hub-opt-sub");
+      if (playSubEl) {
+        playSubEl.textContent = lesson.game_subtitle || "Play & Help";
+      }
     }
     setView("book-hub");
   }

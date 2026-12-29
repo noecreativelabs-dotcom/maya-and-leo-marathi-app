@@ -1,5 +1,5 @@
 {
-  "app_version": "3.9.1",
+  "app_version": "3.10.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -16,6 +16,7 @@
       "spread_count": 10,
       "data_path": "books/marathi-01-morning-routine/book_data.json",
       "game_path": "books/marathi-01-morning-routine/game_data.json",
+      "game_subtitle": "Morning Helper · सकाळची मदत",
       "asset_base": "books/marathi-01-morning-routine/",
       "cover_image": "books/marathi-01-morning-routine/assets/scenes/cover.jpg",
       "description": "Wake up, brush teeth, eat warm pohe, pack your daptar — and watch Silly Duck turn every step into comedy!"
@@ -30,6 +31,8 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-02-journey-to-school/book_data.json",
+      "game_path": "books/marathi-02-journey-to-school/game_data.json",
+      "game_subtitle": "Way to School · शाळेची मदत",
       "asset_base": "books/marathi-02-journey-to-school/",
       "cover_image": "books/marathi-02-journey-to-school/assets/scenes/cover.jpg",
       "description": "Sidewalks, marigolds, bicycles, traffic lights, school bus, rain umbrellas — and Silly Duck's outdoor mischief!"

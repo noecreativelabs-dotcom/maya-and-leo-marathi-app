@@ -1,0 +1,498 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-02-journey-to-school",
+  "title_mr": "शाळेच्या रस्त्यावरची मदत!",
+  "title_phonetic": "shaa-lay-chyaa ras-tyaa-var-chee ma-dat!",
+  "title_en": "Way to School Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck on the way to school!",
+  "shelf_title_en": "School Walk Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "sleepy_img": "assets/play/char_maya_awake.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "sleepy_img": "assets/play/char_leo_awake.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "sleepy_img": "assets/play/char_duck_awake.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "phool": {
+      "img": "assets/play/item_phool.jpg",
+      "mr": "फूल",
+      "phonetic": "phool",
+      "en": "Flower",
+      "audio": "mr_02_phool"
+    },
+    "topli": {
+      "img": "assets/play/item_topli.jpg",
+      "mr": "टोपली",
+      "phonetic": "top-lee",
+      "en": "Basket",
+      "audio": "mr_03_topli"
+    },
+    "chatri": {
+      "img": "assets/vocab_cards/card_09a_chatri.jpg",
+      "mr": "छत्री",
+      "phonetic": "chhat-ree",
+      "en": "Umbrella",
+      "audio": "mr_09_chatri"
+    },
+    "cycle": {
+      "img": "assets/vocab_cards/card_03a_cycle.jpg",
+      "mr": "सायकल",
+      "phonetic": "cycle",
+      "en": "Bicycle",
+      "audio": "mr_03_cycle"
+    },
+    "paan": {
+      "img": "assets/vocab_cards/card_05b_paan.jpg",
+      "mr": "पान",
+      "phonetic": "paan",
+      "en": "Leaf",
+      "audio": "mr_05_paan"
+    },
+    "bus": {
+      "img": "assets/vocab_cards/card_07a_bus.jpg",
+      "mr": "बस",
+      "phonetic": "bus",
+      "en": "Bus",
+      "audio": "mr_07_bus"
+    }
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_walk_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! सगळे शाळेत पोहोचले!",
+    "morning_done_en": "You helped so well! Everyone made it to school!",
+    "shelf_title_mr": "शाळेच्या रस्त्याचे शेल्फ",
+    "shelf_title_en": "School Walk Shelf"
+  },
+  "chapters": [
+    {
+      "id": "path",
+      "title_mr": "रस्त्यावर!",
+      "title_en": "On the Path",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_path_give",
+          "type": "give",
+          "default_variant": "phool_maya",
+          "variants": [
+            {
+              "id": "phool_maya",
+              "item": "phool",
+              "target": "maya",
+              "tray": ["phool", "paan", "topli"],
+              "prompt_mr": "मायाला फूल दे.",
+              "prompt_phonetic": "Maya-laa phool day.",
+              "prompt_en": "Pass the flower to Maya.",
+              "audio": "play_phool_maya"
+            },
+            {
+              "id": "phool_leo",
+              "item": "phool",
+              "target": "leo",
+              "tray": ["phool", "paan", "topli"],
+              "prompt_mr": "लिओला फूल दे.",
+              "prompt_phonetic": "Leo-laa phool day.",
+              "prompt_en": "Pass the flower to Leo.",
+              "audio": "play_phool_leo"
+            },
+            {
+              "id": "phool_duck",
+              "item": "phool",
+              "target": "duck",
+              "tray": ["phool", "paan", "topli"],
+              "prompt_mr": "बदकाला फूल दे.",
+              "prompt_phonetic": "bad-kaa-laa phool day.",
+              "prompt_en": "Pass the flower to Duck.",
+              "audio": "play_phool_duck"
+            },
+            {
+              "id": "topli_leo",
+              "item": "topli",
+              "target": "leo",
+              "tray": ["topli", "phool", "cycle"],
+              "prompt_mr": "लिओला टोपली दे.",
+              "prompt_phonetic": "Leo-laa top-lee day.",
+              "prompt_en": "Give the basket to Leo.",
+              "audio": "play_topli_leo"
+            },
+            {
+              "id": "topli_maya",
+              "item": "topli",
+              "target": "maya",
+              "tray": ["topli", "phool", "cycle"],
+              "prompt_mr": "मायाला टोपली दे.",
+              "prompt_phonetic": "Maya-laa top-lee day.",
+              "prompt_en": "Give the basket to Maya.",
+              "audio": "play_topli_maya"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_pull_basket",
+          "type": "pull",
+          "default_variant": "pull_duck_basket",
+          "variants": [
+            {
+              "id": "pull_duck_basket",
+              "target": "duck",
+              "before_img": "assets/vocab_cards/card_03b_topli.jpg",
+              "after_left_img": "assets/play/item_topli.jpg",
+              "after_right_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Duck sitting in bicycle basket",
+              "after_left_alt": "Empty bicycle basket",
+              "after_right_alt": "Happy Duck",
+              "hint_en": "Pull up or tap gently to help Duck out",
+              "success_mr": "क्वॅक, धन्यवाद!",
+              "success_en": "Quack, thank you!",
+              "success_audio": "play_thanks_duck",
+              "prompt_mr": "टोपलीतून बदक बाहेर काढ!",
+              "prompt_phonetic": "top-lee-toon ba-dak baa-her kaadh!",
+              "prompt_en": "Pull Duck out of the basket!",
+              "audio": "play_pull_basket"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "title_mr": "झाडाखाली!",
+      "title_en": "Under the Tree",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_leaf_duck",
+          "type": "action",
+          "default_variant": "leaf_off_duck",
+          "variants": [
+            {
+              "id": "leaf_off_duck",
+              "gesture": "swipe_or_tap",
+              "before_img": "assets/play/scene_duck_leaf.jpg",
+              "after_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Leaf on Duck's eyes",
+              "after_alt": "Happy Duck",
+              "hint_en": "Tap twice or swipe gently",
+              "success_mr": "क्वॅक, धन्यवाद!",
+              "success_en": "Quack, thank you!",
+              "success_audio": "play_thanks_duck",
+              "prompt_mr": "बदकावरचं पान काढ!",
+              "prompt_phonetic": "bad-kaa-var-cha paan kaadh!",
+              "prompt_en": "Brush the leaf off Duck!",
+              "audio": "play_leaf_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_pet_dog",
+          "type": "action",
+          "default_variant": "pet_dog",
+          "variants": [
+            {
+              "id": "pet_dog",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_06a_kutra.jpg",
+              "after_img": "assets/play/scene_dog_happy.jpg",
+              "before_alt": "Friendly little dog",
+              "after_alt": "Happy wagging dog",
+              "hint_en": "Tap twice gently to pet",
+              "success_mr": "वाह! कुत्रा खुश झाला!",
+              "success_en": "Yay! The little dog is happy!",
+              "success_audio": "play_dog_ok",
+              "prompt_mr": "कुत्र्याला गोंजार!",
+              "prompt_phonetic": "kut-ryaa-laa gon-jaar!",
+              "prompt_en": "Gently pet the little dog!",
+              "audio": "play_pet_dog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "title_mr": "पाऊस आला!",
+      "title_en": "Rainy Walk",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_rain_give_1",
+          "type": "give",
+          "default_variant": "chatri_maya",
+          "variants": [
+            {
+              "id": "chatri_maya",
+              "item": "chatri",
+              "target": "maya",
+              "tray": ["chatri", "phool", "cycle"],
+              "prompt_mr": "मायाला छत्री दे.",
+              "prompt_phonetic": "Maya-laa chhat-ree day.",
+              "prompt_en": "Give the umbrella to Maya.",
+              "audio": "play_chatri_maya"
+            },
+            {
+              "id": "chatri_leo",
+              "item": "chatri",
+              "target": "leo",
+              "tray": ["chatri", "phool", "cycle"],
+              "prompt_mr": "लिओला छत्री दे.",
+              "prompt_phonetic": "Leo-laa chhat-ree day.",
+              "prompt_en": "Give the umbrella to Leo.",
+              "audio": "play_chatri_leo"
+            },
+            {
+              "id": "paan_maya",
+              "item": "paan",
+              "target": "maya",
+              "tray": ["paan", "phool", "chatri"],
+              "prompt_mr": "मायाला पान दे.",
+              "prompt_phonetic": "Maya-laa paan day.",
+              "prompt_en": "Give the leaf to Maya.",
+              "audio": "play_paan_maya"
+            },
+            {
+              "id": "paan_leo",
+              "item": "paan",
+              "target": "leo",
+              "tray": ["paan", "phool", "chatri"],
+              "prompt_mr": "लिओला पान दे.",
+              "prompt_phonetic": "Leo-laa paan day.",
+              "prompt_en": "Give the leaf to Leo.",
+              "audio": "play_paan_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_rain_give_2",
+          "type": "give",
+          "default_variant": "chatri_duck",
+          "variants": [
+            {
+              "id": "chatri_duck",
+              "item": "chatri",
+              "target": "duck",
+              "tray": ["chatri", "paan", "topli"],
+              "prompt_mr": "बदकाला छत्री दे.",
+              "prompt_phonetic": "bad-kaa-laa chhat-ree day.",
+              "prompt_en": "Give the umbrella to Duck.",
+              "audio": "play_chatri_duck"
+            },
+            {
+              "id": "chatri_leo",
+              "item": "chatri",
+              "target": "leo",
+              "tray": ["chatri", "paan", "topli"],
+              "prompt_mr": "लिओला छत्री दे.",
+              "prompt_phonetic": "Leo-laa chhat-ree day.",
+              "prompt_en": "Give the umbrella to Leo.",
+              "audio": "play_chatri_leo"
+            },
+            {
+              "id": "chatri_maya",
+              "item": "chatri",
+              "target": "maya",
+              "tray": ["chatri", "paan", "topli"],
+              "prompt_mr": "मायाला छत्री दे.",
+              "prompt_phonetic": "Maya-laa chhat-ree day.",
+              "prompt_en": "Give the umbrella to Maya.",
+              "audio": "play_chatri_maya"
+            },
+            {
+              "id": "cycle_leo",
+              "item": "cycle",
+              "target": "leo",
+              "tray": ["cycle", "topli", "bus"],
+              "prompt_mr": "लिओला सायकल दे.",
+              "prompt_phonetic": "Leo-laa cycle day.",
+              "prompt_en": "Give the bicycle to Leo.",
+              "audio": "play_cycle_leo"
+            },
+            {
+              "id": "cycle_maya",
+              "item": "cycle",
+              "target": "maya",
+              "tray": ["cycle", "topli", "bus"],
+              "prompt_mr": "मायाला सायकल दे.",
+              "prompt_phonetic": "Maya-laa cycle day.",
+              "prompt_en": "Give the bicycle to Maya.",
+              "audio": "play_cycle_maya"
+            },
+            {
+              "id": "paan_duck",
+              "item": "paan",
+              "target": "duck",
+              "tray": ["paan", "chatri", "phool"],
+              "prompt_mr": "बदकाला पान दे.",
+              "prompt_phonetic": "bad-kaa-laa paan day.",
+              "prompt_en": "Give the leaf to Duck.",
+              "audio": "play_paan_duck"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "title_mr": "शाळा आली!",
+      "title_en": "School Gate",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_wave_bus",
+          "type": "action",
+          "default_variant": "wave_bus",
+          "variants": [
+            {
+              "id": "wave_bus",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_07a_bus.jpg",
+              "after_img": "assets/play/scene_bus_wave.jpg",
+              "before_alt": "Yellow school bus",
+              "after_alt": "Children waving from the school bus",
+              "hint_en": "Tap twice to wave hello",
+              "success_mr": "टाटा! खूप छान!",
+              "success_en": "Bye-bye! Very nice!",
+              "success_audio": "play_bus_ok",
+              "prompt_mr": "बसला टाटा कर!",
+              "prompt_phonetic": "bus-laa taa-taa kar!",
+              "prompt_en": "Wave hello to the bus!",
+              "audio": "play_wave_bus"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_ring_bell",
+          "type": "action",
+          "default_variant": "ring_bell",
+          "variants": [
+            {
+              "id": "ring_bell",
+              "gesture": "swipe_or_tap",
+              "before_img": "assets/vocab_cards/card_10b_ghanta.jpg",
+              "after_img": "assets/play/scene_bell_ring.jpg",
+              "before_alt": "Brass school bell",
+              "after_alt": "Ringing school bell",
+              "hint_en": "Tap twice or pull gently to ring",
+              "success_mr": "शाळा आली! चला!",
+              "success_en": "School is here! Let's go!",
+              "success_audio": "play_bell_ok",
+              "prompt_mr": "शाळेची घंटा वाजव!",
+              "prompt_phonetic": "shaa-lay-chee ghan-taa vaa-jav!",
+              "prompt_en": "Ring the school bell!",
+              "audio": "play_ring_bell"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "phool",
+      "title_mr": "फूल",
+      "title_phonetic": "phool",
+      "title_en": "Marigold Flower",
+      "img": "assets/play/item_phool.jpg",
+      "audio": "mr_02_phool",
+      "note_mr": "सुंदर झेंडूचे फूल!",
+      "note_en": "A bright marigold flower!"
+    },
+    {
+      "id": "cycle",
+      "title_mr": "सायकल",
+      "title_phonetic": "cycle",
+      "title_en": "Bicycle",
+      "img": "assets/vocab_cards/card_03a_cycle.jpg",
+      "audio": "mr_03_cycle",
+      "note_mr": "ट्रिंग ट्रिंग सायकल!",
+      "note_en": "Ring-ring bicycle!"
+    },
+    {
+      "id": "paan",
+      "title_mr": "पान",
+      "title_phonetic": "paan",
+      "title_en": "Autumn Leaf",
+      "img": "assets/vocab_cards/card_05b_paan.jpg",
+      "audio": "mr_05_paan",
+      "note_mr": "भिरभिरणारे पान!",
+      "note_en": "A fluttering leaf!"
+    },
+    {
+      "id": "kutra",
+      "title_mr": "कुत्रा",
+      "title_phonetic": "koot-raa",
+      "title_en": "Friendly Dog",
+      "img": "assets/vocab_cards/card_06a_kutra.jpg",
+      "audio": "mr_06_kutra",
+      "note_mr": "मऊ मऊ पिल्लू!",
+      "note_en": "A friendly little pup!"
+    },
+    {
+      "id": "bus",
+      "title_mr": "बस",
+      "title_phonetic": "bus",
+      "title_en": "School Bus",
+      "img": "assets/vocab_cards/card_07a_bus.jpg",
+      "audio": "mr_07_bus",
+      "note_mr": "पिवळी शाळेची बस!",
+      "note_en": "The yellow school bus!"
+    },
+    {
+      "id": "chatri",
+      "title_mr": "छत्री",
+      "title_phonetic": "chhat-ree",
+      "title_en": "Umbrella",
+      "img": "assets/vocab_cards/card_09a_chatri.jpg",
+      "audio": "mr_09_chatri",
+      "note_mr": "पावसातली छत्री!",
+      "note_en": "Rainy-day umbrella!"
+    }
+  ]
+}
