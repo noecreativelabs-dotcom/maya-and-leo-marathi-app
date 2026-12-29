@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-01-morning-routine",
+  "title_mr": "सकाळची मदत!",
+  "title_phonetic": "sa-kaal-chee ma-dat!",
+  "title_en": "Morning Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck get ready!",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "sleepy_img": "assets/play/char_maya_sleepy.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wake_ok_audio": "play_wake_ok_maya",
+      "wake_ok_mr": "सुप्रभात! धन्यवाद!",
+      "wake_ok_en": "Good morning! Thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "sleepy_img": "assets/play/char_leo_sleepy.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wake_ok_audio": "play_wake_ok_leo",
+      "wake_ok_mr": "सुप्रभात! धन्यवाद!",
+      "wake_ok_en": "Good morning! Thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "sleepy_img": "assets/play/char_duck_sleepy.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wake_ok_audio": "play_wake_ok_duck",
+      "wake_ok_mr": "क्वॅक, सुप्रभात! धन्यवाद!",
+      "wake_ok_en": "Quack, good morning! Thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "brush": {
+      "img": "assets/play/item_brush.jpg",
+      "mr": "ब्रश",
+      "phonetic": "brush",
+      "en": "Toothbrush",
+      "audio": "play_word_brush"
+    },
+    "moja": {
+      "img": "assets/vocab_cards/card_04b_moja.jpg",
+      "mr": "मोजा",
+      "phonetic": "mo-jaa",
+      "en": "Sock",
+      "audio": "mr_04_moja"
+    },
+    "pohe": {
+      "img": "assets/vocab_cards/card_06a_pohe.jpg",
+      "mr": "पोहे",
+      "phonetic": "po-hay",
+      "en": "Pohe",
+      "audio": "mr_06_pohe"
+    },
+    "doodh": {
+      "img": "assets/vocab_cards/card_07a_doodh.jpg",
+      "mr": "दूध",
+      "phonetic": "doodh",
+      "en": "Milk",
+      "audio": "mr_07_doodh"
+    },
+    "daptar": {
+      "img": "assets/vocab_cards/card_09a_daptar.jpg",
+      "mr": "दप्तर",
+      "phonetic": "dap-tar",
+      "en": "School bag",
+      "audio": "mr_09_daptar"
+    },
+    "boot": {
+      "img": "assets/vocab_cards/card_08a_boot.jpg",
+      "mr": "बूट",
+      "phonetic": "boot",
+      "en": "Shoes",
+      "audio": "mr_08_boot"
+    }
+  },
+  "pull_scene": {
+    "daptar_duck_img": "assets/play/scene_daptar_duck.jpg",
+    "daptar_open_img": "assets/vocab_cards/card_09a_daptar.jpg",
+    "duck_img": "assets/play/char_duck_awake.jpg"
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_morning_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! सगळे शाळेला तयार झाले!",
+    "morning_done_en": "You helped so well! Everyone is ready for school!"
+  },
+  "chapters": [
+    {
+      "id": "wake",
+      "title_mr": "उठूया!",
+      "title_en": "Wake Up",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_wake_child",
+          "type": "wake",
+          "default_variant": "wake_maya",
+          "variants": [
+            {
+              "id": "wake_maya",
+              "target": "maya",
+              "prompt_mr": "आईला मदत कर, मायाला उठव!",
+              "prompt_phonetic": "aa-ee-laa ma-dat kar, Maya-laa oo-thav!",
+              "prompt_en": "Help Aai — wake up Maya!",
+              "audio": "play_wake_maya"
+            },
+            {
+              "id": "wake_leo",
+              "target": "leo",
+              "prompt_mr": "आईला मदत कर, लिओला उठव!",
+              "prompt_phonetic": "aa-ee-laa ma-dat kar, Leo-laa oo-thav!",
+              "prompt_en": "Help Aai — wake up Leo!",
+              "audio": "play_wake_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_wake_duck",
+          "type": "wake",
+          "default_variant": "wake_duck",
+          "variants": [
+            {
+              "id": "wake_duck",
+              "target": "duck",
+              "prompt_mr": "आईला मदत कर, बदकाला उठव!",
+              "prompt_phonetic": "aa-ee-laa ma-dat kar, bad-kaa-laa oo-thav!",
+              "prompt_en": "Help Aai — wake up Duck!",
+              "audio": "play_wake_duck"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "title_mr": "तयार होऊया!",
+      "title_en": "Get Ready",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_brush",
+          "type": "give",
+          "default_variant": "brush_duck",
+          "variants": [
+            {
+              "id": "brush_duck",
+              "item": "brush",
+              "target": "duck",
+              "tray": ["brush", "moja", "doodh"],
+              "prompt_mr": "बदकाला ब्रश दे.",
+              "prompt_phonetic": "bad-kaa-laa brush day.",
+              "prompt_en": "Pass the brush to Duck.",
+              "audio": "play_brush_duck"
+            },
+            {
+              "id": "brush_maya",
+              "item": "brush",
+              "target": "maya",
+              "tray": ["brush", "moja", "doodh"],
+              "prompt_mr": "मायाला ब्रश दे.",
+              "prompt_phonetic": "Maya-laa brush day.",
+              "prompt_en": "Pass the brush to Maya.",
+              "audio": "play_brush_maya"
+            },
+            {
+              "id": "brush_leo",
+              "item": "brush",
+              "target": "leo",
+              "tray": ["brush", "moja", "doodh"],
+              "prompt_mr": "लिओला ब्रश दे.",
+              "prompt_phonetic": "Leo-laa brush day.",
+              "prompt_en": "Pass the brush to Leo.",
+              "audio": "play_brush_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_moja",
+          "type": "give",
+          "default_variant": "moja_leo",
+          "variants": [
+            {
+              "id": "moja_leo",
+              "item": "moja",
+              "target": "leo",
+              "tray": ["moja", "boot", "brush"],
+              "prompt_mr": "लिओला मोजा दे.",
+              "prompt_phonetic": "Leo-laa mo-jaa day.",
+              "prompt_en": "Give the sock to Leo.",
+              "audio": "play_moja_leo"
+            },
+            {
+              "id": "moja_maya",
+              "item": "moja",
+              "target": "maya",
+              "tray": ["moja", "boot", "brush"],
+              "prompt_mr": "मायाला मोजा दे.",
+              "prompt_phonetic": "Maya-laa mo-jaa day.",
+              "prompt_en": "Give the sock to Maya.",
+              "audio": "play_moja_maya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "title_mr": "नाश्ता करूया!",
+      "title_en": "Breakfast",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_pohe",
+          "type": "give",
+          "default_variant": "pohe_maya",
+          "variants": [
+            {
+              "id": "pohe_maya",
+              "item": "pohe",
+              "target": "maya",
+              "tray": ["pohe", "doodh", "brush"],
+              "prompt_mr": "मायाला पोहे दे.",
+              "prompt_phonetic": "Maya-laa po-hay day.",
+              "prompt_en": "Pass pohe to Maya.",
+              "audio": "play_pohe_maya"
+            },
+            {
+              "id": "pohe_leo",
+              "item": "pohe",
+              "target": "leo",
+              "tray": ["pohe", "doodh", "brush"],
+              "prompt_mr": "लिओला पोहे दे.",
+              "prompt_phonetic": "Leo-laa po-hay day.",
+              "prompt_en": "Pass pohe to Leo.",
+              "audio": "play_pohe_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_doodh",
+          "type": "give",
+          "default_variant": "doodh_leo",
+          "variants": [
+            {
+              "id": "doodh_leo",
+              "item": "doodh",
+              "target": "leo",
+              "tray": ["doodh", "pohe", "daptar"],
+              "prompt_mr": "लिओला दूध दे.",
+              "prompt_phonetic": "Leo-laa doodh day.",
+              "prompt_en": "Pass milk to Leo.",
+              "audio": "play_doodh_leo"
+            },
+            {
+              "id": "doodh_maya",
+              "item": "doodh",
+              "target": "maya",
+              "tray": ["doodh", "pohe", "daptar"],
+              "prompt_mr": "मायाला दूध दे.",
+              "prompt_phonetic": "Maya-laa doodh day.",
+              "prompt_en": "Pass milk to Maya.",
+              "audio": "play_doodh_maya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title_mr": "शाळेला चला!",
+      "title_en": "Ready for School",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_daptar",
+          "type": "give",
+          "default_variant": "daptar_maya",
+          "variants": [
+            {
+              "id": "daptar_maya",
+              "item": "daptar",
+              "target": "maya",
+              "tray": ["daptar", "boot", "pohe"],
+              "prompt_mr": "मायाला दप्तर दे.",
+              "prompt_phonetic": "Maya-laa dap-tar day.",
+              "prompt_en": "Give the school bag to Maya.",
+              "audio": "play_daptar_maya"
+            },
+            {
+              "id": "daptar_leo",
+              "item": "daptar",
+              "target": "leo",
+              "tray": ["daptar", "boot", "pohe"],
+              "prompt_mr": "लिओला दप्तर दे.",
+              "prompt_phonetic": "Leo-laa dap-tar day.",
+              "prompt_en": "Give the school bag to Leo.",
+              "audio": "play_daptar_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_pull_duck",
+          "type": "pull",
+          "default_variant": "pull_duck",
+          "variants": [
+            {
+              "id": "pull_duck",
+              "target": "duck",
+              "prompt_mr": "दप्तरातून बदक बाहेर काढ!",
+              "prompt_phonetic": "dap-ta-raa-toon ba-dak baa-her kaadh!",
+              "prompt_en": "Pull Duck out of the school bag!",
+              "audio": "play_pull_duck"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "brush",
+      "title_mr": "ब्रश",
+      "title_phonetic": "brush",
+      "title_en": "Toothbrush",
+      "img": "assets/play/item_brush.jpg",
+      "audio": "play_word_brush",
+      "note_mr": "चमकणारे दात!",
+      "note_en": "Sparkly clean teeth!"
+    },
+    {
+      "id": "doodh",
+      "title_mr": "दूध",
+      "title_phonetic": "doodh",
+      "title_en": "Milk Cup",
+      "img": "assets/vocab_cards/card_07a_doodh.jpg",
+      "audio": "mr_07_doodh",
+      "note_mr": "गरम गरम दूध!",
+      "note_en": "Warm morning milk!"
+    },
+    {
+      "id": "pohe",
+      "title_mr": "पोहे",
+      "title_phonetic": "po-hay",
+      "title_en": "Pohe Bowl",
+      "img": "assets/vocab_cards/card_06a_pohe.jpg",
+      "audio": "mr_06_pohe",
+      "note_mr": "चविष्ट नाश्ता!",
+      "note_en": "Yummy breakfast!"
+    },
+    {
+      "id": "daptar",
+      "title_mr": "दप्तर",
+      "title_phonetic": "dap-tar",
+      "title_en": "School Bag",
+      "img": "assets/vocab_cards/card_09a_daptar.jpg",
+      "audio": "mr_09_daptar",
+      "note_mr": "शाळेसाठी तयार!",
+      "note_en": "Ready for school!"
+    },
+    {
+      "id": "moja",
+      "title_mr": "मोजा",
+      "title_phonetic": "mo-jaa",
+      "title_en": "Cozy Sock",
+      "img": "assets/vocab_cards/card_04b_moja.jpg",
+      "audio": "mr_04_moja",
+      "note_mr": "मऊ मऊ मोजा!",
+      "note_en": "Soft cozy sock!"
+    },
+    {
+      "id": "duck",
+      "title_mr": "बदक",
+      "title_phonetic": "ba-dak",
+      "title_en": "Little Duck",
+      "img": "assets/play/char_duck_awake.jpg",
+      "audio": "play_thanks_duck",
+      "note_mr": "क्वॅक! शाळेत चलूया?",
+      "note_en": "Quack! Coming to school?"
+    }
+  ]
+}

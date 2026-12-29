@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=3.8.0" />
+  <link rel="stylesheet" href="styles.css?v=3.9.0" />
 </head>
 <body>
   <div class="paper-shell">
@@ -48,12 +48,13 @@
       </div>
     </header>
 
-    <!-- 1-Tap In-Book 4-Mode Switcher (Words | Story | Quiz | Script) -->
+    <!-- 1-Tap In-Book Mode Switcher (Words | Story | Quiz | Script | optional Play) -->
     <nav id="book-mode-bar" class="book-mode-bar hidden" role="tablist" aria-label="Switch learning mode">
       <button class="mode-tab-btn" data-mode="vocab" type="button" role="tab" aria-selected="false">Words</button>
       <button class="mode-tab-btn" data-mode="readaloud" type="button" role="tab" aria-selected="false">Story</button>
       <button class="mode-tab-btn" data-mode="story" type="button" role="tab" aria-selected="false">Quiz</button>
       <button class="mode-tab-btn" data-mode="script" type="button" role="tab" aria-selected="false">Script</button>
+      <button id="mode-tab-play" class="mode-tab-btn hidden" data-mode="play" type="button" role="tab" aria-selected="false">Play</button>
     </nav>
 
     <main class="app-main">
@@ -135,6 +136,10 @@
                 <button id="hub-btn-script" class="hub-opt-btn hub-opt-script" type="button">
                   <span class="hub-opt-title">Script</span>
                   <span id="hub-script-sub" class="hub-opt-sub">Letters, Mixer &amp; Words</span>
+                </button>
+                <button id="hub-btn-play" class="hub-opt-btn hub-opt-play hidden" type="button">
+                  <span class="hub-opt-title">Play</span>
+                  <span class="hub-opt-sub">Morning Helper &middot; सकाळची मदत</span>
                 </button>
               </div>
             </div>
@@ -528,6 +533,11 @@
         </div>
       </section>
 
+      <!-- ==================== VIEW 3C: CALM MINI-GAME (PLAY) ==================== -->
+      <section id="view-play" class="view hidden" aria-label="Morning Helper Game">
+        <div id="play-stage" class="play-stage"></div>
+      </section>
+
       <!-- ==================== VIEW 4: COMPLETION ==================== -->
       <section id="view-complete" class="view hidden" aria-labelledby="complete-heading">
         <div class="complete-card">
@@ -617,7 +627,8 @@
   <!-- Dedicated printable keepsake postcard surface (hidden on screen, sole output in @media print) -->
   <div id="postcard-print-sheet" class="postcard-print-sheet" aria-hidden="true"></div>
 
-  <script src="journey.js?v=3.8.0"></script>
-  <script src="app.js?v=3.8.0"></script>
+  <script src="journey.js?v=3.9.0"></script>
+  <script src="play.js?v=3.9.0"></script>
+  <script src="app.js?v=3.9.0"></script>
 </body>
 </html>

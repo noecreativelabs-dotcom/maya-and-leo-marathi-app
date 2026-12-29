@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.8.0"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.9.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -1128,6 +1128,9 @@
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.stopAudio === "function") {
       window.MayaLeoJourney.stopAudio();
     }
+    if (window.MayaLeoPlay && typeof window.MayaLeoPlay.stopAudio === "function") {
+      window.MayaLeoPlay.stopAudio();
+    }
   }
 
   function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, onProgressCallback, opts) {
@@ -1326,9 +1329,15 @@
     const isStandaloneScript =
       state.scriptOrigin === "home" && (viewName === "script" || (viewName === "story" && state.quizLevel === "3"));
     const inBookMode =
-      !isStandaloneScript && Boolean(state.bookData) && ["vocab", "script", "story", "readaloud"].includes(viewName);
+      !isStandaloneScript && Boolean(state.bookData) && ["vocab", "script", "story", "readaloud", "play"].includes(viewName);
+    const hasPlayGame = Boolean(state.activeLessonMeta && state.activeLessonMeta.game_path);
+    const playTab = document.getElementById("mode-tab-play");
+    if (playTab) {
+      playTab.classList.toggle("hidden", !hasPlayGame);
+    }
     if (modeBar) {
       modeBar.classList.toggle("hidden", !inBookMode);
+      modeBar.classList.toggle("has-play-tab", hasPlayGame);
       modeBar.querySelectorAll(".mode-tab-btn").forEach((btn) => {
         const active = btn.dataset.mode === viewName;
         btn.classList.toggle("active", active);
@@ -1466,6 +1475,9 @@
     if (viewName !== "readaloud" && state.readaloudFullscreen) {
       exitReadaloudFullscreen();
     }
+    if (viewName !== "play" && window.MayaLeoPlay && typeof window.MayaLeoPlay.close === "function") {
+      window.MayaLeoPlay.close();
+    }
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.closePostcardModal === "function") {
       window.MayaLeoJourney.closePostcardModal();
     }
@@ -1481,7 +1493,7 @@
     stopPractice("all");
     stopAudio();
     state.view = viewName;
-    ["library", "book-hub", "vocab", "script", "story", "readaloud", "complete"].forEach((v) => {
+    ["library", "book-hub", "vocab", "script", "story", "readaloud", "play", "complete"].forEach((v) => {
       const el = document.getElementById(`view-${v}`);
       if (!el) return;
       el.classList.toggle("hidden", v !== viewName);
@@ -1490,6 +1502,28 @@
     syncModeBar(viewName);
     syncWakeLock();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openPlayGame() {
+    const lesson = state.activeLessonMeta;
+    if (!lesson || !lesson.game_path || !window.MayaLeoPlay || typeof window.MayaLeoPlay.open !== "function") {
+      return;
+    }
+    setView("play");
+    window.MayaLeoPlay.open({
+      lesson,
+      assetBase: state.assetBase,
+      appVersion: APP_ASSET_VER,
+      isSoundOn: () => state.voiceOn,
+      getDisplayPrefs: () => ({
+        showPhonetic: state.showPhonetic,
+        showEnglish: state.showEnglish,
+      }),
+      stopMainAudio: () => stopAppAudioOnly(),
+      onBackToBook: () => {
+        if (state.activeLessonMeta) openBookHub(state.activeLessonMeta);
+      },
+    });
   }
 
   async function openBookHub(lesson) {
@@ -1522,6 +1556,10 @@
       const sl = getAvailableScriptLessons().find((x) => x.id === pairedId);
       const labelPrefix = sl && sl.paired_book_id === lesson.id ? "Lesson" : "Practice Lesson";
       scriptSubEl.textContent = sl ? `${labelPrefix} ${sl.lesson_number} · ${(sl.summary_letters || []).join(" ")}` : "Letters, Mixer & Words";
+    }
+    const hubPlayBtn = document.getElementById("hub-btn-play");
+    if (hubPlayBtn) {
+      hubPlayBtn.classList.toggle("hidden", !lesson.game_path);
     }
     setView("book-hub");
   }
@@ -4487,7 +4525,7 @@
       });
     });
 
-    // 1-tap in-book 4-mode switcher (Words | Story | Quiz | Script)
+    // 1-tap in-book mode switcher (Words | Story | Quiz | Script | optional Play)
     document.querySelectorAll("#book-mode-bar .mode-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!state.bookData) return;
@@ -4503,6 +4541,8 @@
           openLevelPicker("quiz");
         } else if (target === "script") {
           openScriptLesson(pickPairedScriptForBook(state.activeLessonMeta.id), "book", "letters");
+        } else if (target === "play") {
+          openPlayGame();
         }
       });
     });
@@ -4633,6 +4673,7 @@
     const togglePh = document.getElementById("toggle-phonetic");
     togglePh.addEventListener("click", () => {
       state.showPhonetic = !state.showPhonetic;
+      document.body.classList.toggle("hide-phonetic", !state.showPhonetic);
       togglePh.classList.toggle("active", state.showPhonetic);
       togglePh.setAttribute("aria-pressed", String(state.showPhonetic));
       refreshCurrentView();
@@ -4641,6 +4682,7 @@
     const toggleEn = document.getElementById("toggle-english");
     toggleEn.addEventListener("click", () => {
       state.showEnglish = !state.showEnglish;
+      document.body.classList.toggle("hide-english", !state.showEnglish);
       toggleEn.classList.toggle("active", state.showEnglish);
       toggleEn.setAttribute("aria-pressed", String(state.showEnglish));
       refreshCurrentView();
@@ -4660,6 +4702,9 @@
       toggleSound.innerHTML = state.voiceOn
         ? '<span class="icon-vol" aria-hidden="true">&#128266;</span><span class="lbl-full"> Voice</span>'
         : '<span class="icon-vol" aria-hidden="true">&#128263;</span><span class="lbl-full"> Muted</span>';
+      if (window.MayaLeoPlay && typeof window.MayaLeoPlay.refreshDisplayPrefs === "function") {
+        window.MayaLeoPlay.refreshDisplayPrefs();
+      }
     });
 
     // Stage 1 controls
@@ -5140,6 +5185,13 @@
         openScriptLesson(pickPairedScriptForBook(state.activeLessonMeta.id), "book", "letters");
       });
     }
+    const hubPlay = document.getElementById("hub-btn-play");
+    if (hubPlay) {
+      hubPlay.addEventListener("click", () => {
+        if (!state.activeLessonMeta || !state.activeLessonMeta.game_path) return;
+        openPlayGame();
+      });
+    }
 
     // Calm keyboard navigation
     document.addEventListener("keydown", (ev) => {
@@ -5177,11 +5229,16 @@
   }
 
   function refreshCurrentView() {
+    document.body.classList.toggle("hide-phonetic", !state.showPhonetic);
+    document.body.classList.toggle("hide-english", !state.showEnglish);
     if (state.view === "vocab") renderVocabCard(false, false, { preserveSide: true });
     else if (state.view === "script") renderScriptView(false);
     else if (state.view === "story") renderStoryPage(false);
     else if (state.view === "readaloud") renderReadaloudPage(false);
     else if (state.view === "complete") renderComplete({ ...(state.lastCompleteSummary || {}), isRerender: true });
+    if (window.MayaLeoPlay && typeof window.MayaLeoPlay.refreshDisplayPrefs === "function") {
+      window.MayaLeoPlay.refreshDisplayPrefs();
+    }
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.refreshDisplayPrefs === "function") {
       window.MayaLeoJourney.refreshDisplayPrefs();
     }
