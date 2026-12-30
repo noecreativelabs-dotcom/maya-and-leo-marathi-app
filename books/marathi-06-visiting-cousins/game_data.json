@@ -1,0 +1,567 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-06-visiting-cousins",
+  "title_mr": "मामाच्या घरची मदत!",
+  "title_phonetic": "maa-maa-chyaa ghar-chee ma-dat!",
+  "title_en": "At Mama's House Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck enjoy their day at Mama's house!",
+  "shelf_title_mr": "मामाच्या घरचे शेल्फ",
+  "shelf_title_en": "Mama's House Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "vimaan": {
+      "img": "assets/vocab_cards/card_01_vimaan.jpg",
+      "mr": "विमान",
+      "phonetic": "vi-maan",
+      "en": "Airplane",
+      "audio": "mr_01_vimaan"
+    },
+    "jhari": {
+      "img": "assets/vocab_cards/card_03_jhari.jpg",
+      "mr": "झारी",
+      "phonetic": "jhaa-ree",
+      "en": "Watering Can",
+      "audio": "mr_03_jhari"
+    },
+    "aarsa": {
+      "img": "assets/vocab_cards/card_04_aarsa.jpg",
+      "mr": "आरसा",
+      "phonetic": "aar-saa",
+      "en": "Mirror",
+      "audio": "mr_04_aarsa"
+    },
+    "fase": {
+      "img": "assets/vocab_cards/card_07_fase.jpg",
+      "mr": "फासे",
+      "phonetic": "faa-say",
+      "en": "Dice",
+      "audio": "mr_07_fase"
+    },
+    "cake": {
+      "img": "assets/vocab_cards/card_08_cake.jpg",
+      "mr": "केक",
+      "phonetic": "cake",
+      "en": "Cake",
+      "audio": "mr_08_cake"
+    },
+    "aaggaadi": {
+      "img": "assets/vocab_cards/card_09_aaggaadi.jpg",
+      "mr": "आगगाडी",
+      "phonetic": "aag-gaa-dee",
+      "en": "Toy Train",
+      "audio": "mr_09_aaggaadi"
+    }
+  },
+  "pull_scene": {
+    "daptar_duck_img": "assets/play/scene_duck_flour.jpg",
+    "daptar_open_img": "assets/vocab_cards/card_08_peeth.jpg",
+    "duck_img": "assets/play/char_duck_awake.jpg"
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_mama_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! मामाच्या घरी खूप मजा आली!",
+    "morning_done_en": "You helped so well! We had so much fun at Mama's house!",
+    "shelf_title_mr": "मामाच्या घरचे शेल्फ",
+    "shelf_title_en": "Mama's House Shelf"
+  },
+  "chapters": [
+    {
+      "id": "baag_jhari",
+      "title_mr": "बाग आणि झारी!",
+      "title_en": "Garden & Watering Can",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_jhari_give",
+          "type": "give",
+          "default_variant": "jhari_leo",
+          "variants": [
+            {
+              "id": "jhari_leo",
+              "item": "jhari",
+              "target": "leo",
+              "tray": ["jhari", "aarsa", "vimaan"],
+              "prompt_mr": "लिओला झारी दे.",
+              "prompt_phonetic": "Leo-laa jhaa-ree day.",
+              "prompt_en": "Give the watering can to Leo.",
+              "audio": "play_jhari_leo"
+            },
+            {
+              "id": "jhari_maya",
+              "item": "jhari",
+              "target": "maya",
+              "tray": ["jhari", "aarsa", "vimaan"],
+              "prompt_mr": "मायाला झारी दे.",
+              "prompt_phonetic": "Maya-laa jhaa-ree day.",
+              "prompt_en": "Give the watering can to Maya.",
+              "audio": "play_jhari_maya"
+            },
+            {
+              "id": "jhari_duck",
+              "item": "jhari",
+              "target": "duck",
+              "tray": ["jhari", "aarsa", "vimaan"],
+              "prompt_mr": "बदकाला झारी दे.",
+              "prompt_phonetic": "bad-kaa-laa jhaa-ree day.",
+              "prompt_en": "Give the watering can to Duck.",
+              "audio": "play_jhari_duck"
+            },
+            {
+              "id": "vimaan_maya",
+              "item": "vimaan",
+              "target": "maya",
+              "tray": ["vimaan", "jhari", "fase"],
+              "prompt_mr": "मायाला विमान दे.",
+              "prompt_phonetic": "Maya-laa vi-maan day.",
+              "prompt_en": "Give the airplane to Maya.",
+              "audio": "play_vimaan_maya"
+            },
+            {
+              "id": "vimaan_leo",
+              "item": "vimaan",
+              "target": "leo",
+              "tray": ["vimaan", "jhari", "fase"],
+              "prompt_mr": "लिओला विमान दे.",
+              "prompt_phonetic": "Leo-laa vi-maan day.",
+              "prompt_en": "Give the airplane to Leo.",
+              "audio": "play_vimaan_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_water_plant",
+          "type": "action",
+          "default_variant": "water_plant",
+          "variants": [
+            {
+              "id": "water_plant",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_03_rop.jpg",
+              "after_img": "assets/play/scene_rop_watered.jpg",
+              "before_alt": "Young leafy green garden plant in a terracotta clay pot waiting for water",
+              "after_alt": "Lush watered green potted plant with tiny buds and sparkling water drops from the sage-green watering can",
+              "hint_en": "Tap twice gently to water the plant",
+              "success_mr": "वाह! रोप छान ताजं झालं!",
+              "success_en": "Yay! The plant looks so fresh!",
+              "success_audio": "play_water_plant_ok",
+              "prompt_mr": "रोपाला पाणी घाल!",
+              "prompt_phonetic": "ro-paa-laa paa-nee ghaal!",
+              "prompt_en": "Water the plant!",
+              "audio": "play_water_plant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aarsa_piano",
+      "title_mr": "आरसा आणि पियानो!",
+      "title_en": "Mirror & Piano",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_aarsa_give",
+          "type": "give",
+          "default_variant": "aarsa_duck",
+          "variants": [
+            {
+              "id": "aarsa_duck",
+              "item": "aarsa",
+              "target": "duck",
+              "tray": ["aarsa", "jhari", "fase"],
+              "prompt_mr": "बदकाला आरसा दे.",
+              "prompt_phonetic": "bad-kaa-laa aar-saa day.",
+              "prompt_en": "Give the mirror to Duck.",
+              "audio": "play_aarsa_duck"
+            },
+            {
+              "id": "aarsa_maya",
+              "item": "aarsa",
+              "target": "maya",
+              "tray": ["aarsa", "jhari", "fase"],
+              "prompt_mr": "मायाला आरसा दे.",
+              "prompt_phonetic": "Maya-laa aar-saa day.",
+              "prompt_en": "Give the mirror to Maya.",
+              "audio": "play_aarsa_maya"
+            },
+            {
+              "id": "aarsa_leo",
+              "item": "aarsa",
+              "target": "leo",
+              "tray": ["aarsa", "jhari", "fase"],
+              "prompt_mr": "लिओला आरसा दे.",
+              "prompt_phonetic": "Leo-laa aar-saa day.",
+              "prompt_en": "Give the mirror to Leo.",
+              "audio": "play_aarsa_leo"
+            },
+            {
+              "id": "vimaan_duck",
+              "item": "vimaan",
+              "target": "duck",
+              "tray": ["vimaan", "aarsa", "aaggaadi"],
+              "prompt_mr": "बदकाला विमान दे.",
+              "prompt_phonetic": "bad-kaa-laa vi-maan day.",
+              "prompt_en": "Give the airplane to Duck.",
+              "audio": "play_vimaan_duck"
+            },
+            {
+              "id": "jhari_maya_ch2",
+              "item": "jhari",
+              "target": "maya",
+              "tray": ["jhari", "aarsa", "cake"],
+              "prompt_mr": "मायाला झारी दे.",
+              "prompt_phonetic": "Maya-laa jhaa-ree day.",
+              "prompt_en": "Give the watering can to Maya.",
+              "audio": "play_jhari_maya"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_play_piano",
+          "type": "action",
+          "default_variant": "play_piano",
+          "variants": [
+            {
+              "id": "play_piano",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_05_piano.jpg",
+              "after_img": "assets/play/scene_piano_music.jpg",
+              "before_alt": "Warm honey-oak upright wooden piano and bench ready for music",
+              "after_alt": "Silly Duck standing on the piano bench pressing a key as colorful musical notes float upward",
+              "hint_en": "Tap twice gently to play the piano",
+              "success_mr": "वाह! किती गोड संगीत!",
+              "success_en": "Yay! What sweet music!",
+              "success_audio": "play_piano_ok",
+              "prompt_mr": "पियानो वाजव!",
+              "prompt_phonetic": "piano vaaj-av!",
+              "prompt_en": "Play the piano!",
+              "audio": "play_play_piano"
+            },
+            {
+              "id": "clap_hands",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_06_naachane.jpg",
+              "after_img": "assets/vocab_cards/card_06_talya.jpg",
+              "before_alt": "Joyful Leo dancing happily to the music",
+              "after_alt": "Warm hands clapping cheerfully together with golden sparkles",
+              "hint_en": "Tap twice gently to clap along",
+              "success_mr": "वाह! मस्त टाळ्या!",
+              "success_en": "Yay! Wonderful clapping!",
+              "success_audio": "play_talya_ok",
+              "prompt_mr": "टाळ्या वाजव!",
+              "prompt_phonetic": "taa-lyaa vaaj-av!",
+              "prompt_en": "Clap your hands!",
+              "audio": "play_clap_hands"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "khel_peeth",
+      "title_mr": "खेळ आणि स्वयंपाकघर!",
+      "title_en": "Game & Kitchen",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_fase_give",
+          "type": "give",
+          "default_variant": "fase_maya",
+          "variants": [
+            {
+              "id": "fase_maya",
+              "item": "fase",
+              "target": "maya",
+              "tray": ["fase", "cake", "aarsa"],
+              "prompt_mr": "मायाला फासे दे.",
+              "prompt_phonetic": "Maya-laa faa-say day.",
+              "prompt_en": "Give the dice to Maya.",
+              "audio": "play_fase_maya"
+            },
+            {
+              "id": "fase_leo",
+              "item": "fase",
+              "target": "leo",
+              "tray": ["fase", "cake", "aarsa"],
+              "prompt_mr": "लिओला फासे दे.",
+              "prompt_phonetic": "Leo-laa faa-say day.",
+              "prompt_en": "Give the dice to Leo.",
+              "audio": "play_fase_leo"
+            },
+            {
+              "id": "fase_duck",
+              "item": "fase",
+              "target": "duck",
+              "tray": ["fase", "cake", "aarsa"],
+              "prompt_mr": "बदकाला फासे दे.",
+              "prompt_phonetic": "bad-kaa-laa faa-say day.",
+              "prompt_en": "Give the dice to Duck.",
+              "audio": "play_fase_duck"
+            },
+            {
+              "id": "aaggaadi_maya_ch3",
+              "item": "aaggaadi",
+              "target": "maya",
+              "tray": ["aaggaadi", "fase", "vimaan"],
+              "prompt_mr": "मायाला आगगाडी दे.",
+              "prompt_phonetic": "Maya-laa aag-gaa-dee day.",
+              "prompt_en": "Give the toy train to Maya.",
+              "audio": "play_aaggaadi_maya"
+            },
+            {
+              "id": "cake_duck_ch3",
+              "item": "cake",
+              "target": "duck",
+              "tray": ["cake", "fase", "jhari"],
+              "prompt_mr": "बदकाला केक दे.",
+              "prompt_phonetic": "bad-kaa-laa cake day.",
+              "prompt_en": "Give the cake to Duck.",
+              "audio": "play_cake_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_duck_flour_pull",
+          "type": "pull",
+          "default_variant": "pull_duck_flour",
+          "variants": [
+            {
+              "id": "pull_duck_flour",
+              "target": "duck",
+              "before_img": "assets/play/scene_duck_flour.jpg",
+              "after_left_img": "assets/vocab_cards/card_08_peeth.jpg",
+              "after_right_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Silly Duck in a tiny white chef hat sitting playfully inside a stoneware mixing bowl of white flour",
+              "after_left_alt": "Stoneware mixing bowl brimming with white baking flour",
+              "after_right_alt": "Happy Silly Duck popping out of the flour bowl",
+              "hint_en": "Pull up or tap gently to help Duck out",
+              "success_mr": "क्वॅक! चोचीला पीठ लागलं!",
+              "success_en": "Quack! Flour got on my beak!",
+              "success_audio": "play_flour_duck_ok",
+              "prompt_mr": "पिठातून बदकाला बाहेर काढ!",
+              "prompt_phonetic": "pi-thaa-toon bad-kaa-laa baa-hayr kaadh!",
+              "prompt_en": "Pull Duck out of the flour!",
+              "audio": "play_pull_flour"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cake_aaggaadi",
+      "title_mr": "केक आणि आगगाडी!",
+      "title_en": "Cake & Toy Train",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_cake_give",
+          "type": "give",
+          "default_variant": "cake_leo",
+          "variants": [
+            {
+              "id": "cake_leo",
+              "item": "cake",
+              "target": "leo",
+              "tray": ["cake", "aaggaadi", "fase"],
+              "prompt_mr": "लिओला केक दे.",
+              "prompt_phonetic": "Leo-laa cake day.",
+              "prompt_en": "Give the cake to Leo.",
+              "audio": "play_cake_leo"
+            },
+            {
+              "id": "cake_maya",
+              "item": "cake",
+              "target": "maya",
+              "tray": ["cake", "aaggaadi", "fase"],
+              "prompt_mr": "मायाला केक दे.",
+              "prompt_phonetic": "Maya-laa cake day.",
+              "prompt_en": "Give the cake to Maya.",
+              "audio": "play_cake_maya"
+            },
+            {
+              "id": "cake_duck",
+              "item": "cake",
+              "target": "duck",
+              "tray": ["cake", "aaggaadi", "fase"],
+              "prompt_mr": "बदकाला केक दे.",
+              "prompt_phonetic": "bad-kaa-laa cake day.",
+              "prompt_en": "Give the cake to Duck.",
+              "audio": "play_cake_duck"
+            },
+            {
+              "id": "aaggaadi_leo",
+              "item": "aaggaadi",
+              "target": "leo",
+              "tray": ["aaggaadi", "cake", "vimaan"],
+              "prompt_mr": "लिओला आगगाडी दे.",
+              "prompt_phonetic": "Leo-laa aag-gaa-dee day.",
+              "prompt_en": "Give the toy train to Leo.",
+              "audio": "play_aaggaadi_leo"
+            },
+            {
+              "id": "aaggaadi_duck",
+              "item": "aaggaadi",
+              "target": "duck",
+              "tray": ["aaggaadi", "cake", "vimaan"],
+              "prompt_mr": "बदकाला आगगाडी दे.",
+              "prompt_phonetic": "bad-kaa-laa aag-gaa-dee day.",
+              "prompt_en": "Give the toy train to Duck.",
+              "audio": "play_aaggaadi_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_train_finale",
+          "type": "action",
+          "default_variant": "run_train",
+          "variants": [
+            {
+              "id": "run_train",
+              "gesture": "swipe_or_tap",
+              "before_img": "assets/vocab_cards/card_09_aaggaadi.jpg",
+              "after_img": "assets/play/scene_train_go.jpg",
+              "before_alt": "Colorful painted wooden toy locomotive and two train cars on a curved wooden track",
+              "after_alt": "Wooden toy train chugging happily with fluffy white steam puffs while Silly Duck in polka-dot socks waves beside the track",
+              "hint_en": "Swipe or tap twice gently to run the train",
+              "success_mr": "झुक झुक! आगगाडी चालली!",
+              "success_en": "Chug chug! The train is going!",
+              "success_audio": "play_train_ok",
+              "prompt_mr": "छोटी आगगाडी चालव!",
+              "prompt_phonetic": "cho-tee aag-gaa-dee chaal-av!",
+              "prompt_en": "Run the little toy train!",
+              "audio": "play_run_train"
+            },
+            {
+              "id": "night_lights",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_10_gaadi.jpg",
+              "after_img": "assets/vocab_cards/card_10_dive.jpg",
+              "before_alt": "Mama's cozy sage-slate family car ready for an evening drive",
+              "after_alt": "Starry indigo night bridge with warm glowing golden streetlights",
+              "hint_en": "Tap twice gently to see the night lights",
+              "success_mr": "वाह! सुंदर दिवे चमकतायत!",
+              "success_en": "Yay! Pretty lights are shining!",
+              "success_audio": "play_lights_ok",
+              "prompt_mr": "रात्रीचे दिवे बघ!",
+              "prompt_phonetic": "raa-tree-chay di-vay bagh!",
+              "prompt_en": "Look at the night lights!",
+              "audio": "play_night_lights"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "vimaan",
+      "title_mr": "विमान",
+      "title_phonetic": "vi-maan",
+      "title_en": "Airplane",
+      "img": "assets/vocab_cards/card_01_vimaan.jpg",
+      "audio": "mr_01_vimaan",
+      "note_mr": "मामाच्या घरी नेणारे पांढरे विमान!",
+      "note_en": "The airplane flying to Mama's house!"
+    },
+    {
+      "id": "rop",
+      "title_mr": "रोप",
+      "title_phonetic": "rop",
+      "title_en": "Garden Plant",
+      "img": "assets/vocab_cards/card_03_rop.jpg",
+      "audio": "mr_03_rop",
+      "note_mr": "मामाच्या बागेतलं हिरवं छोटं रोप!",
+      "note_en": "The little green plant in Mama's garden!"
+    },
+    {
+      "id": "piano",
+      "title_mr": "पियानो",
+      "title_phonetic": "piano",
+      "title_en": "Piano",
+      "img": "assets/vocab_cards/card_05_piano.jpg",
+      "audio": "mr_05_piano",
+      "note_mr": "गोड सुरांचा लाकडी पियानो!",
+      "note_en": "The wooden piano full of sweet music!"
+    },
+    {
+      "id": "fase",
+      "title_mr": "फासे",
+      "title_phonetic": "faa-say",
+      "title_en": "Wooden Dice",
+      "img": "assets/vocab_cards/card_07_fase.jpg",
+      "audio": "mr_07_fase",
+      "note_mr": "सगळ्यांच्या खेळाचे लाकडी फासे!",
+      "note_en": "Wooden dice for the cousins' board game!"
+    },
+    {
+      "id": "cake",
+      "title_mr": "केक",
+      "title_phonetic": "cake",
+      "title_en": "Sweet Cake",
+      "img": "assets/vocab_cards/card_08_cake.jpg",
+      "audio": "mr_08_cake",
+      "note_mr": "मामीसोबत बनवलेला गोड केक!",
+      "note_en": "The sweet cake baked with Mami!"
+    },
+    {
+      "id": "aaggaadi",
+      "title_mr": "आगगाडी",
+      "title_phonetic": "aag-gaa-dee",
+      "title_en": "Toy Train",
+      "img": "assets/vocab_cards/card_09_aaggaadi.jpg",
+      "audio": "mr_09_aaggaadi",
+      "note_mr": "दुकानातून घेतलेली रंगीत आगगाडी!",
+      "note_en": "The colorful wooden toy train from the store!"
+    }
+  ]
+}

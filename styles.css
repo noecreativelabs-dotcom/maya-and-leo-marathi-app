@@ -6796,6 +6796,7 @@ body.hide-english .play-english {
   border: 1px solid rgba(200, 146, 50, 0.34);
   padding: 14px 16px 16px;
   box-shadow: var(--shadow-soft);
+  overflow-x: clip;
   transition: background 420ms var(--ease-calm), border-color 420ms var(--ease-calm);
 }
 

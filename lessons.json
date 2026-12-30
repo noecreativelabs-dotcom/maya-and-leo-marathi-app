@@ -1,5 +1,5 @@
 {
-  "app_version": "3.13.0",
+  "app_version": "3.14.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -95,6 +95,8 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-06-visiting-cousins/book_data.json",
+      "game_path": "books/marathi-06-visiting-cousins/game_data.json",
+      "game_subtitle": "At Mama's · मामाच्या घरची मदत",
       "asset_base": "books/marathi-06-visiting-cousins/",
       "cover_image": "books/marathi-06-visiting-cousins/assets/scenes/cover.jpg",
       "description": "Fly to Mama and Mami's house with Meera-tai and Rohan-dada—watering plants, braiding hair, piano, dancing, board games, cake baking, toy-train & funny-socks shopping, and a starry night drive!"
