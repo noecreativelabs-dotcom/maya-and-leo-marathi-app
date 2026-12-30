@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-03-at-school",
+  "title_mr": "शाळेतली मदत!",
+  "title_phonetic": "shaa-lay-ta-lee ma-dat!",
+  "title_en": "School Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck at school!",
+  "shelf_title_en": "School Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "sleepy_img": "assets/play/char_maya_awake.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "sleepy_img": "assets/play/char_leo_awake.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "sleepy_img": "assets/play/char_duck_awake.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "pustak": {
+      "img": "assets/vocab_cards/card_02_pustak.jpg",
+      "mr": "पुस्तक",
+      "phonetic": "poos-tak",
+      "en": "Book",
+      "audio": "mr_02_pustak"
+    },
+    "pencil": {
+      "img": "assets/vocab_cards/card_03_pencil.jpg",
+      "mr": "पेन्सिल",
+      "phonetic": "pencil",
+      "en": "Pencil",
+      "audio": "mr_03_pencil"
+    },
+    "thokle": {
+      "img": "assets/vocab_cards/card_05_thokle.jpg",
+      "mr": "ठोकळे",
+      "phonetic": "thok-lay",
+      "en": "Blocks",
+      "audio": "mr_05_thokle"
+    },
+    "daba": {
+      "img": "assets/vocab_cards/card_07_daba.jpg",
+      "mr": "डबा",
+      "phonetic": "da-baa",
+      "en": "Lunchbox",
+      "audio": "mr_07_daba"
+    },
+    "ladu": {
+      "img": "assets/play/item_ladu.jpg",
+      "mr": "लाडू",
+      "phonetic": "laa-doo",
+      "en": "Ladoo",
+      "audio": "mr_07_ladu"
+    },
+    "tara": {
+      "img": "assets/vocab_cards/card_10_tara.jpg",
+      "mr": "तारा",
+      "phonetic": "taa-raa",
+      "en": "Gold Star",
+      "audio": "mr_10_tara"
+    }
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_school_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! शाळेचा दिवस खूप छान गेला!",
+    "morning_done_en": "You helped so well! School day was wonderful!",
+    "shelf_title_mr": "शाळेचे शेल्फ",
+    "shelf_title_en": "School Shelf"
+  },
+  "chapters": [
+    {
+      "id": "classroom",
+      "title_mr": "वर्गात!",
+      "title_en": "In the Classroom",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_class_give",
+          "type": "give",
+          "default_variant": "pustak_maya",
+          "variants": [
+            {
+              "id": "pustak_maya",
+              "item": "pustak",
+              "target": "maya",
+              "tray": ["pustak", "pencil", "thokle"],
+              "prompt_mr": "मायाला पुस्तक दे.",
+              "prompt_phonetic": "Maya-laa poos-tak day.",
+              "prompt_en": "Give the book to Maya.",
+              "audio": "play_pustak_maya"
+            },
+            {
+              "id": "pustak_leo",
+              "item": "pustak",
+              "target": "leo",
+              "tray": ["pustak", "pencil", "thokle"],
+              "prompt_mr": "लिओला पुस्तक दे.",
+              "prompt_phonetic": "Leo-laa poos-tak day.",
+              "prompt_en": "Give the book to Leo.",
+              "audio": "play_pustak_leo"
+            },
+            {
+              "id": "pustak_duck",
+              "item": "pustak",
+              "target": "duck",
+              "tray": ["pustak", "pencil", "thokle"],
+              "prompt_mr": "बदकाला पुस्तक दे.",
+              "prompt_phonetic": "bad-kaa-laa poos-tak day.",
+              "prompt_en": "Give the book to Duck.",
+              "audio": "play_pustak_duck"
+            },
+            {
+              "id": "pencil_leo",
+              "item": "pencil",
+              "target": "leo",
+              "tray": ["pencil", "pustak", "daba"],
+              "prompt_mr": "लिओला पेन्सिल दे.",
+              "prompt_phonetic": "Leo-laa pencil day.",
+              "prompt_en": "Give the pencil to Leo.",
+              "audio": "play_pencil_leo"
+            },
+            {
+              "id": "pencil_maya",
+              "item": "pencil",
+              "target": "maya",
+              "tray": ["pencil", "pustak", "daba"],
+              "prompt_mr": "मायाला पेन्सिल दे.",
+              "prompt_phonetic": "Maya-laa pencil day.",
+              "prompt_en": "Give the pencil to Maya.",
+              "audio": "play_pencil_maya"
+            },
+            {
+              "id": "pencil_duck",
+              "item": "pencil",
+              "target": "duck",
+              "tray": ["pencil", "pustak", "daba"],
+              "prompt_mr": "बदकाला पेन्सिल दे.",
+              "prompt_phonetic": "bad-kaa-laa pencil day.",
+              "prompt_en": "Give the pencil to Duck.",
+              "audio": "play_pencil_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_flip_book",
+          "type": "action",
+          "default_variant": "flip_duck_book",
+          "variants": [
+            {
+              "id": "flip_duck_book",
+              "gesture": "swipe_or_tap",
+              "before_img": "assets/vocab_cards/card_02_ulte.jpg",
+              "after_img": "assets/play/scene_duck_book_right.jpg",
+              "before_alt": "Duck holding a book upside down",
+              "after_alt": "Happy Duck holding the book right-side up",
+              "hint_en": "Tap twice or swipe gently to flip",
+              "success_mr": "क्वॅक, धन्यवाद!",
+              "success_en": "Quack, thank you!",
+              "success_audio": "play_thanks_duck",
+              "prompt_mr": "बदकाचं पुस्तक सरळ कर!",
+              "prompt_phonetic": "bad-kaa-cha poos-tak sa-ral kar!",
+              "prompt_en": "Turn Duck's book right-side up!",
+              "audio": "play_flip_book"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fun",
+      "title_mr": "वर्गातली गंमत!",
+      "title_en": "Chalk & Music",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_wipe_chalk",
+          "type": "action",
+          "default_variant": "wipe_duck_chalk",
+          "variants": [
+            {
+              "id": "wipe_duck_chalk",
+              "gesture": "swipe_or_tap",
+              "before_img": "assets/vocab_cards/card_03_khadu.jpg",
+              "after_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Duck with white chalk dust on its beak",
+              "after_alt": "Clean happy Duck",
+              "hint_en": "Tap twice or swipe gently to wipe",
+              "success_mr": "क्वॅक, धन्यवाद!",
+              "success_en": "Quack, thank you!",
+              "success_audio": "play_thanks_duck",
+              "prompt_mr": "बदकावरचा खडू पुस!",
+              "prompt_phonetic": "bad-kaa-var-chaa kha-doo poos!",
+              "prompt_en": "Wipe the chalk off Duck!",
+              "audio": "play_wipe_chalk"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_play_drum",
+          "type": "action",
+          "default_variant": "tap_school_drum",
+          "variants": [
+            {
+              "id": "tap_school_drum",
+              "gesture": "tap",
+              "before_img": "assets/play/scene_drum_ready.jpg",
+              "after_img": "assets/vocab_cards/card_06_dhol.jpg",
+              "before_alt": "Big round wooden classroom drum",
+              "after_alt": "Duck joyfully playing the big drum",
+              "hint_en": "Tap twice gently to play",
+              "success_mr": "ढम ढम! मस्त ताल!",
+              "success_en": "Dum-dum! Great beat!",
+              "success_audio": "play_drum_ok",
+              "prompt_mr": "मोठा ढोल वाजव!",
+              "prompt_phonetic": "mo-thaa dhol vaa-jav!",
+              "prompt_en": "Play the big drum!",
+              "audio": "play_tap_drum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "title_mr": "खेळ आणि खाऊ!",
+      "title_en": "Blocks & Snack",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_blocks_give",
+          "type": "give",
+          "default_variant": "thokle_leo",
+          "variants": [
+            {
+              "id": "thokle_leo",
+              "item": "thokle",
+              "target": "leo",
+              "tray": ["thokle", "pustak", "daba"],
+              "prompt_mr": "लिओला ठोकळे दे.",
+              "prompt_phonetic": "Leo-laa thok-lay day.",
+              "prompt_en": "Give the blocks to Leo.",
+              "audio": "play_thokle_leo"
+            },
+            {
+              "id": "thokle_maya",
+              "item": "thokle",
+              "target": "maya",
+              "tray": ["thokle", "pustak", "daba"],
+              "prompt_mr": "मायाला ठोकळे दे.",
+              "prompt_phonetic": "Maya-laa thok-lay day.",
+              "prompt_en": "Give the blocks to Maya.",
+              "audio": "play_thokle_maya"
+            },
+            {
+              "id": "thokle_duck",
+              "item": "thokle",
+              "target": "duck",
+              "tray": ["thokle", "pustak", "daba"],
+              "prompt_mr": "बदकाला ठोकळे दे.",
+              "prompt_phonetic": "bad-kaa-laa thok-lay day.",
+              "prompt_en": "Give the blocks to Duck.",
+              "audio": "play_thokle_duck"
+            },
+            {
+              "id": "daba_maya",
+              "item": "daba",
+              "target": "maya",
+              "tray": ["daba", "pencil", "thokle"],
+              "prompt_mr": "मायाला डबा दे.",
+              "prompt_phonetic": "Maya-laa da-baa day.",
+              "prompt_en": "Give the lunchbox to Maya.",
+              "audio": "play_daba_maya"
+            },
+            {
+              "id": "daba_leo",
+              "item": "daba",
+              "target": "leo",
+              "tray": ["daba", "pencil", "thokle"],
+              "prompt_mr": "लिओला डबा दे.",
+              "prompt_phonetic": "Leo-laa da-baa day.",
+              "prompt_en": "Give the lunchbox to Leo.",
+              "audio": "play_daba_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_snack_give",
+          "type": "give",
+          "default_variant": "ladu_duck",
+          "variants": [
+            {
+              "id": "ladu_duck",
+              "item": "ladu",
+              "target": "duck",
+              "tray": ["ladu", "daba", "pencil"],
+              "prompt_mr": "बदकाला लाडू दे.",
+              "prompt_phonetic": "bad-kaa-laa laa-doo day.",
+              "prompt_en": "Give the ladoo to Duck.",
+              "audio": "play_ladu_duck"
+            },
+            {
+              "id": "ladu_maya",
+              "item": "ladu",
+              "target": "maya",
+              "tray": ["ladu", "daba", "pencil"],
+              "prompt_mr": "मायाला लाडू दे.",
+              "prompt_phonetic": "Maya-laa laa-doo day.",
+              "prompt_en": "Give the ladoo to Maya.",
+              "audio": "play_ladu_maya"
+            },
+            {
+              "id": "ladu_leo",
+              "item": "ladu",
+              "target": "leo",
+              "tray": ["ladu", "daba", "pencil"],
+              "prompt_mr": "लिओला लाडू दे.",
+              "prompt_phonetic": "Leo-laa laa-doo day.",
+              "prompt_en": "Give the ladoo to Leo.",
+              "audio": "play_ladu_leo"
+            },
+            {
+              "id": "daba_duck",
+              "item": "daba",
+              "target": "duck",
+              "tray": ["daba", "ladu", "pustak"],
+              "prompt_mr": "बदकाला डबा दे.",
+              "prompt_phonetic": "bad-kaa-laa da-baa day.",
+              "prompt_en": "Give the lunchbox to Duck.",
+              "audio": "play_daba_duck"
+            },
+            {
+              "id": "daba_maya_snack",
+              "item": "daba",
+              "target": "maya",
+              "tray": ["daba", "ladu", "pustak"],
+              "prompt_mr": "मायाला डबा दे.",
+              "prompt_phonetic": "Maya-laa da-baa day.",
+              "prompt_en": "Give the lunchbox to Maya.",
+              "audio": "play_daba_maya"
+            },
+            {
+              "id": "daba_leo_snack",
+              "item": "daba",
+              "target": "leo",
+              "tray": ["daba", "ladu", "pustak"],
+              "prompt_mr": "लिओला डबा दे.",
+              "prompt_phonetic": "Leo-laa da-baa day.",
+              "prompt_en": "Give the lunchbox to Leo.",
+              "audio": "play_daba_leo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "star",
+      "title_mr": "सोनेरी तारा!",
+      "title_en": "Gold Star Time",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_star_give",
+          "type": "give",
+          "default_variant": "tara_maya",
+          "variants": [
+            {
+              "id": "tara_maya",
+              "item": "tara",
+              "target": "maya",
+              "tray": ["tara", "pustak", "ladu"],
+              "prompt_mr": "मायाला तारा दे.",
+              "prompt_phonetic": "Maya-laa taa-raa day.",
+              "prompt_en": "Give the gold star to Maya.",
+              "audio": "play_tara_maya"
+            },
+            {
+              "id": "tara_leo",
+              "item": "tara",
+              "target": "leo",
+              "tray": ["tara", "pustak", "ladu"],
+              "prompt_mr": "लिओला तारा दे.",
+              "prompt_phonetic": "Leo-laa taa-raa day.",
+              "prompt_en": "Give the gold star to Leo.",
+              "audio": "play_tara_leo"
+            },
+            {
+              "id": "tara_duck",
+              "item": "tara",
+              "target": "duck",
+              "tray": ["tara", "pustak", "ladu"],
+              "prompt_mr": "बदकाला तारा दे.",
+              "prompt_phonetic": "bad-kaa-laa taa-raa day.",
+              "prompt_en": "Give the gold star to Duck.",
+              "audio": "play_tara_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_duck_star_finale",
+          "type": "action",
+          "default_variant": "star_on_duck",
+          "variants": [
+            {
+              "id": "star_on_duck",
+              "gesture": "tap",
+              "before_img": "assets/play/scene_duck_waiting_star.jpg",
+              "after_img": "assets/vocab_cards/card_10_khush.jpg",
+              "before_alt": "Duck waiting happily for a gold star",
+              "after_alt": "Proud happy Duck wearing a shiny gold star",
+              "hint_en": "Tap twice gently to stick the star",
+              "success_mr": "वाह! बदक खूप खूश झालं!",
+              "success_en": "Yay! Duck is so happy!",
+              "success_audio": "play_star_ok",
+              "prompt_mr": "बदकाला सोनेरी तारा लाव!",
+              "prompt_phonetic": "bad-kaa-laa so-nay-ree taa-raa laav!",
+              "prompt_en": "Put the gold star on Duck!",
+              "audio": "play_star_duck"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "pustak",
+      "title_mr": "पुस्तक",
+      "title_phonetic": "poos-tak",
+      "title_en": "Picture Book",
+      "img": "assets/vocab_cards/card_02_pustak.jpg",
+      "audio": "mr_02_pustak",
+      "note_mr": "गोष्टीचे छान पुस्तक!",
+      "note_en": "A lovely picture book!"
+    },
+    {
+      "id": "pencil",
+      "title_mr": "पेन्सिल",
+      "title_phonetic": "pencil",
+      "title_en": "Yellow Pencil",
+      "img": "assets/vocab_cards/card_03_pencil.jpg",
+      "audio": "mr_03_pencil",
+      "note_mr": "पिवळी छान पेन्सिल!",
+      "note_en": "A bright yellow pencil!"
+    },
+    {
+      "id": "thokle",
+      "title_mr": "ठोकळे",
+      "title_phonetic": "thok-lay",
+      "title_en": "Wooden Blocks",
+      "img": "assets/vocab_cards/card_05_thokle.jpg",
+      "audio": "mr_05_thokle",
+      "note_mr": "रंगीत लाकडी ठोकळे!",
+      "note_en": "Colorful wooden blocks!"
+    },
+    {
+      "id": "gaane",
+      "title_mr": "गाणे",
+      "title_phonetic": "gaa-nay",
+      "title_en": "Music Xylophone",
+      "img": "assets/vocab_cards/card_06_gaane.jpg",
+      "audio": "mr_06_gaane",
+      "note_mr": "गोड संगीताचे गाणे!",
+      "note_en": "A sweet musical song!"
+    },
+    {
+      "id": "daba",
+      "title_mr": "डबा",
+      "title_phonetic": "da-baa",
+      "title_en": "Lunchbox",
+      "img": "assets/vocab_cards/card_07_daba.jpg",
+      "audio": "mr_07_daba",
+      "note_mr": "खाऊचा छान डबा!",
+      "note_en": "A tidy snack lunchbox!"
+    },
+    {
+      "id": "tara",
+      "title_mr": "तारा",
+      "title_phonetic": "taa-raa",
+      "title_en": "Gold Star",
+      "img": "assets/vocab_cards/card_10_tara.jpg",
+      "audio": "mr_10_tara",
+      "note_mr": "चमकणारा सोनेरी तारा!",
+      "note_en": "A gleaming gold star!"
+    }
+  ]
+}

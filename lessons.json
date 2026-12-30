@@ -1,5 +1,5 @@
 {
-  "app_version": "3.10.1",
+  "app_version": "3.11.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -47,6 +47,8 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-03-at-school/book_data.json",
+      "game_path": "books/marathi-03-at-school/game_data.json",
+      "game_subtitle": "School Helper · शाळेतली मदत",
       "asset_base": "books/marathi-03-at-school/",
       "cover_image": "books/marathi-03-at-school/assets/scenes/cover.jpg",
       "description": "Classroom desks, upside-down books, chalk clouds, tall blocks, drum music, golden ladoos, playground fun, and gold stars!"
