@@ -1201,9 +1201,10 @@
 
     if (autoPlayPrompt && playState.phase === "turn") {
       const turn = playState.turns[playState.turnIndex];
+      const scheduledIdx = playState.turnIndex;
       const replayBtn = stage.querySelector("[data-play-replay]");
       addTimer(() => {
-        if (playState.open && playState.phase === "turn") {
+        if (playState.open && playState.phase === "turn" && !playState.turnSolved && playState.turnIndex === scheduledIdx) {
           playClip(turn.variant.audio, { triggerEl: replayBtn, ...getTurnAssetOpts(turn) });
         }
       }, 160);

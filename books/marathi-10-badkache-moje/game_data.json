@@ -1,0 +1,676 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-10-badkache-moje",
+  "title_mr": "मोज्यांची मदत!",
+  "title_phonetic": "mo-jyaan-chee ma-dat!",
+  "title_en": "Sock Hunt Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck hunt for the flower socks!",
+  "shelf_title_mr": "मोज्यांचे शेल्फ",
+  "shelf_title_en": "Cozy Socks Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "bhing": {
+      "img": "assets/play/item_bhing.jpg",
+      "mr": "भिंग",
+      "phonetic": "bhin-ga",
+      "en": "Magnifying Glass",
+      "audio": "play_item_bhing"
+    },
+    "topi": {
+      "img": "assets/play/item_topi.jpg",
+      "mr": "टोपी",
+      "phonetic": "to-pee",
+      "en": "Detective Cap",
+      "audio": "play_item_topi"
+    },
+    "topli": {
+      "img": "assets/play/item_topli.jpg",
+      "mr": "टोपली",
+      "phonetic": "to-pa-lee",
+      "en": "Cozy Basket",
+      "audio": "play_item_topli"
+    },
+    "moje": {
+      "img": "assets/play/item_moje.jpg",
+      "mr": "मोजे",
+      "phonetic": "mo-jay",
+      "en": "Flower Socks",
+      "audio": "play_item_moje"
+    }
+  },
+  "pull_scene": {
+    "daptar_duck_img": "assets/play/scene_drawer_closed.jpg",
+    "daptar_open_img": "assets/vocab_cards/card_10_kaadhane.jpg",
+    "duck_img": "assets/vocab_cards/card_10_saapadane.jpg"
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_socks_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! बदकाचे फुलांचे मोजे सापडले!",
+    "morning_done_en": "You helped so well! Duck's flower socks are found!",
+    "shelf_title_mr": "मोज्यांचे शेल्फ",
+    "shelf_title_en": "Cozy Socks Shelf"
+  },
+  "chapters": [
+    {
+      "id": "thandi_shodh",
+      "title_mr": "थंडी आणि शोध!",
+      "title_en": "Chilly Day & Search",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_bhing_give",
+          "type": "give",
+          "default_variant": "bhing_maya",
+          "variants": [
+            {
+              "id": "bhing_maya",
+              "item": "bhing",
+              "target": "maya",
+              "tray": [
+                "bhing",
+                "topi",
+                "topli"
+              ],
+              "prompt_mr": "मायाला भिंग दे.",
+              "prompt_phonetic": "Maya-laa bhin-ga day.",
+              "prompt_en": "Give the magnifying glass to Maya.",
+              "audio": "play_bhing_maya"
+            },
+            {
+              "id": "bhing_leo",
+              "item": "bhing",
+              "target": "leo",
+              "tray": [
+                "bhing",
+                "topi",
+                "topli"
+              ],
+              "prompt_mr": "लिओला भिंग दे.",
+              "prompt_phonetic": "Leo-laa bhin-ga day.",
+              "prompt_en": "Give the magnifying glass to Leo.",
+              "audio": "play_bhing_leo"
+            },
+            {
+              "id": "bhing_duck",
+              "item": "bhing",
+              "target": "duck",
+              "tray": [
+                "bhing",
+                "topi",
+                "topli"
+              ],
+              "prompt_mr": "बदकाला भिंग दे.",
+              "prompt_phonetic": "bad-kaa-laa bhin-ga day.",
+              "prompt_en": "Give the magnifying glass to Duck.",
+              "audio": "play_bhing_duck"
+            },
+            {
+              "id": "topi_maya_ch1",
+              "item": "topi",
+              "target": "maya",
+              "tray": [
+                "topi",
+                "bhing",
+                "moje"
+              ],
+              "prompt_mr": "मायाला टोपी दे.",
+              "prompt_phonetic": "Maya-laa to-pee day.",
+              "prompt_en": "Give the detective cap to Maya.",
+              "audio": "play_topi_maya"
+            },
+            {
+              "id": "moje_leo_ch1",
+              "item": "moje",
+              "target": "leo",
+              "tray": [
+                "moje",
+                "bhing",
+                "topli"
+              ],
+              "prompt_mr": "लिओला मोजे दे.",
+              "prompt_phonetic": "Leo-laa mo-jay day.",
+              "prompt_en": "Give the flower socks to Leo.",
+              "audio": "play_moje_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_curtain_peek",
+          "type": "action",
+          "default_variant": "pull_curtain",
+          "variants": [
+            {
+              "id": "pull_curtain",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "right",
+              "before_img": "assets/vocab_cards/card_06_odhane.jpg",
+              "after_img": "assets/vocab_cards/card_06_dokavane.jpg",
+              "before_alt": "Silly Duck tugging on a cream floral living-room window curtain",
+              "after_alt": "Leo peeking cheerfully out from behind the open cream curtain",
+              "hint_en": "Swipe right or tap to pull the curtain",
+              "success_mr": "अरे, पडद्यामागे लिओ डोकावतोय!",
+              "success_en": "Oh, Leo is peeking behind the curtain!",
+              "success_audio": "play_pull_curtain_ok",
+              "prompt_mr": "पडदा बाजूला ओढ!",
+              "prompt_phonetic": "pad-daa baa-joo-laa odh!",
+              "prompt_en": "Pull the curtain aside!",
+              "audio": "play_pull_curtain"
+            },
+            {
+              "id": "bend_look_under",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "down",
+              "before_img": "assets/vocab_cards/card_04_shodhane.jpg",
+              "after_img": "assets/vocab_cards/card_05_vaakane.jpg",
+              "before_alt": "Maya and Leo searching curiously beside the bedroom rug and toy basket",
+              "after_alt": "Maya bending neatly down to peek underneath the low wooden side table",
+              "hint_en": "Swipe down or tap to bend and look",
+              "success_mr": "छान शोधलंस! तिथे मोजे नाहीत.",
+              "success_en": "Great looking! No socks there.",
+              "success_audio": "play_bend_look_ok",
+              "prompt_mr": "टेबलाखाली वाकून बघ!",
+              "prompt_phonetic": "teb-laa-khaa-lee vaa-koon bagh!",
+              "prompt_en": "Bend down and look under the table!",
+              "audio": "play_bend_look"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gharbhar_shodh",
+      "title_mr": "घरभर शोध!",
+      "title_en": "House-Wide Hunt",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_topi_give",
+          "type": "give",
+          "default_variant": "topi_leo",
+          "variants": [
+            {
+              "id": "topi_leo",
+              "item": "topi",
+              "target": "leo",
+              "tray": [
+                "topi",
+                "bhing",
+                "topli"
+              ],
+              "prompt_mr": "लिओला टोपी दे.",
+              "prompt_phonetic": "Leo-laa to-pee day.",
+              "prompt_en": "Give the detective cap to Leo.",
+              "audio": "play_topi_leo"
+            },
+            {
+              "id": "topi_maya",
+              "item": "topi",
+              "target": "maya",
+              "tray": [
+                "topi",
+                "bhing",
+                "topli"
+              ],
+              "prompt_mr": "मायाला टोपी दे.",
+              "prompt_phonetic": "Maya-laa to-pee day.",
+              "prompt_en": "Give the detective cap to Maya.",
+              "audio": "play_topi_maya"
+            },
+            {
+              "id": "topi_duck",
+              "item": "topi",
+              "target": "duck",
+              "tray": [
+                "topi",
+                "bhing",
+                "topli"
+              ],
+              "prompt_mr": "बदकाला टोपी दे.",
+              "prompt_phonetic": "bad-kaa-laa to-pee day.",
+              "prompt_en": "Give the detective cap to Duck.",
+              "audio": "play_topi_duck"
+            },
+            {
+              "id": "bhing_leo_ch2",
+              "item": "bhing",
+              "target": "leo",
+              "tray": [
+                "bhing",
+                "topi",
+                "moje"
+              ],
+              "prompt_mr": "लिओला भिंग दे.",
+              "prompt_phonetic": "Leo-laa bhin-ga day.",
+              "prompt_en": "Give the magnifying glass to Leo.",
+              "audio": "play_bhing_leo"
+            },
+            {
+              "id": "topli_maya_ch2",
+              "item": "topli",
+              "target": "maya",
+              "tray": [
+                "topli",
+                "topi",
+                "bhing"
+              ],
+              "prompt_mr": "मायाला टोपली दे.",
+              "prompt_phonetic": "Maya-laa to-pa-lee day.",
+              "prompt_en": "Give the cozy basket to Maya.",
+              "audio": "play_topli_maya"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_duck_wall",
+          "type": "action",
+          "default_variant": "duck_climb_down",
+          "variants": [
+            {
+              "id": "duck_climb_down",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "down",
+              "before_img": "assets/vocab_cards/card_07_chadhane.jpg",
+              "after_img": "assets/vocab_cards/card_07_utarane.jpg",
+              "before_alt": "Silly Duck scrambling high up the hallway wall searching for socks",
+              "after_alt": "Silly Duck fluttering gently down onto the soft hallway rug",
+              "hint_en": "Swipe down or tap to bring Duck down",
+              "success_mr": "शाब्बास! बदक खाली उतरलं!",
+              "success_en": "Well done! Duck climbed down!",
+              "success_audio": "play_duck_down_ok",
+              "prompt_mr": "बदकाला खाली उतरव!",
+              "prompt_phonetic": "bad-kaa-laa khaa-lee oo-tar-av!",
+              "prompt_en": "Bring Duck safely down!",
+              "audio": "play_duck_down"
+            },
+            {
+              "id": "duck_flap_up",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "up",
+              "before_img": "assets/vocab_cards/card_08_raangane.jpg",
+              "after_img": "assets/vocab_cards/card_08_phadphadane.jpg",
+              "before_alt": "Silly Duck crawling low underneath a wooden table looking for socks",
+              "after_alt": "Silly Duck flapping both wings cheerfully upward on the rug",
+              "hint_en": "Swipe up or tap to flap Duck's wings",
+              "success_mr": "क्वॅक! मस्त पंख फडफडले!",
+              "success_en": "Quack! Fun wing flaps!",
+              "success_audio": "play_duck_flap_ok",
+              "prompt_mr": "बदकाचे पंख फडफडव!",
+              "prompt_phonetic": "bad-kaa-chay pan-kha phad-pha-dav!",
+              "prompt_en": "Flap Duck's wings!",
+              "audio": "play_duck_flap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawer_shodh",
+      "title_mr": "ड्रॉवरमध्ये काय?",
+      "title_en": "What's in the Drawer?",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_topli_give",
+          "type": "give",
+          "default_variant": "topli_duck",
+          "variants": [
+            {
+              "id": "topli_duck",
+              "item": "topli",
+              "target": "duck",
+              "tray": [
+                "topli",
+                "bhing",
+                "topi"
+              ],
+              "prompt_mr": "बदकाला टोपली दे.",
+              "prompt_phonetic": "bad-kaa-laa to-pa-lee day.",
+              "prompt_en": "Give the cozy basket to Duck.",
+              "audio": "play_topli_duck"
+            },
+            {
+              "id": "topli_maya",
+              "item": "topli",
+              "target": "maya",
+              "tray": [
+                "topli",
+                "bhing",
+                "topi"
+              ],
+              "prompt_mr": "मायाला टोपली दे.",
+              "prompt_phonetic": "Maya-laa to-pa-lee day.",
+              "prompt_en": "Give the cozy basket to Maya.",
+              "audio": "play_topli_maya"
+            },
+            {
+              "id": "topli_leo",
+              "item": "topli",
+              "target": "leo",
+              "tray": [
+                "topli",
+                "bhing",
+                "topi"
+              ],
+              "prompt_mr": "लिओला टोपली दे.",
+              "prompt_phonetic": "Leo-laa to-pa-lee day.",
+              "prompt_en": "Give the cozy basket to Leo.",
+              "audio": "play_topli_leo"
+            },
+            {
+              "id": "bhing_duck_ch3",
+              "item": "bhing",
+              "target": "duck",
+              "tray": [
+                "bhing",
+                "topli",
+                "moje"
+              ],
+              "prompt_mr": "बदकाला भिंग दे.",
+              "prompt_phonetic": "bad-kaa-laa bhin-ga day.",
+              "prompt_en": "Give the magnifying glass to Duck.",
+              "audio": "play_bhing_duck"
+            },
+            {
+              "id": "moje_maya_ch3",
+              "item": "moje",
+              "target": "maya",
+              "tray": [
+                "moje",
+                "topli",
+                "topi"
+              ],
+              "prompt_mr": "मायाला मोजे दे.",
+              "prompt_phonetic": "Maya-laa mo-jay day.",
+              "prompt_en": "Give the flower socks to Maya.",
+              "audio": "play_moje_maya"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_drawer_pull",
+          "type": "pull",
+          "default_variant": "pull_drawer_socks",
+          "variants": [
+            {
+              "id": "pull_drawer_socks",
+              "target": "duck",
+              "arrow_dir": "up",
+              "before_img": "assets/play/scene_drawer_closed.jpg",
+              "after_left_img": "assets/vocab_cards/card_10_kaadhane.jpg",
+              "after_right_img": "assets/vocab_cards/card_10_saapadane.jpg",
+              "before_alt": "Honey-wood bedroom drawer slightly ajar with a butter-cream flower sock peeking out",
+              "after_left_alt": "Hands lifting neatly folded flower socks from the open wooden drawer",
+              "after_right_alt": "Happy Silly Duck rejoicing beside the open drawer holding its flower socks",
+              "hint_en": "Pull up or tap to take out the socks",
+              "success_mr": "क्वॅक! फुलांचे मोजे सापडले!",
+              "success_en": "Quack! The flower socks are found!",
+              "success_audio": "play_pull_drawer_ok",
+              "prompt_mr": "ड्रॉवरमधून मोजे काढ!",
+              "prompt_phonetic": "dro-var-ma-dhoon mo-jay kaadh!",
+              "prompt_en": "Pull the socks out of the drawer!",
+              "audio": "play_pull_drawer"
+            },
+            {
+              "id": "duck_sit_bench",
+              "type": "action",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_09_phirane.jpg",
+              "after_img": "assets/vocab_cards/card_09_basane.jpg",
+              "before_alt": "Maya walking calmly through the cozy hallway checking each room",
+              "after_alt": "Leo and Silly Duck sitting happily together on the wooden hallway bench",
+              "hint_en": "Tap to sit and rest on the bench",
+              "success_mr": "छान! थोडा आराम झाला!",
+              "success_en": "Nice! A cozy little rest!",
+              "success_audio": "play_sit_bench_ok",
+              "prompt_mr": "बेंचवर थोडा आराम कर!",
+              "prompt_phonetic": "ben-cha-var tho-daa aa-raam kar!",
+              "prompt_en": "Take a little rest on the bench!",
+              "audio": "play_sit_bench"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moje_ghal",
+      "title_mr": "मोजे घालूया!",
+      "title_en": "Cozy Socks On!",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_moje_give",
+          "type": "give",
+          "default_variant": "moje_duck",
+          "variants": [
+            {
+              "id": "moje_duck",
+              "item": "moje",
+              "target": "duck",
+              "tray": [
+                "moje",
+                "bhing",
+                "topi"
+              ],
+              "prompt_mr": "बदकाला मोजे दे.",
+              "prompt_phonetic": "bad-kaa-laa mo-jay day.",
+              "prompt_en": "Give the flower socks to Duck.",
+              "audio": "play_moje_duck"
+            },
+            {
+              "id": "moje_maya",
+              "item": "moje",
+              "target": "maya",
+              "tray": [
+                "moje",
+                "bhing",
+                "topi"
+              ],
+              "prompt_mr": "मायाला मोजे दे.",
+              "prompt_phonetic": "Maya-laa mo-jay day.",
+              "prompt_en": "Give the flower socks to Maya.",
+              "audio": "play_moje_maya"
+            },
+            {
+              "id": "moje_leo",
+              "item": "moje",
+              "target": "leo",
+              "tray": [
+                "moje",
+                "bhing",
+                "topi"
+              ],
+              "prompt_mr": "लिओला मोजे दे.",
+              "prompt_phonetic": "Leo-laa mo-jay day.",
+              "prompt_en": "Give the flower socks to Leo.",
+              "audio": "play_moje_leo"
+            },
+            {
+              "id": "topli_leo_ch4",
+              "item": "topli",
+              "target": "leo",
+              "tray": [
+                "topli",
+                "moje",
+                "bhing"
+              ],
+              "prompt_mr": "लिओला टोपली दे.",
+              "prompt_phonetic": "Leo-laa to-pa-lee day.",
+              "prompt_en": "Give the cozy basket to Leo.",
+              "audio": "play_topli_leo"
+            },
+            {
+              "id": "topi_duck_ch4",
+              "item": "topi",
+              "target": "duck",
+              "tray": [
+                "topi",
+                "moje",
+                "topli"
+              ],
+              "prompt_mr": "बदकाला टोपी दे.",
+              "prompt_phonetic": "bad-kaa-laa to-pee day.",
+              "prompt_en": "Give the detective cap to Duck.",
+              "audio": "play_topi_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_socks_finale",
+          "type": "place",
+          "default_variant": "put_socks_on_duck",
+          "variants": [
+            {
+              "id": "put_socks_on_duck",
+              "before_img": "assets/vocab_cards/card_04_haravane.jpg",
+              "after_img": "assets/vocab_cards/card_03_dakhavane.jpg",
+              "before_alt": "Bare-footed Silly Duck standing beside its basket ready for warm flower socks",
+              "after_alt": "Happy Silly Duck proudly wearing its butter-cream 3-D flower woolen socks",
+              "hint_en": "Drag socks to Duck, or tap both",
+              "success_mr": "क्वॅक! गरम मोजे घातले! खूप छान!",
+              "success_en": "Quack! Warm socks are on! So nice!",
+              "success_audio": "play_put_socks_ok",
+              "prompt_mr": "बदकाला मोजे घाल!",
+              "prompt_phonetic": "bad-kaa-laa mo-jay ghaal!",
+              "prompt_en": "Put the flower socks on Duck!",
+              "audio": "play_put_socks",
+              "object_img": "assets/play/item_moje.jpg",
+              "object_mr": "मोजे",
+              "object_en": "Flower Socks"
+            },
+            {
+              "id": "duck_sleep_socks",
+              "type": "place",
+              "before_img": "assets/vocab_cards/card_03_aavadane.jpg",
+              "after_img": "assets/vocab_cards/card_11_jhopane.jpg",
+              "before_alt": "Silly Duck happily hugging its warm flower woolen socks",
+              "after_alt": "Silly Duck sleeping peacefully in its woven basket wearing its cozy flower socks",
+              "hint_en": "Drag basket to Duck, or tap both",
+              "success_mr": "क्वॅक! मोजे घालून मस्त झोप!",
+              "success_en": "Quack! Cozy sleep with flower socks!",
+              "success_audio": "play_duck_sleep_ok",
+              "prompt_mr": "बदकाला टोपलीत झोपव!",
+              "prompt_phonetic": "bad-kaa-laa to-pa-leet jho-pav!",
+              "prompt_en": "Tuck Duck to sleep in the basket!",
+              "audio": "play_duck_sleep",
+              "object_img": "assets/play/item_topli.jpg",
+              "object_mr": "टोपली",
+              "object_en": "Cozy Basket"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "ghalane",
+      "title_mr": "घालणे",
+      "title_phonetic": "ghaal-nay",
+      "title_en": "Woolen Socks",
+      "img": "assets/vocab_cards/card_01_ghalane.jpg",
+      "audio": "mr_01_ghalane",
+      "note_mr": "थंडीत घालायचे मऊ लोकरीचे मोजे!",
+      "note_en": "Soft woolen socks to wear in the cold!"
+    },
+    {
+      "id": "nivadane",
+      "title_mr": "निवडणे",
+      "title_phonetic": "ni-vad-nay",
+      "title_en": "Flower Socks",
+      "img": "assets/vocab_cards/card_02_nivadane.jpg",
+      "audio": "mr_02_nivadane",
+      "note_mr": "बदकाने निवडलेले फुलांचे मोजे!",
+      "note_en": "The flower socks that Duck chose!"
+    },
+    {
+      "id": "uchalane",
+      "title_mr": "उचलणे",
+      "title_phonetic": "oo-chal-nay",
+      "title_en": "Lifted Chair",
+      "img": "assets/vocab_cards/card_05_uchalane.jpg",
+      "audio": "mr_05_uchalane",
+      "note_mr": "बदकाने उचललेली लाकडी खुर्ची!",
+      "note_en": "The wooden chair Duck lifted right up!"
+    },
+    {
+      "id": "dokavane",
+      "title_mr": "डोकावणे",
+      "title_phonetic": "do-kaav-nay",
+      "title_en": "Curtain Peek",
+      "img": "assets/vocab_cards/card_06_dokavane.jpg",
+      "audio": "mr_06_dokavane",
+      "note_mr": "पडद्यामागे डोकावणारा लिओ!",
+      "note_en": "Leo peeking from behind the curtain!"
+    },
+    {
+      "id": "saapadane",
+      "title_mr": "सापडणे",
+      "title_phonetic": "saa-pad-nay",
+      "title_en": "Found in Drawer",
+      "img": "assets/vocab_cards/card_10_saapadane.jpg",
+      "audio": "mr_10_saapadane",
+      "note_mr": "ड्रॉवरमध्ये सापडलेले बदकाचे मोजे!",
+      "note_en": "Duck's socks found neatly in the drawer!"
+    },
+    {
+      "id": "jhopane",
+      "title_mr": "झोपणे",
+      "title_phonetic": "jho-p-nay",
+      "title_en": "Cozy Sleep",
+      "img": "assets/vocab_cards/card_11_jhopane.jpg",
+      "audio": "mr_11_jhopane",
+      "note_mr": "मोजे घालून टोपलीत झोपलेलं बदक!",
+      "note_en": "Duck sleeping happily in its basket with socks!"
+    }
+  ]
+}

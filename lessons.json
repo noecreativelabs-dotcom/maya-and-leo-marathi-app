@@ -1,5 +1,5 @@
 {
-  "app_version": "3.20.0",
+  "app_version": "3.21.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -295,6 +295,8 @@
       "word_count": 22,
       "spread_count": 11,
       "data_path": "books/marathi-10-badkache-moje/book_data.json",
+      "game_path": "books/marathi-10-badkache-moje/game_data.json",
+      "game_subtitle": "Sock Hunt · मोज्यांची मदत",
       "memory_word_slugs": [],
       "asset_base": "books/marathi-10-badkache-moje/",
       "cover_image": "books/marathi-10-badkache-moje/assets/scenes/cover.jpg",
