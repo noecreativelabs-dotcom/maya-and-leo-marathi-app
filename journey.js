@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (v2.3.1 · v3.22.2)
+   Maya and Leo Learn Marathi — My Journey Engine (v2.3.1 · v3.22.3)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
@@ -47,7 +47,7 @@
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.22.2",
+    appVer: "3.22.3",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -2383,15 +2383,12 @@
 
   // ---------- Word Tree (शब्दवृक्ष) ----------
   const WT_LEAF_COLORS = ["#7FA36B", "#6B945A", "#8EB277", "#5C834F", "#9AB882"];
-  const WT_GOLDEN_ANGLE = 2.399963229728653;
-  const WT_SAPLING_SLOTS = [
-    { x: 280, y: 162, rot: -8 },
-    { x: 244, y: 196, rot: -46 },
-    { x: 316, y: 192, rot: 44 },
-    { x: 256, y: 222, rot: -62 },
-    { x: 306, y: 220, rot: 58 },
-    { x: 282, y: 194, rot: 12 },
-  ];
+  const WT_BACK_LEAF_COLORS = ["#648853", "#587B49", "#6F945E", "#527444"];
+  const WT_BRANCH_COLORS = {
+    1: "#76573E",
+    2: "#856549",
+    3: "#947458",
+  };
 
   function getWordTreeLeaves(profile) {
     const p = profile || getActiveProfile();
@@ -2422,56 +2419,482 @@
     return x - Math.floor(x);
   }
 
-  function getWordTreeLeafCoords(slotIndex) {
-    const s = Math.max(0, Math.floor(Number(slotIndex) || 0));
-    if (s < WT_SAPLING_SLOTS.length) {
-      return WT_SAPLING_SLOTS[s];
-    }
-    let theta = 0;
-    let rx = 0;
-    let ry = 0;
-    let cy = 164;
-    if (s < 20) {
-      const k = s - 6;
-      const r = Math.sqrt((k + 1) / 14);
-      theta = k * WT_GOLDEN_ANGLE + 0.45;
-      rx = 48 + r * 54;
-      ry = 34 + r * 36;
-      cy = 180;
-    } else if (s < 50) {
-      const k = s - 20;
-      const r = Math.sqrt((k + 1) / 31);
-      theta = s * WT_GOLDEN_ANGLE + 0.25;
-      rx = 56 + r * 86;
-      ry = 38 + r * 50;
-      cy = 166;
-    } else if (s < 100) {
-      const k = s - 50;
-      const r = Math.sqrt((k + 1) / 51);
-      theta = s * WT_GOLDEN_ANGLE + 0.9;
-      rx = 72 + r * 98;
-      ry = 46 + r * 54;
-      cy = 158;
-    } else {
-      const local = (s - 100) % 220;
-      const layer = Math.floor((s - 100) / 220);
-      const r = Math.sqrt((local + 0.5) / 220);
-      theta = (s + 1) * WT_GOLDEN_ANGLE + layer * 0.61;
-      const lobe = 1 + 0.1 * Math.cos(theta * 3);
-      rx = r * 196 * lobe;
-      ry = r * 98 * (1 + 0.06 * Math.sin(theta * 2));
-      cy = 154;
-    }
-    const jx = (wtSeededRand(s * 3 + 1) - 0.5) * 8;
-    const jy = (wtSeededRand(s * 3 + 2) - 0.5) * 7;
-    const x = Math.max(64, Math.min(496, 280 + Math.cos(theta) * rx + jx));
-    const y = Math.max(42, Math.min(246, cy + Math.sin(theta) * ry + jy));
-    const rot = Math.round(Math.sin(theta) * 58 + (wtSeededRand(s * 7 + 3) - 0.5) * 44);
+  function evalQuadBezier(p0, p1, p2, t) {
+    const ct = Math.max(0, Math.min(1, Number(t) || 0));
+    const u = 1 - ct;
+    const x = u * u * p0[0] + 2 * u * ct * p1[0] + ct * ct * p2[0];
+    const y = u * u * p0[1] + 2 * u * ct * p1[1] + ct * ct * p2[1];
+    const dx = 2 * u * (p1[0] - p0[0]) + 2 * ct * (p2[0] - p1[0]);
+    const dy = 2 * u * (p1[1] - p0[1]) + 2 * ct * (p2[1] - p1[1]);
+    const mag = Math.hypot(dx, dy) || 1;
     return {
-      x: Number(x.toFixed(1)),
-      y: Number(y.toFixed(1)),
-      rot,
+      x,
+      y,
+      tx: dx / mag,
+      ty: dy / mag,
+      angleDeg: (Math.atan2(dy, dx) * 180) / Math.PI,
     };
+  }
+
+  function wtQuadLength(p0, p1, p2) {
+    let total = 0;
+    let prev = p0;
+    for (let i = 1; i <= 6; i += 1) {
+      const pt = evalQuadBezier(p0, p1, p2, i / 6);
+      total += Math.hypot(pt.x - prev[0], pt.y - prev[1]);
+      prev = [pt.x, pt.y];
+    }
+    return total;
+  }
+
+  function renderTaperedQuadBranch(p0, p1, p2, w0, w1, fill) {
+    const steps = 6;
+    const left = [];
+    const right = [];
+    let firstPt = null;
+    let lastPt = null;
+    for (let i = 0; i <= steps; i += 1) {
+      const t = i / steps;
+      const pt = evalQuadBezier(p0, p1, p2, t);
+      if (i === 0) firstPt = pt;
+      if (i === steps) lastPt = pt;
+      const hw = (w0 * (1 - t) + w1 * t) * 0.5;
+      const nx = -pt.ty;
+      const ny = pt.tx;
+      left.push(`${(pt.x + nx * hw).toFixed(1)} ${(pt.y + ny * hw).toFixed(1)}`);
+      right.push(`${(pt.x - nx * hw).toFixed(1)} ${(pt.y - ny * hw).toFixed(1)}`);
+    }
+    const hwStart = w0 * 0.5;
+    const hwEnd = w1 * 0.5;
+    const tipCx = (lastPt.x + lastPt.tx * hwEnd * 1.25).toFixed(1);
+    const tipCy = (lastPt.y + lastPt.ty * hwEnd * 1.25).toFixed(1);
+    const baseCx = (firstPt.x - firstPt.tx * hwStart * 0.85).toFixed(1);
+    const baseCy = (firstPt.y - firstPt.ty * hwStart * 0.85).toFixed(1);
+    const d =
+      `M${left[0]} L${left.slice(1).join(" L")} ` +
+      `Q${tipCx} ${tipCy} ${right[steps]} ` +
+      `L${right.slice(0, steps).reverse().join(" L")} ` +
+      `Q${baseCx} ${baseCy} ${left[0]} Z`;
+    return `<path d="${d}" fill="${fill}" />`;
+  }
+
+  // Unified parametric branch + sub-twig skeletons per stage (viewBox 0 0 560 360).
+  // Child twigs reference { parent, at } so every twig attaches cleanly to its parent curve.
+  const WT_STAGE_SKELETONS = {
+    1: {
+      baseScale: 1.28,
+      canopyWash: (wash, wash2) => `
+        <ellipse cx="280" cy="182" rx="88" ry="64" fill="${wash}" />
+        <ellipse cx="244" cy="194" rx="52" ry="40" fill="${wash2}" opacity="0.58" />
+        <ellipse cx="316" cy="188" rx="52" ry="38" fill="${wash2}" opacity="0.54" />`,
+      trunkHtml: (bark) => `
+        <path d="M270 316 Q276 284 277 248 Q277 216 280 186 Q282 216 284 248 Q286 284 291 316 Z" fill="${bark}" />`,
+      branches: [
+        // 6 graceful asymmetric sapling shoots ordered for balanced 1..6 leaf sprouting
+        { id: "s1_top", tier: 2, p0: [280, 192], p1: [276, 162], p2: [281, 134], w0: 3.8, w1: 1.6, color: "#846448" },
+        { id: "s1_ul", tier: 3, p0: [278.5, 204], p1: [256, 194], p2: [232, 168], w0: 3.5, w1: 1.5, color: "#87674B" },
+        { id: "s1_ur", tier: 3, p0: [281.5, 196], p1: [305, 186], p2: [328, 160], w0: 3.5, w1: 1.5, color: "#87674B" },
+        { id: "s1_ll", tier: 3, p0: [278, 238], p1: [250, 232], p2: [224, 210], w0: 3.3, w1: 1.4, color: "#8D6D51" },
+        { id: "s1_lr", tier: 3, p0: [282.5, 230], p1: [310, 224], p2: [336, 202], w0: 3.3, w1: 1.4, color: "#8D6D51" },
+        { id: "s1_mr", tier: 3, parent: "s1_top", at: 0.44, dir: -38, len: 30, lift: 6, w0: 2.4, w1: 1.3, color: "#947458" },
+      ],
+    },
+    2: {
+      baseScale: 1.12,
+      canopyWash: (wash, wash2) => `
+        <ellipse cx="280" cy="160" rx="134" ry="86" fill="${wash}" />
+        <ellipse cx="206" cy="176" rx="82" ry="56" fill="${wash2}" opacity="0.68" />
+        <ellipse cx="354" cy="172" rx="82" ry="56" fill="${wash2}" opacity="0.64" />
+        <ellipse cx="280" cy="110" rx="88" ry="52" fill="${wash}" opacity="0.78" />`,
+      trunkHtml: (bark) => `
+        <path d="M260 316 Q270 292 272 246 Q274 214 275 184 Q280 192 285 184 Q286 214 288 246 Q290 292 300 316 Z" fill="${bark}" />
+        <path d="M276 292 Q278 266 277 242" fill="none" stroke="#624630" stroke-width="1.6" opacity="0.32" />`,
+      branches: [
+        // 5 organically curved primary limbs (subtle natural asymmetry)
+        { id: "c1", tier: 1, p0: [280, 190], p1: [275, 138], p2: [282, 86], w0: 6.4, w1: 2.0, color: "#806045" },
+        { id: "l1", tier: 1, p0: [275, 224], p1: [224, 210], p2: [172, 174], w0: 7.6, w1: 2.2, color: "#7B5C42" },
+        { id: "r1", tier: 1, p0: [285, 218], p1: [336, 204], p2: [388, 170], w0: 7.6, w1: 2.2, color: "#7B5C42" },
+        { id: "l2", tier: 1, p0: [276, 196], p1: [236, 162], p2: [204, 112], w0: 6.5, w1: 2.0, color: "#826246" },
+        { id: "r2", tier: 1, p0: [284, 194], p1: [324, 158], p2: [358, 110], w0: 6.5, w1: 2.0, color: "#826246" },
+        // 9 graceful curving sub-twigs = 14 tips total (lush & full by 10–20 words!)
+        { id: "c1_l", tier: 3, parent: "c1", at: 0.48, dir: -132, len: 38, lift: 7, w0: 3.2, w1: 1.4 },
+        { id: "c1_r", tier: 3, parent: "c1", at: 0.56, dir: -46, len: 36, lift: 7, w0: 3.2, w1: 1.4 },
+        { id: "l1_u", tier: 3, parent: "l1", at: 0.46, dir: -124, len: 44, lift: 8, w0: 3.8, w1: 1.5 },
+        { id: "r1_u", tier: 3, parent: "r1", at: 0.48, dir: -54, len: 44, lift: 8, w0: 3.8, w1: 1.5 },
+        { id: "l2_o", tier: 3, parent: "l2", at: 0.54, dir: -158, len: 40, lift: 7, w0: 3.4, w1: 1.4 },
+        { id: "r2_o", tier: 3, parent: "r2", at: 0.52, dir: -20, len: 40, lift: 7, w0: 3.4, w1: 1.4 },
+        { id: "l1_d", tier: 3, parent: "l1", at: 0.62, dir: 174, len: 36, lift: 2, w0: 3.1, w1: 1.4 },
+        { id: "r1_d", tier: 3, parent: "r1", at: 0.64, dir: 6, len: 36, lift: 2, w0: 3.1, w1: 1.4 },
+        { id: "l2_i", tier: 3, parent: "l2", at: 0.46, dir: -82, len: 38, lift: 5, w0: 3.1, w1: 1.4 },
+      ],
+    },
+    3: {
+      baseScale: 0.98,
+      canopyWash: (wash, wash2) => `
+        <ellipse cx="280" cy="152" rx="156" ry="94" fill="${wash}" />
+        <ellipse cx="176" cy="172" rx="98" ry="66" fill="${wash2}" opacity="0.78" />
+        <ellipse cx="384" cy="170" rx="98" ry="66" fill="${wash2}" opacity="0.74" />
+        <ellipse cx="280" cy="100" rx="108" ry="58" fill="${wash}" opacity="0.86" />`,
+      trunkHtml: (bark) => `
+        <path d="M246 317 Q264 292 267 244 Q269 208 272 180 Q280 192 288 180 Q291 208 293 244 Q296 292 314 317 Z" fill="${bark}" />
+        <path d="M272 290 Q275 262 274 232" fill="none" stroke="#624630" stroke-width="2" opacity="0.36" />
+        <path d="M286 288 Q284 264 285 238" fill="none" stroke="#B08E6F" stroke-width="1.6" opacity="0.28" />`,
+      branches: [
+        // 6 organic curved primary limbs
+        { id: "l3", tier: 1, p0: [276, 186], p1: [252, 134], p2: [232, 72], w0: 6.8, w1: 2.0, color: "#826246" },
+        { id: "r3", tier: 1, p0: [284, 186], p1: [308, 130], p2: [328, 70], w0: 6.8, w1: 2.0, color: "#826246" },
+        { id: "l2", tier: 1, p0: [273, 202], p1: [214, 166], p2: [158, 114], w0: 8.0, w1: 2.2, color: "#7E5F44" },
+        { id: "r2", tier: 1, p0: [287, 198], p1: [346, 162], p2: [404, 110], w0: 8.0, w1: 2.2, color: "#7E5F44" },
+        { id: "l1", tier: 1, p0: [270, 228], p1: [200, 212], p2: [126, 180], w0: 9.4, w1: 2.4, color: "#795A40" },
+        { id: "r1", tier: 1, p0: [290, 224], p1: [360, 208], p2: [434, 176], w0: 9.4, w1: 2.4, color: "#795A40" },
+        // Secondary + inner-crown & outer fine sub-twigs (20 sub-twigs = 26 tips!)
+        { id: "l3_i", tier: 2, parent: "l3", at: 0.42, dir: -66, len: 48, lift: 6, w0: 3.8, w1: 1.5 },
+        { id: "r3_i", tier: 2, parent: "r3", at: 0.46, dir: -112, len: 46, lift: 6, w0: 3.8, w1: 1.5 },
+        { id: "l3_o", tier: 3, parent: "l3", at: 0.60, dir: -138, len: 40, lift: 6, w0: 3.4, w1: 1.4 },
+        { id: "r3_o", tier: 3, parent: "r3", at: 0.58, dir: -40, len: 40, lift: 6, w0: 3.4, w1: 1.4 },
+        { id: "l2_u", tier: 2, parent: "l2", at: 0.46, dir: -108, len: 50, lift: 7, w0: 4.4, w1: 1.5 },
+        { id: "r2_u", tier: 2, parent: "r2", at: 0.48, dir: -70, len: 50, lift: 7, w0: 4.4, w1: 1.5 },
+        { id: "l2_o", tier: 3, parent: "l2", at: 0.66, dir: -162, len: 42, lift: 6, w0: 3.5, w1: 1.4 },
+        { id: "r2_o", tier: 3, parent: "r2", at: 0.66, dir: -16, len: 42, lift: 6, w0: 3.5, w1: 1.4 },
+        { id: "l1_u", tier: 2, parent: "l1", at: 0.42, dir: -134, len: 54, lift: 8, w0: 4.8, w1: 1.6 },
+        { id: "r1_u", tier: 2, parent: "r1", at: 0.44, dir: -44, len: 54, lift: 8, w0: 4.8, w1: 1.6 },
+        { id: "l1_o", tier: 3, parent: "l1", at: 0.70, dir: -160, len: 40, lift: 5, w0: 3.4, w1: 1.4 },
+        { id: "r1_o", tier: 3, parent: "r1", at: 0.70, dir: -18, len: 40, lift: 5, w0: 3.4, w1: 1.4 },
+        { id: "l1_d", tier: 3, parent: "l1", at: 0.56, dir: 164, len: 40, lift: -2, w0: 3.4, w1: 1.4 },
+        { id: "r1_d", tier: 3, parent: "r1", at: 0.58, dir: 16, len: 40, lift: -2, w0: 3.4, w1: 1.4 },
+        // Inner-crown heart-filling twigs (keep the upper canopy lush!)
+        { id: "l2_in", tier: 3, parent: "l2", at: 0.30, dir: -82, len: 46, lift: 6, w0: 3.6, w1: 1.4 },
+        { id: "r2_in", tier: 3, parent: "r2", at: 0.32, dir: -98, len: 46, lift: 6, w0: 3.6, w1: 1.4 },
+        { id: "l1_in", tier: 3, parent: "l1", at: 0.30, dir: -116, len: 46, lift: 7, w0: 3.6, w1: 1.4 },
+        { id: "r1_in", tier: 3, parent: "r1", at: 0.30, dir: -64, len: 46, lift: 7, w0: 3.6, w1: 1.4 },
+        { id: "l1_u2", tier: 3, parent: "l1_u", at: 0.52, dir: -164, len: 34, lift: 5, w0: 2.8, w1: 1.3 },
+        { id: "r1_u2", tier: 3, parent: "r1_u", at: 0.52, dir: -14, len: 34, lift: 5, w0: 2.8, w1: 1.3 },
+      ],
+    },
+    4: {
+      baseScale: 0.85,
+      canopyWash: (wash, wash2) => `
+        <ellipse cx="280" cy="148" rx="184" ry="100" fill="${wash}" />
+        <ellipse cx="148" cy="170" rx="108" ry="74" fill="${wash2}" opacity="0.86" />
+        <ellipse cx="412" cy="168" rx="108" ry="74" fill="${wash2}" opacity="0.82" />
+        <ellipse cx="280" cy="92" rx="124" ry="60" fill="${wash}" opacity="0.9" />`,
+      trunkHtml: (bark) => `
+        <path d="M232 318 Q257 294 261 246 Q264 206 268 178 Q280 192 292 178 Q296 206 299 246 Q303 294 328 318 Z" fill="${bark}" />
+        <path d="M266 296 Q272 266 270 228" fill="none" stroke="#5E432E" stroke-width="2.2" opacity="0.38" />
+        <path d="M288 294 Q285 266 286 238" fill="none" stroke="#B08E6F" stroke-width="2" opacity="0.3" />`,
+      branches: [
+        // 6 broad organically sweeping limbs
+        { id: "l3", tier: 1, p0: [275, 184], p1: [244, 126], p2: [214, 64], w0: 7.6, w1: 2.1, color: "#826246" },
+        { id: "r3", tier: 1, p0: [285, 184], p1: [316, 124], p2: [348, 66], w0: 7.6, w1: 2.1, color: "#826246" },
+        { id: "l2", tier: 1, p0: [269, 204], p1: [198, 166], p2: [130, 112], w0: 9.0, w1: 2.3, color: "#7C5D43" },
+        { id: "r2", tier: 1, p0: [291, 200], p1: [362, 162], p2: [430, 108], w0: 9.0, w1: 2.3, color: "#7C5D43" },
+        { id: "l1", tier: 1, p0: [264, 232], p1: [180, 214], p2: [94, 184], w0: 10.6, w1: 2.5, color: "#77583F" },
+        { id: "r1", tier: 1, p0: [296, 228], p1: [380, 210], p2: [466, 180], w0: 10.6, w1: 2.5, color: "#77583F" },
+        // Secondary branches (tier 2)
+        { id: "l3_i", tier: 2, parent: "l3", at: 0.40, dir: -66, len: 54, lift: 6, w0: 4.6, w1: 1.6 },
+        { id: "r3_i", tier: 2, parent: "r3", at: 0.44, dir: -112, len: 52, lift: 6, w0: 4.6, w1: 1.6 },
+        { id: "l3_o", tier: 2, parent: "l3", at: 0.54, dir: -136, len: 48, lift: 7, w0: 4.4, w1: 1.6 },
+        { id: "r3_o", tier: 2, parent: "r3", at: 0.52, dir: -44, len: 48, lift: 7, w0: 4.4, w1: 1.6 },
+        { id: "l2_u", tier: 2, parent: "l2", at: 0.44, dir: -110, len: 56, lift: 8, w0: 5.0, w1: 1.7 },
+        { id: "r2_u", tier: 2, parent: "r2", at: 0.46, dir: -68, len: 56, lift: 8, w0: 5.0, w1: 1.7 },
+        { id: "l2_o", tier: 2, parent: "l2", at: 0.66, dir: -162, len: 48, lift: 7, w0: 4.4, w1: 1.5 },
+        { id: "r2_o", tier: 2, parent: "r2", at: 0.64, dir: -18, len: 48, lift: 7, w0: 4.4, w1: 1.5 },
+        { id: "l1_u", tier: 2, parent: "l1", at: 0.40, dir: -134, len: 60, lift: 9, w0: 5.4, w1: 1.7 },
+        { id: "r1_u", tier: 2, parent: "r1", at: 0.42, dir: -44, len: 60, lift: 9, w0: 5.4, w1: 1.7 },
+        { id: "l1_m", tier: 2, parent: "l1", at: 0.64, dir: -154, len: 50, lift: 7, w0: 4.6, w1: 1.6 },
+        { id: "r1_m", tier: 2, parent: "r1", at: 0.64, dir: -24, len: 50, lift: 7, w0: 4.6, w1: 1.6 },
+        { id: "l1_d", tier: 2, parent: "l1", at: 0.52, dir: 164, len: 50, lift: -3, w0: 4.4, w1: 1.6 },
+        { id: "r1_d", tier: 2, parent: "r1", at: 0.54, dir: 16, len: 50, lift: -3, w0: 4.4, w1: 1.6 },
+        // Inner-crown heart-filling twigs (eliminate empty donut center!)
+        { id: "l2_in", tier: 2, parent: "l2", at: 0.28, dir: -84, len: 54, lift: 7, w0: 4.2, w1: 1.5 },
+        { id: "r2_in", tier: 2, parent: "r2", at: 0.30, dir: -96, len: 54, lift: 7, w0: 4.2, w1: 1.5 },
+        { id: "l1_in", tier: 2, parent: "l1", at: 0.26, dir: -116, len: 52, lift: 7, w0: 4.4, w1: 1.5 },
+        { id: "r1_in", tier: 2, parent: "r1", at: 0.28, dir: -64, len: 52, lift: 7, w0: 4.4, w1: 1.5 },
+        // Fine outer & crown twigs (tier 3)
+        { id: "l3_c", tier: 3, parent: "l3_i", at: 0.52, dir: -92, len: 36, lift: 4, w0: 2.9, w1: 1.3 },
+        { id: "r3_c", tier: 3, parent: "r3_i", at: 0.54, dir: -86, len: 36, lift: 4, w0: 2.9, w1: 1.3 },
+        { id: "l3_t", tier: 3, parent: "l3_o", at: 0.56, dir: -158, len: 34, lift: 5, w0: 2.8, w1: 1.3 },
+        { id: "r3_t", tier: 3, parent: "r3_o", at: 0.56, dir: -22, len: 34, lift: 5, w0: 2.8, w1: 1.3 },
+        { id: "l2_u1", tier: 3, parent: "l2_u", at: 0.54, dir: -92, len: 34, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "r2_u1", tier: 3, parent: "r2_u", at: 0.54, dir: -88, len: 34, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "l2_u2", tier: 3, parent: "l2_u", at: 0.64, dir: -146, len: 34, lift: 5, w0: 2.8, w1: 1.3 },
+        { id: "r2_u2", tier: 3, parent: "r2_u", at: 0.64, dir: -34, len: 34, lift: 5, w0: 2.8, w1: 1.3 },
+        { id: "l1_u1", tier: 3, parent: "l1_u", at: 0.52, dir: -168, len: 38, lift: 6, w0: 3.1, w1: 1.4 },
+        { id: "r1_u1", tier: 3, parent: "r1_u", at: 0.52, dir: -12, len: 38, lift: 6, w0: 3.1, w1: 1.4 },
+        { id: "l1_d2", tier: 3, parent: "l1_d", at: 0.56, dir: 176, len: 36, lift: 2, w0: 2.8, w1: 1.3 },
+        { id: "r1_d2", tier: 3, parent: "r1_d", at: 0.56, dir: 4, len: 36, lift: 2, w0: 2.8, w1: 1.3 },
+      ],
+      mangoAnchors: [
+        { branch: "l1", at: 0.68 },
+        { branch: "r1", at: 0.66 },
+        { branch: "l2", at: 0.62 },
+        { branch: "r2", at: 0.62 },
+        { branch: "l1_d", at: 0.62 },
+        { branch: "r1_d", at: 0.62 },
+        { branch: "l1_u", at: 0.58 },
+        { branch: "r1_u", at: 0.58 },
+        { branch: "l2_o", at: 0.58 },
+        { branch: "r2_o", at: 0.58 },
+      ],
+    },
+    5: {
+      baseScale: 0.74,
+      canopyWash: (wash, wash2) => `
+        <ellipse cx="280" cy="144" rx="208" ry="108" fill="${wash}" />
+        <ellipse cx="122" cy="166" rx="116" ry="76" fill="${wash2}" opacity="0.9" />
+        <ellipse cx="438" cy="164" rx="116" ry="76" fill="${wash2}" opacity="0.88" />
+        <ellipse cx="204" cy="92" rx="104" ry="58" fill="${wash}" opacity="0.9" />
+        <ellipse cx="356" cy="92" rx="104" ry="58" fill="${wash}" opacity="0.9" />`,
+      trunkHtml: (bark) => `
+        <path d="M212 319 Q248 298 255 246 Q259 208 263 176 Q280 190 297 176 Q301 208 305 246 Q312 298 348 319 Q318 310 296 315 Q280 307 264 315 Q242 310 212 319 Z" fill="${bark}" />
+        <path d="M261 298 Q268 262 266 220" fill="none" stroke="#5A3F2B" stroke-width="2.4" opacity="0.38" />
+        <path d="M289 300 Q287 266 290 224" fill="none" stroke="#B49272" stroke-width="2.2" opacity="0.32" />
+        <ellipse cx="280" cy="264" rx="6" ry="9" fill="#684B35" opacity="0.35" />`,
+      branches: [
+        // 7 sweeping primary limbs
+        { id: "c1", tier: 1, p0: [280, 180], p1: [275, 120], p2: [282, 54], w0: 7.2, w1: 2.0, color: "#846448" },
+        { id: "l3", tier: 1, p0: [272, 184], p1: [228, 128], p2: [184, 66], w0: 8.2, w1: 2.1, color: "#806045" },
+        { id: "r3", tier: 1, p0: [288, 184], p1: [332, 126], p2: [376, 66], w0: 8.2, w1: 2.1, color: "#806045" },
+        { id: "l2", tier: 1, p0: [264, 206], p1: [184, 166], p2: [108, 112], w0: 9.8, w1: 2.3, color: "#7B5C42" },
+        { id: "r2", tier: 1, p0: [296, 202], p1: [376, 162], p2: [452, 108], w0: 9.8, w1: 2.3, color: "#7B5C42" },
+        { id: "l1", tier: 1, p0: [258, 236], p1: [164, 214], p2: [70, 186], w0: 11.6, w1: 2.5, color: "#76573E" },
+        { id: "r1", tier: 1, p0: [302, 232], p1: [396, 210], p2: [490, 182], w0: 11.6, w1: 2.5, color: "#76573E" },
+        // Secondary branches (tier 2) + lush inner-crown limbs
+        { id: "c1_l", tier: 2, parent: "c1", at: 0.42, dir: -130, len: 50, lift: 6, w0: 4.4, w1: 1.5 },
+        { id: "c1_r", tier: 2, parent: "c1", at: 0.46, dir: -50, len: 50, lift: 6, w0: 4.4, w1: 1.5 },
+        { id: "l3_i", tier: 2, parent: "l3", at: 0.46, dir: -84, len: 52, lift: 6, w0: 4.6, w1: 1.6 },
+        { id: "r3_i", tier: 2, parent: "r3", at: 0.48, dir: -96, len: 52, lift: 6, w0: 4.6, w1: 1.6 },
+        { id: "l3_o", tier: 2, parent: "l3", at: 0.56, dir: -148, len: 52, lift: 7, w0: 4.6, w1: 1.6 },
+        { id: "r3_o", tier: 2, parent: "r3", at: 0.54, dir: -32, len: 52, lift: 7, w0: 4.6, w1: 1.6 },
+        { id: "l2_u", tier: 2, parent: "l2", at: 0.44, dir: -114, len: 58, lift: 8, w0: 5.2, w1: 1.7 },
+        { id: "r2_u", tier: 2, parent: "r2", at: 0.44, dir: -66, len: 58, lift: 8, w0: 5.2, w1: 1.7 },
+        { id: "l2_o", tier: 2, parent: "l2", at: 0.68, dir: -166, len: 50, lift: 6, w0: 4.5, w1: 1.5 },
+        { id: "r2_o", tier: 2, parent: "r2", at: 0.68, dir: -14, len: 50, lift: 6, w0: 4.5, w1: 1.5 },
+        { id: "l2_d", tier: 2, parent: "l2", at: 0.56, dir: -176, len: 52, lift: 4, w0: 4.4, w1: 1.5 },
+        { id: "r2_d", tier: 2, parent: "r2", at: 0.56, dir: -4, len: 52, lift: 4, w0: 4.4, w1: 1.5 },
+        { id: "l1_u", tier: 2, parent: "l1", at: 0.38, dir: -134, len: 62, lift: 9, w0: 5.8, w1: 1.7 },
+        { id: "r1_u", tier: 2, parent: "r1", at: 0.38, dir: -46, len: 62, lift: 9, w0: 5.8, w1: 1.7 },
+        { id: "l1_m", tier: 2, parent: "l1", at: 0.64, dir: -154, len: 52, lift: 7, w0: 4.8, w1: 1.6 },
+        { id: "r1_m", tier: 2, parent: "r1", at: 0.64, dir: -26, len: 52, lift: 7, w0: 4.8, w1: 1.6 },
+        { id: "l1_d", tier: 2, parent: "l1", at: 0.52, dir: 162, len: 54, lift: -3, w0: 4.8, w1: 1.6 },
+        { id: "r1_d", tier: 2, parent: "r1", at: 0.52, dir: 18, len: 54, lift: -3, w0: 4.8, w1: 1.6 },
+        // Inner-crown heart-filling twigs (deep lush canopy heart!)
+        { id: "c1_il", tier: 2, parent: "c1", at: 0.24, dir: -136, len: 48, lift: 6, w0: 4.0, w1: 1.5 },
+        { id: "c1_ir", tier: 2, parent: "c1", at: 0.26, dir: -44, len: 48, lift: 6, w0: 4.0, w1: 1.5 },
+        { id: "l2_in", tier: 2, parent: "l2", at: 0.28, dir: -86, len: 56, lift: 7, w0: 4.4, w1: 1.5 },
+        { id: "r2_in", tier: 2, parent: "r2", at: 0.28, dir: -94, len: 56, lift: 7, w0: 4.4, w1: 1.5 },
+        { id: "l1_in", tier: 2, parent: "l1", at: 0.24, dir: -116, len: 54, lift: 8, w0: 4.6, w1: 1.5 },
+        { id: "r1_in", tier: 2, parent: "r1", at: 0.24, dir: -64, len: 54, lift: 8, w0: 4.6, w1: 1.5 },
+        // Fine twigs (tier 3)
+        { id: "c1_l1", tier: 3, parent: "c1_l", at: 0.56, dir: -102, len: 32, lift: 4, w0: 2.8, w1: 1.3 },
+        { id: "c1_r1", tier: 3, parent: "c1_r", at: 0.56, dir: -78, len: 32, lift: 4, w0: 2.8, w1: 1.3 },
+        { id: "l3_o1", tier: 3, parent: "l3_o", at: 0.52, dir: -118, len: 34, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "r3_o1", tier: 3, parent: "r3_o", at: 0.52, dir: -62, len: 34, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "l2_u1", tier: 3, parent: "l2_u", at: 0.52, dir: -90, len: 34, lift: 5, w0: 3.0, w1: 1.3 },
+        { id: "r2_u1", tier: 3, parent: "r2_u", at: 0.52, dir: -90, len: 34, lift: 5, w0: 3.0, w1: 1.3 },
+        { id: "l2_u2", tier: 3, parent: "l2_u", at: 0.62, dir: -148, len: 36, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "r2_u2", tier: 3, parent: "r2_u", at: 0.62, dir: -32, len: 36, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "l1_u1", tier: 3, parent: "l1_u", at: 0.48, dir: -168, len: 42, lift: 6, w0: 3.2, w1: 1.4 },
+        { id: "r1_u1", tier: 3, parent: "r1_u", at: 0.48, dir: -12, len: 42, lift: 6, w0: 3.2, w1: 1.4 },
+        { id: "l1_m1", tier: 3, parent: "l1_m", at: 0.52, dir: -124, len: 34, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "r1_m1", tier: 3, parent: "r1_m", at: 0.52, dir: -56, len: 34, lift: 5, w0: 2.9, w1: 1.3 },
+        { id: "l1_d1", tier: 3, parent: "l1_d", at: 0.52, dir: 176, len: 40, lift: 2, w0: 3.0, w1: 1.3 },
+        { id: "r1_d1", tier: 3, parent: "r1_d", at: 0.52, dir: 4, len: 40, lift: 2, w0: 3.0, w1: 1.3 },
+        { id: "l1_tip", tier: 3, parent: "l1", at: 0.80, dir: 162, len: 34, lift: -2, w0: 2.8, w1: 1.3 },
+        { id: "r1_tip", tier: 3, parent: "r1", at: 0.80, dir: 18, len: 34, lift: -2, w0: 2.8, w1: 1.3 },
+      ],
+      vines: [
+        { branch: "l1", at: 0.78, len: 48, sway: -5 },
+        { branch: "l1_d", at: 0.65, len: 40, sway: 4 },
+        { branch: "r1_d", at: 0.65, len: 40, sway: -4 },
+        { branch: "r1", at: 0.78, len: 48, sway: 5 },
+      ],
+      mangoAnchors: [
+        { branch: "l1", at: 0.70 },
+        { branch: "r1", at: 0.68 },
+        { branch: "l2", at: 0.62 },
+        { branch: "r2", at: 0.62 },
+        { branch: "l1_d", at: 0.58 },
+        { branch: "r1_d", at: 0.58 },
+        { branch: "l1_u", at: 0.56 },
+        { branch: "r1_u", at: 0.56 },
+        { branch: "l2_d", at: 0.66 },
+        { branch: "r2_d", at: 0.66 },
+      ],
+    },
+  };
+
+  const wtResolvedSkeletonCache = {};
+
+  function resolveWordTreeSkeleton(stageId) {
+    const sid = WT_STAGE_SKELETONS[stageId] ? stageId : 5;
+    if (wtResolvedSkeletonCache[sid]) return wtResolvedSkeletonCache[sid];
+    const spec = WT_STAGE_SKELETONS[sid];
+    const byId = {};
+    const branches = [];
+
+    spec.branches.forEach((def, idx) => {
+      let p0 = def.p0;
+      let p1 = def.p1;
+      let p2 = def.p2;
+      if (def.parent && byId[def.parent]) {
+        const parent = byId[def.parent];
+        const base = evalQuadBezier(parent.p0, parent.p1, parent.p2, def.at);
+        p0 = [base.x, base.y];
+        if (!p2) {
+          const rad = ((Number(def.dir) || -90) * Math.PI) / 180;
+          const dx = Math.cos(rad);
+          const dy = Math.sin(rad);
+          const len = Number(def.len) || 32;
+          p2 = [base.x + dx * len, base.y + dy * len];
+          const bx = base.tx * 0.34 + dx * 0.66;
+          const by = base.ty * 0.34 + dy * 0.66;
+          const bmag = Math.hypot(bx, by) || 1;
+          const nx = -dy;
+          const ny = dx;
+          const lift = Number(def.lift) || 0;
+          const bend = Number(def.bend) || 0;
+          p1 = [
+            base.x + (bx / bmag) * len * 0.46 + nx * bend,
+            base.y + (by / bmag) * len * 0.46 + ny * bend - lift,
+          ];
+        }
+      }
+      const resolved = {
+        id: def.id,
+        idx,
+        tier: def.tier || 3,
+        p0,
+        p1,
+        p2,
+        w0: def.w0 || 3.0,
+        w1: def.w1 || 1.4,
+        color: def.color || WT_BRANCH_COLORS[def.tier || 3] || "#8D6D51",
+        len: wtQuadLength(p0, p1, p2),
+      };
+      byId[resolved.id] = resolved;
+      branches.push(resolved);
+    });
+
+    const out = { spec, branches, byId };
+    wtResolvedSkeletonCache[sid] = out;
+    return out;
+  }
+
+  function wtSafeLeafAngle(x, y, rotDeg, reach) {
+    let angle = rotDeg;
+    const rad = (angle * Math.PI) / 180;
+    const tipX = x + Math.cos(rad) * reach;
+    const tipY = y + Math.sin(rad) * reach;
+    if (tipX >= 34 && tipX <= 526 && tipY >= 26 && tipY <= 278) {
+      return Math.round(angle);
+    }
+    const clampedX = Math.max(36, Math.min(524, tipX));
+    const clampedY = Math.max(28, Math.min(274, tipY));
+    angle = (Math.atan2(clampedY - y, clampedX - x) * 180) / Math.PI;
+    return Math.round(angle);
+  }
+
+  const wtSlotsCache = {};
+
+  function getWordTreeSlots(stageId, neededCount) {
+    const sid = WT_STAGE_SKELETONS[stageId] ? stageId : 5;
+    const target = Math.max(6, Math.floor(Number(neededCount) || 6));
+    if (wtSlotsCache[sid] && wtSlotsCache[sid].length >= target) {
+      return wtSlotsCache[sid];
+    }
+
+    const { spec, branches } = resolveWordTreeSkeleton(sid);
+    const reach = 27 * (spec.baseScale || 0.8);
+    const slots = [];
+
+    const pushSlot = (branch, t, angleOffset, scaleMul, layer, seedKey) => {
+      const pt = evalQuadBezier(branch.p0, branch.p1, branch.p2, t);
+      const jitter = (wtSeededRand(seedKey * 13.7 + sid * 31) - 0.5) * 9;
+      const rawRot = pt.angleDeg + angleOffset + jitter;
+      const rot = wtSafeLeafAngle(pt.x, pt.y, rawRot, reach * scaleMul);
+      const sx = Math.max(34, Math.min(526, pt.x));
+      const sy = Math.max(26, Math.min(272, pt.y));
+      slots.push({
+        x: Number(sx.toFixed(1)),
+        y: Number(sy.toFixed(1)),
+        rot,
+        scaleMul: Number((scaleMul * (0.94 + wtSeededRand(seedKey * 7.3 + 19) * 0.12)).toFixed(2)),
+        layer: layer || "front",
+        branchId: branch.id,
+        t,
+      });
+    };
+
+    // Priority 1: Terminal twig tips (t = 1.0), interleaved across branches so partial trees look balanced.
+    branches.forEach((b, i) => {
+      pushSlot(b, 1.0, 0, 1.0, "front", i + 1);
+    });
+
+    // Priority 2: Outer alternating side nodes (t ~ 0.80, acute forward-outward angle).
+    branches.forEach((b, i) => {
+      if (b.len < 22) return;
+      const side = i % 2 === 0 ? 1 : -1;
+      const t = b.tier === 1 ? 0.84 : 0.78;
+      pushSlot(b, t, side * 42, 0.96, "front", 100 + i);
+    });
+
+    // Priority 3: Opposite outer-mid alternating side nodes (t ~ 0.68).
+    branches.forEach((b, i) => {
+      if (b.len < 24) return;
+      const side = i % 2 === 0 ? -1 : 1;
+      const t = b.tier === 1 ? 0.74 : 0.64;
+      pushSlot(b, t, side * 45, 0.94, "front", 200 + i);
+    });
+
+    // Priority 4: Tip flanking rosettes (t = 0.92, ±34° — natural mango-shoot fan).
+    branches.forEach((b, i) => {
+      if (b.len < 22) return;
+      const side = i % 2 === 0 ? 1 : -1;
+      pushSlot(b, 0.92, side * 34, 0.92, "front", 300 + i);
+    });
+    branches.forEach((b, i) => {
+      if (b.len < 22) return;
+      const side = i % 2 === 0 ? -1 : 1;
+      pushSlot(b, 0.90, side * 36, 0.9, "back", 360 + i);
+    });
+
+    // Priority 5: Mid-branch alternating nodes (staying clear of inner bare trunk forks).
+    branches.forEach((b, i) => {
+      if (b.len < 28) return;
+      const t = b.tier === 1 ? 0.62 : 0.48;
+      const side = i % 2 === 0 ? 1 : -1;
+      pushSlot(b, t, side * 48, 0.92, "front", 420 + i);
+    });
+    branches.forEach((b, i) => {
+      if (b.len < 30) return;
+      const t = b.tier === 1 ? 0.56 : 0.42;
+      const side = i % 2 === 0 ? -1 : 1;
+      pushSlot(b, t, side * 50, 0.9, "back", 500 + i);
+    });
+
+    // Priority 6+: Rich clustered twig rosettes for 120–350+ words.
+    let clusterRing = 0;
+    const ringTs = [0.85, 0.72, 0.96, 0.58, 0.79, 0.66, 0.48];
+    const ringAngles = [28, -30, 50, -52, 20, -22, 42];
+    while (slots.length < target) {
+      const tBase = ringTs[clusterRing % ringTs.length];
+      const angBase = ringAngles[clusterRing % ringAngles.length];
+      const layer = clusterRing % 2 === 0 ? "back" : "front";
+      for (let i = 0; i < branches.length && slots.length < target; i += 1) {
+        const b = branches[i];
+        if (b.tier === 1 && tBase < 0.58) continue;
+        if (b.len < 22) continue;
+        const side = (i + clusterRing) % 2 === 0 ? 1 : -1;
+        const t = Math.min(0.98, Math.max(0.42, tBase + (wtSeededRand(clusterRing * 97 + i * 7) - 0.5) * 0.06));
+        pushSlot(b, t, side * Math.abs(angBase), 0.88, layer, 600 + clusterRing * 100 + i);
+      }
+      clusterRing += 1;
+      if (clusterRing > 24) break;
+    }
+
+    wtSlotsCache[sid] = slots;
+    return slots;
   }
 
   function wtToKeySet(val) {
@@ -2481,157 +2904,103 @@
     return new Set();
   }
 
-  function renderWordTreeCanopyAndTrunk(stageId, idBase) {
-    const bark = `url(#${idBase}-bark)`;
+  function renderWordTreeCanopyWash(stageId, idBase) {
+    const { spec, byId } = resolveWordTreeSkeleton(stageId);
     const wash = `url(#${idBase}-wash)`;
     const wash2 = `url(#${idBase}-wash2)`;
-    if (stageId === 1) {
-      return `
-        <g class="wt-canopy-wash">
-          <ellipse cx="280" cy="196" rx="72" ry="52" fill="${wash}" />
-          <ellipse cx="258" cy="204" rx="44" ry="34" fill="${wash2}" opacity="0.55" />
-          <ellipse cx="304" cy="200" rx="44" ry="32" fill="${wash2}" opacity="0.5" />
-        </g>
-        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M273 316 Q275 270 278 214 Q279 194 280 166 Q281 194 282 214 Q285 270 287 316 Z" fill="${bark}" />
-          <path d="M278 242 Q261 224 244 200" fill="none" stroke="#7E6046" stroke-width="4.2" />
-          <path d="M282 238 Q300 220 316 196" fill="none" stroke="#7E6046" stroke-width="4.2" />
-          <path d="M277 254 Q266 239 256 224" fill="none" stroke="#8C6B4F" stroke-width="2.8" />
-          <path d="M283 252 Q295 238 306 222" fill="none" stroke="#8C6B4F" stroke-width="2.8" />
-        </g>`;
+    let vinesHtml = "";
+    if (Array.isArray(spec.vines) && spec.vines.length) {
+      const vParts = spec.vines.map((v) => {
+        const b = byId[v.branch];
+        if (!b) return "";
+        const anchor = evalQuadBezier(b.p0, b.p1, b.p2, v.at);
+        const x0 = anchor.x;
+        const y0 = anchor.y + 1;
+        const x1 = x0 + v.sway;
+        const y1 = y0 + v.len * 0.52;
+        const x2 = x0 - v.sway * 0.35;
+        const y2 = y0 + v.len;
+        const lx1 = x0 + v.sway * 0.55 + 2;
+        const ly1 = y0 + v.len * 0.32;
+        const lx2 = x0 + v.sway * 0.25 - 2;
+        const ly2 = y0 + v.len * 0.62;
+        const lx3 = x2 + 1.5;
+        const ly3 = y0 + v.len * 0.88;
+        return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} Q${x1.toFixed(1)} ${y1.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" />` +
+          `<ellipse cx="${lx1.toFixed(1)}" cy="${ly1.toFixed(1)}" rx="3.0" ry="1.6" transform="rotate(${v.sway >= 0 ? 30 : -30} ${lx1.toFixed(1)} ${ly1.toFixed(1)})" fill="#83A070" stroke="none" />` +
+          `<ellipse cx="${lx2.toFixed(1)}" cy="${ly2.toFixed(1)}" rx="2.8" ry="1.5" transform="rotate(${v.sway >= 0 ? -28 : 28} ${lx2.toFixed(1)} ${ly2.toFixed(1)})" fill="#83A070" stroke="none" />` +
+          `<ellipse cx="${lx3.toFixed(1)}" cy="${ly3.toFixed(1)}" rx="2.5" ry="1.4" transform="rotate(${v.sway >= 0 ? 22 : -22} ${lx3.toFixed(1)} ${ly3.toFixed(1)})" fill="#83A070" stroke="none" />`;
+      });
+      vinesHtml = `<g class="wt-vines" fill="none" stroke="#83A070" stroke-width="1.8" stroke-linecap="round" opacity="0.58">${vParts.join("")}</g>`;
     }
-    if (stageId === 2) {
-      return `
-        <g class="wt-canopy-wash">
-          <ellipse cx="280" cy="178" rx="116" ry="76" fill="${wash}" />
-          <ellipse cx="226" cy="186" rx="68" ry="48" fill="${wash2}" opacity="0.6" />
-          <ellipse cx="334" cy="184" rx="70" ry="48" fill="${wash2}" opacity="0.55" />
-          <ellipse cx="280" cy="140" rx="72" ry="42" fill="${wash}" opacity="0.7" />
-        </g>
-        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M262 316 Q271 294 273 246 Q274 214 276 178 L284 178 Q286 214 287 246 Q289 294 298 316 Z" fill="${bark}" />
-          <path d="M275 232 Q242 204 204 172" fill="none" stroke="#7D5E44" stroke-width="6" />
-          <path d="M285 228 Q322 200 356 168" fill="none" stroke="#7D5E44" stroke-width="6" />
-          <path d="M277 204 Q256 168 232 132" fill="none" stroke="#8A694D" stroke-width="4.4" />
-          <path d="M283 202 Q306 166 328 130" fill="none" stroke="#8A694D" stroke-width="4.4" />
-          <path d="M280 186 Q278 152 280 124" fill="none" stroke="#8A694D" stroke-width="3.6" />
-        </g>`;
-    }
-    if (stageId === 3) {
-      return `
-        <g class="wt-canopy-wash">
-          <ellipse cx="280" cy="164" rx="136" ry="88" fill="${wash}" />
-          <ellipse cx="194" cy="182" rx="86" ry="60" fill="${wash2}" opacity="0.72" />
-          <ellipse cx="366" cy="180" rx="88" ry="60" fill="${wash2}" opacity="0.68" />
-          <ellipse cx="280" cy="118" rx="92" ry="52" fill="${wash}" opacity="0.8" />
-        </g>
-        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M248 317 Q265 292 267 244 Q269 208 272 178 L288 178 Q291 208 293 244 Q295 292 312 317 Z" fill="${bark}" />
-          <path d="M272 288 Q275 262 274 232" fill="none" stroke="#624630" stroke-width="2" opacity="0.35" />
-          <path d="M270 232 Q218 206 162 184" fill="none" stroke="#7A5B42" stroke-width="8" />
-          <path d="M290 230 Q342 204 398 182" fill="none" stroke="#7A5B42" stroke-width="8" />
-          <path d="M273 204 Q236 162 198 126" fill="none" stroke="#856549" stroke-width="6" />
-          <path d="M287 202 Q324 160 364 124" fill="none" stroke="#856549" stroke-width="6" />
-          <path d="M280 186 Q272 142 264 106" fill="none" stroke="#8A694D" stroke-width="4.5" />
-          <path d="M282 186 Q296 144 308 106" fill="none" stroke="#8A694D" stroke-width="4.5" />
-        </g>`;
-    }
-    if (stageId === 4) {
-      return `
-        <g class="wt-canopy-wash">
-          <ellipse cx="280" cy="158" rx="164" ry="96" fill="${wash}" />
-          <ellipse cx="164" cy="174" rx="96" ry="68" fill="${wash2}" opacity="0.82" />
-          <ellipse cx="396" cy="174" rx="96" ry="68" fill="${wash2}" opacity="0.78" />
-          <ellipse cx="280" cy="106" rx="108" ry="56" fill="${wash}" opacity="0.85" />
-        </g>
-        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M234 318 Q258 294 261 246 Q264 206 268 176 L292 176 Q296 206 299 246 Q302 294 326 318 Z" fill="${bark}" />
-          <path d="M266 296 Q272 266 270 228" fill="none" stroke="#5E432E" stroke-width="2.2" opacity="0.38" />
-          <path d="M288 294 Q285 266 286 238" fill="none" stroke="#B08E6F" stroke-width="2" opacity="0.3" />
-          <path d="M264 236 Q202 208 134 190" fill="none" stroke="#785940" stroke-width="10" />
-          <path d="M296 234 Q358 206 426 188" fill="none" stroke="#785940" stroke-width="10" />
-          <path d="M269 208 Q218 164 168 126" fill="none" stroke="#826246" stroke-width="7.5" />
-          <path d="M291 206 Q342 162 392 124" fill="none" stroke="#826246" stroke-width="7.5" />
-          <path d="M276 188 Q252 138 232 96" fill="none" stroke="#8A694D" stroke-width="5.5" />
-          <path d="M284 188 Q312 138 332 96" fill="none" stroke="#8A694D" stroke-width="5.5" />
-        </g>`;
-    }
-    return `
-      <g class="wt-canopy-wash">
-        <ellipse cx="280" cy="152" rx="192" ry="104" fill="${wash}" />
-        <ellipse cx="136" cy="170" rx="108" ry="74" fill="${wash2}" opacity="0.86" />
-        <ellipse cx="424" cy="170" rx="108" ry="74" fill="${wash2}" opacity="0.84" />
-        <ellipse cx="206" cy="104" rx="94" ry="56" fill="${wash}" opacity="0.86" />
-        <ellipse cx="354" cy="104" rx="94" ry="56" fill="${wash}" opacity="0.86" />
-      </g>
-      <g class="wt-vines" fill="none" stroke="#83A070" stroke-width="2" stroke-linecap="round" opacity="0.45">
-        <path d="M116 202 Q112 228 118 250" />
-        <path d="M144 210 Q148 232 142 252" />
-        <path d="M416 208 Q412 232 418 250" />
-        <path d="M446 200 Q450 226 444 248" />
-      </g>
-      <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M214 319 Q248 298 255 246 Q259 208 263 174 L297 174 Q301 208 305 246 Q312 298 346 319 Q318 310 296 315 Q280 307 264 315 Q242 310 214 319 Z" fill="${bark}" />
-        <path d="M261 298 Q268 262 266 220" fill="none" stroke="#5A3F2B" stroke-width="2.4" opacity="0.38" />
-        <path d="M289 300 Q287 266 290 224" fill="none" stroke="#B49272" stroke-width="2.2" opacity="0.32" />
-        <ellipse cx="280" cy="264" rx="6" ry="9" fill="#684B35" opacity="0.35" />
-        <path d="M258 238 Q186 208 102 194" fill="none" stroke="#76573E" stroke-width="11.5" />
-        <path d="M302 236 Q374 206 458 192" fill="none" stroke="#76573E" stroke-width="11.5" />
-        <path d="M264 208 Q206 164 148 126" fill="none" stroke="#806045" stroke-width="8.5" />
-        <path d="M296 206 Q354 162 412 124" fill="none" stroke="#806045" stroke-width="8.5" />
-        <path d="M273 186 Q244 132 214 86" fill="none" stroke="#89684C" stroke-width="6.2" />
-        <path d="M287 186 Q316 132 346 86" fill="none" stroke="#89684C" stroke-width="6.2" />
-        <path d="M280 176 Q280 124 280 78" fill="none" stroke="#89684C" stroke-width="4.8" />
-      </g>`;
+    return `<g class="wt-canopy-wash">${spec.canopyWash(wash, wash2)}</g>${vinesHtml}`;
   }
 
-  function renderWordTreeOrnaments(count, idBase) {
+  function renderWordTreeTrunkAndBranches(stageId, idBase) {
+    const { spec, branches } = resolveWordTreeSkeleton(stageId);
+    const bark = `url(#${idBase}-bark)`;
+    // Render primary limbs first, then secondary, then fine twigs so forks layer cleanly.
+    const sorted = [...branches].sort((a, b) => a.tier - b.tier);
+    const branchPaths = sorted
+      .map((b) => renderTaperedQuadBranch(b.p0, b.p1, b.p2, b.w0, b.w1, b.color))
+      .join("");
+    return `<g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">${spec.trunkHtml(bark)}${branchPaths}</g>`;
+  }
+
+  function renderWordTreeOrnaments(stageId, count, idBase) {
+    const { spec, branches, byId } = resolveWordTreeSkeleton(stageId);
     let out = "";
+
     if (count >= 25) {
       const blossomCount = Math.min(18, Math.floor((count - 20) / 5) + 4);
+      const twigBranches = branches.filter((b) => b.tier >= 2);
+      const pool = twigBranches.length ? twigBranches : branches;
       const blossomParts = [];
+      const ts = [0.84, 0.62, 0.94, 0.74];
       for (let i = 0; i < blossomCount; i += 1) {
-        const theta = (i + 1) * WT_GOLDEN_ANGLE + 1.3;
-        const r = Math.sqrt((i + 0.6) / blossomCount);
-        const rx = 38 + r * (count >= 101 ? 156 : count >= 51 ? 132 : 104);
-        const ry = 22 + r * (count >= 101 ? 76 : count >= 51 ? 68 : 54);
-        const bx = Number(Math.max(82, Math.min(478, 280 + Math.cos(theta) * rx)).toFixed(1));
-        const by = Number(Math.max(58, Math.min(232, 160 + Math.sin(theta) * ry)).toFixed(1));
+        const b = pool[(i * 3 + 1) % pool.length];
+        const t = ts[i % ts.length];
+        const pt = evalQuadBezier(b.p0, b.p1, b.p2, t);
+        const side = i % 2 === 0 ? 1 : -1;
+        const bx = Number(Math.max(46, Math.min(514, pt.x - pt.ty * side * 2.4)).toFixed(1));
+        const by = Number(Math.max(36, Math.min(252, pt.y + pt.tx * side * 2.4)).toFixed(1));
         const petal = i % 2 === 0 ? "#FFF8E9" : "#F4CFC7";
         blossomParts.push(
           `<g class="wt-blossom" transform="translate(${bx} ${by})">
-            <circle cx="0" cy="-3.6" r="2.9" fill="${petal}" />
-            <circle cx="3.4" cy="-1.1" r="2.9" fill="${petal}" />
-            <circle cx="2.1" cy="2.9" r="2.9" fill="${petal}" />
-            <circle cx="-2.1" cy="2.9" r="2.9" fill="${petal}" />
-            <circle cx="-3.4" cy="-1.1" r="2.9" fill="${petal}" />
+            <circle cx="0" cy="-3.6" r="2.8" fill="${petal}" />
+            <circle cx="3.4" cy="-1.1" r="2.8" fill="${petal}" />
+            <circle cx="2.1" cy="2.9" r="2.8" fill="${petal}" />
+            <circle cx="-2.1" cy="2.9" r="2.8" fill="${petal}" />
+            <circle cx="-3.4" cy="-1.1" r="2.8" fill="${petal}" />
             <circle cx="0" cy="0" r="1.9" fill="#E8B85C" />
           </g>`
         );
       }
       out += `<g class="wt-blossoms-layer" pointer-events="none">${blossomParts.join("")}</g>`;
     }
-    if (count >= 50) {
-      const mangoCount = Math.min(10, Math.floor((count - 45) / 10) + 2);
+
+    if (count >= 50 && Array.isArray(spec.mangoAnchors) && spec.mangoAnchors.length) {
+      const mangoCount = Math.min(spec.mangoAnchors.length, Math.floor((count - 45) / 10) + 2);
       const mangoParts = [];
       for (let i = 0; i < mangoCount; i += 1) {
-        const theta = (i + 1) * WT_GOLDEN_ANGLE + 2.4;
-        const r = Math.sqrt((i + 0.5) / mangoCount);
-        const rx = 34 + r * (count >= 101 ? 146 : 118);
-        const ry = 18 + r * 52;
-        const mx = Number(Math.max(96, Math.min(464, 280 + Math.cos(theta) * rx)).toFixed(1));
-        const my = Number(Math.max(92, Math.min(236, 174 + Math.sin(theta) * ry)).toFixed(1));
-        const rot = Math.round((wtSeededRand(i * 11 + 701) - 0.5) * 32);
+        const a = spec.mangoAnchors[i];
+        const b = byId[a.branch];
+        if (!b) continue;
+        const pt = evalQuadBezier(b.p0, b.p1, b.p2, a.at);
+        const mx = Number(pt.x.toFixed(1));
+        const my = Number((pt.y + 1.4).toFixed(1));
+        const sway = Math.round((wtSeededRand(i * 11 + 701) - 0.5) * 14);
         mangoParts.push(
-          `<g class="wt-mango" transform="translate(${mx} ${my}) rotate(${rot})">
-            <path d="M0 -6.5 Q1 -9 2.5 -10" fill="none" stroke="#6E5238" stroke-width="1.3" stroke-linecap="round" />
-            <path d="M0 -6.2 C5.2 -6.0 6.8 0.2 4.6 5.2 C2.8 8.6 -1.8 8.8 -3.8 5.4 C-6.2 1.2 -5.0 -5.6 0 -6.2 Z" fill="url(#${idBase}-mango)" />
-            <ellipse cx="-1.6" cy="-1.2" rx="1.6" ry="2.6" fill="#FFF3C9" opacity="0.45" />
+          `<g class="wt-mango" transform="translate(${mx} ${my}) rotate(${sway})">
+            <path d="M0 0 Q1.3 4.5 0.2 8.8" fill="none" stroke="#6E5238" stroke-width="1.45" stroke-linecap="round" />
+            <path d="M0.2 8.2 C6.0 8.4 7.8 15.2 5.2 20.8 C3.3 24.5 -1.8 24.8 -4.0 21.0 C-6.6 16.4 -5.2 8.9 0.2 8.2 Z" fill="url(#${idBase}-mango)" stroke="#B86E2A" stroke-width="0.5" stroke-opacity="0.48" />
+            <ellipse cx="-1.7" cy="13.6" rx="1.7" ry="3.0" fill="#FFF3C9" opacity="0.5" />
           </g>`
         );
       }
       out += `<g class="wt-mangoes-layer" pointer-events="none">${mangoParts.join("")}</g>`;
     }
+
     return out;
   }
 
@@ -2647,30 +3016,43 @@
     const rawPrefix = o.idPrefix ? String(o.idPrefix).replace(/[^a-zA-Z0-9_-]/g, "") : "";
     const idBase = rawPrefix || (interactive ? "wti" : "wtp");
 
-    let leafScale = 0.45;
-    if (count <= 12) leafScale = 1.0;
-    else if (count <= 30) leafScale = 0.85;
-    else if (count <= 70) leafScale = 0.7;
-    else if (count <= 140) leafScale = 0.55;
+    const { spec } = resolveWordTreeSkeleton(stage.id);
+    let leafScale = spec.baseScale || 0.74;
+    if (stage.id === 5 && count > 220) leafScale = 0.56;
+    else if (stage.id === 5 && count > 160) leafScale = 0.64;
 
     let sproutCounter = 0;
+    const backLeafParts = [];
     const normalLeafParts = [];
     const selectedLeafParts = [];
 
     if (count === 0) {
-      WT_SAPLING_SLOTS.forEach((slot) => {
+      const saplingSlots = getWordTreeSlots(1, 6).slice(0, 6);
+      saplingSlots.forEach((slot) => {
         normalLeafParts.push(
-          `<g class="wt-bud-slot" transform="translate(${slot.x} ${slot.y})" pointer-events="none">
-            <circle cx="0" cy="0" r="9.5" fill="#FAF5EB" fill-opacity="0.68" stroke="#8EB277" stroke-width="1.5" stroke-dasharray="3 3" />
-            <circle cx="0" cy="0" r="2.2" fill="#9AB882" fill-opacity="0.58" />
+          `<g class="wt-bud-slot" transform="translate(${slot.x} ${slot.y}) rotate(${slot.rot})" pointer-events="none">
+            <path d="M0 0 Q2.2 -0.35 4.2 0" fill="none" stroke="#7A6145" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M3.5 0 C6.6 -5.2 13.8 -4.2 18.0 0 C13.8 4.2 6.6 5.2 3.5 0 Z" fill="#C7DCAC" stroke="#7B9D64" stroke-width="1.15" />
+            <path d="M4.8 0 C7.4 -2.2 11.2 -1.9 14.2 0" fill="none" stroke="#FAF5EB" stroke-width="1.0" stroke-linecap="round" opacity="0.68" />
+            <path d="M3.4 0 C5.6 -2.6 7.8 -3.2 9.0 -1.8 M3.4 0 C5.6 2.6 7.8 3.2 9.0 1.8" fill="none" stroke="#7A6145" stroke-width="0.95" stroke-linecap="round" opacity="0.7" />
           </g>`
         );
       });
     } else {
+      let maxSlotIdx = count - 1;
+      leaves.forEach((leaf, idx) => {
+        const sIdx = Math.max(0, (Number(leaf.order) || idx + 1) - 1);
+        if (sIdx > maxSlotIdx) maxSlotIdx = sIdx;
+      });
+      const slots = getWordTreeSlots(stage.id, maxSlotIdx + 1);
+
       leaves.forEach((leaf, idx) => {
         const slotIndex = Math.max(0, (Number(leaf.order) || idx + 1) - 1);
-        const pos = getWordTreeLeafCoords(slotIndex);
-        const fill = WT_LEAF_COLORS[slotIndex % WT_LEAF_COLORS.length];
+        const pos = slots[slotIndex] || slots[idx % slots.length];
+        const isBack = pos.layer === "back" && count > 50;
+        const palette = isBack ? WT_BACK_LEAF_COLORS : WT_LEAF_COLORS;
+        const fill = palette[slotIndex % palette.length];
+        const finalScale = Number((leafScale * (pos.scaleMul || 1)).toFixed(3));
         const isNew = newSet.has(leaf.key);
         const isShimmer = shimmerSet.has(leaf.key);
         const isSel = Boolean(selectedKey && leaf.key === selectedKey);
@@ -2688,31 +3070,34 @@
           : "";
         const titleEl = interactive ? `<title>${safeMr}</title>` : "";
         const hitCircle = interactive
-          ? `<circle cx="0" cy="0" r="13" fill="transparent" />`
+          ? `<circle cx="15.6" cy="0" r="14" fill="transparent" />`
           : "";
         const selRing = isSel
-          ? `<ellipse class="wt-leaf-ring" cx="0.5" cy="0" rx="16.5" ry="11.5" fill="none" stroke="#E0A84B" stroke-width="2.2" stroke-opacity="0.95" />`
+          ? `<ellipse class="wt-leaf-ring" cx="15.8" cy="0" rx="14.2" ry="10.2" fill="none" stroke="#E0A84B" stroke-width="2.2" stroke-opacity="0.95" />`
           : "";
 
         const svgNode = `<g transform="translate(${pos.x} ${pos.y}) rotate(${pos.rot})">
           <g class="${classes.join(" ")}"${delayAttr}${interactiveAttrs}>
             ${titleEl}
-            <g transform="scale(${leafScale})">
+            <g transform="scale(${finalScale})">
               ${hitCircle}
               ${selRing}
-              <path d="M-12 0 C-6 -8.5 6 -8.5 13 0 C6 8.5 -6 8.5 -12 0 Z" fill="${fill}" stroke="#4C6E42" stroke-width="0.7" stroke-opacity="0.38" />
-              <path d="M-8.5 -0.8 Q-1 -4.2 7.5 -1.4" fill="none" stroke="#F6FBEF" stroke-width="1.1" stroke-linecap="round" opacity="0.28" />
-              <path d="M-9.5 0 Q1.5 -0.9 10 0" fill="none" stroke="#45663C" stroke-width="0.85" stroke-linecap="round" opacity="0.42" />
+              <path d="M0 0 Q2.8 -0.5 5.4 0" fill="none" stroke="#6E5A3E" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M4.5 0 C8.4 -8.4 19.2 -8.0 27.0 0 C19.2 8.0 8.4 8.4 4.5 0 Z" fill="${fill}" stroke="#4C6E42" stroke-width="0.72" stroke-opacity="0.4" />
+              <path d="M7.8 -1.4 Q14.8 -5.2 22.6 -1.6" fill="none" stroke="#F6FBEF" stroke-width="1.1" stroke-linecap="round" opacity="0.3" />
+              <path d="M5.4 0 Q15.0 -0.8 24.2 0" fill="none" stroke="#45663C" stroke-width="0.85" stroke-linecap="round" opacity="0.42" />
+              <path d="M11.4 -0.3 Q14.4 -3.4 17.4 -4.2 M16.0 -0.3 Q18.8 2.8 21.6 3.6" fill="none" stroke="#45663C" stroke-width="0.6" stroke-linecap="round" opacity="0.3" />
             </g>
           </g>
         </g>`;
 
         if (isSel) selectedLeafParts.push(svgNode);
+        else if (isBack) backLeafParts.push(svgNode);
         else normalLeafParts.push(svgNode);
       });
     }
 
-    const ornamentHtml = renderWordTreeOrnaments(count, idBase);
+    const ornamentHtml = renderWordTreeOrnaments(stage.id, count, idBase);
     const svgRole = interactive ? "group" : "img";
     const ariaLabel = `Word Tree — ${stage.title_en} with ${count} ${count === 1 ? "leaf" : "leaves"}`;
 
@@ -2733,12 +3118,12 @@
           <stop offset="100%" stop-color="#705139" />
         </linearGradient>
         <radialGradient id="${idBase}-wash" cx="50%" cy="46%" r="52%">
-          <stop offset="0%" stop-color="#B9CFA1" stop-opacity="0.38" />
-          <stop offset="68%" stop-color="#CEDEBC" stop-opacity="0.2" />
+          <stop offset="0%" stop-color="#B3CC9B" stop-opacity="0.46" />
+          <stop offset="68%" stop-color="#C9DCBA" stop-opacity="0.24" />
           <stop offset="100%" stop-color="#CEDEBC" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="${idBase}-wash2" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#9AB682" stop-opacity="0.3" />
+          <stop offset="0%" stop-color="#95B47C" stop-opacity="0.34" />
           <stop offset="100%" stop-color="#B8CE9F" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="${idBase}-mango" cx="35%" cy="28%" r="72%">
@@ -2762,7 +3147,9 @@
         <circle cx="198" cy="322" r="2" fill="#FFF6DE" stroke="none" />
         <circle cx="352" cy="325" r="2" fill="#F5D3C9" stroke="none" />
       </g>
-      ${renderWordTreeCanopyAndTrunk(stage.id, idBase)}
+      ${renderWordTreeCanopyWash(stage.id, idBase)}
+      ${backLeafParts.length ? `<g class="wt-back-leaves-layer">${backLeafParts.join("")}</g>` : ""}
+      ${renderWordTreeTrunkAndBranches(stage.id, idBase)}
       <g class="wt-leaves-layer">${normalLeafParts.join("")}</g>
       ${ornamentHtml}
       ${selectedLeafParts.length ? `<g class="wt-selected-layer">${selectedLeafParts.join("")}</g>` : ""}
@@ -2916,10 +3303,10 @@
           if (scaleGroup) {
             const ring = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
             ring.setAttribute("class", "wt-leaf-ring");
-            ring.setAttribute("cx", "0.5");
+            ring.setAttribute("cx", "15.8");
             ring.setAttribute("cy", "0");
-            ring.setAttribute("rx", "16.5");
-            ring.setAttribute("ry", "11.5");
+            ring.setAttribute("rx", "14.2");
+            ring.setAttribute("ry", "10.2");
             ring.setAttribute("fill", "none");
             ring.setAttribute("stroke", "#E0A84B");
             ring.setAttribute("stroke-width", "2.2");
@@ -3589,7 +3976,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.22.2";
+    ctx.appVer = (opts && opts.appVer) || "3.22.3";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;

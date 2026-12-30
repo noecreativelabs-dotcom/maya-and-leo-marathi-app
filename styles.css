@@ -8796,8 +8796,8 @@ body.hide-english .wt-cap-en {
 
 /* Leaf Animations & Interactive States */
 .wt-leaf-node {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-box: view-box;
+  transform-origin: 0px 0px;
 }
 
 .wt-leaf-node[data-wt-key] {
