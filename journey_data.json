@@ -20,6 +20,170 @@
     "envelope": "journey_assets/stamps/envelope_sealed.png",
     "postage": "journey_assets/stamps/postage_stamp.png"
   },
+  "color_palette": [
+    {
+      "id": "red",
+      "mr": "लाल",
+      "mr_f": "लाल",
+      "en": "Red",
+      "hex": "#CF5248",
+      "h": 4,
+      "sTarget": 0.60,
+      "vGain": 0.43,
+      "vLift": 0.48,
+      "contrast": 1.02,
+      "letterColor": "#9E3436",
+      "pcBorder": "#C9584E",
+      "pcTint": "rgba(207, 82, 72, 0.08)",
+      "audio_m": "script_assets/audio/w_laal.mp3",
+      "audio_f": "script_assets/audio/w_laal.mp3"
+    },
+    {
+      "id": "orange",
+      "mr": "केशरी",
+      "mr_f": "केशरी",
+      "en": "Orange",
+      "hex": "#E68635",
+      "h": 26,
+      "sTarget": 0.70,
+      "vGain": 0.37,
+      "vLift": 0.60,
+      "contrast": 1.00,
+      "letterColor": "#B55315",
+      "pcBorder": "#DE8133",
+      "pcTint": "rgba(230, 134, 53, 0.09)",
+      "audio_m": "journey_assets/audio/color_orange.mp3",
+      "audio_f": "journey_assets/audio/color_orange.mp3"
+    },
+    {
+      "id": "yellow",
+      "mr": "पिवळा",
+      "mr_f": "पिवळी",
+      "en": "Yellow",
+      "hex": "#F3CA48",
+      "h": 49,
+      "sTarget": 0.68,
+      "vGain": 0.25,
+      "vLift": 0.74,
+      "contrast": 0.95,
+      "letterColor": "#9A6F0A",
+      "pcBorder": "#E0B638",
+      "pcTint": "rgba(243, 202, 72, 0.11)",
+      "audio_m": "journey_assets/audio/color_yellow_m.mp3",
+      "audio_f": {
+        "book": "marathi-02-journey-to-school",
+        "rel": "assets/audio/sq_pivli.mp3"
+      }
+    },
+    {
+      "id": "green",
+      "mr": "हिरवा",
+      "mr_f": "हिरवी",
+      "en": "Green",
+      "hex": "#5E9C6F",
+      "h": 138,
+      "sTarget": 0.46,
+      "vGain": 0.43,
+      "vLift": 0.48,
+      "contrast": 1.00,
+      "letterColor": "#2F6347",
+      "pcBorder": "#5D996D",
+      "pcTint": "rgba(94, 156, 111, 0.08)",
+      "audio_m": "journey_assets/audio/color_green_m.mp3",
+      "audio_f": "journey_assets/audio/color_green_f.mp3"
+    },
+    {
+      "id": "blue",
+      "mr": "निळा",
+      "mr_f": "निळी",
+      "en": "Blue",
+      "hex": "#5690B8",
+      "h": 206,
+      "sTarget": 0.50,
+      "vGain": 0.43,
+      "vLift": 0.50,
+      "contrast": 1.00,
+      "letterColor": "#295472",
+      "pcBorder": "#558CB3",
+      "pcTint": "rgba(86, 144, 184, 0.08)",
+      "audio_m": "journey_assets/audio/color_blue_m.mp3",
+      "audio_f": "journey_assets/audio/color_blue_f.mp3"
+    },
+    {
+      "id": "purple",
+      "mr": "जांभळा",
+      "mr_f": "जांभळी",
+      "en": "Purple",
+      "hex": "#976BB0",
+      "h": 278,
+      "sTarget": 0.44,
+      "vGain": 0.44,
+      "vLift": 0.48,
+      "contrast": 1.02,
+      "letterColor": "#62377A",
+      "pcBorder": "#9267AB",
+      "pcTint": "rgba(151, 107, 176, 0.08)",
+      "audio_m": "journey_assets/audio/color_purple_m.mp3",
+      "audio_f": "journey_assets/audio/color_purple_f.mp3"
+    },
+    {
+      "id": "pink",
+      "mr": "गुलाबी",
+      "mr_f": "गुलाबी",
+      "en": "Pink",
+      "hex": "#E695A8",
+      "h": 344,
+      "sTarget": 0.36,
+      "vGain": 0.26,
+      "vLift": 0.72,
+      "contrast": 0.94,
+      "letterColor": "#A8425B",
+      "pcBorder": "#DF8DA0",
+      "pcTint": "rgba(230, 149, 168, 0.09)",
+      "audio_m": {
+        "book": "marathi-08-disney-world",
+        "rel": "assets/audio/mr_07_gulabi.mp3"
+      },
+      "audio_f": {
+        "book": "marathi-08-disney-world",
+        "rel": "assets/audio/mr_07_gulabi.mp3"
+      }
+    },
+    {
+      "id": "gold",
+      "mr": "सोनेरी",
+      "mr_f": "सोनेरी",
+      "en": "Gold",
+      "hex": "#C99A3B",
+      "h": 40,
+      "sTarget": 0.60,
+      "vGain": 0.55,
+      "vLift": 0.44,
+      "contrast": 1.45,
+      "letterColor": "#855D14",
+      "pcBorder": "#C4973A",
+      "pcTint": "rgba(201, 154, 59, 0.10)",
+      "audio_m": "journey_assets/audio/color_gold.mp3",
+      "audio_f": "journey_assets/audio/color_gold.mp3"
+    },
+    {
+      "id": "silver",
+      "mr": "चंदेरी",
+      "mr_f": "चंदेरी",
+      "en": "Silver",
+      "hex": "#A3ADB9",
+      "h": 214,
+      "sTarget": 0.12,
+      "vGain": 0.51,
+      "vLift": 0.48,
+      "contrast": 1.50,
+      "letterColor": "#4F5A66",
+      "pcBorder": "#98A2AE",
+      "pcTint": "rgba(163, 173, 185, 0.10)",
+      "audio_m": "journey_assets/audio/color_silver.mp3",
+      "audio_f": "journey_assets/audio/color_silver.mp3"
+    }
+  ],
   "marigold_thresholds": [5, 15, 25, 35, 45, 55, 65, 75, 90],
   "default_profiles": [
     {
@@ -42,6 +206,11 @@
       "title_mr": "सकाळ झाली!",
       "keepsake_en": "Toothbrush Cup",
       "keepsake_mr": "टूथब्रश कप",
+      "obj_mr": "टूथब्रश कप",
+      "obj_en": "Toothbrush Cup",
+      "gender": "m",
+      "obj_audio": "journey_assets/audio/th_obj_cup.mp3",
+      "default_color": "orange",
       "icon_key": "cup",
       "audio_rel": "assets/audio/mr_02_daat.mp3",
       "word_mr": "दात",
@@ -53,6 +222,14 @@
       "title_mr": "शाळेचा रस्ता",
       "keepsake_en": "Little School Bus",
       "keepsake_mr": "शाळेची बस",
+      "obj_mr": "बस",
+      "obj_en": "School Bus",
+      "gender": "f",
+      "obj_audio": {
+        "book": "marathi-02-journey-to-school",
+        "rel": "assets/audio/mr_07_bus.mp3"
+      },
+      "default_color": "yellow",
       "icon_key": "bus",
       "audio_rel": "assets/audio/mr_07_bus.mp3",
       "word_mr": "बस",
@@ -64,6 +241,14 @@
       "title_mr": "शाळा",
       "keepsake_en": "Chalkboard & Gold Star",
       "keepsake_mr": "फळा आणि तारा",
+      "obj_mr": "तारा",
+      "obj_en": "Star",
+      "gender": "m",
+      "obj_audio": {
+        "book": "marathi-03-at-school",
+        "rel": "assets/audio/mr_10_tara.mp3"
+      },
+      "default_color": "gold",
       "icon_key": "chalkboard",
       "audio_rel": "assets/audio/mr_10_tara.mp3",
       "word_mr": "तारा",
@@ -75,6 +260,14 @@
       "title_mr": "संध्याकाळ",
       "keepsake_en": "Golden Mango",
       "keepsake_mr": "गोड आंबा",
+      "obj_mr": "आंबा",
+      "obj_en": "Mango",
+      "gender": "m",
+      "obj_audio": {
+        "book": "marathi-04-back-home",
+        "rel": "assets/audio/mr_03_aamba.mp3"
+      },
+      "default_color": "yellow",
       "icon_key": "mango",
       "audio_rel": "assets/audio/mr_03_aamba.mp3",
       "word_mr": "आंबा",
@@ -86,6 +279,14 @@
       "title_mr": "शुभरात्री!",
       "keepsake_en": "Starry Pillow",
       "keepsake_mr": "चांदण्यांची उशी",
+      "obj_mr": "उशी",
+      "obj_en": "Pillow",
+      "gender": "f",
+      "obj_audio": {
+        "book": "marathi-04-back-home",
+        "rel": "assets/audio/mr_06_ushi.mp3"
+      },
+      "default_color": "blue",
       "icon_key": "pillow",
       "audio_rel": "assets/audio/mr_05_chaandanyaa.mp3",
       "word_mr": "चांदण्या!",
@@ -97,6 +298,14 @@
       "title_mr": "मामाच्या घरी!",
       "keepsake_en": "Little Toy Train",
       "keepsake_mr": "छोटी आगगाडी",
+      "obj_mr": "आगगाडी",
+      "obj_en": "Toy Train",
+      "gender": "f",
+      "obj_audio": {
+        "book": "marathi-06-visiting-cousins",
+        "rel": "assets/audio/mr_09_aaggaadi.mp3"
+      },
+      "default_color": "red",
       "icon_key": "train",
       "audio_rel": "assets/audio/mr_09_aaggaadi.mp3",
       "word_mr": "आगगाडी!",
@@ -108,6 +317,14 @@
       "title_mr": "ख्रिसमसची मजा!",
       "keepsake_en": "Woolly Muffler & Wreath",
       "keepsake_mr": "लोकरी मफलर",
+      "obj_mr": "मफलर",
+      "obj_en": "Muffler",
+      "gender": "m",
+      "obj_audio": {
+        "book": "marathi-07-christmas",
+        "rel": "assets/audio/mr_01_maflar.mp3"
+      },
+      "default_color": "red",
       "icon_key": "muffler",
       "audio_rel": "assets/audio/mr_01_maflar.mp3",
       "word_mr": "मफलर",
@@ -119,6 +336,14 @@
       "title_mr": "डिस्नी वर्ल्डची सहल!",
       "keepsake_en": "Pink Balloon",
       "keepsake_mr": "गुलाबी फुगा",
+      "obj_mr": "फुगा",
+      "obj_en": "Balloon",
+      "gender": "m",
+      "obj_audio": {
+        "book": "marathi-08-disney-world",
+        "rel": "assets/audio/sq_phuga.mp3"
+      },
+      "default_color": "pink",
       "icon_key": "balloon",
       "audio_rel": "assets/audio/mr_07_gulabi.mp3",
       "word_mr": "गुलाबी",
@@ -130,6 +355,14 @@
       "title_mr": "चंद्राची सोबत!",
       "keepsake_en": "Glowing Crescent Moon",
       "keepsake_mr": "चमकणारा चंद्र",
+      "obj_mr": "चंद्र",
+      "obj_en": "Moon",
+      "gender": "m",
+      "obj_audio": {
+        "book": "marathi-05-night-routine",
+        "rel": "assets/audio/mr_01_chandra.mp3"
+      },
+      "default_color": "gold",
       "icon_key": "moon",
       "audio_rel": "assets/audio/mr_01_chandra.mp3",
       "word_mr": "चंद्र!",
@@ -643,6 +876,26 @@
       "y": 75.5,
       "w": 6.4
     },
+    "objects": {
+      "marigold": {
+        "obj_mr": "झेंडूची फुलं",
+        "obj_en": "Marigolds",
+        "gender": "f",
+        "obj_audio": "journey_assets/audio/th_obj_jhendu_fula.mp3",
+        "sentence_audio": "journey_assets/audio/th_marigold.mp3",
+        "default_color": "gold"
+      },
+      "lantern": {
+        "obj_mr": "कंदील",
+        "obj_en": "Lantern",
+        "gender": "m",
+        "obj_audio": {
+          "book": "marathi-09-chandrachi-sobat",
+          "rel": "assets/audio/play_item_kandil.mp3"
+        },
+        "default_color": "gold"
+      }
+    },
     "tap_audio": {
       "duck": "journey_assets/audio/th_duck.mp3",
       "bird": "journey_assets/audio/th_bird.mp3",
@@ -664,104 +917,28 @@
     }
   },
   "reward_choices": {
-    "stamp_palettes": {
-      "words": [
-        { "id": "classic", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_words.png" },
-        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_words_rose.png" },
-        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_words_blue.png" }
-      ],
-      "story_l1": [
-        { "id": "classic", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_story_l1.png" },
-        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_story_l1_rose.png" },
-        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_story_l1_blue.png" }
-      ],
-      "story_l2": [
-        { "id": "classic", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_story_l2.png" },
-        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_story_l2_rose.png" },
-        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_story_l2_blue.png" }
-      ],
-      "story_l3": [
-        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#D99B32", "file": "journey_assets/stamps/stamp_story_l3.png" },
-        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_story_l3_rose.png" },
-        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_story_l3_blue.png" }
-      ],
-      "quiz": [
-        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#D99B32", "file": "journey_assets/stamps/stamp_quiz.png" },
-        { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C87382", "file": "journey_assets/stamps/stamp_quiz_rose.png" },
-        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_quiz_blue.png" }
-      ],
-      "script": [
-        { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#B55246", "file": "journey_assets/stamps/stamp_script.png" },
-        { "id": "green", "mr": "हिरवा", "en": "Leaf", "hex": "#5A8A68", "file": "journey_assets/stamps/stamp_script_green.png" },
-        { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#4D7FA0", "file": "journey_assets/stamps/stamp_script_blue.png" }
-      ]
+    "default_stamps": {
+      "words": "green",
+      "story_l1": "green",
+      "story_l2": "green",
+      "story_l3": "gold",
+      "quiz": "gold",
+      "script": "red"
     },
-    "seal_palette": [
-      { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#B85545", "file": "journey_assets/stamps/seal_crimson_bg.png", "letter_color": "#9E3436" },
-      { "id": "green", "mr": "हिरवा", "en": "Leaf", "hex": "#4F8362", "file": "journey_assets/stamps/seal_green_bg.png", "letter_color": "#2F6347" },
-      { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#447394", "file": "journey_assets/stamps/seal_blue_bg.png", "letter_color": "#295472" }
-    ],
-    "garden_palette": [
-      { "id": "gold", "mr": "पिवळा", "en": "Marigold", "hex": "#E09A2B", "files": ["marigold_1.png", "marigold_2.png"] },
-      { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#D46E82", "files": ["flower_rose_1.png", "flower_rose_2.png"] },
-      { "id": "blue", "mr": "निळा", "en": "Bluebell", "hex": "#5C89B5", "files": ["flower_blue_1.png", "flower_blue_2.png"] }
-    ],
-    "lantern_palette": [
-      { "id": "gold", "mr": "पिवळा", "en": "Gold", "hex": "#E6B452", "file": "lantern_blank.png" },
-      { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#DF8FA0", "file": "lantern_rose.png" },
-      { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#6CA2BA", "file": "lantern_blue.png" }
-    ],
-    "keepsake_palettes": {
-      "marathi-01-morning-routine": [
-        { "id": "classic", "mr": "बदामी", "en": "Terracotta", "hex": "#C47C57", "file": "ks_01_cup.png" },
-        { "id": "alt1", "mr": "हिरवा", "en": "Mint", "hex": "#6EA383", "file": "ks_01_cup_alt1.png" },
-        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#5F92B2", "file": "ks_01_cup_alt2.png" }
-      ],
-      "marathi-02-journey-to-school": [
-        { "id": "classic", "mr": "पिवळा", "en": "Yellow", "hex": "#E0B24C", "file": "ks_02_bus.png" },
-        { "id": "alt1", "mr": "लाल", "en": "Coral", "hex": "#CF6F5E", "file": "ks_02_bus_alt1.png" },
-        { "id": "alt2", "mr": "हिरवा", "en": "Sage", "hex": "#6CA37A", "file": "ks_02_bus_alt2.png" }
-      ],
-      "marathi-03-at-school": [
-        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#D9AA4A", "file": "ks_03_chalkboard.png" },
-        { "id": "alt1", "mr": "गुलाबी", "en": "Rose", "hex": "#C97082", "file": "ks_03_chalkboard_alt1.png" },
-        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#5D96B5", "file": "ks_03_chalkboard_alt2.png" }
-      ],
-      "marathi-04-back-home": [
-        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#E2A93A", "file": "ks_04_mango.png" },
-        { "id": "alt1", "mr": "लाल", "en": "Coral", "hex": "#CF7363", "file": "ks_04_mango_alt1.png" },
-        { "id": "alt2", "mr": "हिरवा", "en": "Kairi", "hex": "#80A65B", "file": "ks_04_mango_alt2.png" }
-      ],
-      "marathi-05-night-routine": [
-        { "id": "classic", "mr": "निळा", "en": "Slate", "hex": "#6D899C", "file": "ks_05_pillow.png" },
-        { "id": "alt1", "mr": "गुलाबी", "en": "Rose", "hex": "#BA8692", "file": "ks_05_pillow_alt1.png" },
-        { "id": "alt2", "mr": "हिरवा", "en": "Sage", "hex": "#739A80", "file": "ks_05_pillow_alt2.png" }
-      ],
-      "marathi-06-visiting-cousins": [
-        { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#C4684B", "file": "ks_06_train.png" },
-        { "id": "alt1", "mr": "हिरवा", "en": "Forest", "hex": "#639A72", "file": "ks_06_train_alt1.png" },
-        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#5B92B4", "file": "ks_06_train_alt2.png" }
-      ],
-      "marathi-07-christmas": [
-        { "id": "classic", "mr": "लाल", "en": "Red", "hex": "#A84E43", "file": "ks_07_muffler.png" },
-        { "id": "alt1", "mr": "हिरवा", "en": "Pine", "hex": "#4E7F5E", "file": "ks_07_muffler_alt1.png" },
-        { "id": "alt2", "mr": "निळा", "en": "Blue", "hex": "#4A739B", "file": "ks_07_muffler_alt2.png" }
-      ],
-      "marathi-08-disney-world": [
-        { "id": "classic", "mr": "गुलाबी", "en": "Pink", "hex": "#E3A2AE", "file": "ks_08_balloon.png" },
-        { "id": "alt1", "mr": "पिवळा", "en": "Gold", "hex": "#E6C26D", "file": "ks_08_balloon_alt1.png" },
-        { "id": "alt2", "mr": "निळा", "en": "Sky", "hex": "#7AB2D1", "file": "ks_08_balloon_alt2.png" }
-      ],
-      "marathi-09-chandrachi-sobat": [
-        { "id": "classic", "mr": "पिवळा", "en": "Gold", "hex": "#E5BA63", "file": "ks_09_moon.png" },
-        { "id": "alt1", "mr": "गुलाबी", "en": "Rose", "hex": "#DC95A4", "file": "ks_09_moon_alt1.png" },
-        { "id": "alt2", "mr": "निळा", "en": "Silver-Blue", "hex": "#7FA3C2", "file": "ks_09_moon_alt2.png" }
-      ]
-    },
-    "postcard_palette": [
-      { "id": "gold", "mr": "पिवळा", "en": "Marigold", "hex": "#D49B35", "postage": "journey_assets/stamps/postage_stamp.png", "envelope": "journey_assets/stamps/envelope_sealed.png" },
-      { "id": "rose", "mr": "गुलाबी", "en": "Rose", "hex": "#C86D7E", "postage": "journey_assets/stamps/postage_rose.png", "envelope": "journey_assets/stamps/envelope_rose.png" },
-      { "id": "blue", "mr": "निळा", "en": "Sky", "hex": "#467696", "postage": "journey_assets/stamps/postage_blue.png", "envelope": "journey_assets/stamps/envelope_blue.png" }
-    ]
+    "default_seal": "red",
+    "default_garden": "gold",
+    "default_lantern": "gold",
+    "default_postcard": "gold",
+    "default_keepsakes": {
+      "marathi-01-morning-routine": "orange",
+      "marathi-02-journey-to-school": "yellow",
+      "marathi-03-at-school": "gold",
+      "marathi-04-back-home": "yellow",
+      "marathi-05-night-routine": "blue",
+      "marathi-06-visiting-cousins": "red",
+      "marathi-07-christmas": "red",
+      "marathi-08-disney-world": "pink",
+      "marathi-09-chandrachi-sobat": "gold"
+    }
   }
 }

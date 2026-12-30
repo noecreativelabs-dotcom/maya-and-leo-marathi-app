@@ -1,15 +1,17 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (Wave 2.2 · v3.4.1)
+   Maya and Leo Learn Marathi — My Journey Engine (v2.3 · v3.22.0)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
    - Up to 3 local profiles + UTF-8 safe Backup/Restore (code & JSON file)
-   - Live interactive watercolor Treehouse (default tab: Duck, Keepsakes, Lanterns, Garden Blooms, Birds)
+   - 9-Color Watercolor + Metallic <canvas> Tinting Engine (masked, cached)
+   - Randomized calm 3-color choice pickers + spoken Marathi color words
+   - Live interactive watercolor Treehouse + Fullscreen Treehouse modal
    - Storybook Passport (watercolor stamp PNGs + Devanagari wax seals + L1→L2→L3 + Paint Colors mode)
    - Effort-gated floating garden toast (`effortKeys`, zero passive-Next farming)
-   - Option A "Just Earned!" reveal modal with calm 3-choice color/style picker
-   - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15) with sealed envelope 3D flip + 3 stamp/frame themes
-   - Single-instance calm Marathi audio manager synced with app.js
+   - Option A "Just Earned!" reveal modal with calm 3-choice color picker
+   - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15) with sealed envelope 3D flip + 9 dynamic themes
+   - Single-instance calm Marathi audio sequence manager synced with app.js
    ========================================================================== */
 
 (function () {
@@ -17,14 +19,31 @@
 
   const FALLBACK_STORAGE_KEY = "maya_leo_marathi_journey_v2";
   const MAX_PROFILES_FALLBACK = 3;
-  const DEFAULT_TH_CAPTION = "Tap Silly Duck or any keepsake in your Treehouse to hear Marathi!";
+  const DEFAULT_TH_CAPTION = "Tap the Treehouse to explore full screen, or tap any item to hear Marathi!";
+  const DEFAULT_TH_FS_CAPTION = "Tap any keepsake, flower, lantern, bird, or duck to hear its Marathi name!";
   const DEFAULT_MARIGOLD_THRESHOLDS = [5, 15, 25, 35, 45, 55, 65, 75, 90];
+
+  const DEFAULT_COLOR_PALETTE = [
+    { id: "red", mr: "लाल", mr_f: "लाल", en: "Red", hex: "#CF5248", h: 4, sTarget: 0.60, vGain: 0.43, vLift: 0.48, contrast: 1.02, letterColor: "#9E3436", pcBorder: "#C9584E", pcTint: "rgba(207, 82, 72, 0.08)", audio_m: "script_assets/audio/w_laal.mp3", audio_f: "script_assets/audio/w_laal.mp3" },
+    { id: "orange", mr: "केशरी", mr_f: "केशरी", en: "Orange", hex: "#E68635", h: 26, sTarget: 0.70, vGain: 0.37, vLift: 0.60, contrast: 1.00, letterColor: "#B55315", pcBorder: "#DE8133", pcTint: "rgba(230, 134, 53, 0.09)", audio_m: "journey_assets/audio/color_orange.mp3", audio_f: "journey_assets/audio/color_orange.mp3" },
+    { id: "yellow", mr: "पिवळा", mr_f: "पिवळी", en: "Yellow", hex: "#F3CA48", h: 49, sTarget: 0.68, vGain: 0.25, vLift: 0.74, contrast: 0.95, letterColor: "#9A6F0A", pcBorder: "#E0B638", pcTint: "rgba(243, 202, 72, 0.11)", audio_m: "journey_assets/audio/color_yellow_m.mp3", audio_f: { book: "marathi-02-journey-to-school", rel: "assets/audio/sq_pivli.mp3" } },
+    { id: "green", mr: "हिरवा", mr_f: "हिरवी", en: "Green", hex: "#5E9C6F", h: 138, sTarget: 0.46, vGain: 0.43, vLift: 0.48, contrast: 1.00, letterColor: "#2F6347", pcBorder: "#5D996D", pcTint: "rgba(94, 156, 111, 0.08)", audio_m: "journey_assets/audio/color_green_m.mp3", audio_f: "journey_assets/audio/color_green_f.mp3" },
+    { id: "blue", mr: "निळा", mr_f: "निळी", en: "Blue", hex: "#5690B8", h: 206, sTarget: 0.50, vGain: 0.43, vLift: 0.50, contrast: 1.00, letterColor: "#295472", pcBorder: "#558CB3", pcTint: "rgba(86, 144, 184, 0.08)", audio_m: "journey_assets/audio/color_blue_m.mp3", audio_f: "journey_assets/audio/color_blue_f.mp3" },
+    { id: "purple", mr: "जांभळा", mr_f: "जांभळी", en: "Purple", hex: "#976BB0", h: 278, sTarget: 0.44, vGain: 0.44, vLift: 0.48, contrast: 1.02, letterColor: "#62377A", pcBorder: "#9267AB", pcTint: "rgba(151, 107, 176, 0.08)", audio_m: "journey_assets/audio/color_purple_m.mp3", audio_f: "journey_assets/audio/color_purple_f.mp3" },
+    { id: "pink", mr: "गुलाबी", mr_f: "गुलाबी", en: "Pink", hex: "#E695A8", h: 344, sTarget: 0.36, vGain: 0.26, vLift: 0.72, contrast: 0.94, letterColor: "#A8425B", pcBorder: "#DF8DA0", pcTint: "rgba(230, 149, 168, 0.09)", audio_m: { book: "marathi-08-disney-world", rel: "assets/audio/mr_07_gulabi.mp3" }, audio_f: { book: "marathi-08-disney-world", rel: "assets/audio/mr_07_gulabi.mp3" } },
+    { id: "gold", mr: "सोनेरी", mr_f: "सोनेरी", en: "Gold", hex: "#C99A3B", h: 40, sTarget: 0.60, vGain: 0.55, vLift: 0.44, contrast: 1.45, letterColor: "#855D14", pcBorder: "#C4973A", pcTint: "rgba(201, 154, 59, 0.10)", audio_m: "journey_assets/audio/color_gold.mp3", audio_f: "journey_assets/audio/color_gold.mp3" },
+    { id: "silver", mr: "चंदेरी", mr_f: "चंदेरी", en: "Silver", hex: "#A3ADB9", h: 214, sTarget: 0.12, vGain: 0.51, vLift: 0.48, contrast: 1.50, letterColor: "#4F5A66", pcBorder: "#98A2AE", pcTint: "rgba(163, 173, 185, 0.10)", audio_m: "journey_assets/audio/color_silver.mp3", audio_f: "journey_assets/audio/color_silver.mp3" },
+  ];
+
+  const imgLoadCache = new Map();
+  const tintedCache = new Map();
+  const tintedInflight = new Map();
 
   const ctx = {
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.4.1",
+    appVer: "3.22.0",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -38,13 +57,18 @@
     isVoiceOn: null,
     activeAudio: null,
     activeAudioBtn: null,
+    audioSeqToken: 0,
+    audioSeqTimer: null,
     thCaptionHtml: "",
     thSelected: null,
+    thFsOpen: false,
+    thFsMode: "fit", // "zoom" | "fit"
     toastTimer: null,
     pcQueue: [],
     pcIndex: 0,
     pcIsNew: true,
     pcFlipped: false,
+    pcChoicesMap: {},
     pcOnDone: null,
     emOnContinue: null,
     emOnSwatch: null,
@@ -119,7 +143,30 @@
     return withVer(relPath);
   }
 
+  function resolveAudioSpec(spec) {
+    if (!spec) return "";
+    if (typeof spec === "object" && spec.book && spec.rel) {
+      return resolveBookAudio(spec.book, spec.rel);
+    }
+    if (typeof spec === "string") {
+      if (spec.startsWith("script_assets/")) {
+        const bundle = window.__STANDALONE_BUNDLE__;
+        if (bundle && bundle.scriptAssets && bundle.scriptAssets[spec]) {
+          return bundle.scriptAssets[spec];
+        }
+        return withVer(spec);
+      }
+      return resolveJourneyAsset(spec);
+    }
+    return "";
+  }
+
   function stopJourneyAudio() {
+    ctx.audioSeqToken += 1;
+    if (ctx.audioSeqTimer) {
+      clearTimeout(ctx.audioSeqTimer);
+      ctx.audioSeqTimer = null;
+    }
     if (ctx.activeAudio) {
       const prev = ctx.activeAudio;
       ctx.activeAudio = null;
@@ -134,32 +181,92 @@
     document.querySelectorAll(".is-speaking").forEach((el) => el.classList.remove("is-speaking"));
   }
 
-  function playJourneyAudio(srcUrl, triggerBtn) {
+  function playAudioSequence(urls, opts) {
+    const o = opts && typeof opts === "object" ? opts : {};
+    const triggerBtn = o.triggerBtn || null;
+    const gapMs = Number.isFinite(Number(o.gapMs)) ? Math.max(0, Number(o.gapMs)) : 65;
+    const onFinish = typeof o.onFinish === "function" ? o.onFinish : null;
+
     stopJourneyAudio();
     if (typeof ctx.stopAppAudio === "function") {
       ctx.stopAppAudio();
     }
     const voiceEnabled = typeof ctx.isVoiceOn === "function" ? ctx.isVoiceOn() : true;
-    if (!voiceEnabled || !srcUrl) return;
-    const audio = new Audio(srcUrl);
-    ctx.activeAudio = audio;
-    ctx.activeAudioBtn = triggerBtn || null;
+    const list = (Array.isArray(urls) ? urls : []).filter((item) => {
+      if (typeof item === "string") return Boolean(item);
+      return Boolean(item && item.url);
+    });
+    if (!voiceEnabled || !list.length) {
+      if (onFinish) onFinish();
+      return;
+    }
+
+    const myToken = ctx.audioSeqToken;
+    ctx.activeAudioBtn = triggerBtn;
     if (triggerBtn) triggerBtn.classList.add("is-speaking");
-    const clearIfCurrent = () => {
-      if (ctx.activeAudio !== audio) return;
+
+    const finish = () => {
+      if (ctx.audioSeqToken !== myToken) return;
       ctx.activeAudio = null;
       if (ctx.activeAudioBtn) {
         ctx.activeAudioBtn.classList.remove("is-speaking");
         ctx.activeAudioBtn = null;
       }
       if (triggerBtn) triggerBtn.classList.remove("is-speaking");
+      if (onFinish) onFinish();
     };
-    audio.addEventListener("ended", clearIfCurrent);
-    audio.addEventListener("error", clearIfCurrent);
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => clearIfCurrent());
+
+    const playStep = (idx) => {
+      if (ctx.audioSeqToken !== myToken) return;
+      if (idx >= list.length) {
+        finish();
+        return;
+      }
+      const item = list[idx];
+      const srcUrl = typeof item === "string" ? item : item.url;
+      const stepGap =
+        typeof item === "object" && item && Number.isFinite(Number(item.gapAfterMs))
+          ? Math.max(0, Number(item.gapAfterMs))
+          : gapMs;
+      if (!srcUrl) {
+        playStep(idx + 1);
+        return;
+      }
+      const audio = new Audio(srcUrl);
+      ctx.activeAudio = audio;
+      let advanced = false;
+      const next = () => {
+        if (advanced || ctx.audioSeqToken !== myToken) return;
+        advanced = true;
+        if (ctx.activeAudio === audio) ctx.activeAudio = null;
+        if (idx + 1 >= list.length) {
+          finish();
+        } else if (stepGap > 0) {
+          ctx.audioSeqTimer = setTimeout(() => {
+            ctx.audioSeqTimer = null;
+            playStep(idx + 1);
+          }, stepGap);
+        } else {
+          playStep(idx + 1);
+        }
+      };
+      audio.addEventListener("ended", next, { once: true });
+      audio.addEventListener("error", next, { once: true });
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => next());
+      }
+    };
+
+    playStep(0);
+  }
+
+  function playJourneyAudio(srcUrl, triggerBtn) {
+    if (!srcUrl) {
+      stopJourneyAudio();
+      return;
     }
+    playAudioSequence([srcUrl], { triggerBtn, gapMs: 0 });
   }
 
   function getLanternSlot(th, idx, total) {
@@ -183,10 +290,14 @@
     return `<span class="th-cap-line"><span class="th-cap-en">${escapeHtml(enText || DEFAULT_TH_CAPTION)}</span></span>`;
   }
 
-  function setThCaption(htmlStr) {
+  function setThCaption(htmlStr, barEl) {
     ctx.thCaptionHtml = htmlStr;
-    const bar = document.getElementById("th-caption-bar");
-    if (bar) bar.innerHTML = htmlStr;
+    const target = barEl || document.getElementById("th-caption-bar");
+    if (target) target.innerHTML = htmlStr;
+    if (barEl && barEl.id === "th-fs-caption-bar") {
+      const inlineBar = document.getElementById("th-caption-bar");
+      if (inlineBar) inlineBar.innerHTML = htmlStr;
+    }
   }
 
   function localDateStr(dateObj) {
@@ -711,58 +822,112 @@
     return (ctx.data && ctx.data.reward_choices) || {};
   }
 
-  function getStampPalette(stampKey) {
-    const palettes = getRewardChoicesRoot().stamp_palettes || {};
-    const arr = palettes[stampKey];
-    if (Array.isArray(arr) && arr.length) return arr;
-    return [
-      { id: "classic", mr: "पिवळा", en: "Gold", hex: "#D99B32", file: getStampAssetPath(stampKey, `journey_assets/stamps/stamp_${stampKey}.png`) },
-    ];
+  // ---------- 9-Color Master Palette & Legacy Migration ----------
+  function getMasterColorPalette() {
+    const arr = ctx.data && Array.isArray(ctx.data.color_palette) ? ctx.data.color_palette : null;
+    return arr && arr.length ? arr : DEFAULT_COLOR_PALETTE;
   }
 
-  function getSealPalette() {
-    const arr = getRewardChoicesRoot().seal_palette;
-    if (Array.isArray(arr) && arr.length) return arr;
-    return [
-      { id: "classic", mr: "लाल", en: "Red", hex: "#B85545", file: getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"), letter_color: "#9E3436" },
-    ];
+  function getColorById(id) {
+    const pal = getMasterColorPalette();
+    if (id) {
+      const hit = pal.find((c) => c && c.id === id);
+      if (hit) return hit;
+    }
+    return pal[0];
   }
 
-  function getGardenPalette() {
-    const arr = getRewardChoicesRoot().garden_palette;
-    if (Array.isArray(arr) && arr.length) return arr;
-    return [
-      { id: "gold", mr: "पिवळा", en: "Marigold", hex: "#E09A2B", files: ["marigold_1.png", "marigold_2.png"] },
-    ];
+  function isValidColorId(id) {
+    if (!id) return false;
+    return getMasterColorPalette().some((c) => c && c.id === id);
   }
 
-  function getLanternPalette() {
-    const arr = getRewardChoicesRoot().lantern_palette;
-    if (Array.isArray(arr) && arr.length) return arr;
-    return [
-      { id: "gold", mr: "पिवळा", en: "Gold", hex: "#E6B452", file: "lantern_blank.png" },
-    ];
+  function colorLabelMr(colorObj, gender) {
+    if (!colorObj) return "";
+    return gender === "f" ? colorObj.mr_f || colorObj.mr || "" : colorObj.mr || "";
   }
 
-  function getKeepsakePalette(bookId) {
-    const kp = getRewardChoicesRoot().keepsake_palettes || {};
-    const arr = kp[bookId];
-    return Array.isArray(arr) && arr.length ? arr : [];
+  function colorAudioUrl(colorId, gender) {
+    const c = getColorById(colorId);
+    if (!c) return "";
+    const spec = gender === "f" ? c.audio_f || c.audio_m : c.audio_m || c.audio_f;
+    return resolveAudioSpec(spec);
   }
 
-  function getPostcardPalette() {
-    const arr = getRewardChoicesRoot().postcard_palette;
-    if (Array.isArray(arr) && arr.length) return arr;
-    return [
-      {
-        id: "gold",
-        mr: "पिवळा",
-        en: "Marigold",
-        hex: "#D49B35",
-        postage: getStampAssetPath("postage", "journey_assets/stamps/postage_stamp.png"),
-        envelope: getStampAssetPath("envelope", "journey_assets/stamps/envelope_sealed.png"),
-      },
-    ];
+  const LEGACY_KEEPSAKE_COLOR_MAP = {
+    "marathi-01-morning-routine": { classic: "orange", alt1: "green", alt2: "blue" },
+    "marathi-02-journey-to-school": { classic: "yellow", alt1: "red", alt2: "green" },
+    "marathi-03-at-school": { classic: "gold", alt1: "pink", alt2: "blue" },
+    "marathi-04-back-home": { classic: "yellow", alt1: "red", alt2: "green" },
+    "marathi-05-night-routine": { classic: "blue", alt1: "pink", alt2: "green" },
+    "marathi-06-visiting-cousins": { classic: "red", alt1: "green", alt2: "blue" },
+    "marathi-07-christmas": { classic: "red", alt1: "green", alt2: "blue" },
+    "marathi-08-disney-world": { classic: "pink", alt1: "gold", alt2: "blue" },
+    "marathi-09-chandrachi-sobat": { classic: "gold", alt1: "pink", alt2: "silver" },
+  };
+
+  function getDefaultColorId(bucket, key, extraHint) {
+    const rc = getRewardChoicesRoot();
+    if (bucket === "stamps") {
+      const ds = rc.default_stamps || {};
+      const hint = extraHint || (key && key.includes(":") ? key.split(":")[1] : "");
+      if (hint && ds[hint]) return ds[hint];
+      if (hint === "story") return ds.story_l1 || "green";
+      return "green";
+    }
+    if (bucket === "seals") return rc.default_seal || "red";
+    if (bucket === "garden") return rc.default_garden || "gold";
+    if (bucket === "lanterns") return rc.default_lantern || "gold";
+    if (bucket === "postcards") return rc.default_postcard || "gold";
+    if (bucket === "keepsakes") {
+      const dk = rc.default_keepsakes || {};
+      if (key && dk[key]) return dk[key];
+      const ks = (ctx.data && ctx.data.book_keepsakes && ctx.data.book_keepsakes[key]) || null;
+      if (ks && ks.default_color) return ks.default_color;
+      return "gold";
+    }
+    return "gold";
+  }
+
+  function normalizeLegacyColorId(bucket, key, rawId, extraHint) {
+    if (isValidColorId(rawId)) return rawId;
+    if (!rawId) return getDefaultColorId(bucket, key, extraHint);
+    const low = String(rawId).toLowerCase();
+    if (isValidColorId(low)) return low;
+    if (low === "rose") return "pink";
+    if (bucket === "keepsakes") {
+      const bookMap = LEGACY_KEEPSAKE_COLOR_MAP[key];
+      if (bookMap && bookMap[low]) return bookMap[low];
+      if (low === "alt1") return "green";
+      if (low === "alt2") return "blue";
+      return getDefaultColorId("keepsakes", key, extraHint);
+    }
+    if (low === "classic") {
+      return getDefaultColorId(bucket, key, extraHint);
+    }
+    return getDefaultColorId(bucket, key, extraHint);
+  }
+
+  function sampleRandomColors(count, excludeIds) {
+    const exclude = new Set(Array.isArray(excludeIds) ? excludeIds : excludeIds ? [excludeIds] : []);
+    const pool = getMasterColorPalette().filter((c) => c && !exclude.has(c.id));
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    return pool.slice(0, Math.max(0, count));
+  }
+
+  function buildNewRewardChoices() {
+    return sampleRandomColors(3);
+  }
+
+  function buildRecolorChoices(currentColorId) {
+    const cur = getColorById(currentColorId);
+    const others = sampleRandomColors(2, [cur.id]);
+    return [cur, ...others];
   }
 
   function pickPaletteOption(palette, id) {
@@ -779,6 +944,11 @@
     return (rs[bucket] && rs[bucket][key]) || "";
   }
 
+  function getResolvedChoiceColor(profile, bucket, key, extraHint) {
+    const raw = getChoiceStyle(profile, bucket, key);
+    return normalizeLegacyColorId(bucket, key, raw, extraHint);
+  }
+
   function setChoiceStyle(bucket, key, variantId) {
     if (!bucket || !key || !variantId) return;
     const p = getActiveProfile();
@@ -790,48 +960,267 @@
     saveStore();
   }
 
-  function resolveStampAsset(stampKey, variantId) {
-    const pal = getStampPalette(stampKey);
-    const opt = pickPaletteOption(pal, variantId);
-    return (opt && opt.file) || getStampAssetPath(stampKey, `journey_assets/stamps/stamp_${stampKey}.png`);
+  // ---------- 2-Pass Watercolor + Metallic <canvas> Tint Engine ----------
+  function clamp01(v) {
+    return v < 0 ? 0 : v > 1 ? 1 : v;
   }
 
-  function resolveSealVariant(variantId) {
-    const pal = getSealPalette();
-    return (
-      pickPaletteOption(pal, variantId) || {
-        id: "classic",
-        file: getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"),
-        letter_color: "#9E3436",
+  function hsvToRgb(hDeg, s, v) {
+    const h = ((hDeg % 360) + 360) % 360;
+    const c = v * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = v - c;
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    if (h < 60) {
+      r = c;
+      g = x;
+    } else if (h < 120) {
+      r = x;
+      g = c;
+    } else if (h < 180) {
+      g = c;
+      b = x;
+    } else if (h < 240) {
+      g = x;
+      b = c;
+    } else if (h < 300) {
+      r = x;
+      b = c;
+    } else {
+      r = c;
+      b = x;
+    }
+    return [
+      Math.round((r + m) * 255),
+      Math.round((g + m) * 255),
+      Math.round((b + m) * 255),
+    ];
+  }
+
+  function tintImageDataWithMask(baseData, maskData, color) {
+    const bd = baseData.data;
+    const md = maskData.data;
+    const len = bd.length;
+    const out = new Uint8ClampedArray(bd);
+
+    const h = Number(color.h) || 0;
+    const sTarget = Number(color.sTarget);
+    const vGain = Number(color.vGain);
+    const vLift = Number(color.vLift);
+    const contrast = Number(color.contrast) || 1.0;
+    const isMetallic = contrast > 1.15;
+    const sCurveK = isMetallic ? Math.min(1, (contrast - 1) * 0.9) : 0;
+
+    // Pass 1: luminance distribution over masked opaque pixels
+    let count = 0;
+    let sumY = 0;
+    let sumY2 = 0;
+    for (let i = 0; i < len; i += 4) {
+      const a = bd[i + 3];
+      const mb = md[i];
+      if (a >= 16 && mb >= 90) {
+        const y = (0.299 * bd[i] + 0.587 * bd[i + 1] + 0.114 * bd[i + 2]) / 255;
+        count += 1;
+        sumY += y;
+        sumY2 += y * y;
       }
-    );
+    }
+    const meanY = count > 0 ? sumY / count : 0.55;
+    const varY = count > 0 ? Math.max(0, sumY2 / count - meanY * meanY) : 0.02;
+    const stdY = Math.max(0.055, Math.sqrt(varY));
+    const invSpan = 1 / (3.4 * stdY);
+
+    // Pass 2: watercolor / metallic recoloring blended by mask alpha
+    for (let i = 0; i < len; i += 4) {
+      const a = bd[i + 3];
+      const mb = md[i];
+      if (a >= 6 && mb > 1) {
+        const m = mb / 255;
+        const r0 = bd[i];
+        const g0 = bd[i + 1];
+        const b0 = bd[i + 2];
+        const y = (0.299 * r0 + 0.587 * g0 + 0.114 * b0) / 255;
+        const t = clamp01(0.5 + (y - meanY) * invSpan);
+        let tc = clamp01(0.5 + (t - 0.5) * contrast);
+        if (isMetallic) {
+          const sc = tc * tc * (3 - 2 * tc);
+          tc = tc * (1 - sCurveK) + sc * sCurveK;
+        }
+        const nv = clamp01(vLift + tc * vGain);
+        const hiRoll = tc > 0.62 ? (tc - 0.62) / 0.38 : 0;
+        const satRoll = isMetallic ? 0.72 : 0.30;
+        const ns = clamp01(sTarget * (1 - hiRoll * hiRoll * satRoll));
+        const rgb = hsvToRgb(h, ns, nv);
+        out[i] = Math.round(r0 * (1 - m) + rgb[0] * m);
+        out[i + 1] = Math.round(g0 * (1 - m) + rgb[1] * m);
+        out[i + 2] = Math.round(b0 * (1 - m) + rgb[2] * m);
+      }
+    }
+    return new ImageData(out, baseData.width, baseData.height);
   }
 
-  function resolveGardenBloomAsset(slotMeta, variantId) {
+  function getMaskPathForBase(basePath) {
+    if (!basePath) return "";
+    const clean = String(basePath).split("?")[0];
+    const parts = clean.split("/");
+    const fileName = parts[parts.length - 1] || "";
+    const stem = fileName.replace(/\.[^.]+$/, "");
+    if (!stem) return "";
+    return `journey_assets/masks/${stem}_mask.png`;
+  }
+
+  function loadImageCached(relPath) {
+    const resolved = resolveJourneyAsset(relPath);
+    if (!resolved) return Promise.reject(new Error("Empty image path"));
+    if (imgLoadCache.has(resolved)) return imgLoadCache.get(resolved);
+    const p = new Promise((resolve, reject) => {
+      const im = new Image();
+      im.decoding = "async";
+      im.onload = () => resolve(im);
+      im.onerror = () => {
+        imgLoadCache.delete(resolved);
+        reject(new Error(`Failed to load ${relPath}`));
+      };
+      im.src = resolved;
+    });
+    imgLoadCache.set(resolved, p);
+    return p;
+  }
+
+  function getTintedDataUrl(basePath, colorId) {
+    if (!basePath || !colorId) return Promise.resolve(resolveJourneyAsset(basePath));
+    const cacheKey = `${basePath}|${colorId}`;
+    if (tintedCache.has(cacheKey)) {
+      return Promise.resolve(tintedCache.get(cacheKey));
+    }
+    if (tintedInflight.has(cacheKey)) {
+      return tintedInflight.get(cacheKey);
+    }
+    const maskPath = getMaskPathForBase(basePath);
+    const colorObj = getColorById(colorId);
+    if (!maskPath || !colorObj) {
+      return Promise.resolve(resolveJourneyAsset(basePath));
+    }
+    const work = Promise.all([loadImageCached(basePath), loadImageCached(maskPath)])
+      .then(([baseImg, maskImg]) => {
+        const w = baseImg.naturalWidth || baseImg.width;
+        const h = baseImg.naturalHeight || baseImg.height;
+        if (!w || !h) return resolveJourneyAsset(basePath);
+        const baseCv = document.createElement("canvas");
+        baseCv.width = w;
+        baseCv.height = h;
+        const bCtx = baseCv.getContext("2d", { willReadFrequently: true });
+        bCtx.drawImage(baseImg, 0, 0, w, h);
+        const baseData = bCtx.getImageData(0, 0, w, h);
+
+        const maskCv = document.createElement("canvas");
+        maskCv.width = w;
+        maskCv.height = h;
+        const mCtx = maskCv.getContext("2d", { willReadFrequently: true });
+        mCtx.drawImage(maskImg, 0, 0, w, h);
+        const maskData = mCtx.getImageData(0, 0, w, h);
+
+        const tinted = tintImageDataWithMask(baseData, maskData, colorObj);
+        bCtx.putImageData(tinted, 0, 0);
+        const dataUrl = baseCv.toDataURL("image/png");
+        tintedCache.set(cacheKey, dataUrl);
+        return dataUrl;
+      })
+      .catch(() => resolveJourneyAsset(basePath))
+      .finally(() => {
+        tintedInflight.delete(cacheKey);
+      });
+    tintedInflight.set(cacheKey, work);
+    return work;
+  }
+
+  function tintImgAttrs(basePath, colorId) {
+    const cacheKey = `${basePath}|${colorId}`;
+    const initialSrc = tintedCache.has(cacheKey) ? tintedCache.get(cacheKey) : resolveJourneyAsset(basePath);
+    return `src="${escapeHtml(initialSrc)}" data-tint-base="${escapeHtml(basePath)}" data-tint-color="${escapeHtml(colorId)}"`;
+  }
+
+  function hydrateTintedImages(root) {
+    const container = root || document;
+    if (!container || typeof container.querySelectorAll !== "function") return Promise.resolve();
+    const imgs = Array.from(container.querySelectorAll("img[data-tint-base][data-tint-color]"));
+    if (!imgs.length) return Promise.resolve();
+    const tasks = imgs.map((im) => {
+      const basePath = im.dataset.tintBase || "";
+      const colorId = im.dataset.tintColor || "";
+      if (!basePath || !colorId) return Promise.resolve();
+      const cacheKey = `${basePath}|${colorId}`;
+      if (tintedCache.has(cacheKey)) {
+        const cached = tintedCache.get(cacheKey);
+        if (im.src !== cached) im.src = cached;
+        return Promise.resolve();
+      }
+      return getTintedDataUrl(basePath, colorId).then((dataUrl) => {
+        if (dataUrl && im.dataset.tintBase === basePath && im.dataset.tintColor === colorId) {
+          im.src = dataUrl;
+        }
+      });
+    });
+    return Promise.all(tasks).then(() => undefined);
+  }
+
+  function resolveStampBasePath(stampKey) {
+    return getStampAssetPath(stampKey, `journey_assets/stamps/stamp_${stampKey}.png`);
+  }
+
+  function resolveSealBasePath() {
+    return getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png");
+  }
+
+  function resolvePostageBasePath() {
+    return getStampAssetPath("postage", "journey_assets/stamps/postage_stamp.png");
+  }
+
+  function resolveEnvelopeBasePath() {
+    return getStampAssetPath("envelope", "journey_assets/stamps/envelope_sealed.png");
+  }
+
+  function resolveGardenBloomBasePath(slotMeta) {
     const baseFile = (slotMeta && slotMeta.file) || "marigold_1.png";
-    const isAltTwo = baseFile.includes("_2");
-    const pal = getGardenPalette();
-    const opt = pickPaletteOption(pal, variantId);
-    const files = opt && Array.isArray(opt.files) && opt.files.length ? opt.files : [baseFile];
-    return `journey_assets/treehouse/${files[isAltTwo && files.length > 1 ? 1 : 0]}`;
+    return `journey_assets/treehouse/${baseFile}`;
   }
 
-  function resolveLanternAsset(variantId) {
-    const pal = getLanternPalette();
-    const opt = pickPaletteOption(pal, variantId);
-    return `journey_assets/treehouse/${(opt && opt.file) || "lantern_blank.png"}`;
+  function resolveLanternBasePath() {
+    return "journey_assets/treehouse/lantern_blank.png";
   }
 
-  function resolveKeepsakeAsset(bookId, fallbackFile, variantId) {
-    const pal = getKeepsakePalette(bookId);
-    const opt = pickPaletteOption(pal, variantId);
-    return `journey_assets/treehouse/${(opt && opt.file) || fallbackFile || "ks_01_cup.png"}`;
+  function resolveKeepsakeBasePath(bookId, fallbackFile) {
+    const thKs = ((ctx.data && ctx.data.treehouse && ctx.data.treehouse.keepsakes) || []).find(
+      (k) => k.book_id === bookId
+    );
+    const file = fallbackFile || (thKs && thKs.file) || "ks_01_cup.png";
+    return `journey_assets/treehouse/${file}`;
   }
 
   function resolvePostcardTheme(profile, milestoneId) {
-    const pal = getPostcardPalette();
-    const saved = getChoiceStyle(profile, "postcards", milestoneId);
-    return pickPaletteOption(pal, saved) || pal[0];
+    const colorId = getResolvedChoiceColor(profile, "postcards", milestoneId);
+    const c = getColorById(colorId);
+    return {
+      ...c,
+      postage: resolvePostageBasePath(),
+      envelope: resolveEnvelopeBasePath(),
+    };
+  }
+
+  function postcardThemeStyleAttr(colorObj) {
+    const c = colorObj || getColorById("gold");
+    return `--pc-accent:${c.hex};--pc-border:${c.pcBorder || c.hex};--pc-tint:${c.pcTint || "rgba(201, 154, 59, 0.10)"};--pc-letter:${c.letterColor || c.hex};`;
+  }
+
+  function applyPostcardThemeToEl(el, colorObj) {
+    if (!el || !colorObj) return;
+    el.setAttribute("data-pc-theme", colorObj.id);
+    el.style.setProperty("--pc-accent", colorObj.hex);
+    el.style.setProperty("--pc-border", colorObj.pcBorder || colorObj.hex);
+    el.style.setProperty("--pc-tint", colorObj.pcTint || "rgba(201, 154, 59, 0.10)");
+    el.style.setProperty("--pc-letter", colorObj.letterColor || colorObj.hex);
   }
 
   function hasAnyEarnedPassportItem(profile) {
@@ -865,27 +1254,30 @@
   function stampArtHtml(kind, status, levelTag, variantId) {
     const active = status !== "off";
     const key = stampArtKey(kind, status);
-    const rawPath = active
-      ? resolveStampAsset(key, variantId)
-      : getStampAssetPath(key, `journey_assets/stamps/stamp_${key}.png`);
-    const src = resolveJourneyAsset(rawPath);
+    const basePath = resolveStampBasePath(key);
+    const colorId = active ? normalizeLegacyColorId("stamps", "", variantId, key) : "";
+    const imgAttrs = active
+      ? tintImgAttrs(basePath, colorId)
+      : `src="${escapeHtml(resolveJourneyAsset(basePath))}"`;
     const tagCls = status === "l3" ? "jp-stamp-level is-l3" : "jp-stamp-level";
     const tagHtml = levelTag ? `<span class="${tagCls}">${escapeHtml(levelTag)}</span>` : "";
     return `<span class="jp-stamp-medallion${active ? " is-stamped" : " is-unstamped"}">
-      <img class="jp-stamp-img${active ? "" : " is-unstamped"}" src="${escapeHtml(src)}" alt="" draggable="false" />
+      <img class="jp-stamp-img${active ? "" : " is-unstamped"}" ${imgAttrs} alt="" draggable="false" />
       ${tagHtml}
     </span>`;
   }
 
   function scriptSealHtml(letter, isDone, extraClass, variantId) {
-    const sealVar = isDone
-      ? resolveSealVariant(variantId)
-      : { file: getStampAssetPath("seal_bg", "journey_assets/stamps/seal_crimson_bg.png"), letter_color: "" };
-    const bgSrc = resolveJourneyAsset(sealVar.file);
-    const letterStyle = isDone && sealVar.letter_color ? ` style="color:${escapeHtml(sealVar.letter_color)};"` : "";
+    const basePath = resolveSealBasePath();
+    const colorId = isDone ? normalizeLegacyColorId("seals", "", variantId) : "";
+    const colorObj = isDone ? getColorById(colorId) : null;
+    const imgAttrs = isDone
+      ? tintImgAttrs(basePath, colorId)
+      : `src="${escapeHtml(resolveJourneyAsset(basePath))}"`;
+    const letterStyle = isDone && colorObj && colorObj.letterColor ? ` style="color:${escapeHtml(colorObj.letterColor)};"` : "";
     const cls = ["jp-seal-watercolor", isDone ? "is-done" : "is-unstamped", extraClass || ""].filter(Boolean).join(" ");
     return `<span class="${cls}">
-      <img class="jp-seal-bg-img" src="${escapeHtml(bgSrc)}" alt="" draggable="false" />
+      <img class="jp-seal-bg-img" ${imgAttrs} alt="" draggable="false" />
       <span class="jp-seal-letter"${letterStyle}>${escapeHtml(letter)}</span>
     </span>`;
   }
@@ -1059,6 +1451,122 @@
     `;
   }
 
+  function buildTreehouseStageHtml(profile, opts) {
+    const isFullscreen = Boolean(opts && opts.isFullscreen);
+    const availBooks = getAvailableBooks();
+    const availScripts = getAvailableScripts();
+    const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
+    const th = (ctx.data && ctx.data.treehouse) || null;
+    if (!th || !th.base_image) return "";
+
+    const marigoldCount = getMarigoldClusters(profile);
+    const birdCount = getBirdCount(profile);
+    const duck = getDuckStage(profile);
+    const rs = ensureRewardStyles(profile);
+    const thBaseDir = "journey_assets/treehouse/";
+
+    const marigoldBtns = (th.marigolds || [])
+      .slice(0, marigoldCount)
+      .map((mg) => {
+        const colorId = getResolvedChoiceColor(profile, "garden", String(mg.index));
+        const basePath = resolveGardenBloomBasePath(mg);
+        const isUnpicked = Boolean(rs.unpickedBlooms[String(mg.index)]);
+        return `
+        <button type="button" class="th-item-btn th-layer-marigold${isUnpicked ? " is-unpicked" : ""}" data-th-tap="marigold"
+          data-bloom-idx="${escapeHtml(mg.index)}"
+          data-th-x="${mg.x}"
+          style="left:${mg.x}%;top:${mg.y}%;width:${mg.w}%;"
+          aria-label="${isUnpicked ? "New garden bloom — tap to pick color" : "Tap garden bloom to hear Marathi or change color"}">
+          <img ${tintImgAttrs(basePath, colorId)} alt="" draggable="false" />
+        </button>`;
+      })
+      .join("");
+
+    const keepsakeBtns = (th.keepsakes || [])
+      .filter((k) => isBookFinished(profile, k.book_id))
+      .map((k) => {
+        const bookMeta = availBooks.find((b) => b.id === k.book_id);
+        const bookNum = bookMeta ? bookMeta.book_number : "";
+        const ks = keepsakes[k.book_id] || {};
+        const colorId = getResolvedChoiceColor(profile, "keepsakes", k.book_id);
+        const basePath = resolveKeepsakeBasePath(k.book_id, k.file);
+        const lbl = `Book ${bookNum} · ${ks.obj_en || ks.keepsake_en || k.book_id}`;
+        return `
+        <button type="button" class="th-item-btn th-layer-prop" data-th-tap="keepsake" data-book-id="${escapeHtml(k.book_id)}"
+          data-th-x="${k.x}"
+          style="left:${k.x}%;top:${k.y}%;width:${k.w}%;"
+          aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
+          <img ${tintImgAttrs(basePath, colorId)} alt="" draggable="false" />
+        </button>`;
+      })
+      .join("");
+
+    const lanternBtns = availScripts
+      .map((s, idx) => {
+        if (!isScriptFinished(profile, s.id)) return "";
+        const slot = getLanternSlot(th, idx, availScripts.length);
+        const firstLetter = (s.letters && s.letters[0]) || {};
+        const glyph = (s.summary_letters && s.summary_letters[0]) || firstLetter.char || String(s.lesson_number);
+        const slug = firstLetter.audio_slug || "";
+        const colorId = getResolvedChoiceColor(profile, "lanterns", s.id);
+        const basePath = resolveLanternBasePath();
+        const lbl = `Lesson ${s.lesson_number} · ${glyph}`;
+        return `
+        <button type="button" class="th-item-btn th-layer-lantern" data-th-tap="lantern"
+          data-script-id="${escapeHtml(s.id)}"
+          data-script-num="${escapeHtml(s.lesson_number)}"
+          data-glyph="${escapeHtml(glyph)}"
+          data-audio-slug="${escapeHtml(slug)}"
+          data-th-x="${slot.x}"
+          style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;"
+          aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
+          <img ${tintImgAttrs(basePath, colorId)} alt="" draggable="false" />
+          <span class="th-lantern-glyph" aria-hidden="true">${escapeHtml(glyph)}</span>
+        </button>`;
+      })
+      .join("");
+
+    const birdBtns = (th.birds || [])
+      .slice(0, birdCount)
+      .map(
+        (bd, idx) => `
+        <button type="button" class="th-item-btn th-layer-prop" data-th-tap="bird" data-bird-idx="${idx}"
+          data-th-x="${bd.x}"
+          style="left:${bd.x}%;top:${bd.y}%;width:${bd.w}%;"
+          aria-label="Tap singing bird">
+          <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + bd.file))}" alt="" draggable="false"${bd.flipX ? ' style="transform:scaleX(-1);"' : ""} />
+        </button>`
+      )
+      .join("");
+
+    const duckMeta = th.duck || {};
+    const duckFiles = Array.isArray(duckMeta.files) ? duckMeta.files : ["duck_1.png", "duck_2.png", "duck_3.png", "duck_4.png"];
+    const duckFile = duckFiles[Math.min(duckFiles.length - 1, Math.max(0, duck.stage - 1))];
+    const duckX = duckMeta.x || 42.0;
+    const duckBtn = `
+      <button type="button" class="th-item-btn th-layer-duck" data-th-tap="duck"
+        data-th-x="${duckX}"
+        style="left:${duckX}%;top:${duckMeta.y || 75.5}%;width:${duckMeta.w || 6.4}%;"
+        aria-label="Tap Silly Duck — Stage ${duck.stage}">
+        <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + duckFile))}" alt="Silly Duck" draggable="false" />
+      </button>`;
+
+    const expandBadgeHtml = isFullscreen
+      ? ""
+      : `<button type="button" class="th-expand-btn" data-th-expand="1" aria-label="Open Treehouse full screen" title="Full Screen">&#10530; Full Screen</button>`;
+
+    return `
+      <div class="th-scene-stage${isFullscreen ? " is-fullscreen-stage" : " is-inline-stage"}" role="region" aria-label="Maya and Leo's interactive watercolor Treehouse">
+        <img class="th-base-img" src="${escapeHtml(resolveJourneyAsset(th.base_image))}" ${isFullscreen ? "" : 'loading="lazy" '}alt="Maya and Leo's Treehouse" draggable="false" />
+        ${marigoldBtns}
+        ${keepsakeBtns}
+        ${lanternBtns}
+        ${birdBtns}
+        ${duckBtn}
+        ${expandBadgeHtml}
+      </div>`;
+  }
+
   function renderTreehousePane(profile) {
     const availBooks = getAvailableBooks();
     const availScripts = getAvailableScripts();
@@ -1073,103 +1581,14 @@
       (mg) => Boolean(rs.unpickedBlooms[String(mg.index)])
     );
 
-    const thBaseDir = "journey_assets/treehouse/";
     let sceneHtml = "";
     if (th && th.base_image) {
-      const marigoldBtns = (th.marigolds || [])
-        .slice(0, marigoldCount)
-        .map((mg) => {
-          const bloomId = rs.garden[String(mg.index)] || "";
-          const bloomSrc = resolveJourneyAsset(resolveGardenBloomAsset(mg, bloomId));
-          const isUnpicked = Boolean(rs.unpickedBlooms[String(mg.index)]);
-          return `
-          <button type="button" class="th-item-btn th-layer-marigold${isUnpicked ? " is-unpicked" : ""}" data-th-tap="marigold"
-            data-bloom-idx="${escapeHtml(mg.index)}"
-            style="left:${mg.x}%;top:${mg.y}%;width:${mg.w}%;"
-            aria-label="${isUnpicked ? "New garden bloom — tap to pick color" : "Tap garden bloom to hear Marathi or change color"}">
-            <img src="${escapeHtml(bloomSrc)}" alt="" draggable="false" />
-          </button>`;
-        })
-        .join("");
-
-      const keepsakeBtns = (th.keepsakes || [])
-        .filter((k) => isBookFinished(profile, k.book_id))
-        .map((k) => {
-          const bookMeta = availBooks.find((b) => b.id === k.book_id);
-          const bookNum = bookMeta ? bookMeta.book_number : "";
-          const ks = keepsakes[k.book_id] || {};
-          const ksVar = rs.keepsakes[k.book_id] || "";
-          const ksSrc = resolveJourneyAsset(resolveKeepsakeAsset(k.book_id, k.file, ksVar));
-          const lbl = `Book ${bookNum} · ${ks.keepsake_en || k.book_id}`;
-          return `
-          <button type="button" class="th-item-btn th-layer-prop" data-th-tap="keepsake" data-book-id="${escapeHtml(k.book_id)}"
-            style="left:${k.x}%;top:${k.y}%;width:${k.w}%;"
-            aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
-            <img src="${escapeHtml(ksSrc)}" alt="" draggable="false" />
-          </button>`;
-        })
-        .join("");
-
-      const lanternBtns = availScripts
-        .map((s, idx) => {
-          if (!isScriptFinished(profile, s.id)) return "";
-          const slot = getLanternSlot(th, idx, availScripts.length);
-          const firstLetter = (s.letters && s.letters[0]) || {};
-          const glyph = (s.summary_letters && s.summary_letters[0]) || firstLetter.char || String(s.lesson_number);
-          const slug = firstLetter.audio_slug || "";
-          const ltVar = rs.lanterns[s.id] || "";
-          const ltSrc = resolveJourneyAsset(resolveLanternAsset(ltVar));
-          const lbl = `Lesson ${s.lesson_number} · ${glyph}`;
-          return `
-          <button type="button" class="th-item-btn th-layer-lantern" data-th-tap="lantern"
-            data-script-id="${escapeHtml(s.id)}"
-            data-script-num="${escapeHtml(s.lesson_number)}"
-            data-glyph="${escapeHtml(glyph)}"
-            data-audio-slug="${escapeHtml(slug)}"
-            style="left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;"
-            aria-label="${escapeHtml(lbl)}" title="${escapeHtml(lbl)}">
-            <img src="${escapeHtml(ltSrc)}" alt="" draggable="false" />
-            <span class="th-lantern-glyph" aria-hidden="true">${escapeHtml(glyph)}</span>
-          </button>`;
-        })
-        .join("");
-
-      const birdBtns = (th.birds || [])
-        .slice(0, birdCount)
-        .map(
-          (bd) => `
-          <button type="button" class="th-item-btn th-layer-prop" data-th-tap="bird"
-            style="left:${bd.x}%;top:${bd.y}%;width:${bd.w}%;"
-            aria-label="Tap singing bird">
-            <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + bd.file))}" alt="" draggable="false"${bd.flipX ? ' style="transform:scaleX(-1);"' : ""} />
-          </button>`
-        )
-        .join("");
-
-      const duckMeta = th.duck || {};
-      const duckFiles = Array.isArray(duckMeta.files) ? duckMeta.files : ["duck_1.png", "duck_2.png", "duck_3.png", "duck_4.png"];
-      const duckFile = duckFiles[Math.min(duckFiles.length - 1, Math.max(0, duck.stage - 1))];
-      const duckBtn = `
-        <button type="button" class="th-item-btn th-layer-duck" data-th-tap="duck"
-          style="left:${duckMeta.x || 42.0}%;top:${duckMeta.y || 75.5}%;width:${duckMeta.w || 6.4}%;"
-          aria-label="Tap Silly Duck — Stage ${duck.stage}">
-          <img src="${escapeHtml(resolveJourneyAsset(thBaseDir + duckFile))}" alt="Silly Duck" draggable="false" />
-        </button>`;
-
       const defaultCaption = hasUnpickedBloom
         ? "New flower ready! Tap the glowing bloom to pick its color!"
         : DEFAULT_TH_CAPTION;
-
       sceneHtml = `
         <div class="th-stage-card">
-          <div class="th-scene-stage" role="region" aria-label="Maya and Leo's interactive watercolor Treehouse">
-            <img class="th-base-img" src="${escapeHtml(resolveJourneyAsset(th.base_image))}" loading="lazy" alt="Maya and Leo's Treehouse" draggable="false" />
-            ${marigoldBtns}
-            ${keepsakeBtns}
-            ${lanternBtns}
-            ${birdBtns}
-            ${duckBtn}
-          </div>
+          ${buildTreehouseStageHtml(profile, { isFullscreen: false })}
           <div id="th-caption-bar" class="th-caption-bar" aria-live="polite">${ctx.thCaptionHtml || escapeHtml(defaultCaption)}</div>
         </div>
       `;
@@ -1181,7 +1600,7 @@
         const ks = keepsakes[b.id];
         return `<li class="jp-ks-item${earned ? " is-earned" : ""}">
           <span class="jp-ks-mark">${earned ? "&#10003;" : "&#9675;"}</span>
-          <span class="jp-ks-text"><strong>${escapeHtml(ks ? ks.keepsake_en : b.title_en)}</strong> <small>Book ${b.book_number}</small></span>
+          <span class="jp-ks-text"><strong>${escapeHtml(ks ? ks.obj_en || ks.keepsake_en : b.title_en)}</strong> <small>Book ${b.book_number}</small></span>
         </li>`;
       })
       .join("");
@@ -1210,7 +1629,7 @@
             <span class="jp-th-card-title">Garden Blooms</span>
             <span class="jp-th-badge">${marigoldCount} / 9 clusters</span>
           </div>
-          <p class="jp-th-note">${getEffortCount(profile)} active ${getEffortCount(profile) === 1 ? "try" : "tries"} (blooms at 5, 15, 25&hellip; · tap to color)</p>
+          <p class="jp-th-note">${getEffortCount(profile)} active ${getEffortCount(profile) === 1 ? "try" : "tries"} (blooms at 5, 15, 25&hellip; &middot; tap to color)</p>
         </div>
         <div class="jp-th-card">
           <div class="jp-th-card-head">
@@ -1256,7 +1675,6 @@
     const um = profile.unlockedMilestones || {};
     const unlocked = all.filter((m) => Boolean(um[m.id]));
     const lockedCount = all.length - unlocked.length;
-    const prefs = readDisplayPrefs();
 
     const cardsHtml = unlocked
       .map((m) => {
@@ -1267,12 +1685,12 @@
           ? `<span class="jp-pc-thumb-wrap"><img class="jp-pc-thumb" src="${escapeHtml(resolveJourneyAsset(m.art_file))}" loading="lazy" alt="${escapeHtml(m.title_en)}" /></span>`
           : "";
         return `
-          <button type="button" class="jp-pc-card jp-pc-trigger" data-open-pc="${escapeHtml(m.id)}" data-pc-theme="${escapeHtml(theme.id)}" aria-label="Open postcard: ${escapeHtml(m.title_en)}">
+          <button type="button" class="jp-pc-card jp-pc-trigger" data-open-pc="${escapeHtml(m.id)}" data-pc-theme="${escapeHtml(theme.id)}" style="${escapeHtml(postcardThemeStyleAttr(theme))}" aria-label="Open postcard: ${escapeHtml(m.title_en)}">
             ${thumbHtml}
             <span class="jp-pc-top">
               <span class="jp-pc-cast">${escapeHtml(castLabel)}</span>
               <span class="jp-pc-top-right">
-                <img class="jp-pc-stamp-mini" src="${escapeHtml(resolveJourneyAsset(theme.postage))}" alt="" draggable="false" />
+                <img class="jp-pc-stamp-mini" ${tintImgAttrs(theme.postage, theme.id)} alt="" draggable="false" />
                 <span class="jp-pc-date">${escapeHtml(formatShortDate(meta.unlockedAt))}</span>
               </span>
             </span>
@@ -1304,28 +1722,87 @@
     `;
   }
 
-  function buildThRecolorBarHtml(bucket, key, palette, activeId) {
-    if (!Array.isArray(palette) || palette.length < 2) return "";
-    const cur = activeId || palette[0].id;
-    const btns = palette
-      .map(
-        (opt) => `<button type="button" class="th-recolor-btn${opt.id === cur ? " is-selected" : ""}"
+  function buildThRecolorBarHtml(bucket, key, choices, activeId, gender) {
+    if (!Array.isArray(choices) || choices.length < 2) return "";
+    const cur = activeId || choices[0].id;
+    const btns = choices
+      .map((opt) => {
+        const mrLbl = colorLabelMr(opt, gender);
+        return `<button type="button" class="th-recolor-btn${opt.id === cur ? " is-selected" : ""}"
           data-th-recolor-bucket="${escapeHtml(bucket)}"
           data-th-recolor-key="${escapeHtml(key)}"
           data-th-recolor-id="${escapeHtml(opt.id)}"
+          data-th-recolor-gender="${escapeHtml(gender || "m")}"
           aria-pressed="${opt.id === cur}"
-          aria-label="${escapeHtml(opt.en)} (${escapeHtml(opt.mr)})">
-          <span class="th-rc-dot" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
-          <span class="th-rc-mr">${escapeHtml(opt.mr)}</span>
-        </button>`
-      )
+          aria-label="${escapeHtml(opt.en)} (${escapeHtml(mrLbl)})">
+          <span class="th-rc-dot" data-color-id="${escapeHtml(opt.id)}" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
+          <span class="th-rc-mr">${escapeHtml(mrLbl)}</span>
+        </button>`;
+      })
       .join("");
     return `<div class="th-recolor-bar" role="group" aria-label="Choose color">${btns}</div>`;
   }
 
-  function bindThRecolorButtons(panel) {
-    const th = (ctx.data && ctx.data.treehouse) || {};
-    const bar = document.getElementById("th-caption-bar");
+  function buildThCaptionHtmlForSelection(sel) {
+    if (!sel) return "";
+    const color = getColorById(sel.colorId);
+    const colorMr = colorLabelMr(color, sel.gender);
+    const colorEn = color ? color.en : "";
+    const recolorHtml = buildThRecolorBarHtml(sel.bucket, sel.key, sel.choices, sel.colorId, sel.gender);
+
+    if (sel.kind === "keepsake") {
+      const m = sel.meta || {};
+      const mrLine = `${colorMr} ${m.objMr || ""}`.trim();
+      const enLine = `${colorEn} ${m.objEn || ""}`.trim();
+      const bookSub = m.bookNum ? `Book ${m.bookNum}${m.bookTitle ? ` · ${m.bookTitle}` : ""}` : m.bookTitle || "";
+      return `
+        <span class="th-cap-line">
+          <span class="th-cap-mr">${escapeHtml(mrLine)}</span>
+          <span class="th-cap-sep"> &middot; </span>
+          <span class="th-cap-en">${escapeHtml(enLine)}</span>
+        </span>
+        ${bookSub ? `<span class="th-cap-line th-cap-book-sub">${escapeHtml(bookSub)}</span>` : ""}
+        ${recolorHtml}
+      `;
+    }
+    if (sel.kind === "marigold") {
+      const m = sel.meta || {};
+      const mrLine = `${colorMr} ${m.objMr || "झेंडूची फुलं"} — ${m.sentMr || "बघ, झेंडूची छान फुलं उमलली आहेत!"}`;
+      const enLine = `${colorEn} ${m.objEn || "Marigolds"} — ${m.sentEn || "Look, lovely marigolds have bloomed!"}`;
+      return `${formatThCaption(mrLine, enLine)}${recolorHtml}`;
+    }
+    if (sel.kind === "lantern") {
+      const m = sel.meta || {};
+      const mrLine = `${colorMr} ${m.objMr || "कंदील"} · ${m.glyph || ""}`;
+      const enLine = `${colorEn} ${m.objEn || "Lantern"}${m.scriptNum ? ` · Lesson ${m.scriptNum}` : ""}`;
+      return `${formatThCaption(mrLine, enLine)}${recolorHtml}`;
+    }
+    return "";
+  }
+
+  function updateTreehouseItemTintInDom(bucket, key, colorId) {
+    const safeKey = window.CSS && typeof window.CSS.escape === "function" ? window.CSS.escape(String(key)) : String(key);
+    let selector = "";
+    if (bucket === "garden") selector = `[data-th-tap="marigold"][data-bloom-idx="${safeKey}"]`;
+    else if (bucket === "keepsakes") selector = `[data-th-tap="keepsake"][data-book-id="${safeKey}"]`;
+    else if (bucket === "lanterns") selector = `[data-th-tap="lantern"][data-script-id="${safeKey}"]`;
+    if (!selector) return;
+
+    const scopes = [document.getElementById("th-fs-stage-mount"), document.getElementById("home-panel-journey")].filter(Boolean);
+    scopes.forEach((scope) => {
+      scope.querySelectorAll(selector).forEach((itemBtn) => {
+        if (bucket === "garden") itemBtn.classList.remove("is-unpicked");
+        const img = itemBtn.querySelector("img");
+        if (img && img.dataset.tintBase) {
+          img.dataset.tintColor = colorId;
+        }
+      });
+      hydrateTintedImages(scope);
+    });
+  }
+
+  function bindThRecolorButtons(barEl) {
+    const bar = barEl || document.getElementById("th-caption-bar");
     if (!bar) return;
     bar.querySelectorAll(".th-recolor-btn").forEach((swBtn) => {
       swBtn.addEventListener("click", (ev) => {
@@ -1333,103 +1810,343 @@
         const bucket = swBtn.dataset.thRecolorBucket || "";
         const key = swBtn.dataset.thRecolorKey || "";
         const optId = swBtn.dataset.thRecolorId || "";
+        const gender = swBtn.dataset.thRecolorGender || "m";
         if (!bucket || !key || !optId) return;
+
         setChoiceStyle(bucket, key, optId);
+        updateTreehouseItemTintInDom(bucket, key, optId);
 
-        bar.querySelectorAll(".th-recolor-btn").forEach((b) => {
-          const on = b === swBtn;
-          b.classList.toggle("is-selected", on);
-          b.setAttribute("aria-pressed", String(on));
-        });
-        ctx.thCaptionHtml = bar.innerHTML;
-
-        if (bucket === "garden") {
-          const mgBtn = panel.querySelector(`[data-th-tap="marigold"][data-bloom-idx="${CSS.escape ? CSS.escape(key) : key}"]`);
-          const slotMeta = (th.marigolds || []).find((m) => String(m.index) === String(key));
-          if (mgBtn && slotMeta) {
-            mgBtn.classList.remove("is-unpicked");
-            const img = mgBtn.querySelector("img");
-            if (img) img.src = resolveJourneyAsset(resolveGardenBloomAsset(slotMeta, optId));
+        if (ctx.thSelected && ctx.thSelected.bucket === bucket && String(ctx.thSelected.key) === String(key)) {
+          ctx.thSelected.colorId = optId;
+          const updatedHtml = buildThCaptionHtmlForSelection(ctx.thSelected);
+          setThCaption(updatedHtml, bar);
+          bindThRecolorButtons(bar);
+          if (bar.id === "th-fs-caption-bar") {
+            const inlineBar = document.getElementById("th-caption-bar");
+            if (inlineBar) bindThRecolorButtons(inlineBar);
           }
-        } else if (bucket === "keepsakes") {
-          const ksBtn = panel.querySelector(`[data-th-tap="keepsake"][data-book-id="${CSS.escape ? CSS.escape(key) : key}"]`);
-          const ksMeta = (th.keepsakes || []).find((k) => k.book_id === key);
-          if (ksBtn && ksMeta) {
-            const img = ksBtn.querySelector("img");
-            if (img) img.src = resolveJourneyAsset(resolveKeepsakeAsset(key, ksMeta.file, optId));
-          }
-        } else if (bucket === "lanterns") {
-          const ltBtn = panel.querySelector(`[data-th-tap="lantern"][data-script-id="${CSS.escape ? CSS.escape(key) : key}"]`);
-          if (ltBtn) {
-            const img = ltBtn.querySelector("img");
-            if (img) img.src = resolveJourneyAsset(resolveLanternAsset(optId));
-          }
+        } else {
+          bar.querySelectorAll(".th-recolor-btn").forEach((b) => {
+            const on = b === swBtn;
+            b.classList.toggle("is-selected", on);
+            b.setAttribute("aria-pressed", String(on));
+          });
+          ctx.thCaptionHtml = bar.innerHTML;
         }
+
+        const cAudio = colorAudioUrl(optId, gender);
+        if (cAudio) playJourneyAudio(cAudio, swBtn);
       });
     });
   }
 
-  function bindTreehouseInteractions(panel) {
+  function triggerTreehouseItemTap(btn, captionBarEl) {
+    if (!btn) return;
     const th = (ctx.data && ctx.data.treehouse) || {};
+    const thObjs = th.objects || {};
     const tapAudio = th.tap_audio || {};
     const tapCaptions = th.tap_captions || {};
     const keepsakes = (ctx.data && ctx.data.book_keepsakes) || {};
     const availBooks = getAvailableBooks();
+    const kind = btn.dataset.thTap || "";
+    const profile = getActiveProfile();
+    const bar = captionBarEl || document.getElementById("th-caption-bar");
 
-    // If a previous caption HTML has inline recolor buttons, wire them up too
-    bindThRecolorButtons(panel);
+    if (kind === "duck" || kind === "bird") {
+      ctx.thSelected = null;
+      const cap = tapCaptions[kind] || {};
+      setThCaption(formatThCaption(cap.mr, cap.en), bar);
+      playJourneyAudio(resolveJourneyAsset(tapAudio[kind]), btn);
+      return;
+    }
+
+    if (kind === "marigold") {
+      const bloomIdx = btn.dataset.bloomIdx || "1";
+      const mgObj = thObjs.marigold || {
+        obj_mr: "झेंडूची फुलं",
+        obj_en: "Marigolds",
+        gender: "f",
+        obj_audio: "journey_assets/audio/th_obj_jhendu_fula.mp3",
+        sentence_audio: tapAudio.marigold || "journey_assets/audio/th_marigold.mp3",
+      };
+      const cap = tapCaptions.marigold || {};
+      const rs = ensureRewardStyles(profile);
+      const isUnpicked = Boolean(rs.unpickedBlooms[String(bloomIdx)]);
+      let curId;
+      let choices;
+      if (isUnpicked && !rs.garden[String(bloomIdx)]) {
+        choices = buildNewRewardChoices();
+        curId = choices[0].id;
+        setChoiceStyle("garden", String(bloomIdx), curId);
+        updateTreehouseItemTintInDom("garden", bloomIdx, curId);
+      } else {
+        curId = getResolvedChoiceColor(profile, "garden", String(bloomIdx));
+        if (isUnpicked) {
+          delete rs.unpickedBlooms[String(bloomIdx)];
+          saveStore();
+          btn.classList.remove("is-unpicked");
+        }
+        choices = buildRecolorChoices(curId);
+      }
+
+      ctx.thSelected = {
+        kind: "marigold",
+        bucket: "garden",
+        key: String(bloomIdx),
+        colorId: curId,
+        gender: mgObj.gender || "f",
+        choices,
+        meta: {
+          objMr: mgObj.obj_mr || "झेंडूची फुलं",
+          objEn: mgObj.obj_en || "Marigolds",
+          sentMr: cap.mr || "बघ, झेंडूची छान फुलं उमलली आहेत!",
+          sentEn: cap.en || "Look, lovely marigolds have bloomed!",
+        },
+      };
+      setThCaption(buildThCaptionHtmlForSelection(ctx.thSelected), bar);
+      bindThRecolorButtons(bar);
+      if (bar && bar.id === "th-fs-caption-bar") {
+        const inlineBar = document.getElementById("th-caption-bar");
+        if (inlineBar) bindThRecolorButtons(inlineBar);
+      }
+
+      playAudioSequence(
+        [
+          { url: colorAudioUrl(curId, mgObj.gender || "f"), gapAfterMs: 65 },
+          { url: resolveAudioSpec(mgObj.obj_audio), gapAfterMs: 100 },
+          { url: resolveAudioSpec(mgObj.sentence_audio || tapAudio.marigold), gapAfterMs: 0 },
+        ],
+        { triggerBtn: btn }
+      );
+      return;
+    }
+
+    if (kind === "keepsake") {
+      const bookId = btn.dataset.bookId || "";
+      const ks = keepsakes[bookId] || {};
+      const bookMeta = availBooks.find((b) => b.id === bookId);
+      const bookNum = bookMeta ? bookMeta.book_number : "";
+      const gender = ks.gender || "m";
+      const curId = getResolvedChoiceColor(profile, "keepsakes", bookId);
+      const choices = buildRecolorChoices(curId);
+
+      ctx.thSelected = {
+        kind: "keepsake",
+        bucket: "keepsakes",
+        key: bookId,
+        colorId: curId,
+        gender,
+        choices,
+        meta: {
+          objMr: ks.obj_mr || ks.keepsake_mr || ks.word_mr || "",
+          objEn: ks.obj_en || ks.keepsake_en || ks.word_en || "",
+          bookNum,
+          bookTitle: (bookMeta && bookMeta.title_en) || ks.title_en || "",
+        },
+      };
+      setThCaption(buildThCaptionHtmlForSelection(ctx.thSelected), bar);
+      bindThRecolorButtons(bar);
+      if (bar && bar.id === "th-fs-caption-bar") {
+        const inlineBar = document.getElementById("th-caption-bar");
+        if (inlineBar) bindThRecolorButtons(inlineBar);
+      }
+
+      const objUrl = ks.obj_audio ? resolveAudioSpec(ks.obj_audio) : ks.audio_rel ? resolveBookAudio(bookId, ks.audio_rel) : "";
+      playAudioSequence([colorAudioUrl(curId, gender), objUrl], { triggerBtn: btn, gapMs: 65 });
+      return;
+    }
+
+    if (kind === "lantern") {
+      const scriptId = btn.dataset.scriptId || "";
+      const sNum = btn.dataset.scriptNum || "";
+      const glyph = btn.dataset.glyph || "";
+      const slug = btn.dataset.audioSlug || "";
+      const ltObj = thObjs.lantern || {
+        obj_mr: "कंदील",
+        obj_en: "Lantern",
+        gender: "m",
+        obj_audio: { book: "marathi-09-chandrachi-sobat", rel: "assets/audio/play_item_kandil.mp3" },
+      };
+      const gender = ltObj.gender || "m";
+      const curId = getResolvedChoiceColor(profile, "lanterns", scriptId);
+      const choices = buildRecolorChoices(curId);
+
+      ctx.thSelected = {
+        kind: "lantern",
+        bucket: "lanterns",
+        key: scriptId,
+        colorId: curId,
+        gender,
+        choices,
+        meta: {
+          objMr: ltObj.obj_mr || "कंदील",
+          objEn: ltObj.obj_en || "Lantern",
+          glyph,
+          scriptNum: sNum,
+        },
+      };
+      setThCaption(buildThCaptionHtmlForSelection(ctx.thSelected), bar);
+      bindThRecolorButtons(bar);
+      if (bar && bar.id === "th-fs-caption-bar") {
+        const inlineBar = document.getElementById("th-caption-bar");
+        if (inlineBar) bindThRecolorButtons(inlineBar);
+      }
+
+      playAudioSequence(
+        [
+          { url: colorAudioUrl(curId, gender), gapAfterMs: 65 },
+          { url: resolveAudioSpec(ltObj.obj_audio), gapAfterMs: 90 },
+          { url: slug ? resolveScriptAudio(slug) : "", gapAfterMs: 0 },
+        ],
+        { triggerBtn: btn }
+      );
+    }
+  }
+
+  function isPortraitMobileViewport() {
+    return window.innerWidth <= 760 && window.innerHeight > window.innerWidth;
+  }
+
+  function centerTreehouseFsViewport(focusXPct) {
+    const vp = document.getElementById("th-fs-viewport");
+    if (!vp) return;
+    const maxScroll = vp.scrollWidth - vp.clientWidth;
+    if (maxScroll <= 0) {
+      vp.scrollLeft = 0;
+      return;
+    }
+    if (Number.isFinite(Number(focusXPct))) {
+      const targetCenter = (Number(focusXPct) / 100) * vp.scrollWidth;
+      vp.scrollLeft = Math.max(0, Math.min(maxScroll, Math.round(targetCenter - vp.clientWidth / 2)));
+    } else {
+      vp.scrollLeft = Math.round(maxScroll / 2);
+    }
+  }
+
+  function applyThFsMode(mode, focusXPct) {
+    const modal = document.getElementById("th-fullscreen-modal");
+    const toggleBtn = document.getElementById("th-fs-zoom-toggle");
+    if (!modal) return;
+    const nextMode = mode === "zoom" ? "zoom" : "fit";
+    ctx.thFsMode = nextMode;
+    modal.classList.toggle("is-zoom", nextMode === "zoom");
+    modal.classList.toggle("is-fit", nextMode === "fit");
+    if (toggleBtn) {
+      const isZoom = nextMode === "zoom";
+      toggleBtn.textContent = isZoom ? "Fit" : "Zoom";
+      toggleBtn.setAttribute("aria-pressed", String(isZoom));
+      toggleBtn.setAttribute("aria-label", isZoom ? "Switch to fit whole Treehouse" : "Zoom in to pan Treehouse");
+    }
+    if (nextMode === "zoom") {
+      requestAnimationFrame(() => centerTreehouseFsViewport(focusXPct));
+    }
+  }
+
+  function openTreehouseFullscreen(opts) {
+    const modal = document.getElementById("th-fullscreen-modal");
+    const mount = document.getElementById("th-fs-stage-mount");
+    const capBar = document.getElementById("th-fs-caption-bar");
+    if (!modal || !mount || !capBar) return;
+
+    const o = opts && typeof opts === "object" ? opts : {};
+    const profile = getActiveProfile();
+    const th = (ctx.data && ctx.data.treehouse) || {};
+    const marigoldCount = getMarigoldClusters(profile);
+    const rs = ensureRewardStyles(profile);
+    const hasUnpickedBloom = (Array.isArray(th.marigolds) ? th.marigolds.slice(0, marigoldCount) : []).some(
+      (mg) => Boolean(rs.unpickedBlooms[String(mg.index)])
+    );
+
+    mount.innerHTML = buildTreehouseStageHtml(profile, { isFullscreen: true });
+    hydrateTintedImages(mount);
+
+    mount.querySelectorAll("[data-th-tap]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        triggerTreehouseItemTap(btn, capBar);
+      });
+    });
+
+    ctx.thFsOpen = true;
+    modal.classList.remove("hidden");
+    document.body.classList.add("th-fs-open");
+
+    const defaultMode = isPortraitMobileViewport() ? "zoom" : "fit";
+    applyThFsMode(defaultMode, o.focusXPct);
+
+    if (o.tapSelector) {
+      const targetBtn = mount.querySelector(o.tapSelector);
+      if (targetBtn) {
+        triggerTreehouseItemTap(targetBtn, capBar);
+        return;
+      }
+    }
+
+    const hintText = hasUnpickedBloom
+      ? "New flower ready! Tap the glowing bloom to pick its color!"
+      : DEFAULT_TH_FS_CAPTION;
+    capBar.innerHTML = `<span class="th-cap-line"><span class="th-cap-en">${escapeHtml(hintText)}</span></span>`;
+  }
+
+  function closeTreehouseFullscreen() {
+    const modal = document.getElementById("th-fullscreen-modal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    stopJourneyAudio();
+    ctx.thFsOpen = false;
+    modal.classList.add("hidden");
+    document.body.classList.remove("th-fs-open");
+    if (ctx.activeSubTab === "treehouse") {
+      renderJourneyPanel();
+    }
+  }
+
+  function buildTapSelectorForBtn(btn) {
+    const kind = btn.dataset.thTap || "";
+    const esc = (v) => (window.CSS && typeof window.CSS.escape === "function" ? window.CSS.escape(String(v)) : String(v));
+    if (kind === "keepsake" && btn.dataset.bookId) {
+      return `[data-th-tap="keepsake"][data-book-id="${esc(btn.dataset.bookId)}"]`;
+    }
+    if (kind === "marigold" && btn.dataset.bloomIdx) {
+      return `[data-th-tap="marigold"][data-bloom-idx="${esc(btn.dataset.bloomIdx)}"]`;
+    }
+    if (kind === "lantern" && btn.dataset.scriptId) {
+      return `[data-th-tap="lantern"][data-script-id="${esc(btn.dataset.scriptId)}"]`;
+    }
+    if (kind === "bird" && btn.dataset.birdIdx != null) {
+      return `[data-th-tap="bird"][data-bird-idx="${esc(btn.dataset.birdIdx)}"]`;
+    }
+    if (kind === "duck") {
+      return `[data-th-tap="duck"]`;
+    }
+    return "";
+  }
+
+  function bindTreehouseInteractions(panel) {
+    // Wire inline caption recolor buttons if a previous selection caption is visible
+    bindThRecolorButtons(document.getElementById("th-caption-bar"));
+
+    const stage = panel.querySelector(".th-scene-stage.is-inline-stage");
+    if (stage) {
+      stage.addEventListener("click", (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest("[data-th-tap]")) return;
+        openTreehouseFullscreen();
+      });
+    }
+
+    const expandBtn = panel.querySelector("[data-th-expand]");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openTreehouseFullscreen();
+      });
+    }
 
     panel.querySelectorAll("[data-th-tap]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const kind = btn.dataset.thTap;
-        const profile = getActiveProfile();
-        if (kind === "duck" || kind === "bird") {
-          const cap = tapCaptions[kind] || {};
-          setThCaption(formatThCaption(cap.mr, cap.en));
-          playJourneyAudio(resolveJourneyAsset(tapAudio[kind]), btn);
-        } else if (kind === "marigold") {
-          const bloomIdx = btn.dataset.bloomIdx || "1";
-          const cap = tapCaptions.marigold || {};
-          const pal = getGardenPalette();
-          const curId = getChoiceStyle(profile, "garden", bloomIdx) || (pal[0] && pal[0].id);
-          const recolorHtml = buildThRecolorBarHtml("garden", bloomIdx, pal, curId);
-          setThCaption(formatThCaption(cap.mr, cap.en) + recolorHtml);
-          bindThRecolorButtons(panel);
-          playJourneyAudio(resolveJourneyAsset(tapAudio.marigold), btn);
-        } else if (kind === "keepsake") {
-          const bookId = btn.dataset.bookId || "";
-          const ks = keepsakes[bookId] || {};
-          const bookMeta = availBooks.find((b) => b.id === bookId);
-          const bookNum = bookMeta ? bookMeta.book_number : "";
-          const prefix = `Book ${bookNum} · ${ks.keepsake_en || ""}`;
-          const mrWord = ks.word_mr || ks.keepsake_mr || "";
-          const enWord = ks.word_en ? ` (${ks.word_en})` : "";
-          const pal = getKeepsakePalette(bookId);
-          const curId = getChoiceStyle(profile, "keepsakes", bookId) || (pal[0] && pal[0].id);
-          const recolorHtml = buildThRecolorBarHtml("keepsakes", bookId, pal, curId);
-          setThCaption(
-            `<span class="th-cap-line"><span class="th-cap-en">${escapeHtml(prefix)} &middot; </span><span class="th-cap-mr">${escapeHtml(mrWord)}</span><span class="th-cap-en">${escapeHtml(enWord)}</span></span>${recolorHtml}`
-          );
-          bindThRecolorButtons(panel);
-          if (ks.audio_rel) {
-            playJourneyAudio(resolveBookAudio(bookId, ks.audio_rel), btn);
-          }
-        } else if (kind === "lantern") {
-          const scriptId = btn.dataset.scriptId || "";
-          const sNum = btn.dataset.scriptNum || "";
-          const glyph = btn.dataset.glyph || "";
-          const slug = btn.dataset.audioSlug || "";
-          const pal = getLanternPalette();
-          const curId = getChoiceStyle(profile, "lanterns", scriptId) || (pal[0] && pal[0].id);
-          const recolorHtml = buildThRecolorBarHtml("lanterns", scriptId, pal, curId);
-          setThCaption(
-            `<span class="th-cap-line"><span class="th-cap-en">Lesson ${escapeHtml(sNum)} &middot; </span><span class="th-cap-mr">${escapeHtml(glyph)}</span></span>${recolorHtml}`
-          );
-          bindThRecolorButtons(panel);
-          if (slug) {
-            playJourneyAudio(resolveScriptAudio(slug), btn);
-          }
-        }
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const tapSelector = buildTapSelectorForBtn(btn);
+        const focusXPct = btn.dataset.thX ? Number(btn.dataset.thX) : undefined;
+        openTreehouseFullscreen({ tapSelector, focusXPct });
       });
     });
   }
@@ -2061,6 +2778,8 @@
       </div>
     `;
 
+    hydrateTintedImages(panel);
+
     const switchBtn = document.getElementById("jp-btn-open-profiles");
     if (switchBtn) switchBtn.addEventListener("click", openProfileModal);
 
@@ -2098,20 +2817,26 @@
         const slot = btn.dataset.slot || "words";
         const stampKey = btn.dataset.stampKey || "words";
         const slotLabel = slot.charAt(0).toUpperCase() + slot.slice(1);
-        const pal = getStampPalette(stampKey);
         const storageKey = `${bookId}:${slot}`;
-        const curId = getChoiceStyle(getActiveProfile(), "stamps", storageKey) || (pal[0] && pal[0].id);
+        const curId = getResolvedChoiceColor(getActiveProfile(), "stamps", storageKey, stampKey);
+        const basePath = resolveStampBasePath(stampKey);
+        const choices = buildRecolorChoices(curId);
         openStylePickerModal({
           kicker: "STAMP INK COLOR",
           title: `Book ${bookNum} · ${slotLabel}`,
           sub: "Pick your favorite watercolor ink!",
-          heroHtml: `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" src="${escapeHtml(resolveJourneyAsset(resolveStampAsset(stampKey, curId)))}" alt="" /></div>`,
-          palette: pal,
+          heroHtml: `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" ${tintImgAttrs(basePath, curId)} alt="" /></div>`,
+          palette: choices,
           selectedId: curId,
+          gender: "m",
           onSelect: (opt) => {
             setChoiceStyle("stamps", storageKey, opt.id);
-            const heroImg = document.querySelector("#em-modal-body .em-hero-img");
-            if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(opt.file);
+            const bodyEl = document.getElementById("em-modal-body");
+            const heroImg = bodyEl && bodyEl.querySelector(".em-hero-img");
+            if (heroImg) {
+              heroImg.dataset.tintColor = opt.id;
+              hydrateTintedImages(bodyEl);
+            }
             renderJourneyPanel();
           },
           ctaText: "Save Color &#10003;",
@@ -2125,21 +2850,26 @@
         const scriptId = btn.dataset.scriptId || "";
         const scriptNum = btn.dataset.scriptNum || "";
         const glyph = btn.dataset.glyph || "अ";
-        const pal = getSealPalette();
-        const curId = getChoiceStyle(getActiveProfile(), "seals", scriptId) || (pal[0] && pal[0].id);
+        const curId = getResolvedChoiceColor(getActiveProfile(), "seals", scriptId);
+        const choices = buildRecolorChoices(curId);
         openStylePickerModal({
           kicker: "WAX SEAL COLOR",
           title: `Script Lesson ${scriptNum}`,
           sub: "Pick a wax seal color for your letter!",
           heroHtml: `<div class="em-hero-wrap">${scriptSealHtml(glyph, true, "em-seal-hero", curId)}</div>`,
-          palette: pal,
+          palette: choices,
           selectedId: curId,
+          gender: "m",
           onSelect: (opt) => {
             setChoiceStyle("seals", scriptId, opt.id);
-            const bgImg = document.querySelector("#em-modal-body .jp-seal-bg-img");
-            const ltrEl = document.querySelector("#em-modal-body .jp-seal-letter");
-            if (bgImg && opt.file) bgImg.src = resolveJourneyAsset(opt.file);
-            if (ltrEl && opt.letter_color) ltrEl.style.color = opt.letter_color;
+            const bodyEl = document.getElementById("em-modal-body");
+            const bgImg = bodyEl && bodyEl.querySelector(".jp-seal-bg-img");
+            const ltrEl = bodyEl && bodyEl.querySelector(".jp-seal-letter");
+            if (bgImg) {
+              bgImg.dataset.tintColor = opt.id;
+              hydrateTintedImages(bodyEl);
+            }
+            if (ltrEl && opt.letterColor) ltrEl.style.color = opt.letterColor;
             renderJourneyPanel();
           },
           ctaText: "Save Color &#10003;",
@@ -2253,7 +2983,10 @@
   function switchProfile(profileId) {
     if (!ctx.store.profiles.some((p) => p.id === profileId)) return;
     stopJourneyAudio();
+    if (ctx.thFsOpen) closeTreehouseFullscreen();
     ctx.thCaptionHtml = "";
+    ctx.thSelected = null;
+    ctx.pcChoicesMap = {};
     ctx.wtSelectedKey = null;
     ctx.passportPaintMode = false;
     ctx.store.activeProfileId = profileId;
@@ -2591,8 +3324,23 @@
     if (pcClose) pcClose.addEventListener("click", closePostcardModal);
     if (pcBackdrop) pcBackdrop.addEventListener("click", closePostcardModal);
 
+    const thFsClose = document.getElementById("th-fs-close");
+    if (thFsClose) thFsClose.addEventListener("click", closeTreehouseFullscreen);
+
+    const thFsZoom = document.getElementById("th-fs-zoom-toggle");
+    if (thFsZoom) {
+      thFsZoom.addEventListener("click", () => {
+        applyThFsMode(ctx.thFsMode === "zoom" ? "fit" : "zoom");
+      });
+    }
+
     document.addEventListener("keydown", (ev) => {
       if (ev.key !== "Escape") return;
+      const thFsModal = document.getElementById("th-fullscreen-modal");
+      if (thFsModal && !thFsModal.classList.contains("hidden")) {
+        closeTreehouseFullscreen();
+        return;
+      }
       const emModal = document.getElementById("earned-modal");
       if (emModal && !emModal.classList.contains("hidden")) {
         closeEarnedModal();
@@ -2614,7 +3362,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.4.1";
+    ctx.appVer = (opts && opts.appVer) || "3.22.0";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;
@@ -3055,10 +3803,16 @@
 
   function hasOpenModal() {
     const em = document.getElementById("earned-modal");
-    return Boolean((em && !em.classList.contains("hidden")) || hasOpenPostcard());
+    const thFs = document.getElementById("th-fullscreen-modal");
+    return Boolean(
+      (em && !em.classList.contains("hidden")) ||
+      (thFs && !thFs.classList.contains("hidden")) ||
+      hasOpenPostcard()
+    );
   }
 
   function finishEarnedModal(triggerPostcards) {
+    stopJourneyAudio();
     const modal = document.getElementById("earned-modal");
     if (modal) modal.classList.add("hidden");
     const cb = ctx.emOnContinue;
@@ -3075,20 +3829,21 @@
     finishEarnedModal(null);
   }
 
-  function buildEmChoiceRowHtml(palette, selectedId, labelText) {
+  function buildEmChoiceRowHtml(palette, selectedId, labelText, gender) {
     if (!Array.isArray(palette) || palette.length < 2) return "";
     const cur = selectedId || palette[0].id;
     const btns = palette
-      .map(
-        (opt) => `<button type="button" class="em-choice-btn${opt.id === cur ? " is-selected" : ""}"
+      .map((opt) => {
+        const mrLbl = colorLabelMr(opt, gender);
+        return `<button type="button" class="em-choice-btn${opt.id === cur ? " is-selected" : ""}"
           data-em-swatch="${escapeHtml(opt.id)}"
           aria-pressed="${opt.id === cur}"
-          aria-label="${escapeHtml(opt.en)} (${escapeHtml(opt.mr)})">
-          <span class="em-swatch-dot" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
-          <span class="em-swatch-mr">${escapeHtml(opt.mr)}</span>
+          aria-label="${escapeHtml(opt.en)} (${escapeHtml(mrLbl)})">
+          <span class="em-swatch-dot" data-color-id="${escapeHtml(opt.id)}" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
+          <span class="em-swatch-mr">${escapeHtml(mrLbl)}</span>
           <span class="em-swatch-en">${escapeHtml(opt.en)}</span>
-        </button>`
-      )
+        </button>`;
+      })
       .join("");
     return `
       <div class="em-choice-wrap" role="group" aria-label="${escapeHtml(labelText || "Choose a color")}">
@@ -3098,7 +3853,7 @@
     `;
   }
 
-  function openStylePickerModal({ kicker, title, sub, pill, heroHtml, palette, selectedId, choiceLabel, ctaText, onSelect, onDone, nextMilestones }) {
+  function openStylePickerModal({ kicker, title, sub, pill, heroHtml, palette, selectedId, gender, choiceLabel, ctaText, onSelect, onDone, nextMilestones }) {
     const modal = document.getElementById("earned-modal");
     const body = document.getElementById("em-modal-body");
     if (!modal || !body) {
@@ -3110,7 +3865,8 @@
     ctx.emOnContinue = typeof onDone === "function" ? onDone : null;
     ctx.emOnSwatch = typeof onSelect === "function" ? onSelect : null;
 
-    const choiceHtml = buildEmChoiceRowHtml(palette, selectedId, choiceLabel || "Pick your color");
+    const g = gender === "f" ? "f" : "m";
+    const choiceHtml = buildEmChoiceRowHtml(palette, selectedId, choiceLabel || "Pick your color", g);
     const hasMs = Array.isArray(nextMilestones) && nextMilestones.length > 0;
     body.innerHTML = `
       <p class="em-kicker">${kicker || "REWARD"}</p>
@@ -3121,6 +3877,8 @@
       ${choiceHtml}
       <button type="button" class="pc-cta-btn em-cta-btn" id="em-btn-cta">${ctaText || "Continue &rarr;"}</button>
     `;
+
+    hydrateTintedImages(body);
 
     body.querySelectorAll("[data-em-swatch]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3138,6 +3896,8 @@
           void heroWrap.offsetWidth;
           heroWrap.classList.add("is-swatch-pop");
         }
+        const cAudio = colorAudioUrl(opt.id, g);
+        if (cAudio) playJourneyAudio(cAudio, btn);
         if (typeof ctx.emOnSwatch === "function") {
           ctx.emOnSwatch(opt);
         }
@@ -3159,29 +3919,39 @@
     const idx = Math.max(1, Math.min(9, Number(slotIdx) || 1));
     const th = (ctx.data && ctx.data.treehouse) || {};
     const slotMeta = (th.marigolds || []).find((m) => Number(m.index) === idx) || { index: idx, file: idx % 2 === 0 ? "marigold_2.png" : "marigold_1.png" };
-    const pal = getGardenPalette();
     const profile = getActiveProfile();
-    const curId = getChoiceStyle(profile, "garden", String(idx)) || (pal[0] && pal[0].id);
     const rs = ensureRewardStyles(profile);
-    if (rs.unpickedBlooms[String(idx)]) {
-      delete rs.unpickedBlooms[String(idx)];
-      saveStore();
+    const isFresh = Boolean(rs.unpickedBlooms[String(idx)]) || !rs.garden[String(idx)];
+    let choices;
+    let curId;
+    if (isFresh) {
+      choices = buildNewRewardChoices();
+      curId = choices[0].id;
+      setChoiceStyle("garden", String(idx), curId);
+    } else {
+      curId = getResolvedChoiceColor(profile, "garden", String(idx));
+      choices = buildRecolorChoices(curId);
     }
-    const initSrc = resolveJourneyAsset(resolveGardenBloomAsset(slotMeta, curId));
+    const basePath = resolveGardenBloomBasePath(slotMeta);
     openStylePickerModal({
       kicker: "GARDEN BLOOM",
       title: "Plant Your Flower!",
       sub: `Bloom ${idx} / 9 in your Treehouse garden`,
       pill: `<span class="em-quiet-pill">&#10003; Change anytime in Treehouse</span>`,
-      heroHtml: `<div class="em-hero-wrap"><img class="em-hero-img" src="${escapeHtml(initSrc)}" alt="" /></div>`,
-      palette: pal,
+      heroHtml: `<div class="em-hero-wrap"><img class="em-hero-img" ${tintImgAttrs(basePath, curId)} alt="" /></div>`,
+      palette: choices,
       selectedId: curId,
+      gender: "f",
       choiceLabel: "Choose flower color",
       ctaText: "Plant in Treehouse &#10003;",
       onSelect: (opt) => {
         setChoiceStyle("garden", String(idx), opt.id);
-        const heroImg = document.querySelector("#em-modal-body .em-hero-img");
-        if (heroImg) heroImg.src = resolveJourneyAsset(resolveGardenBloomAsset(slotMeta, opt.id));
+        const bodyEl = document.getElementById("em-modal-body");
+        const heroImg = bodyEl && bodyEl.querySelector(".em-hero-img");
+        if (heroImg) {
+          heroImg.dataset.tintColor = opt.id;
+          hydrateTintedImages(bodyEl);
+        }
         if (ctx.activeSubTab === "treehouse") renderJourneyPanel();
       },
       onDone: () => {
@@ -3209,85 +3979,126 @@
     let heroHtml = "";
     let palette = [];
     let selectedId = "";
+    let gender = "m";
     let choiceLabel = "Pick your ink color";
     let onSelect = null;
 
     if (res.earnedKeepsake && res.earnedKeepsake.imgPath && res.bookId) {
       const ks = res.earnedKeepsake;
-      const ksPal = getKeepsakePalette(res.bookId);
-      const curKsId = getChoiceStyle(profile, "keepsakes", res.bookId) || (ksPal[0] && ksPal[0].id) || "classic";
       const thKs = ((ctx.data && ctx.data.treehouse && ctx.data.treehouse.keepsakes) || []).find((k) => k.book_id === res.bookId);
-      const fallbackFile = (thKs && thKs.file) || "";
-      const ksSrc = ksPal.length
-        ? resolveJourneyAsset(resolveKeepsakeAsset(res.bookId, fallbackFile, curKsId))
-        : resolveJourneyAsset(ks.imgPath);
+      const basePath = resolveKeepsakeBasePath(res.bookId, (thKs && thKs.file) || "");
+      const savedKs = getChoiceStyle(profile, "keepsakes", res.bookId);
+      if (!savedKs) {
+        palette = buildNewRewardChoices();
+        selectedId = palette[0].id;
+        setChoiceStyle("keepsakes", res.bookId, selectedId);
+      } else {
+        selectedId = normalizeLegacyColorId("keepsakes", res.bookId, savedKs);
+        palette = buildRecolorChoices(selectedId);
+      }
+      gender = ks.gender || "m";
       kicker = "TREEHOUSE KEEPSAKE";
       title = "Added to Your Treehouse!";
-      sub = `${ks.keepsake_en || ""}${ks.bookNumber ? ` \u00b7 Book ${ks.bookNumber}` : ""}`;
+      sub = `${ks.obj_en || ks.keepsake_en || ""}${ks.bookNumber ? ` \u00b7 Book ${ks.bookNumber}` : ""}`;
       pill = `<span class="em-quiet-pill">\u2713 Checked off in Passport</span>`;
-      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img" src="${escapeHtml(ksSrc)}" alt="${escapeHtml(ks.keepsake_en || "")}" /></div>`;
-      palette = ksPal;
-      selectedId = curKsId;
+      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img" ${tintImgAttrs(basePath, selectedId)} alt="${escapeHtml(ks.obj_en || ks.keepsake_en || "")}" /></div>`;
       choiceLabel = "Pick your keepsake color";
       onSelect = (opt) => {
         setChoiceStyle("keepsakes", res.bookId, opt.id);
-        const heroImg = document.querySelector("#em-modal-body .em-hero-img");
-        if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(`journey_assets/treehouse/${opt.file}`);
+        const bodyEl = document.getElementById("em-modal-body");
+        const heroImg = bodyEl && bodyEl.querySelector(".em-hero-img");
+        if (heroImg) {
+          heroImg.dataset.tintColor = opt.id;
+          hydrateTintedImages(bodyEl);
+        }
       };
     } else if (res.earnedLantern && res.scriptId) {
       const lt = res.earnedLantern;
-      const ltPal = getLanternPalette();
-      const curLtId = getChoiceStyle(profile, "lanterns", res.scriptId) || (ltPal[0] && ltPal[0].id) || "gold";
+      const basePath = resolveLanternBasePath();
+      const savedLt = getChoiceStyle(profile, "lanterns", res.scriptId);
+      if (!savedLt) {
+        palette = buildNewRewardChoices();
+        selectedId = palette[0].id;
+        setChoiceStyle("lanterns", res.scriptId, selectedId);
+      } else {
+        selectedId = normalizeLegacyColorId("lanterns", res.scriptId, savedLt);
+        palette = buildRecolorChoices(selectedId);
+      }
+      gender = "m";
       kicker = "TREEHOUSE LANTERN";
       title = "New Letter Lantern!";
       sub = `Lesson ${lt.lessonNumber} lit up in your Treehouse`;
       pill = `<span class="em-quiet-pill">\u2713 Sealed in Passport</span>`;
-      heroHtml = `<div class="em-hero-wrap em-lantern-hero"><img class="em-hero-img em-lantern-img" src="${escapeHtml(resolveJourneyAsset(resolveLanternAsset(curLtId)))}" alt="" /><span class="em-lantern-letter">${escapeHtml(lt.letter)}</span></div>`;
-      palette = ltPal;
-      selectedId = curLtId;
+      heroHtml = `<div class="em-hero-wrap em-lantern-hero"><img class="em-hero-img em-lantern-img" ${tintImgAttrs(basePath, selectedId)} alt="" /><span class="em-lantern-letter">${escapeHtml(lt.letter)}</span></div>`;
       choiceLabel = "Pick lantern glow";
       onSelect = (opt) => {
         setChoiceStyle("lanterns", res.scriptId, opt.id);
-        const heroImg = document.querySelector("#em-modal-body .em-hero-img");
-        if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(`journey_assets/treehouse/${opt.file}`);
+        const bodyEl = document.getElementById("em-modal-body");
+        const heroImg = bodyEl && bodyEl.querySelector(".em-hero-img");
+        if (heroImg) {
+          heroImg.dataset.tintColor = opt.id;
+          hydrateTintedImages(bodyEl);
+        }
       };
     } else if (res.scriptId && !res.bookId) {
       const sl = getAvailableScripts().find((s) => s.id === res.scriptId);
       const firstLetter = (sl && sl.letters && sl.letters[0]) || {};
       const glyph = (sl && sl.summary_letters && sl.summary_letters[0]) || firstLetter.char || (sl ? String(sl.lesson_number) : "अ");
-      const sealPal = getSealPalette();
-      const curSealId = getChoiceStyle(profile, "seals", res.scriptId) || (sealPal[0] && sealPal[0].id) || "classic";
+      const savedSeal = getChoiceStyle(profile, "seals", res.scriptId);
+      if (res.newlyStamped || !savedSeal) {
+        palette = buildNewRewardChoices();
+        selectedId = palette[0].id;
+        setChoiceStyle("seals", res.scriptId, selectedId);
+      } else {
+        selectedId = normalizeLegacyColorId("seals", res.scriptId, savedSeal);
+        palette = buildRecolorChoices(selectedId);
+      }
+      gender = "m";
       kicker = "SCRIPT WAX SEAL";
       title = res.stampLabel || "Script Sealed!";
       sub = res.treehouseHint || "Stamped in your Script Passport!";
-      heroHtml = `<div class="em-hero-wrap">${scriptSealHtml(glyph, true, "em-seal-hero", curSealId)}</div>`;
-      palette = sealPal;
-      selectedId = curSealId;
+      heroHtml = `<div class="em-hero-wrap">${scriptSealHtml(glyph, true, "em-seal-hero", selectedId)}</div>`;
       choiceLabel = "Pick wax seal color";
       onSelect = (opt) => {
         setChoiceStyle("seals", res.scriptId, opt.id);
-        const bgImg = document.querySelector("#em-modal-body .jp-seal-bg-img");
-        const ltrEl = document.querySelector("#em-modal-body .jp-seal-letter");
-        if (bgImg && opt.file) bgImg.src = resolveJourneyAsset(opt.file);
-        if (ltrEl && opt.letter_color) ltrEl.style.color = opt.letter_color;
+        const bodyEl = document.getElementById("em-modal-body");
+        const bgImg = bodyEl && bodyEl.querySelector(".jp-seal-bg-img");
+        const ltrEl = bodyEl && bodyEl.querySelector(".jp-seal-letter");
+        if (bgImg) {
+          bgImg.dataset.tintColor = opt.id;
+          hydrateTintedImages(bodyEl);
+        }
+        if (ltrEl && opt.letterColor) ltrEl.style.color = opt.letterColor;
       };
     } else {
       const sk = res.stampKey || "quiz";
       const slot = getActiveSlotForMode(res.mode) || "quiz";
       const stampStorageKey = res.bookId ? `${res.bookId}:${slot}` : "";
-      const sPal = getStampPalette(sk);
-      const curStampId = (stampStorageKey && getChoiceStyle(profile, "stamps", stampStorageKey)) || (sPal[0] && sPal[0].id) || "classic";
-      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" src="${escapeHtml(resolveJourneyAsset(resolveStampAsset(sk, curStampId)))}" alt="" /></div>`;
+      const basePath = resolveStampBasePath(sk);
       if (stampStorageKey) {
-        palette = sPal;
-        selectedId = curStampId;
+        const savedStamp = getChoiceStyle(profile, "stamps", stampStorageKey);
+        if (res.newlyStamped || !savedStamp) {
+          palette = buildNewRewardChoices();
+          selectedId = palette[0].id;
+          setChoiceStyle("stamps", stampStorageKey, selectedId);
+        } else {
+          selectedId = normalizeLegacyColorId("stamps", stampStorageKey, savedStamp, sk);
+          palette = buildRecolorChoices(selectedId);
+        }
         choiceLabel = "Pick ink color";
         onSelect = (opt) => {
           setChoiceStyle("stamps", stampStorageKey, opt.id);
-          const heroImg = document.querySelector("#em-modal-body .em-hero-img");
-          if (heroImg && opt.file) heroImg.src = resolveJourneyAsset(opt.file);
+          const bodyEl = document.getElementById("em-modal-body");
+          const heroImg = bodyEl && bodyEl.querySelector(".em-hero-img");
+          if (heroImg) {
+            heroImg.dataset.tintColor = opt.id;
+            hydrateTintedImages(bodyEl);
+          }
         };
+      } else {
+        selectedId = getDefaultColorId("stamps", "", sk);
       }
+      heroHtml = `<div class="em-hero-wrap"><img class="em-hero-img em-stamp-hero" ${tintImgAttrs(basePath, selectedId)} alt="" /></div>`;
     }
 
     openStylePickerModal({
@@ -3298,6 +4109,7 @@
       heroHtml,
       palette,
       selectedId,
+      gender,
       choiceLabel,
       ctaText,
       onSelect,
@@ -3310,6 +4122,7 @@
     stopJourneyAudio();
     const modal = document.getElementById("postcard-modal");
     if (modal) modal.classList.add("hidden");
+    ctx.pcChoicesMap = {};
     const cb = ctx.pcOnDone;
     ctx.pcOnDone = null;
     if (typeof cb === "function") cb();
@@ -3324,15 +4137,14 @@
     const dateStr = formatShortDate(unlockedMeta.unlockedAt) || formatShortDate(localDateStr());
     const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
     const artSrc = m.art_file ? resolveJourneyAsset(m.art_file) : "";
-    const stampSrc = resolveJourneyAsset(theme.postage);
 
     sheet.innerHTML = `
-      <div class="pps-card" data-pc-theme="${escapeHtml(theme.id)}">
+      <div class="pps-card" data-pc-theme="${escapeHtml(theme.id)}" style="${escapeHtml(postcardThemeStyleAttr(theme))}">
         <div class="pps-top">
           <div>
             <p class="pps-kicker">MY JOURNEY POSTCARD &middot; ${escapeHtml(castLabel)}</p>
           </div>
-          <div class="pps-stamp" aria-hidden="true"><img class="pps-stamp-img" src="${escapeHtml(stampSrc)}" alt="" /></div>
+          <div class="pps-stamp" aria-hidden="true"><img class="pps-stamp-img" ${tintImgAttrs(theme.postage, theme.id)} alt="" /></div>
         </div>
         ${artSrc ? `<div class="pps-art-wrap"><img class="pps-art" src="${escapeHtml(artSrc)}" alt="${escapeHtml(m.title_en)}" /></div>` : ""}
         <div class="pps-body">
@@ -3346,29 +4158,31 @@
       </div>
     `;
 
-    const imgs = Array.from(sheet.querySelectorAll("img"));
-    const pending = imgs.filter((im) => !im.complete);
-    let fired = false;
-    const firePrint = () => {
-      if (fired) return;
-      fired = true;
-      try {
-        window.print();
-      } catch (_) {}
-    };
-    if (pending.length > 0) {
-      let left = pending.length;
-      const doneOne = () => {
-        left -= 1;
-        if (left <= 0) firePrint();
+    hydrateTintedImages(sheet).then(() => {
+      const imgs = Array.from(sheet.querySelectorAll("img"));
+      const pending = imgs.filter((im) => !im.complete);
+      let fired = false;
+      const firePrint = () => {
+        if (fired) return;
+        fired = true;
+        try {
+          window.print();
+        } catch (_) {}
       };
-      pending.forEach((im) => {
-        im.addEventListener("load", doneOne, { once: true });
-        im.addEventListener("error", doneOne, { once: true });
-      });
-    } else {
-      setTimeout(firePrint, 60);
-    }
+      if (pending.length > 0) {
+        let left = pending.length;
+        const doneOne = () => {
+          left -= 1;
+          if (left <= 0) firePrint();
+        };
+        pending.forEach((im) => {
+          im.addEventListener("load", doneOne, { once: true });
+          im.addEventListener("error", doneOne, { once: true });
+        });
+      } else {
+        setTimeout(firePrint, 60);
+      }
+    });
   }
 
   function applyPostcardFlipState(flipped) {
@@ -3382,32 +4196,48 @@
     if (back) back.setAttribute("aria-hidden", String(!ctx.pcFlipped));
   }
 
+  function getPostcardModalChoices(profile, milestoneId) {
+    if (ctx.pcChoicesMap && Array.isArray(ctx.pcChoicesMap[milestoneId]) && ctx.pcChoicesMap[milestoneId].length === 3) {
+      return ctx.pcChoicesMap[milestoneId];
+    }
+    const saved = getChoiceStyle(profile, "postcards", milestoneId);
+    let choices;
+    if (ctx.pcIsNew && !saved) {
+      choices = buildNewRewardChoices();
+      setChoiceStyle("postcards", milestoneId, choices[0].id);
+    } else {
+      const curId = getResolvedChoiceColor(profile, "postcards", milestoneId);
+      choices = buildRecolorChoices(curId);
+    }
+    ctx.pcChoicesMap = ctx.pcChoicesMap || {};
+    ctx.pcChoicesMap[milestoneId] = choices;
+    return choices;
+  }
+
   function renderPostcardModal() {
     const body = document.getElementById("pc-modal-body");
     if (!body || !ctx.pcQueue || !ctx.pcQueue.length) return;
     const m = ctx.pcQueue[ctx.pcIndex] || ctx.pcQueue[0];
     const profile = getActiveProfile();
-    const themePal = getPostcardPalette();
+    const themeChoices = getPostcardModalChoices(profile, m.id);
     const theme = resolvePostcardTheme(profile, m.id);
     const total = ctx.pcQueue.length;
     const hasNext = ctx.pcIndex < total - 1;
     const castLabel = m.cast === "ensemble" ? "Maya, Leo, Duck & Bird" : "Silly Duck & Bird";
-    const prefs = readDisplayPrefs();
-    const envSrc = resolveJourneyAsset(theme.envelope);
-    const postageSrc = resolveJourneyAsset(theme.postage);
     const envKicker = `&#10022; NEW MAIL${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
     const kickerText = `${ctx.pcIsNew ? "&#10022; NEW POSTCARD" : "MY POSTCARD"}${total > 1 ? ` &middot; ${ctx.pcIndex + 1} of ${total}` : ""}`;
     const ctaText = hasNext ? "Next Postcard &rarr;" : ctx.pcIsNew ? "Keep in My Postcards &#10003;" : "Done";
     const artSrc = m.art_file ? resolveJourneyAsset(m.art_file) : "";
     const audioSrc = m.audio_file ? resolveJourneyAsset(m.audio_file) : "";
+    const themeStyleAttr = escapeHtml(postcardThemeStyleAttr(theme));
 
-    const themeBtnsHtml = themePal
+    const themeBtnsHtml = themeChoices
       .map(
         (opt) => `<button type="button" class="pc-theme-btn${opt.id === theme.id ? " is-selected" : ""}"
           data-pc-pick-theme="${escapeHtml(opt.id)}"
           aria-pressed="${opt.id === theme.id}"
           aria-label="${escapeHtml(opt.en)} (${escapeHtml(opt.mr)})">
-          <span class="pc-theme-dot" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
+          <span class="pc-theme-dot" data-color-id="${escapeHtml(opt.id)}" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
           <span class="pc-theme-mr">${escapeHtml(opt.mr)}</span>
           <span class="pc-theme-en">${escapeHtml(opt.en)}</span>
         </button>`
@@ -3418,10 +4248,10 @@
       <div class="pc-flip-scene">
         <div class="pc-flip-inner${ctx.pcFlipped ? " is-flipped" : ""}" id="pc-flip-inner">
           <div class="pc-flip-face pc-flip-face-front" aria-hidden="${ctx.pcFlipped ? "true" : "false"}">
-            <div class="pc-envelope-card" id="pc-envelope-trigger" data-pc-theme="${escapeHtml(theme.id)}" role="button" tabindex="0" aria-label="Tap to open envelope from ${escapeHtml(castLabel)}">
+            <div class="pc-envelope-card" id="pc-envelope-trigger" data-pc-theme="${escapeHtml(theme.id)}" style="${themeStyleAttr}" role="button" tabindex="0" aria-label="Tap to open envelope from ${escapeHtml(castLabel)}">
               <div class="pc-env-art-box">
-                <img class="pc-env-img" src="${escapeHtml(envSrc)}" alt="" draggable="false" />
-                <img class="pc-env-postage" src="${escapeHtml(postageSrc)}" alt="" draggable="false" />
+                <img class="pc-env-img" ${tintImgAttrs(theme.envelope, theme.id)} alt="" draggable="false" />
+                <img class="pc-env-postage" ${tintImgAttrs(theme.postage, theme.id)} alt="" draggable="false" />
               </div>
               <div class="pc-env-overlay">
                 <span class="pc-env-kicker">${envKicker}</span>
@@ -3434,13 +4264,13 @@
             </div>
           </div>
           <div class="pc-flip-face pc-flip-face-back" aria-hidden="${ctx.pcFlipped ? "false" : "true"}">
-            <div class="pc-card-frame" data-pc-theme="${escapeHtml(theme.id)}">
+            <div class="pc-card-frame" data-pc-theme="${escapeHtml(theme.id)}" style="${themeStyleAttr}">
               <div class="pc-top-row">
                 <div class="pc-top-left">
                   <p class="pc-kicker">${kickerText}</p>
                   <p class="pc-from">From ${escapeHtml(castLabel)}</p>
                 </div>
-                <img class="pc-postage-img" src="${escapeHtml(postageSrc)}" alt="" draggable="false" />
+                <img class="pc-postage-img" ${tintImgAttrs(theme.postage, theme.id)} alt="" draggable="false" />
               </div>
               ${
                 artSrc
@@ -3470,10 +4300,12 @@
       </div>
     `;
 
+    hydrateTintedImages(body);
+
     body.querySelectorAll("[data-pc-pick-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const pickedId = btn.dataset.pcPickTheme || "";
-        const opt = pickPaletteOption(themePal, pickedId);
+        const opt = pickPaletteOption(themeChoices, pickedId);
         if (!opt) return;
         setChoiceStyle("postcards", m.id, opt.id);
 
@@ -3484,14 +4316,18 @@
         });
         const cardFrame = body.querySelector(".pc-card-frame");
         const envCard = body.querySelector(".pc-envelope-card");
-        if (cardFrame) cardFrame.setAttribute("data-pc-theme", opt.id);
-        if (envCard) envCard.setAttribute("data-pc-theme", opt.id);
+        applyPostcardThemeToEl(cardFrame, opt);
+        applyPostcardThemeToEl(envCard, opt);
         const envImg = body.querySelector(".pc-env-img");
         const envPost = body.querySelector(".pc-env-postage");
         const backPost = body.querySelector(".pc-postage-img");
-        if (envImg) envImg.src = resolveJourneyAsset(opt.envelope);
-        if (envPost) envPost.src = resolveJourneyAsset(opt.postage);
-        if (backPost) backPost.src = resolveJourneyAsset(opt.postage);
+        if (envImg) envImg.dataset.tintColor = opt.id;
+        if (envPost) envPost.dataset.tintColor = opt.id;
+        if (backPost) backPost.dataset.tintColor = opt.id;
+        hydrateTintedImages(body);
+
+        const cAudio = colorAudioUrl(opt.id, "m");
+        if (cAudio) playJourneyAudio(cAudio, btn);
 
         if (ctx.activeSubTab === "postcards") {
           renderJourneyPanel();
@@ -3563,6 +4399,7 @@
     ctx.pcIndex = 0;
     ctx.pcIsNew = !(opts && opts.isNew === false);
     ctx.pcFlipped = !ctx.pcIsNew;
+    ctx.pcChoicesMap = {};
     ctx.pcOnDone = opts && typeof opts.onDone === "function" ? opts.onDone : null;
     markOneMilestoneOpened(ctx.pcQueue[0].id);
     renderPostcardModal();
@@ -3677,6 +4514,7 @@
 
     el.innerHTML = `${stripHtml}${reopenBtnHtml}`;
     el.classList.remove("hidden");
+    hydrateTintedImages(el);
 
     const reopenBtn = document.getElementById("cj-reopen-pc");
     if (reopenBtn) {
@@ -3756,6 +4594,9 @@
     closeEarnedModal,
     openPostcardReveal,
     closePostcardModal,
+    openTreehouseFullscreen,
+    closeTreehouseFullscreen,
+    getColorPalette: getMasterColorPalette,
     hasOpenPostcard,
     hasOpenModal,
     stopAudio: stopJourneyAudio,
