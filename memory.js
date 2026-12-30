@@ -362,7 +362,6 @@
   function selectRoundWords(roundNum) {
     const rNum = Number(roundNum) || 1;
     const currentPool = memState.currentWords;
-    if (!currentPool.length) return [];
 
     const needsFill = currentPool.length < PAIRS_PER_ROUND;
     const reviewCandidates = [];
@@ -375,6 +374,7 @@
     }
 
     const totalTarget = Math.min(PAIRS_PER_ROUND, currentPool.length + reviewCandidates.length);
+    if (totalTarget === 0) return [];
     let currentPicked = [];
     let reviewPicked = [];
     const usedNorms = new Set();
@@ -490,6 +490,7 @@
           other.id !== currentLesson.id &&
           Number(other.book_number) > 0 &&
           Number(other.book_number) < curBookNum &&
+          !(Array.isArray(other.memory_word_slugs) && other.memory_word_slugs.length === 0) &&
           (other.memory_enabled === true ||
             (Array.isArray(other.memory_word_slugs) && other.memory_word_slugs.length > 0))
       )
