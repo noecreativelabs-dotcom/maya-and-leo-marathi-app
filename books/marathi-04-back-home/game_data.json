@@ -1,0 +1,559 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-04-back-home",
+  "title_mr": "संध्याकाळची मदत!",
+  "title_phonetic": "san-dhyaa-kaal-chee ma-dat!",
+  "title_en": "Evening Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck at home!",
+  "shelf_title_mr": "संध्याकाळचे शेल्फ",
+  "shelf_title_en": "Evening Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "sleepy_img": "assets/play/char_maya_awake.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "sleepy_img": "assets/play/char_leo_awake.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "sleepy_img": "assets/play/char_duck_awake.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "saban": {
+      "img": "assets/play/item_saban.jpg",
+      "mr": "साबण",
+      "phonetic": "saa-ban",
+      "en": "Soap",
+      "audio": "mr_02_saban"
+    },
+    "aamba": {
+      "img": "assets/vocab_cards/card_03_aamba.jpg",
+      "mr": "आंबा",
+      "phonetic": "aam-baa",
+      "en": "Mango",
+      "audio": "mr_03_aamba"
+    },
+    "khelni": {
+      "img": "assets/vocab_cards/card_05_khelni.jpg",
+      "mr": "खेळणी",
+      "phonetic": "khayl-nee",
+      "en": "Toys",
+      "audio": "mr_05_khelni"
+    },
+    "ushi": {
+      "img": "assets/play/item_ushi.jpg",
+      "mr": "उशी",
+      "phonetic": "oo-shee",
+      "en": "Pillow",
+      "audio": "mr_06_ushi"
+    },
+    "goshta": {
+      "img": "assets/vocab_cards/card_09_goshta.jpg",
+      "mr": "गोष्ट",
+      "phonetic": "gosh-ta",
+      "en": "Storybook",
+      "audio": "mr_09_goshta"
+    }
+  },
+  "pull_scene": {
+    "daptar_duck_img": "assets/vocab_cards/card_05_padada.jpg",
+    "daptar_open_img": "assets/play/scene_curtain_open.jpg",
+    "duck_img": "assets/play/char_duck_awake.jpg"
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_evening_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! संध्याकाळ खूप छान गेली!",
+    "morning_done_en": "You helped so well! Evening at home was wonderful!",
+    "shelf_title_mr": "संध्याकाळचे शेल्फ",
+    "shelf_title_en": "Evening Shelf"
+  },
+  "chapters": [
+    {
+      "id": "ghari",
+      "title_mr": "घरी आलो!",
+      "title_en": "Back Home",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_soap_give",
+          "type": "give",
+          "default_variant": "saban_maya",
+          "variants": [
+            {
+              "id": "saban_maya",
+              "item": "saban",
+              "target": "maya",
+              "tray": ["saban", "aamba", "khelni"],
+              "prompt_mr": "मायाला साबण दे.",
+              "prompt_phonetic": "Maya-laa saa-ban day.",
+              "prompt_en": "Give the soap to Maya.",
+              "audio": "play_saban_maya"
+            },
+            {
+              "id": "saban_leo",
+              "item": "saban",
+              "target": "leo",
+              "tray": ["saban", "aamba", "khelni"],
+              "prompt_mr": "लिओला साबण दे.",
+              "prompt_phonetic": "Leo-laa saa-ban day.",
+              "prompt_en": "Give the soap to Leo.",
+              "audio": "play_saban_leo"
+            },
+            {
+              "id": "saban_duck",
+              "item": "saban",
+              "target": "duck",
+              "tray": ["saban", "aamba", "khelni"],
+              "prompt_mr": "बदकाला साबण दे.",
+              "prompt_phonetic": "bad-kaa-laa saa-ban day.",
+              "prompt_en": "Give the soap to Duck.",
+              "audio": "play_saban_duck"
+            },
+            {
+              "id": "aamba_maya_ch1",
+              "item": "aamba",
+              "target": "maya",
+              "tray": ["aamba", "saban", "ushi"],
+              "prompt_mr": "मायाला आंबा दे.",
+              "prompt_phonetic": "Maya-laa aam-baa day.",
+              "prompt_en": "Give the mango to Maya.",
+              "audio": "play_aamba_maya"
+            },
+            {
+              "id": "aamba_leo_ch1",
+              "item": "aamba",
+              "target": "leo",
+              "tray": ["aamba", "saban", "ushi"],
+              "prompt_mr": "लिओला आंबा दे.",
+              "prompt_phonetic": "Leo-laa aam-baa day.",
+              "prompt_en": "Give the mango to Leo.",
+              "audio": "play_aamba_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_catch_soap",
+          "type": "action",
+          "default_variant": "catch_flying_soap",
+          "variants": [
+            {
+              "id": "catch_flying_soap",
+              "gesture": "swipe_or_tap",
+              "before_img": "assets/vocab_cards/card_02_saban.jpg",
+              "after_img": "assets/play/scene_duck_soap_caught.jpg",
+              "before_alt": "Duck looking up as slippery pink soap flies upward with bubbles",
+              "after_alt": "Happy Duck holding the pink soap safely in both wings",
+              "hint_en": "Tap twice or swipe gently to catch",
+              "success_mr": "क्वॅक, धन्यवाद!",
+              "success_en": "Quack, thank you!",
+              "success_audio": "play_thanks_duck",
+              "prompt_mr": "उडालेला साबण पकड!",
+              "prompt_phonetic": "oo-daa-lay-laa saa-ban pa-kad!",
+              "prompt_en": "Catch the flying soap!",
+              "audio": "play_catch_soap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "khau_khel",
+      "title_mr": "आंबा आणि खेळ!",
+      "title_en": "Mango & Play",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_mango_give",
+          "type": "give",
+          "default_variant": "aamba_duck",
+          "variants": [
+            {
+              "id": "aamba_duck",
+              "item": "aamba",
+              "target": "duck",
+              "tray": ["aamba", "saban", "khelni"],
+              "prompt_mr": "बदकाला आंबा दे.",
+              "prompt_phonetic": "bad-kaa-laa aam-baa day.",
+              "prompt_en": "Give the mango to Duck.",
+              "audio": "play_aamba_duck"
+            },
+            {
+              "id": "aamba_maya",
+              "item": "aamba",
+              "target": "maya",
+              "tray": ["aamba", "saban", "khelni"],
+              "prompt_mr": "मायाला आंबा दे.",
+              "prompt_phonetic": "Maya-laa aam-baa day.",
+              "prompt_en": "Give the mango to Maya.",
+              "audio": "play_aamba_maya"
+            },
+            {
+              "id": "aamba_leo",
+              "item": "aamba",
+              "target": "leo",
+              "tray": ["aamba", "saban", "khelni"],
+              "prompt_mr": "लिओला आंबा दे.",
+              "prompt_phonetic": "Leo-laa aam-baa day.",
+              "prompt_en": "Give the mango to Leo.",
+              "audio": "play_aamba_leo"
+            },
+            {
+              "id": "khelni_maya_ch2",
+              "item": "khelni",
+              "target": "maya",
+              "tray": ["khelni", "aamba", "ushi"],
+              "prompt_mr": "मायाला खेळणी दे.",
+              "prompt_phonetic": "Maya-laa khayl-nee day.",
+              "prompt_en": "Give the toys to Maya.",
+              "audio": "play_khelni_maya"
+            },
+            {
+              "id": "khelni_leo_ch2",
+              "item": "khelni",
+              "target": "leo",
+              "tray": ["khelni", "aamba", "ushi"],
+              "prompt_mr": "लिओला खेळणी दे.",
+              "prompt_phonetic": "Leo-laa khayl-nee day.",
+              "prompt_en": "Give the toys to Leo.",
+              "audio": "play_khelni_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_toys_give",
+          "type": "give",
+          "default_variant": "khelni_leo",
+          "variants": [
+            {
+              "id": "khelni_leo",
+              "item": "khelni",
+              "target": "leo",
+              "tray": ["khelni", "ushi", "aamba"],
+              "prompt_mr": "लिओला खेळणी दे.",
+              "prompt_phonetic": "Leo-laa khayl-nee day.",
+              "prompt_en": "Give the toys to Leo.",
+              "audio": "play_khelni_leo"
+            },
+            {
+              "id": "khelni_maya",
+              "item": "khelni",
+              "target": "maya",
+              "tray": ["khelni", "ushi", "aamba"],
+              "prompt_mr": "मायाला खेळणी दे.",
+              "prompt_phonetic": "Maya-laa khayl-nee day.",
+              "prompt_en": "Give the toys to Maya.",
+              "audio": "play_khelni_maya"
+            },
+            {
+              "id": "khelni_duck",
+              "item": "khelni",
+              "target": "duck",
+              "tray": ["khelni", "ushi", "aamba"],
+              "prompt_mr": "बदकाला खेळणी दे.",
+              "prompt_phonetic": "bad-kaa-laa khayl-nee day.",
+              "prompt_en": "Give the toys to Duck.",
+              "audio": "play_khelni_duck"
+            },
+            {
+              "id": "ushi_maya_ch2",
+              "item": "ushi",
+              "target": "maya",
+              "tray": ["ushi", "khelni", "goshta"],
+              "prompt_mr": "मायाला उशी दे.",
+              "prompt_phonetic": "Maya-laa oo-shee day.",
+              "prompt_en": "Give the pillow to Maya.",
+              "audio": "play_ushi_maya"
+            },
+            {
+              "id": "ushi_duck_ch2",
+              "item": "ushi",
+              "target": "duck",
+              "tray": ["ushi", "khelni", "goshta"],
+              "prompt_mr": "बदकाला उशी दे.",
+              "prompt_phonetic": "bad-kaa-laa oo-shee day.",
+              "prompt_en": "Give the pillow to Duck.",
+              "audio": "play_ushi_duck"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lapachhapi_baag",
+      "title_mr": "लपाछपी आणि बाग!",
+      "title_en": "Hide-and-Seek & Garden",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_find_duck_pull",
+          "type": "pull",
+          "default_variant": "pull_duck_curtain",
+          "variants": [
+            {
+              "id": "pull_duck_curtain",
+              "target": "duck",
+              "before_img": "assets/vocab_cards/card_05_padada.jpg",
+              "after_left_img": "assets/play/scene_curtain_open.jpg",
+              "after_right_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Duck hiding behind the curtain with two orange feet peeking out",
+              "after_left_alt": "Open parted cream-and-gold window curtain",
+              "after_right_alt": "Happy Duck popping out",
+              "hint_en": "Pull up or tap gently to peek behind",
+              "success_mr": "क्वॅक! मी इथे आहे!",
+              "success_en": "Quack! I'm right here!",
+              "success_audio": "play_duck_here",
+              "prompt_mr": "पडद्यामागून बदकाला बाहेर काढ!",
+              "prompt_phonetic": "pad-dyaa-maa-goon bad-kaa-laa baa-hayr kaadh!",
+              "prompt_en": "Pull Duck out from behind the curtain!",
+              "audio": "play_pull_curtain"
+            },
+            {
+              "id": "pull_duck_pillow",
+              "target": "duck",
+              "before_img": "assets/vocab_cards/card_06_ushi.jpg",
+              "after_left_img": "assets/vocab_cards/card_06_sofa.jpg",
+              "after_right_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Duck hiding underneath a big fluffy sofa pillow",
+              "after_left_alt": "Cozy sage living-room sofa with pillows",
+              "after_right_alt": "Happy Duck popping out",
+              "hint_en": "Pull up or tap gently to lift the pillow",
+              "success_mr": "क्वॅक! मी इथे आहे!",
+              "success_en": "Quack! I'm right here!",
+              "success_audio": "play_duck_here",
+              "prompt_mr": "उशीखालून बदकाला बाहेर काढ!",
+              "prompt_phonetic": "oo-shee-khaa-loon bad-kaa-laa baa-hayr kaadh!",
+              "prompt_en": "Pull Duck out from under the pillow!",
+              "audio": "play_pull_pillow"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_greet_cat",
+          "type": "action",
+          "default_variant": "calm_garden_cat",
+          "variants": [
+            {
+              "id": "calm_garden_cat",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_08_jawal.jpg",
+              "after_img": "assets/vocab_cards/card_08_manjar.jpg",
+              "before_alt": "Duck stepping back beside the alert orange garden cat",
+              "after_alt": "Maya and Leo gently greeting the calm happy orange cat",
+              "hint_en": "Tap twice gently to say hello",
+              "success_mr": "म्याऊ! किती गोड!",
+              "success_en": "Meow! How sweet!",
+              "success_audio": "play_cat_ok",
+              "prompt_mr": "मांजरीला हळूच नमस्कार कर!",
+              "prompt_phonetic": "maan-jree-laa ha-looch na-mas-kaar kar!",
+              "prompt_en": "Say a gentle hello to the cat!",
+              "audio": "play_greet_cat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goshta_mithi",
+      "title_mr": "गोष्ट आणि मिठी!",
+      "title_en": "Story & Hug",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_cozy_give",
+          "type": "give",
+          "default_variant": "ushi_maya",
+          "variants": [
+            {
+              "id": "ushi_maya",
+              "item": "ushi",
+              "target": "maya",
+              "tray": ["ushi", "goshta", "khelni"],
+              "prompt_mr": "मायाला उशी दे.",
+              "prompt_phonetic": "Maya-laa oo-shee day.",
+              "prompt_en": "Give the pillow to Maya.",
+              "audio": "play_ushi_maya"
+            },
+            {
+              "id": "ushi_leo",
+              "item": "ushi",
+              "target": "leo",
+              "tray": ["ushi", "goshta", "khelni"],
+              "prompt_mr": "लिओला उशी दे.",
+              "prompt_phonetic": "Leo-laa oo-shee day.",
+              "prompt_en": "Give the pillow to Leo.",
+              "audio": "play_ushi_leo"
+            },
+            {
+              "id": "ushi_duck",
+              "item": "ushi",
+              "target": "duck",
+              "tray": ["ushi", "goshta", "khelni"],
+              "prompt_mr": "बदकाला उशी दे.",
+              "prompt_phonetic": "bad-kaa-laa oo-shee day.",
+              "prompt_en": "Give the pillow to Duck.",
+              "audio": "play_ushi_duck"
+            },
+            {
+              "id": "goshta_maya",
+              "item": "goshta",
+              "target": "maya",
+              "tray": ["goshta", "ushi", "aamba"],
+              "prompt_mr": "मायाला गोष्टीचं पुस्तक दे.",
+              "prompt_phonetic": "Maya-laa gosh-tee-cha poos-tak day.",
+              "prompt_en": "Give the storybook to Maya.",
+              "audio": "play_goshta_maya"
+            },
+            {
+              "id": "goshta_leo",
+              "item": "goshta",
+              "target": "leo",
+              "tray": ["goshta", "ushi", "aamba"],
+              "prompt_mr": "लिओला गोष्टीचं पुस्तक दे.",
+              "prompt_phonetic": "Leo-laa gosh-tee-cha poos-tak day.",
+              "prompt_en": "Give the storybook to Leo.",
+              "audio": "play_goshta_leo"
+            },
+            {
+              "id": "goshta_duck",
+              "item": "goshta",
+              "target": "duck",
+              "tray": ["goshta", "ushi", "aamba"],
+              "prompt_mr": "बदकाला गोष्टीचं पुस्तक दे.",
+              "prompt_phonetic": "bad-kaa-laa gosh-tee-cha poos-tak day.",
+              "prompt_en": "Give the storybook to Duck.",
+              "audio": "play_goshta_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_family_hug_finale",
+          "type": "action",
+          "default_variant": "evening_family_hug",
+          "variants": [
+            {
+              "id": "evening_family_hug",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_10_aat.jpg",
+              "after_img": "assets/play/scene_family_hug_done.jpg",
+              "before_alt": "Warm cozy evening living room inside home",
+              "after_alt": "Mom, Maya, Leo, and Silly Duck wrapped in a big loving evening hug",
+              "hint_en": "Tap twice gently for a big hug",
+              "success_mr": "वाह! किती गोड मिठी!",
+              "success_en": "Yay! What a sweet hug!",
+              "success_audio": "play_hug_ok",
+              "prompt_mr": "सगळ्यांना गोड मिठी मार!",
+              "prompt_phonetic": "sag-lyaan-naa god mi-thee maar!",
+              "prompt_en": "Give everyone a sweet hug!",
+              "audio": "play_family_hug"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "ghar",
+      "title_mr": "घर",
+      "title_phonetic": "ghar",
+      "title_en": "Cozy Home",
+      "img": "assets/vocab_cards/card_01_ghar.jpg",
+      "audio": "mr_01_ghar",
+      "note_mr": "आपलं उबदार छान घर!",
+      "note_en": "Our cozy warm home!"
+    },
+    {
+      "id": "aamba",
+      "title_mr": "आंबा",
+      "title_phonetic": "aam-baa",
+      "title_en": "Sweet Mango",
+      "img": "assets/vocab_cards/card_03_aamba.jpg",
+      "audio": "mr_03_aamba",
+      "note_mr": "गोड पिवळा रसाळ आंबा!",
+      "note_en": "A sweet juicy golden mango!"
+    },
+    {
+      "id": "khelni",
+      "title_mr": "खेळणी",
+      "title_phonetic": "khayl-nee",
+      "title_en": "Wooden Toys",
+      "img": "assets/vocab_cards/card_05_khelni.jpg",
+      "audio": "mr_05_khelni",
+      "note_mr": "रंगीत लाकडी खेळणी!",
+      "note_en": "Colorful wooden toys!"
+    },
+    {
+      "id": "baag",
+      "title_mr": "बाग",
+      "title_phonetic": "baag",
+      "title_en": "Marigold Garden",
+      "img": "assets/vocab_cards/card_07_baag.jpg",
+      "audio": "mr_07_baag",
+      "note_mr": "झेंडूची सुंदर बाग!",
+      "note_en": "A sunny marigold garden!"
+    },
+    {
+      "id": "manjar",
+      "title_mr": "मांजर",
+      "title_phonetic": "maan-jar",
+      "title_en": "Garden Cat",
+      "img": "assets/vocab_cards/card_08_manjar.jpg",
+      "audio": "mr_08_manjar",
+      "note_mr": "भिंतीवरची गोड मांजर!",
+      "note_en": "The sweet cat on the wall!"
+    },
+    {
+      "id": "goshta",
+      "title_mr": "गोष्ट",
+      "title_phonetic": "gosh-ta",
+      "title_en": "Storybook",
+      "img": "assets/vocab_cards/card_09_goshta.jpg",
+      "audio": "mr_09_goshta",
+      "note_mr": "संध्याकाळची गोड गोष्ट!",
+      "note_en": "A cozy evening storybook!"
+    }
+  ]
+}

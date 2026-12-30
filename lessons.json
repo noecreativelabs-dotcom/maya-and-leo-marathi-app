@@ -1,5 +1,5 @@
 {
-  "app_version": "3.11.0",
+  "app_version": "3.12.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -63,6 +63,8 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-04-back-home/book_data.json",
+      "game_path": "books/marathi-04-back-home/game_data.json",
+      "game_subtitle": "Evening Helper · संध्याकाळची मदत",
       "asset_base": "books/marathi-04-back-home/",
       "cover_image": "books/marathi-04-back-home/assets/scenes/cover.jpg",
       "description": "Flying pink soap, sweet mango, hide-and-seek behind curtains & sofa pillows, a sassy garden cat, and cozy family hugs!"
