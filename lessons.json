@@ -1,5 +1,5 @@
 {
-  "app_version": "3.18.0",
+  "app_version": "3.19.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -144,6 +144,8 @@
       "word_count": 22,
       "spread_count": 11,
       "data_path": "books/marathi-09-chandrachi-sobat/book_data.json",
+      "game_path": "books/marathi-09-chandrachi-sobat/game_data.json",
+      "game_subtitle": "Moon Walk · चंद्राची मदत",
       "asset_base": "books/marathi-09-chandrachi-sobat/",
       "cover_image": "books/marathi-09-chandrachi-sobat/assets/scenes/cover.jpg",
       "description": "Walk across the moonlit backyard with Maya, Leo, and Mom to discover why the distant moon keeps coming along everywhere!"

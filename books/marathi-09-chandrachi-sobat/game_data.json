@@ -1,0 +1,669 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-09-chandrachi-sobat",
+  "title_mr": "चंद्रासोबत मदत!",
+  "title_phonetic": "chan-draa-so-bat ma-dat!",
+  "title_en": "Moon Walk Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck on their moonlit backyard walk!",
+  "shelf_title_mr": "चंद्राचे शेल्फ",
+  "shelf_title_en": "Moonlit Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "kandil": {
+      "img": "assets/play/item_kandil.jpg",
+      "mr": "कंदील",
+      "phonetic": "kan-deel",
+      "en": "Lantern",
+      "audio": "play_item_kandil"
+    },
+    "kundi": {
+      "img": "assets/play/item_kundi.jpg",
+      "mr": "कुंडी",
+      "phonetic": "koon-dee",
+      "en": "Marigold Pot",
+      "audio": "play_item_kundi"
+    },
+    "taaraa": {
+      "img": "assets/play/item_taaraa.jpg",
+      "mr": "तारा",
+      "phonetic": "taa-raa",
+      "en": "Star",
+      "audio": "play_item_taaraa"
+    },
+    "chadar": {
+      "img": "assets/play/item_chadar.jpg",
+      "mr": "चादर",
+      "phonetic": "chaa-dar",
+      "en": "Star Quilt",
+      "audio": "play_item_chadar"
+    }
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_moon_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! चंद्र नेहमी आपल्या सोबत असतो!",
+    "morning_done_en": "You helped so well! The moon always stays with us!",
+    "shelf_title_mr": "चंद्राचे शेल्फ",
+    "shelf_title_en": "Moonlit Shelf"
+  },
+  "chapters": [
+    {
+      "id": "angan_chandra",
+      "title_mr": "अंगण आणि चंद्र!",
+      "title_en": "Backyard & Moon",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_kandil_give",
+          "type": "give",
+          "default_variant": "kandil_maya",
+          "variants": [
+            {
+              "id": "kandil_maya",
+              "item": "kandil",
+              "target": "maya",
+              "tray": [
+                "kandil",
+                "kundi",
+                "taaraa"
+              ],
+              "prompt_mr": "मायाला कंदील दे.",
+              "prompt_phonetic": "Maya-laa kan-deel day.",
+              "prompt_en": "Give the lantern to Maya.",
+              "audio": "play_kandil_maya"
+            },
+            {
+              "id": "kandil_leo",
+              "item": "kandil",
+              "target": "leo",
+              "tray": [
+                "kandil",
+                "kundi",
+                "taaraa"
+              ],
+              "prompt_mr": "लिओला कंदील दे.",
+              "prompt_phonetic": "Leo-laa kan-deel day.",
+              "prompt_en": "Give the lantern to Leo.",
+              "audio": "play_kandil_leo"
+            },
+            {
+              "id": "kandil_duck",
+              "item": "kandil",
+              "target": "duck",
+              "tray": [
+                "kandil",
+                "kundi",
+                "taaraa"
+              ],
+              "prompt_mr": "बदकाला कंदील दे.",
+              "prompt_phonetic": "bad-kaa-laa kan-deel day.",
+              "prompt_en": "Give the lantern to Duck.",
+              "audio": "play_kandil_duck"
+            },
+            {
+              "id": "kundi_maya_ch1",
+              "item": "kundi",
+              "target": "maya",
+              "tray": [
+                "kundi",
+                "kandil",
+                "chadar"
+              ],
+              "prompt_mr": "मायाला कुंडी दे.",
+              "prompt_phonetic": "Maya-laa koon-dee day.",
+              "prompt_en": "Give the marigold pot to Maya.",
+              "audio": "play_kundi_maya"
+            },
+            {
+              "id": "taaraa_leo_ch1",
+              "item": "taaraa",
+              "target": "leo",
+              "tray": [
+                "taaraa",
+                "kandil",
+                "kundi"
+              ],
+              "prompt_mr": "लिओला तारा दे.",
+              "prompt_phonetic": "Leo-laa taa-raa day.",
+              "prompt_en": "Give the star to Leo.",
+              "audio": "play_taaraa_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_moon_cloud",
+          "type": "action",
+          "default_variant": "clear_moon_cloud",
+          "variants": [
+            {
+              "id": "clear_moon_cloud",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "right",
+              "before_img": "assets/play/scene_moon_cloud.jpg",
+              "after_img": "assets/vocab_cards/card_01_chandra.jpg",
+              "before_alt": "Glowing silver full moon peeking gently behind a soft twilight cloud",
+              "after_alt": "Bright round cream-silver full moon shining clearly in a starry indigo sky",
+              "hint_en": "Swipe right or tap to slide the cloud",
+              "success_mr": "वा! गोल चंद्र चमकला!",
+              "success_en": "Wow! The round moon shone!",
+              "success_audio": "play_clear_cloud_ok",
+              "prompt_mr": "ढग बाजूला सरकव!",
+              "prompt_phonetic": "dhag baa-joo-laa sa-rak-av!",
+              "prompt_en": "Slide the cloud aside!",
+              "audio": "play_clear_cloud"
+            },
+            {
+              "id": "walk_backyard",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "right",
+              "before_img": "assets/vocab_cards/card_01_angan.jpg",
+              "after_img": "assets/vocab_cards/card_02_chalane.jpg",
+              "before_alt": "Quiet moonlit green backyard lawn with garden stepping stones and marigold pots",
+              "after_alt": "Maya walking cheerfully forward along the moonlit garden stepping stones under the moon",
+              "hint_en": "Swipe right or tap to walk forward",
+              "success_mr": "बघ, चंद्र पण पुढे आला!",
+              "success_en": "Look, the moon came ahead too!",
+              "success_audio": "play_walk_yard_ok",
+              "prompt_mr": "अंगणात पुढे चाल!",
+              "prompt_phonetic": "an-ga-naat poo-dhay chaal!",
+              "prompt_en": "Walk forward in the backyard!",
+              "audio": "play_walk_yard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "javal_door",
+      "title_mr": "जवळचे झाड, दूरचा चंद्र!",
+      "title_en": "Near Tree, Far Moon",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_kundi_give",
+          "type": "give",
+          "default_variant": "kundi_leo",
+          "variants": [
+            {
+              "id": "kundi_leo",
+              "item": "kundi",
+              "target": "leo",
+              "tray": [
+                "kundi",
+                "kandil",
+                "taaraa"
+              ],
+              "prompt_mr": "लिओला कुंडी दे.",
+              "prompt_phonetic": "Leo-laa koon-dee day.",
+              "prompt_en": "Give the marigold pot to Leo.",
+              "audio": "play_kundi_leo"
+            },
+            {
+              "id": "kundi_maya",
+              "item": "kundi",
+              "target": "maya",
+              "tray": [
+                "kundi",
+                "kandil",
+                "taaraa"
+              ],
+              "prompt_mr": "मायाला कुंडी दे.",
+              "prompt_phonetic": "Maya-laa koon-dee day.",
+              "prompt_en": "Give the marigold pot to Maya.",
+              "audio": "play_kundi_maya"
+            },
+            {
+              "id": "kundi_duck",
+              "item": "kundi",
+              "target": "duck",
+              "tray": [
+                "kundi",
+                "kandil",
+                "taaraa"
+              ],
+              "prompt_mr": "बदकाला कुंडी दे.",
+              "prompt_phonetic": "bad-kaa-laa koon-dee day.",
+              "prompt_en": "Give the marigold pot to Duck.",
+              "audio": "play_kundi_duck"
+            },
+            {
+              "id": "kandil_leo_ch2",
+              "item": "kandil",
+              "target": "leo",
+              "tray": [
+                "kandil",
+                "kundi",
+                "chadar"
+              ],
+              "prompt_mr": "लिओला कंदील दे.",
+              "prompt_phonetic": "Leo-laa kan-deel day.",
+              "prompt_en": "Give the lantern to Leo.",
+              "audio": "play_kandil_leo"
+            },
+            {
+              "id": "chadar_maya_ch2",
+              "item": "chadar",
+              "target": "maya",
+              "tray": [
+                "chadar",
+                "kundi",
+                "taaraa"
+              ],
+              "prompt_mr": "मायाला चादर दे.",
+              "prompt_phonetic": "Maya-laa chaa-dar day.",
+              "prompt_en": "Give the star quilt to Maya.",
+              "audio": "play_chadar_maya"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_duck_fly",
+          "type": "action",
+          "default_variant": "duck_fly_tree",
+          "variants": [
+            {
+              "id": "duck_fly_tree",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "up",
+              "before_img": "assets/vocab_cards/card_05_jhaad.jpg",
+              "after_img": "assets/vocab_cards/card_08_oodane.jpg",
+              "before_alt": "Tall leafy backyard oak tree bathed in soft twilight moonbeams",
+              "after_alt": "Silly Duck flapping cheerfully upward toward a green oak tree branch",
+              "hint_en": "Swipe up or tap to fly Duck up",
+              "success_mr": "क्वॅक! झाड किती जवळ आहे!",
+              "success_en": "Quack! The tree is so close!",
+              "success_audio": "play_duck_fly_ok",
+              "prompt_mr": "बदकाला झाडावर उडव!",
+              "prompt_phonetic": "bad-kaa-laa jhaa-daa-var oo-dav!",
+              "prompt_en": "Fly Duck up to the tree!",
+              "audio": "play_duck_fly"
+            },
+            {
+              "id": "point_to_moon",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_04_bot.jpg",
+              "after_img": "assets/vocab_cards/card_04_disha.jpg",
+              "before_alt": "Leo pointing one little finger neatly up toward the starry indigo night sky",
+              "after_alt": "Three silver paper airplanes gliding side-by-side in the exact same parallel direction",
+              "hint_en": "Tap to point at the moon",
+              "success_mr": "बघ, सगळे एकाच दिशेला!",
+              "success_en": "Look, everyone points the same way!",
+              "success_audio": "play_point_moon_ok",
+              "prompt_mr": "चंद्राकडे बोट दाखव!",
+              "prompt_phonetic": "chan-draa-ka-day bot daakh-av!",
+              "prompt_en": "Point your finger at the moon!",
+              "audio": "play_point_moon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taare_aaram",
+      "title_mr": "दूरचा चंद्र आणि तारे!",
+      "title_en": "Far Moon & Stars",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_taaraa_give",
+          "type": "give",
+          "default_variant": "taaraa_duck",
+          "variants": [
+            {
+              "id": "taaraa_duck",
+              "item": "taaraa",
+              "target": "duck",
+              "tray": [
+                "taaraa",
+                "kundi",
+                "chadar"
+              ],
+              "prompt_mr": "बदकाला तारा दे.",
+              "prompt_phonetic": "bad-kaa-laa taa-raa day.",
+              "prompt_en": "Give the star to Duck.",
+              "audio": "play_taaraa_duck"
+            },
+            {
+              "id": "taaraa_maya",
+              "item": "taaraa",
+              "target": "maya",
+              "tray": [
+                "taaraa",
+                "kundi",
+                "chadar"
+              ],
+              "prompt_mr": "मायाला तारा दे.",
+              "prompt_phonetic": "Maya-laa taa-raa day.",
+              "prompt_en": "Give the star to Maya.",
+              "audio": "play_taaraa_maya"
+            },
+            {
+              "id": "taaraa_leo",
+              "item": "taaraa",
+              "target": "leo",
+              "tray": [
+                "taaraa",
+                "kundi",
+                "chadar"
+              ],
+              "prompt_mr": "लिओला तारा दे.",
+              "prompt_phonetic": "Leo-laa taa-raa day.",
+              "prompt_en": "Give the star to Leo.",
+              "audio": "play_taaraa_leo"
+            },
+            {
+              "id": "kandil_duck_ch3",
+              "item": "kandil",
+              "target": "duck",
+              "tray": [
+                "kandil",
+                "taaraa",
+                "chadar"
+              ],
+              "prompt_mr": "बदकाला कंदील दे.",
+              "prompt_phonetic": "bad-kaa-laa kan-deel day.",
+              "prompt_en": "Give the lantern to Duck.",
+              "audio": "play_kandil_duck"
+            },
+            {
+              "id": "chadar_leo_ch3",
+              "item": "chadar",
+              "target": "leo",
+              "tray": [
+                "chadar",
+                "taaraa",
+                "kundi"
+              ],
+              "prompt_mr": "लिओला चादर दे.",
+              "prompt_phonetic": "Leo-laa chaa-dar day.",
+              "prompt_en": "Give the star quilt to Leo.",
+              "audio": "play_chadar_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_tuck_duck",
+          "type": "place",
+          "default_variant": "tuck_duck_blanket",
+          "variants": [
+            {
+              "id": "tuck_duck_blanket",
+              "before_img": "assets/vocab_cards/card_08_damla.jpg",
+              "after_img": "assets/vocab_cards/card_11_sobat.jpg",
+              "before_alt": "Tired Silly Duck resting flat on the green backyard grass after trying to fly to the moon",
+              "after_alt": "Cozy Silly Duck tucked happily under a soft star-patterned quilt beside a moonlit bedroom window",
+              "hint_en": "Drag quilt to Duck, or tap both",
+              "success_mr": "क्वॅक! छान चादर! आता आराम!",
+              "success_en": "Quack! Cozy quilt! Time to rest!",
+              "success_audio": "play_tuck_duck_ok",
+              "prompt_mr": "बदकावर चादर घाल!",
+              "prompt_phonetic": "bad-kaa-var chaa-dar ghaal!",
+              "prompt_en": "Put the quilt on Duck!",
+              "audio": "play_tuck_duck",
+              "object_img": "assets/play/item_chadar.jpg",
+              "object_mr": "चादर",
+              "object_en": "Star Quilt"
+            },
+            {
+              "id": "duck_rest_grass",
+              "type": "action",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "down",
+              "before_img": "assets/vocab_cards/card_08_oodane.jpg",
+              "after_img": "assets/vocab_cards/card_08_damla.jpg",
+              "before_alt": "Silly Duck flapping up high trying to fly toward the faraway moon",
+              "after_alt": "Silly Duck flopped gently on soft green grass catching its breath",
+              "hint_en": "Swipe down or tap to land Duck",
+              "success_mr": "क्वॅक! उडून बदक दमलं!",
+              "success_en": "Quack! Duck got tired from flying!",
+              "success_audio": "play_duck_land_ok",
+              "prompt_mr": "बदकाला खाली उतरव!",
+              "prompt_phonetic": "bad-kaa-laa khaa-lee oo-tar-av!",
+              "prompt_en": "Bring Duck gently down!",
+              "audio": "play_duck_land"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chaandane_sobat",
+      "title_mr": "चांदणे आणि सोबत!",
+      "title_en": "Moonlight & Company",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_chadar_give",
+          "type": "give",
+          "default_variant": "chadar_maya",
+          "variants": [
+            {
+              "id": "chadar_maya",
+              "item": "chadar",
+              "target": "maya",
+              "tray": [
+                "chadar",
+                "kandil",
+                "taaraa"
+              ],
+              "prompt_mr": "मायाला चादर दे.",
+              "prompt_phonetic": "Maya-laa chaa-dar day.",
+              "prompt_en": "Give the star quilt to Maya.",
+              "audio": "play_chadar_maya"
+            },
+            {
+              "id": "chadar_leo",
+              "item": "chadar",
+              "target": "leo",
+              "tray": [
+                "chadar",
+                "kandil",
+                "taaraa"
+              ],
+              "prompt_mr": "लिओला चादर दे.",
+              "prompt_phonetic": "Leo-laa chaa-dar day.",
+              "prompt_en": "Give the star quilt to Leo.",
+              "audio": "play_chadar_leo"
+            },
+            {
+              "id": "chadar_duck",
+              "item": "chadar",
+              "target": "duck",
+              "tray": [
+                "chadar",
+                "kandil",
+                "taaraa"
+              ],
+              "prompt_mr": "बदकाला चादर दे.",
+              "prompt_phonetic": "bad-kaa-laa chaa-dar day.",
+              "prompt_en": "Give the star quilt to Duck.",
+              "audio": "play_chadar_duck"
+            },
+            {
+              "id": "taaraa_maya_ch4",
+              "item": "taaraa",
+              "target": "maya",
+              "tray": [
+                "taaraa",
+                "chadar",
+                "kundi"
+              ],
+              "prompt_mr": "मायाला तारा दे.",
+              "prompt_phonetic": "Maya-laa taa-raa day.",
+              "prompt_en": "Give the star to Maya.",
+              "audio": "play_taaraa_maya"
+            },
+            {
+              "id": "kundi_duck_ch4",
+              "item": "kundi",
+              "target": "duck",
+              "tray": [
+                "kundi",
+                "chadar",
+                "kandil"
+              ],
+              "prompt_mr": "बदकाला कुंडी दे.",
+              "prompt_phonetic": "bad-kaa-laa koon-dee day.",
+              "prompt_en": "Give the marigold pot to Duck.",
+              "audio": "play_kundi_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_moon_finale",
+          "type": "action",
+          "default_variant": "wave_moon_finale",
+          "variants": [
+            {
+              "id": "wave_moon_finale",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "up",
+              "before_img": "assets/vocab_cards/card_01_angan.jpg",
+              "after_img": "assets/vocab_cards/card_10_mitra.jpg",
+              "before_alt": "Peaceful moonlit backyard garden glowing under the evening moon",
+              "after_alt": "Happy Silly Duck waving cheerfully beside Calling Bird as warm friends",
+              "hint_en": "Swipe up or tap to wave bye-bye",
+              "success_mr": "टाटा चंद्र! तू आपला मित्र आहेस!",
+              "success_en": "Bye-bye Moon! You are our friend!",
+              "success_audio": "play_wave_moon_ok",
+              "prompt_mr": "चंद्राला टाटा कर!",
+              "prompt_phonetic": "chan-draa-laa ta-ta kar!",
+              "prompt_en": "Wave bye-bye to the moon!",
+              "audio": "play_wave_moon"
+            },
+            {
+              "id": "invite_moonlight",
+              "type": "place",
+              "before_img": "assets/vocab_cards/card_09_barobar.jpg",
+              "after_img": "assets/vocab_cards/card_11_chaandane.jpg",
+              "before_alt": "Mom walking hand-in-hand with Maya and Leo beneath a quiet starry night sky",
+              "after_alt": "Open wooden bedroom window letting serene silvery moonlight stream onto a pastel quilt",
+              "hint_en": "Drag moon to the night sky, or tap both",
+              "success_mr": "वा! खिडकीतून मऊ चांदणे आलं!",
+              "success_en": "Wow! Soft moonlight came through the window!",
+              "success_audio": "play_invite_moonlight_ok",
+              "prompt_mr": "खिडकीत चांदणे आण!",
+              "prompt_phonetic": "khid-keet chaand-nay aan!",
+              "prompt_en": "Bring moonlight to the window!",
+              "audio": "play_invite_moonlight",
+              "object_img": "assets/vocab_cards/card_01_chandra.jpg",
+              "object_mr": "चंद्र",
+              "object_en": "Moon"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "chandra",
+      "title_mr": "चंद्र",
+      "title_phonetic": "chan-dra",
+      "title_en": "Silver Moon",
+      "img": "assets/vocab_cards/card_01_chandra.jpg",
+      "audio": "mr_01_chandra",
+      "note_mr": "निळ्या आकाशात चमकणारा गोल चंद्र!",
+      "note_en": "The bright round moon shining in the indigo sky!"
+    },
+    {
+      "id": "angan",
+      "title_mr": "अंगण",
+      "title_phonetic": "an-gan",
+      "title_en": "Moonlit Backyard",
+      "img": "assets/vocab_cards/card_01_angan.jpg",
+      "audio": "mr_01_angan",
+      "note_mr": "चांदण्यात चमचमणारे शांत हिरवे अंगण!",
+      "note_en": "The quiet green backyard glowing in moonlight!"
+    },
+    {
+      "id": "jhaad",
+      "title_mr": "झाड",
+      "title_phonetic": "jhaad",
+      "title_en": "Backyard Oak Tree",
+      "img": "assets/vocab_cards/card_05_jhaad.jpg",
+      "audio": "mr_05_jhaad",
+      "note_mr": "अंगणाजवळचे मोठे हिरवे झाड!",
+      "note_en": "The tall green oak tree right near the yard!"
+    },
+    {
+      "id": "disha",
+      "title_mr": "दिशा",
+      "title_phonetic": "di-shaa",
+      "title_en": "Parallel Planes",
+      "img": "assets/vocab_cards/card_04_disha.jpg",
+      "audio": "mr_04_disha",
+      "note_mr": "एकाच दिशेने उडणारी तीन कागदी विमाने!",
+      "note_en": "Three silver paper planes gliding in the same direction!"
+    },
+    {
+      "id": "mitra",
+      "title_mr": "मित्र",
+      "title_phonetic": "mi-tra",
+      "title_en": "Moonlight Friends",
+      "img": "assets/vocab_cards/card_10_mitra.jpg",
+      "audio": "mr_10_mitra",
+      "note_mr": "चिमणी आणि बदक—आपले गोड मित्र!",
+      "note_en": "Calling Bird and Silly Duck—our sweet friends!"
+    },
+    {
+      "id": "chaandane",
+      "title_mr": "चांदणे",
+      "title_phonetic": "chaand-nay",
+      "title_en": "Bedroom Moonlight",
+      "img": "assets/vocab_cards/card_11_chaandane.jpg",
+      "audio": "mr_11_chaandane",
+      "note_mr": "खिडकीतून खोलीत येणारे मऊ चांदणे!",
+      "note_en": "Soft silvery moonlight drifting through the window!"
+    }
+  ]
+}
