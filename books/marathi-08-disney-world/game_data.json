@@ -1,0 +1,683 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-08-disney-world",
+  "title_mr": "सहलीची मदत!",
+  "title_phonetic": "sa-ha-lee-chee ma-dat!",
+  "title_en": "Park Trip Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck on their sunny park trip!",
+  "shelf_title_mr": "सहलीचे शेल्फ",
+  "shelf_title_en": "Park Trip Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "nakasha": {
+      "img": "assets/vocab_cards/card_01_nakasha.jpg",
+      "mr": "नकाशा",
+      "phonetic": "na-kaa-shaa",
+      "en": "Map",
+      "audio": "mr_01_nakasha"
+    },
+    "mukut": {
+      "img": "assets/vocab_cards/card_03_mukut.jpg",
+      "mr": "मुकुट",
+      "phonetic": "mu-kut",
+      "en": "Crown",
+      "audio": "mr_03_mukut"
+    },
+    "kap": {
+      "img": "assets/vocab_cards/card_04_kap.jpg",
+      "mr": "कप",
+      "phonetic": "kap",
+      "en": "Cup",
+      "audio": "mr_04_kap"
+    },
+    "icecream": {
+      "img": "assets/vocab_cards/card_06_icecream.jpg",
+      "mr": "आइस्क्रीम",
+      "phonetic": "ice-cream",
+      "en": "Ice Cream",
+      "audio": "mr_06_icecream"
+    },
+    "phuga": {
+      "img": "assets/play/item_phuga.jpg",
+      "mr": "फुगा",
+      "phonetic": "phu-gaa",
+      "en": "Pink Balloon",
+      "audio": "sq_phuga"
+    },
+    "hatti": {
+      "img": "assets/vocab_cards/card_08_hatti.jpg",
+      "mr": "हत्ती",
+      "phonetic": "hat-tee",
+      "en": "Elephant",
+      "audio": "mr_08_hatti"
+    }
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_disney_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! सहलीला खूप मजा आली!",
+    "morning_done_en": "You helped so well! The park trip was so much fun!",
+    "shelf_title_mr": "सहलीचे शेल्फ",
+    "shelf_title_en": "Park Trip Shelf"
+  },
+  "chapters": [
+    {
+      "id": "nakasha_mahal",
+      "title_mr": "नकाशा आणि महाल!",
+      "title_en": "Map & Castle",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_nakasha_give",
+          "type": "give",
+          "default_variant": "nakasha_maya",
+          "variants": [
+            {
+              "id": "nakasha_maya",
+              "item": "nakasha",
+              "target": "maya",
+              "tray": [
+                "nakasha",
+                "mukut",
+                "icecream"
+              ],
+              "prompt_mr": "मायाला नकाशा दे.",
+              "prompt_phonetic": "Maya-laa na-kaa-shaa day.",
+              "prompt_en": "Give the map to Maya.",
+              "audio": "play_nakasha_maya"
+            },
+            {
+              "id": "nakasha_leo",
+              "item": "nakasha",
+              "target": "leo",
+              "tray": [
+                "nakasha",
+                "mukut",
+                "icecream"
+              ],
+              "prompt_mr": "लिओला नकाशा दे.",
+              "prompt_phonetic": "Leo-laa na-kaa-shaa day.",
+              "prompt_en": "Give the map to Leo.",
+              "audio": "play_nakasha_leo"
+            },
+            {
+              "id": "nakasha_duck",
+              "item": "nakasha",
+              "target": "duck",
+              "tray": [
+                "nakasha",
+                "mukut",
+                "icecream"
+              ],
+              "prompt_mr": "बदकाला नकाशा दे.",
+              "prompt_phonetic": "bad-kaa-laa na-kaa-shaa day.",
+              "prompt_en": "Give the map to Duck.",
+              "audio": "play_nakasha_duck"
+            },
+            {
+              "id": "mukut_maya_ch1",
+              "item": "mukut",
+              "target": "maya",
+              "tray": [
+                "mukut",
+                "nakasha",
+                "phuga"
+              ],
+              "prompt_mr": "मायाला मुकुट दे.",
+              "prompt_phonetic": "Maya-laa mu-kut day.",
+              "prompt_en": "Give the crown to Maya.",
+              "audio": "play_mukut_maya"
+            },
+            {
+              "id": "hatti_leo_ch1",
+              "item": "hatti",
+              "target": "leo",
+              "tray": [
+                "hatti",
+                "nakasha",
+                "kap"
+              ],
+              "prompt_mr": "लिओला हत्ती दे.",
+              "prompt_phonetic": "Leo-laa hat-tee day.",
+              "prompt_en": "Give the elephant to Leo.",
+              "audio": "play_hatti_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_flip_map",
+          "type": "action",
+          "default_variant": "flip_duck_map",
+          "variants": [
+            {
+              "id": "flip_duck_map",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "flip",
+              "before_img": "assets/play/scene_duck_map_upside_down.jpg",
+              "after_img": "assets/play/scene_duck_map_right.jpg",
+              "before_alt": "Silly Duck looking puzzled while holding a colorful illustrated park map upside down",
+              "after_alt": "Happy Silly Duck smiling proudly and holding the illustrated park map right-side up",
+              "hint_en": "Swipe or tap to flip Duck's map",
+              "success_mr": "क्वॅक! आता रस्ता दिसला!",
+              "success_en": "Quack! Now I see the way!",
+              "success_audio": "play_flip_map_ok",
+              "prompt_mr": "बदकाचा नकाशा सरळ कर!",
+              "prompt_phonetic": "bad-kaa-chaa na-kaa-shaa sa-ral kar!",
+              "prompt_en": "Flip Duck's map right-side up!",
+              "audio": "play_flip_map"
+            },
+            {
+              "id": "castle_magic_wand",
+              "type": "place",
+              "before_img": "assets/vocab_cards/card_02_mahal.jpg",
+              "after_img": "assets/play/scene_castle_night_fireworks.jpg",
+              "before_alt": "Fairytale castle with blue roofs and golden trim waiting for sparkles",
+              "after_alt": "Magical glowing fairytale castle sparkling under starry watercolor fireworks",
+              "hint_en": "Drag wand to castle, or tap both",
+              "success_mr": "वा! महाल किती सुंदर चमकला!",
+              "success_en": "Wow! The castle sparkled so prettily!",
+              "success_audio": "play_castle_magic_ok",
+              "prompt_mr": "महालावर जादू कर!",
+              "prompt_phonetic": "ma-haa-laa-var jaa-doo kar!",
+              "prompt_en": "Cast magic on the castle!",
+              "audio": "play_castle_magic",
+              "object_img": "assets/vocab_cards/card_02_jadu.jpg",
+              "object_mr": "जादू",
+              "object_en": "Magic Wand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chakra_hodi",
+      "title_mr": "चक्र आणि होडी!",
+      "title_en": "Rides & Boat",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_mukut_give",
+          "type": "give",
+          "default_variant": "mukut_duck",
+          "variants": [
+            {
+              "id": "mukut_duck",
+              "item": "mukut",
+              "target": "duck",
+              "tray": [
+                "mukut",
+                "kap",
+                "nakasha"
+              ],
+              "prompt_mr": "बदकाला मुकुट दे.",
+              "prompt_phonetic": "bad-kaa-laa mu-kut day.",
+              "prompt_en": "Give the crown to Duck.",
+              "audio": "play_mukut_duck"
+            },
+            {
+              "id": "mukut_maya",
+              "item": "mukut",
+              "target": "maya",
+              "tray": [
+                "mukut",
+                "kap",
+                "nakasha"
+              ],
+              "prompt_mr": "मायाला मुकुट दे.",
+              "prompt_phonetic": "Maya-laa mu-kut day.",
+              "prompt_en": "Give the crown to Maya.",
+              "audio": "play_mukut_maya"
+            },
+            {
+              "id": "mukut_leo",
+              "item": "mukut",
+              "target": "leo",
+              "tray": [
+                "mukut",
+                "kap",
+                "nakasha"
+              ],
+              "prompt_mr": "लिओला मुकुट दे.",
+              "prompt_phonetic": "Leo-laa mu-kut day.",
+              "prompt_en": "Give the crown to Leo.",
+              "audio": "play_mukut_leo"
+            },
+            {
+              "id": "kap_maya",
+              "item": "kap",
+              "target": "maya",
+              "tray": [
+                "kap",
+                "mukut",
+                "icecream"
+              ],
+              "prompt_mr": "मायाला कप दे.",
+              "prompt_phonetic": "Maya-laa kap day.",
+              "prompt_en": "Give the cup to Maya.",
+              "audio": "play_kap_maya"
+            },
+            {
+              "id": "kap_leo",
+              "item": "kap",
+              "target": "leo",
+              "tray": [
+                "kap",
+                "mukut",
+                "icecream"
+              ],
+              "prompt_mr": "लिओला कप दे.",
+              "prompt_phonetic": "Leo-laa kap day.",
+              "prompt_en": "Give the cup to Leo.",
+              "audio": "play_kap_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_spin_cup",
+          "type": "action",
+          "default_variant": "spin_cup",
+          "variants": [
+            {
+              "id": "spin_cup",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "flip",
+              "before_img": "assets/vocab_cards/card_04_kap.jpg",
+              "after_img": "assets/vocab_cards/card_04_chakkar.jpg",
+              "before_alt": "Painted blue-and-yellow spinning teacup ready to twirl",
+              "after_alt": "Silly Duck with comical swirly eyes and tiny golden dizzy stars circling its head",
+              "hint_en": "Spin or tap the cup",
+              "success_mr": "अरे बापरे! बदकाला चक्कर आली!",
+              "success_en": "Oh my! Duck got dizzy!",
+              "success_audio": "play_spin_cup_ok",
+              "prompt_mr": "कप गोल फिरव!",
+              "prompt_phonetic": "kap gol phir-av!",
+              "prompt_en": "Spin the cup around!",
+              "audio": "play_spin_cup"
+            },
+            {
+              "id": "glide_boat",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "right",
+              "before_img": "assets/vocab_cards/card_05_hodi.jpg",
+              "after_img": "assets/vocab_cards/card_05_pool.jpg",
+              "before_alt": "Cozy wooden rowboat floating gently on calm blue-green water",
+              "after_alt": "Charming arched stone bridge spanning the peaceful canal",
+              "hint_en": "Swipe right or tap to row the boat",
+              "success_mr": "वा! शांत होडी पुलाजवळ आली!",
+              "success_en": "Yay! The calm boat reached the bridge!",
+              "success_audio": "play_glide_boat_ok",
+              "prompt_mr": "होडी पुढे ने!",
+              "prompt_phonetic": "ho-dee poo-dhay nay!",
+              "prompt_en": "Row the boat forward!",
+              "audio": "play_glide_boat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icecream_phuge",
+      "title_mr": "आइस्क्रीम आणि फुगे!",
+      "title_en": "Ice Cream & Balloons",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_icecream_give",
+          "type": "give",
+          "default_variant": "icecream_leo",
+          "variants": [
+            {
+              "id": "icecream_leo",
+              "item": "icecream",
+              "target": "leo",
+              "tray": [
+                "icecream",
+                "phuga",
+                "nakasha"
+              ],
+              "prompt_mr": "लिओला आइस्क्रीम दे.",
+              "prompt_phonetic": "Leo-laa ice-cream day.",
+              "prompt_en": "Give the ice cream to Leo.",
+              "audio": "play_icecream_leo"
+            },
+            {
+              "id": "icecream_maya",
+              "item": "icecream",
+              "target": "maya",
+              "tray": [
+                "icecream",
+                "phuga",
+                "nakasha"
+              ],
+              "prompt_mr": "मायाला आइस्क्रीम दे.",
+              "prompt_phonetic": "Maya-laa ice-cream day.",
+              "prompt_en": "Give the ice cream to Maya.",
+              "audio": "play_icecream_maya"
+            },
+            {
+              "id": "icecream_duck",
+              "item": "icecream",
+              "target": "duck",
+              "tray": [
+                "icecream",
+                "phuga",
+                "nakasha"
+              ],
+              "prompt_mr": "बदकाला आइस्क्रीम दे.",
+              "prompt_phonetic": "bad-kaa-laa ice-cream day.",
+              "prompt_en": "Give the ice cream to Duck.",
+              "audio": "play_icecream_duck"
+            },
+            {
+              "id": "phuga_leo_ch3",
+              "item": "phuga",
+              "target": "leo",
+              "tray": [
+                "phuga",
+                "icecream",
+                "hatti"
+              ],
+              "prompt_mr": "लिओला फुगा दे.",
+              "prompt_phonetic": "Leo-laa phu-gaa day.",
+              "prompt_en": "Give the pink balloon to Leo.",
+              "audio": "play_phuga_leo"
+            },
+            {
+              "id": "phuga_duck_ch3",
+              "item": "phuga",
+              "target": "duck",
+              "tray": [
+                "phuga",
+                "icecream",
+                "hatti"
+              ],
+              "prompt_mr": "बदकाला फुगा दे.",
+              "prompt_phonetic": "bad-kaa-laa phu-gaa day.",
+              "prompt_en": "Give the pink balloon to Duck.",
+              "audio": "play_phuga_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_place_balloon",
+          "type": "place",
+          "default_variant": "tie_duck_balloon",
+          "variants": [
+            {
+              "id": "tie_duck_balloon",
+              "before_img": "assets/play/char_duck_awake.jpg",
+              "after_img": "assets/play/scene_duck_balloon.jpg",
+              "before_alt": "Happy Silly Duck waiting eagerly for a pink balloon",
+              "after_alt": "Delighted Silly Duck standing playfully with a pastel pink balloon tied neatly to one foot",
+              "hint_en": "Drag balloon to Duck, or tap both",
+              "success_mr": "क्वॅक! बघ, मी उडणार!",
+              "success_en": "Quack! Look, I'm going to fly!",
+              "success_audio": "play_tie_balloon_ok",
+              "prompt_mr": "बदकाला फुगा बांध!",
+              "prompt_phonetic": "bad-kaa-laa phu-gaa baandh!",
+              "prompt_en": "Tie the pink balloon for Duck!",
+              "audio": "play_tie_balloon",
+              "object_img": "assets/play/item_phuga.jpg",
+              "object_mr": "गुलाबी फुगा",
+              "object_en": "Pink Balloon"
+            },
+            {
+              "id": "fly_elephant",
+              "type": "action",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "up",
+              "before_img": "assets/vocab_cards/card_08_hatti.jpg",
+              "after_img": "assets/vocab_cards/card_08_ghatta.jpg",
+              "before_alt": "Cute pastel sky-blue toy elephant ready to soar upward",
+              "after_alt": "Two little hands holding snugly and tightly onto the smooth brass ride bar",
+              "hint_en": "Swipe up or tap to fly the elephant",
+              "success_mr": "वा! किती उंच! घट्ट पकड!",
+              "success_en": "Wow! So high! Hold on tight!",
+              "success_audio": "play_fly_elephant_ok",
+              "prompt_mr": "हत्ती वर उडव!",
+              "prompt_phonetic": "hat-tee var ud-av!",
+              "prompt_en": "Fly the elephant up!",
+              "audio": "play_fly_elephant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirvanuk_phatake",
+      "title_mr": "मिरवणूक आणि फटाके!",
+      "title_en": "Parade & Fireworks",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_parade_give",
+          "type": "give",
+          "default_variant": "phuga_maya",
+          "variants": [
+            {
+              "id": "phuga_maya",
+              "item": "phuga",
+              "target": "maya",
+              "tray": [
+                "phuga",
+                "hatti",
+                "mukut"
+              ],
+              "prompt_mr": "मायाला फुगा दे.",
+              "prompt_phonetic": "Maya-laa phu-gaa day.",
+              "prompt_en": "Give the pink balloon to Maya.",
+              "audio": "play_phuga_maya"
+            },
+            {
+              "id": "hatti_maya",
+              "item": "hatti",
+              "target": "maya",
+              "tray": [
+                "hatti",
+                "phuga",
+                "kap"
+              ],
+              "prompt_mr": "मायाला हत्ती दे.",
+              "prompt_phonetic": "Maya-laa hat-tee day.",
+              "prompt_en": "Give the elephant to Maya.",
+              "audio": "play_hatti_maya"
+            },
+            {
+              "id": "hatti_leo",
+              "item": "hatti",
+              "target": "leo",
+              "tray": [
+                "hatti",
+                "phuga",
+                "kap"
+              ],
+              "prompt_mr": "लिओला हत्ती दे.",
+              "prompt_phonetic": "Leo-laa hat-tee day.",
+              "prompt_en": "Give the elephant to Leo.",
+              "audio": "play_hatti_leo"
+            },
+            {
+              "id": "hatti_duck",
+              "item": "hatti",
+              "target": "duck",
+              "tray": [
+                "hatti",
+                "phuga",
+                "kap"
+              ],
+              "prompt_mr": "बदकाला हत्ती दे.",
+              "prompt_phonetic": "bad-kaa-laa hat-tee day.",
+              "prompt_en": "Give the elephant to Duck.",
+              "audio": "play_hatti_duck"
+            },
+            {
+              "id": "phuga_duck",
+              "item": "phuga",
+              "target": "duck",
+              "tray": [
+                "phuga",
+                "hatti",
+                "mukut"
+              ],
+              "prompt_mr": "बदकाला फुगा दे.",
+              "prompt_phonetic": "bad-kaa-laa phu-gaa day.",
+              "prompt_en": "Give the pink balloon to Duck.",
+              "audio": "play_phuga_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_fireworks_finale",
+          "type": "action",
+          "default_variant": "launch_fireworks",
+          "variants": [
+            {
+              "id": "launch_fireworks",
+              "gesture": "swipe_or_tap",
+              "arrow_dir": "up",
+              "before_img": "assets/vocab_cards/card_02_mahal.jpg",
+              "after_img": "assets/play/scene_castle_night_fireworks.jpg",
+              "before_alt": "Fairytale castle waiting peacefully for the evening fireworks show",
+              "after_alt": "Glowing fairytale castle beneath serene red, gold, and green watercolor night fireworks",
+              "hint_en": "Swipe up or tap for night fireworks",
+              "success_mr": "वा! रंगीत फटाके! खूप आनंद झाला!",
+              "success_en": "Wow! Colorful fireworks! So much joy!",
+              "success_audio": "play_fireworks_ok",
+              "prompt_mr": "आकाशात फटाके उडव!",
+              "prompt_phonetic": "aa-kaa-shaat pha-taa-kay ud-av!",
+              "prompt_en": "Light up the night fireworks!",
+              "audio": "play_fireworks"
+            },
+            {
+              "id": "play_parade_music",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_09_mirvanuk.jpg",
+              "after_img": "assets/vocab_cards/card_09_sangeet.jpg",
+              "before_alt": "Flower-covered pastel parade float rolling gently down the avenue",
+              "after_alt": "Shiny brass trumpet and wooden parade drum with soft floating musical notes",
+              "hint_en": "Tap to play the parade music",
+              "success_mr": "वा! छान संगीत! बदक नाचतंय!",
+              "success_en": "Yay! Lovely music! Duck is dancing!",
+              "success_audio": "play_parade_music_ok",
+              "prompt_mr": "मिरवणुकीचे संगीत वाजव!",
+              "prompt_phonetic": "mir-va-nu-kee-chay san-geet vaa-jav!",
+              "prompt_en": "Play the parade music!",
+              "audio": "play_parade_music"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "nakasha",
+      "title_mr": "नकाशा",
+      "title_phonetic": "na-kaa-shaa",
+      "title_en": "Park Map",
+      "img": "assets/vocab_cards/card_01_nakasha.jpg",
+      "audio": "mr_01_nakasha",
+      "note_mr": "सहलीचा रंगीत नकाशा—आता सरळ धरलेला!",
+      "note_en": "The colorful park map—held right-side up now!"
+    },
+    {
+      "id": "mahal",
+      "title_mr": "महाल",
+      "title_phonetic": "ma-haal",
+      "title_en": "Magic Castle",
+      "img": "assets/vocab_cards/card_02_mahal.jpg",
+      "audio": "mr_02_mahal",
+      "note_mr": "निळ्या-सोनेरी छताचा सुंदर जादूचा महाल!",
+      "note_en": "The pretty blue-and-gold fairytale castle!"
+    },
+    {
+      "id": "ghoda",
+      "title_mr": "घोडा",
+      "title_phonetic": "gho-daa",
+      "title_en": "Carousel Horse",
+      "img": "assets/vocab_cards/card_03_ghoda.jpg",
+      "audio": "mr_03_ghoda",
+      "note_mr": "सोनेरी चक्रावरचा रंगीत लाकडी घोडा!",
+      "note_en": "The painted wooden horse on the golden carousel!"
+    },
+    {
+      "id": "icecream",
+      "title_mr": "आइस्क्रीम",
+      "title_phonetic": "ice-cream",
+      "title_en": "Cool Ice Cream",
+      "img": "assets/vocab_cards/card_06_icecream.jpg",
+      "audio": "mr_06_icecream",
+      "note_mr": "गार सावलीत खाल्लेले गोड थंड आइस्क्रीम!",
+      "note_en": "Sweet cool ice cream enjoyed in the shade!"
+    },
+    {
+      "id": "hatti",
+      "title_mr": "हत्ती",
+      "title_phonetic": "hat-tee",
+      "title_en": "Sky Elephant",
+      "img": "assets/vocab_cards/card_08_hatti.jpg",
+      "audio": "mr_08_hatti",
+      "note_mr": "आकाशात हळूच उडणारा निळा हत्ती!",
+      "note_en": "The gentle sky-blue flying elephant!"
+    },
+    {
+      "id": "phatake",
+      "title_mr": "फटाके",
+      "title_phonetic": "pha-taa-kay",
+      "title_en": "Night Fireworks",
+      "img": "assets/vocab_cards/card_10_phatake.jpg",
+      "audio": "mr_10_phatake",
+      "note_mr": "रात्री महालावर चमकणारे रंगीत फटाके!",
+      "note_en": "Colorful night fireworks blooming above the castle!"
+    }
+  ]
+}

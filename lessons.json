@@ -1,5 +1,5 @@
 {
-  "app_version": "3.16.0",
+  "app_version": "3.17.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -127,6 +127,8 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-08-disney-world/book_data.json",
+      "game_path": "books/marathi-08-disney-world/game_data.json",
+      "game_subtitle": "Park Trip · सहलीची मदत",
       "asset_base": "books/marathi-08-disney-world/",
       "cover_image": "books/marathi-08-disney-world/assets/scenes/cover.jpg",
       "description": "Magic castle, golden carousel, spinning cups, calm boat ride, ice cream, pink balloons, sky elephants, parade, fireworks — and Silly Duck's upside-down map!"
