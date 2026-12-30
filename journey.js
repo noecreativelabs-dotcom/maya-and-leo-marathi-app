@@ -28,7 +28,8 @@
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
-    activeSubTab: "treehouse", // treehouse | passport | postcards
+    activeSubTab: "treehouse", // treehouse | wordtree | passport | postcards
+    wtSelectedKey: null,
     passportPaintMode: false,
     onProfileChange: null,
     onJump: null,
@@ -92,6 +93,20 @@
     const meta = lessons.find((l) => l.id === bookId);
     const base = meta && meta.asset_base ? meta.asset_base : `../projects/${bookId}/`;
     return withVer(base + audioRel);
+  }
+
+  function resolveBookAsset(bookId, relPath) {
+    if (!bookId || !relPath) return "";
+    const bundle = window.__STANDALONE_BUNDLE__;
+    if (bundle && bundle.assets) {
+      const key = `${bookId}::${relPath}`;
+      if (bundle.assets[key]) return bundle.assets[key];
+      if (bundle.assets[relPath]) return bundle.assets[relPath];
+    }
+    const lessons = (ctx.lessonsRegistry && ctx.lessonsRegistry.lessons) || [];
+    const meta = lessons.find((l) => l.id === bookId);
+    const base = meta && meta.asset_base ? meta.asset_base : `../projects/${bookId}/`;
+    return withVer(base + relPath);
   }
 
   function resolveScriptAudio(audioSlug) {
@@ -243,6 +258,63 @@
     return out;
   }
 
+  function normalizeWordTreeKey(mr) {
+    return String(mr == null ? "" : mr)
+      .replace(/[!?.।,;:"'“”‘’]+/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function cleanWordTreeMap(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    const entries = [];
+    Object.keys(raw).forEach((rawKey) => {
+      const val = raw[rawKey];
+      if (!val || typeof val !== "object" || Array.isArray(val)) return;
+      const mr = String(val.mr == null ? "" : val.mr).trim();
+      const key = normalizeWordTreeKey(mr || rawKey);
+      const bookId = String(val.bookId == null ? "" : val.bookId).trim();
+      const audioSlug = String(val.audioSlug == null ? "" : val.audioSlug).trim();
+      if (!key || !mr || !bookId || !audioSlug) return;
+      const rawOrder = Number(val.order);
+      const hasValidOrder = Number.isFinite(rawOrder) && Math.floor(rawOrder) >= 1;
+      const rawBookNum = Number(val.bookNumber);
+      const bookNumber = Number.isFinite(rawBookNum) && rawBookNum >= 0 ? Math.floor(rawBookNum) : 0;
+      const addedAtRaw = String(val.addedAt == null ? "" : val.addedAt).trim();
+      const addedAt = /^\d{4}-\d{2}-\d{2}$/.test(addedAtRaw) ? addedAtRaw : "";
+      entries.push({
+        key,
+        mr,
+        phonetic: String(val.phonetic == null ? "" : val.phonetic),
+        en: String(val.en == null ? "" : val.en),
+        bookId,
+        bookNumber,
+        audioSlug,
+        imageRel: String(val.imageRel == null ? "" : val.imageRel),
+        addedAt,
+        order: hasValidOrder ? Math.floor(rawOrder) : 0,
+      });
+    });
+    let maxOrder = entries.reduce((m, e) => (e.order > m ? e.order : m), 0);
+    entries.forEach((e) => {
+      if (out[e.key]) return;
+      const finalOrder = e.order > 0 ? e.order : ++maxOrder;
+      out[e.key] = {
+        mr: e.mr,
+        phonetic: e.phonetic,
+        en: e.en,
+        bookId: e.bookId,
+        bookNumber: e.bookNumber,
+        audioSlug: e.audioSlug,
+        imageRel: e.imageRel,
+        addedAt: e.addedAt,
+        order: finalOrder,
+      };
+    });
+    return out;
+  }
+
   function defaultPrefs() {
     return {
       storyLevel: "1",
@@ -266,6 +338,8 @@
       completedModes: {},
       completedScripts: {},
       sayItCount: 0,
+      wordTree: {},
+      memoryRounds: 0,
       effortKeys: {},
       activeDays: [],
       unlockedMilestones: {},
@@ -302,6 +376,8 @@
       completedModes: p.completedModes && typeof p.completedModes === "object" ? p.completedModes : {},
       completedScripts: p.completedScripts && typeof p.completedScripts === "object" ? p.completedScripts : {},
       sayItCount: Number.isFinite(Number(p.sayItCount)) && Number(p.sayItCount) >= 0 ? Math.floor(Number(p.sayItCount)) : 0,
+      wordTree: cleanWordTreeMap(p.wordTree),
+      memoryRounds: Number.isFinite(Number(p.memoryRounds)) && Number(p.memoryRounds) >= 0 ? Math.floor(Number(p.memoryRounds)) : 0,
       effortKeys: p.effortKeys && typeof p.effortKeys === "object" && !Array.isArray(p.effortKeys) ? p.effortKeys : {},
       activeDays: Array.isArray(p.activeDays)
         ? Array.from(new Set(p.activeDays.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x))))).sort()
@@ -1358,6 +1434,587 @@
     });
   }
 
+  // ---------- Word Tree (शब्दवृक्ष) ----------
+  const WT_LEAF_COLORS = ["#7FA36B", "#6B945A", "#8EB277", "#5C834F", "#9AB882"];
+  const WT_GOLDEN_ANGLE = 2.399963229728653;
+  const WT_SAPLING_SLOTS = [
+    { x: 280, y: 162, rot: -8 },
+    { x: 244, y: 196, rot: -46 },
+    { x: 316, y: 192, rot: 44 },
+    { x: 256, y: 222, rot: -62 },
+    { x: 306, y: 220, rot: 58 },
+    { x: 282, y: 194, rot: 12 },
+  ];
+
+  function getWordTreeLeaves(profile) {
+    const p = profile || getActiveProfile();
+    const wt = p && p.wordTree && typeof p.wordTree === "object" && !Array.isArray(p.wordTree) ? p.wordTree : {};
+    return Object.keys(wt)
+      .filter((k) => wt[k] && typeof wt[k] === "object")
+      .map((key) => ({ key, ...wt[key] }))
+      .sort((a, b) => {
+        const diff = (Number(a.order) || 0) - (Number(b.order) || 0);
+        if (diff !== 0) return diff;
+        if (a.key < b.key) return -1;
+        if (a.key > b.key) return 1;
+        return 0;
+      });
+  }
+
+  function getWordTreeStage(count) {
+    const n = Math.max(0, Math.floor(Number(count) || 0));
+    if (n <= 6) return { id: 1, title_mr: "छोटे रोप", title_en: "Cozy Sapling", next: 7, nextLabel: "Young Tree" };
+    if (n <= 20) return { id: 2, title_mr: "वाढणारे झाड", title_en: "Young Tree", next: 21, nextLabel: "Leafy Canopy" };
+    if (n <= 50) return { id: 3, title_mr: "हिरवेगार झाड", title_en: "Leafy Canopy", next: 51, nextLabel: "Blooming Mango Tree" };
+    if (n <= 100) return { id: 4, title_mr: "फुललेले झाड", title_en: "Blooming Mango Tree", next: 101, nextLabel: "Grand Word Tree" };
+    return { id: 5, title_mr: "मोठा शब्दवृक्ष", title_en: "Grand Word Tree", next: null, nextLabel: "" };
+  }
+
+  function wtSeededRand(seed) {
+    const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+
+  function getWordTreeLeafCoords(slotIndex) {
+    const s = Math.max(0, Math.floor(Number(slotIndex) || 0));
+    if (s < WT_SAPLING_SLOTS.length) {
+      return WT_SAPLING_SLOTS[s];
+    }
+    let theta = 0;
+    let rx = 0;
+    let ry = 0;
+    let cy = 164;
+    if (s < 20) {
+      const k = s - 6;
+      const r = Math.sqrt((k + 1) / 14);
+      theta = k * WT_GOLDEN_ANGLE + 0.45;
+      rx = 48 + r * 54;
+      ry = 34 + r * 36;
+      cy = 180;
+    } else if (s < 50) {
+      const k = s - 20;
+      const r = Math.sqrt((k + 1) / 31);
+      theta = s * WT_GOLDEN_ANGLE + 0.25;
+      rx = 56 + r * 86;
+      ry = 38 + r * 50;
+      cy = 166;
+    } else if (s < 100) {
+      const k = s - 50;
+      const r = Math.sqrt((k + 1) / 51);
+      theta = s * WT_GOLDEN_ANGLE + 0.9;
+      rx = 72 + r * 98;
+      ry = 46 + r * 54;
+      cy = 158;
+    } else {
+      const local = (s - 100) % 220;
+      const layer = Math.floor((s - 100) / 220);
+      const r = Math.sqrt((local + 0.5) / 220);
+      theta = (s + 1) * WT_GOLDEN_ANGLE + layer * 0.61;
+      const lobe = 1 + 0.1 * Math.cos(theta * 3);
+      rx = r * 196 * lobe;
+      ry = r * 98 * (1 + 0.06 * Math.sin(theta * 2));
+      cy = 154;
+    }
+    const jx = (wtSeededRand(s * 3 + 1) - 0.5) * 8;
+    const jy = (wtSeededRand(s * 3 + 2) - 0.5) * 7;
+    const x = Math.max(64, Math.min(496, 280 + Math.cos(theta) * rx + jx));
+    const y = Math.max(42, Math.min(246, cy + Math.sin(theta) * ry + jy));
+    const rot = Math.round(Math.sin(theta) * 58 + (wtSeededRand(s * 7 + 3) - 0.5) * 44);
+    return {
+      x: Number(x.toFixed(1)),
+      y: Number(y.toFixed(1)),
+      rot,
+    };
+  }
+
+  function wtToKeySet(val) {
+    if (!val) return new Set();
+    if (val instanceof Set) return val;
+    if (Array.isArray(val)) return new Set(val);
+    return new Set();
+  }
+
+  function renderWordTreeCanopyAndTrunk(stageId, idBase) {
+    const bark = `url(#${idBase}-bark)`;
+    const wash = `url(#${idBase}-wash)`;
+    const wash2 = `url(#${idBase}-wash2)`;
+    if (stageId === 1) {
+      return `
+        <g class="wt-canopy-wash">
+          <ellipse cx="280" cy="196" rx="72" ry="52" fill="${wash}" />
+          <ellipse cx="258" cy="204" rx="44" ry="34" fill="${wash2}" opacity="0.55" />
+          <ellipse cx="304" cy="200" rx="44" ry="32" fill="${wash2}" opacity="0.5" />
+        </g>
+        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M273 316 Q275 270 278 214 Q279 194 280 166 Q281 194 282 214 Q285 270 287 316 Z" fill="${bark}" />
+          <path d="M278 242 Q261 224 244 200" fill="none" stroke="#7E6046" stroke-width="4.2" />
+          <path d="M282 238 Q300 220 316 196" fill="none" stroke="#7E6046" stroke-width="4.2" />
+          <path d="M277 254 Q266 239 256 224" fill="none" stroke="#8C6B4F" stroke-width="2.8" />
+          <path d="M283 252 Q295 238 306 222" fill="none" stroke="#8C6B4F" stroke-width="2.8" />
+        </g>`;
+    }
+    if (stageId === 2) {
+      return `
+        <g class="wt-canopy-wash">
+          <ellipse cx="280" cy="178" rx="116" ry="76" fill="${wash}" />
+          <ellipse cx="226" cy="186" rx="68" ry="48" fill="${wash2}" opacity="0.6" />
+          <ellipse cx="334" cy="184" rx="70" ry="48" fill="${wash2}" opacity="0.55" />
+          <ellipse cx="280" cy="140" rx="72" ry="42" fill="${wash}" opacity="0.7" />
+        </g>
+        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M262 316 Q271 294 273 246 Q274 214 276 178 L284 178 Q286 214 287 246 Q289 294 298 316 Z" fill="${bark}" />
+          <path d="M275 232 Q242 204 204 172" fill="none" stroke="#7D5E44" stroke-width="6" />
+          <path d="M285 228 Q322 200 356 168" fill="none" stroke="#7D5E44" stroke-width="6" />
+          <path d="M277 204 Q256 168 232 132" fill="none" stroke="#8A694D" stroke-width="4.4" />
+          <path d="M283 202 Q306 166 328 130" fill="none" stroke="#8A694D" stroke-width="4.4" />
+          <path d="M280 186 Q278 152 280 124" fill="none" stroke="#8A694D" stroke-width="3.6" />
+        </g>`;
+    }
+    if (stageId === 3) {
+      return `
+        <g class="wt-canopy-wash">
+          <ellipse cx="280" cy="164" rx="136" ry="88" fill="${wash}" />
+          <ellipse cx="194" cy="182" rx="86" ry="60" fill="${wash2}" opacity="0.72" />
+          <ellipse cx="366" cy="180" rx="88" ry="60" fill="${wash2}" opacity="0.68" />
+          <ellipse cx="280" cy="118" rx="92" ry="52" fill="${wash}" opacity="0.8" />
+        </g>
+        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M248 317 Q265 292 267 244 Q269 208 272 178 L288 178 Q291 208 293 244 Q295 292 312 317 Z" fill="${bark}" />
+          <path d="M272 288 Q275 262 274 232" fill="none" stroke="#624630" stroke-width="2" opacity="0.35" />
+          <path d="M270 232 Q218 206 162 184" fill="none" stroke="#7A5B42" stroke-width="8" />
+          <path d="M290 230 Q342 204 398 182" fill="none" stroke="#7A5B42" stroke-width="8" />
+          <path d="M273 204 Q236 162 198 126" fill="none" stroke="#856549" stroke-width="6" />
+          <path d="M287 202 Q324 160 364 124" fill="none" stroke="#856549" stroke-width="6" />
+          <path d="M280 186 Q272 142 264 106" fill="none" stroke="#8A694D" stroke-width="4.5" />
+          <path d="M282 186 Q296 144 308 106" fill="none" stroke="#8A694D" stroke-width="4.5" />
+        </g>`;
+    }
+    if (stageId === 4) {
+      return `
+        <g class="wt-canopy-wash">
+          <ellipse cx="280" cy="158" rx="164" ry="96" fill="${wash}" />
+          <ellipse cx="164" cy="174" rx="96" ry="68" fill="${wash2}" opacity="0.82" />
+          <ellipse cx="396" cy="174" rx="96" ry="68" fill="${wash2}" opacity="0.78" />
+          <ellipse cx="280" cy="106" rx="108" ry="56" fill="${wash}" opacity="0.85" />
+        </g>
+        <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M234 318 Q258 294 261 246 Q264 206 268 176 L292 176 Q296 206 299 246 Q302 294 326 318 Z" fill="${bark}" />
+          <path d="M266 296 Q272 266 270 228" fill="none" stroke="#5E432E" stroke-width="2.2" opacity="0.38" />
+          <path d="M288 294 Q285 266 286 238" fill="none" stroke="#B08E6F" stroke-width="2" opacity="0.3" />
+          <path d="M264 236 Q202 208 134 190" fill="none" stroke="#785940" stroke-width="10" />
+          <path d="M296 234 Q358 206 426 188" fill="none" stroke="#785940" stroke-width="10" />
+          <path d="M269 208 Q218 164 168 126" fill="none" stroke="#826246" stroke-width="7.5" />
+          <path d="M291 206 Q342 162 392 124" fill="none" stroke="#826246" stroke-width="7.5" />
+          <path d="M276 188 Q252 138 232 96" fill="none" stroke="#8A694D" stroke-width="5.5" />
+          <path d="M284 188 Q312 138 332 96" fill="none" stroke="#8A694D" stroke-width="5.5" />
+        </g>`;
+    }
+    return `
+      <g class="wt-canopy-wash">
+        <ellipse cx="280" cy="152" rx="192" ry="104" fill="${wash}" />
+        <ellipse cx="136" cy="170" rx="108" ry="74" fill="${wash2}" opacity="0.86" />
+        <ellipse cx="424" cy="170" rx="108" ry="74" fill="${wash2}" opacity="0.84" />
+        <ellipse cx="206" cy="104" rx="94" ry="56" fill="${wash}" opacity="0.86" />
+        <ellipse cx="354" cy="104" rx="94" ry="56" fill="${wash}" opacity="0.86" />
+      </g>
+      <g class="wt-vines" fill="none" stroke="#83A070" stroke-width="2" stroke-linecap="round" opacity="0.45">
+        <path d="M116 202 Q112 228 118 250" />
+        <path d="M144 210 Q148 232 142 252" />
+        <path d="M416 208 Q412 232 418 250" />
+        <path d="M446 200 Q450 226 444 248" />
+      </g>
+      <g class="wt-trunk" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M214 319 Q248 298 255 246 Q259 208 263 174 L297 174 Q301 208 305 246 Q312 298 346 319 Q318 310 296 315 Q280 307 264 315 Q242 310 214 319 Z" fill="${bark}" />
+        <path d="M261 298 Q268 262 266 220" fill="none" stroke="#5A3F2B" stroke-width="2.4" opacity="0.38" />
+        <path d="M289 300 Q287 266 290 224" fill="none" stroke="#B49272" stroke-width="2.2" opacity="0.32" />
+        <ellipse cx="280" cy="264" rx="6" ry="9" fill="#684B35" opacity="0.35" />
+        <path d="M258 238 Q186 208 102 194" fill="none" stroke="#76573E" stroke-width="11.5" />
+        <path d="M302 236 Q374 206 458 192" fill="none" stroke="#76573E" stroke-width="11.5" />
+        <path d="M264 208 Q206 164 148 126" fill="none" stroke="#806045" stroke-width="8.5" />
+        <path d="M296 206 Q354 162 412 124" fill="none" stroke="#806045" stroke-width="8.5" />
+        <path d="M273 186 Q244 132 214 86" fill="none" stroke="#89684C" stroke-width="6.2" />
+        <path d="M287 186 Q316 132 346 86" fill="none" stroke="#89684C" stroke-width="6.2" />
+        <path d="M280 176 Q280 124 280 78" fill="none" stroke="#89684C" stroke-width="4.8" />
+      </g>`;
+  }
+
+  function renderWordTreeOrnaments(count, idBase) {
+    let out = "";
+    if (count >= 25) {
+      const blossomCount = Math.min(18, Math.floor((count - 20) / 5) + 4);
+      const blossomParts = [];
+      for (let i = 0; i < blossomCount; i += 1) {
+        const theta = (i + 1) * WT_GOLDEN_ANGLE + 1.3;
+        const r = Math.sqrt((i + 0.6) / blossomCount);
+        const rx = 38 + r * (count >= 101 ? 156 : count >= 51 ? 132 : 104);
+        const ry = 22 + r * (count >= 101 ? 76 : count >= 51 ? 68 : 54);
+        const bx = Number(Math.max(82, Math.min(478, 280 + Math.cos(theta) * rx)).toFixed(1));
+        const by = Number(Math.max(58, Math.min(232, 160 + Math.sin(theta) * ry)).toFixed(1));
+        const petal = i % 2 === 0 ? "#FFF8E9" : "#F4CFC7";
+        blossomParts.push(
+          `<g class="wt-blossom" transform="translate(${bx} ${by})">
+            <circle cx="0" cy="-3.6" r="2.9" fill="${petal}" />
+            <circle cx="3.4" cy="-1.1" r="2.9" fill="${petal}" />
+            <circle cx="2.1" cy="2.9" r="2.9" fill="${petal}" />
+            <circle cx="-2.1" cy="2.9" r="2.9" fill="${petal}" />
+            <circle cx="-3.4" cy="-1.1" r="2.9" fill="${petal}" />
+            <circle cx="0" cy="0" r="1.9" fill="#E8B85C" />
+          </g>`
+        );
+      }
+      out += `<g class="wt-blossoms-layer" pointer-events="none">${blossomParts.join("")}</g>`;
+    }
+    if (count >= 50) {
+      const mangoCount = Math.min(10, Math.floor((count - 45) / 10) + 2);
+      const mangoParts = [];
+      for (let i = 0; i < mangoCount; i += 1) {
+        const theta = (i + 1) * WT_GOLDEN_ANGLE + 2.4;
+        const r = Math.sqrt((i + 0.5) / mangoCount);
+        const rx = 34 + r * (count >= 101 ? 146 : 118);
+        const ry = 18 + r * 52;
+        const mx = Number(Math.max(96, Math.min(464, 280 + Math.cos(theta) * rx)).toFixed(1));
+        const my = Number(Math.max(92, Math.min(236, 174 + Math.sin(theta) * ry)).toFixed(1));
+        const rot = Math.round((wtSeededRand(i * 11 + 701) - 0.5) * 32);
+        mangoParts.push(
+          `<g class="wt-mango" transform="translate(${mx} ${my}) rotate(${rot})">
+            <path d="M0 -6.5 Q1 -9 2.5 -10" fill="none" stroke="#6E5238" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M0 -6.2 C5.2 -6.0 6.8 0.2 4.6 5.2 C2.8 8.6 -1.8 8.8 -3.8 5.4 C-6.2 1.2 -5.0 -5.6 0 -6.2 Z" fill="url(#${idBase}-mango)" />
+            <ellipse cx="-1.6" cy="-1.2" rx="1.6" ry="2.6" fill="#FFF3C9" opacity="0.45" />
+          </g>`
+        );
+      }
+      out += `<g class="wt-mangoes-layer" pointer-events="none">${mangoParts.join("")}</g>`;
+    }
+    return out;
+  }
+
+  function renderWordTreeSvg(opts) {
+    const o = opts && typeof opts === "object" ? opts : {};
+    const leaves = Array.isArray(o.leaves) ? o.leaves : getWordTreeLeaves(getActiveProfile());
+    const count = leaves.length;
+    const stage = getWordTreeStage(count);
+    const interactive = Boolean(o.interactive);
+    const selectedKey = o.selectedKey ? String(o.selectedKey) : "";
+    const newSet = wtToKeySet(o.newLeafKeys);
+    const shimmerSet = wtToKeySet(o.shimmerLeafKeys);
+    const rawPrefix = o.idPrefix ? String(o.idPrefix).replace(/[^a-zA-Z0-9_-]/g, "") : "";
+    const idBase = rawPrefix || (interactive ? "wti" : "wtp");
+
+    let leafScale = 0.45;
+    if (count <= 12) leafScale = 1.0;
+    else if (count <= 30) leafScale = 0.85;
+    else if (count <= 70) leafScale = 0.7;
+    else if (count <= 140) leafScale = 0.55;
+
+    let sproutCounter = 0;
+    const normalLeafParts = [];
+    const selectedLeafParts = [];
+
+    if (count === 0) {
+      WT_SAPLING_SLOTS.forEach((slot) => {
+        normalLeafParts.push(
+          `<g class="wt-bud-slot" transform="translate(${slot.x} ${slot.y})" pointer-events="none">
+            <circle cx="0" cy="0" r="9.5" fill="#FAF5EB" fill-opacity="0.68" stroke="#8EB277" stroke-width="1.5" stroke-dasharray="3 3" />
+            <circle cx="0" cy="0" r="2.2" fill="#9AB882" fill-opacity="0.58" />
+          </g>`
+        );
+      });
+    } else {
+      leaves.forEach((leaf, idx) => {
+        const slotIndex = Math.max(0, (Number(leaf.order) || idx + 1) - 1);
+        const pos = getWordTreeLeafCoords(slotIndex);
+        const fill = WT_LEAF_COLORS[slotIndex % WT_LEAF_COLORS.length];
+        const isNew = newSet.has(leaf.key);
+        const isShimmer = shimmerSet.has(leaf.key);
+        const isSel = Boolean(selectedKey && leaf.key === selectedKey);
+        const classes = ["wt-leaf-node"];
+        if (isNew) classes.push("is-sprouting");
+        if (isShimmer) classes.push("is-shimmering");
+        if (isSel) classes.push("is-selected");
+        const delayAttr = isNew ? ` style="animation-delay:${sproutCounter * 180}ms"` : "";
+        if (isNew) sproutCounter += 1;
+
+        const safeKey = escapeHtml(leaf.key);
+        const safeMr = escapeHtml(leaf.mr || leaf.key);
+        const interactiveAttrs = interactive
+          ? ` role="button" tabindex="0" data-wt-key="${safeKey}" aria-label="${safeMr}"`
+          : "";
+        const titleEl = interactive ? `<title>${safeMr}</title>` : "";
+        const hitCircle = interactive
+          ? `<circle cx="0" cy="0" r="13" fill="transparent" />`
+          : "";
+        const selRing = isSel
+          ? `<ellipse class="wt-leaf-ring" cx="0.5" cy="0" rx="16.5" ry="11.5" fill="none" stroke="#E0A84B" stroke-width="2.2" stroke-opacity="0.95" />`
+          : "";
+
+        const svgNode = `<g transform="translate(${pos.x} ${pos.y}) rotate(${pos.rot})">
+          <g class="${classes.join(" ")}"${delayAttr}${interactiveAttrs}>
+            ${titleEl}
+            <g transform="scale(${leafScale})">
+              ${hitCircle}
+              ${selRing}
+              <path d="M-12 0 C-6 -8.5 6 -8.5 13 0 C6 8.5 -6 8.5 -12 0 Z" fill="${fill}" stroke="#4C6E42" stroke-width="0.7" stroke-opacity="0.38" />
+              <path d="M-8.5 -0.8 Q-1 -4.2 7.5 -1.4" fill="none" stroke="#F6FBEF" stroke-width="1.1" stroke-linecap="round" opacity="0.28" />
+              <path d="M-9.5 0 Q1.5 -0.9 10 0" fill="none" stroke="#45663C" stroke-width="0.85" stroke-linecap="round" opacity="0.42" />
+            </g>
+          </g>
+        </g>`;
+
+        if (isSel) selectedLeafParts.push(svgNode);
+        else normalLeafParts.push(svgNode);
+      });
+    }
+
+    const ornamentHtml = renderWordTreeOrnaments(count, idBase);
+    const svgRole = interactive ? "group" : "img";
+    const ariaLabel = `Word Tree — ${stage.title_en} with ${count} ${count === 1 ? "leaf" : "leaves"}`;
+
+    return `<svg class="wt-svg" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="${svgRole}" aria-label="${escapeHtml(ariaLabel)}">
+      <defs>
+        <linearGradient id="${idBase}-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBF2" />
+          <stop offset="60%" stop-color="#FAF5EB" />
+          <stop offset="100%" stop-color="#EFE5CF" />
+        </linearGradient>
+        <radialGradient id="${idBase}-sun" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F7DFAC" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#FAF5EB" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="${idBase}-bark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#75563E" />
+          <stop offset="44%" stop-color="#967355" />
+          <stop offset="100%" stop-color="#705139" />
+        </linearGradient>
+        <radialGradient id="${idBase}-wash" cx="50%" cy="46%" r="52%">
+          <stop offset="0%" stop-color="#B9CFA1" stop-opacity="0.38" />
+          <stop offset="68%" stop-color="#CEDEBC" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#CEDEBC" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="${idBase}-wash2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#9AB682" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#B8CE9F" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="${idBase}-mango" cx="35%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#FCE292" />
+          <stop offset="65%" stop-color="#F0B64F" />
+          <stop offset="100%" stop-color="#DA8A3B" />
+        </radialGradient>
+      </defs>
+      <rect width="560" height="360" fill="url(#${idBase}-sky)" />
+      <ellipse cx="456" cy="74" rx="108" ry="84" fill="url(#${idBase}-sun)" />
+      <ellipse cx="110" cy="86" rx="118" ry="58" fill="#E6EFEA" opacity="0.38" />
+      <ellipse cx="448" cy="180" rx="112" ry="62" fill="#F5DFCB" opacity="0.24" />
+      <path d="M84 96 Q104 82 128 92 Q146 84 166 96 Z" fill="#FFFDF7" opacity="0.52" />
+      <path d="M368 68 Q386 58 404 66 Q420 56 440 68 Z" fill="#FFFDF7" opacity="0.46" />
+      <path d="M0 296 Q142 264 288 288 T560 278 L560 360 L0 360 Z" fill="#E3ECD6" />
+      <path d="M0 314 Q166 286 280 298 Q402 284 560 316 L560 360 L0 360 Z" fill="#D2DFBE" />
+      <ellipse cx="280" cy="316" rx="94" ry="12" fill="#89A074" opacity="0.22" />
+      <g class="wt-ground-tufts" stroke="#89A273" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.62">
+        <path d="M188 324 Q185 316 181 314 M188 324 Q190 315 194 313" />
+        <path d="M366 322 Q364 314 360 312 M366 322 Q369 313 374 312" />
+        <circle cx="198" cy="322" r="2" fill="#FFF6DE" stroke="none" />
+        <circle cx="352" cy="325" r="2" fill="#F5D3C9" stroke="none" />
+      </g>
+      ${renderWordTreeCanopyAndTrunk(stage.id, idBase)}
+      <g class="wt-leaves-layer">${normalLeafParts.join("")}</g>
+      ${ornamentHtml}
+      ${selectedLeafParts.length ? `<g class="wt-selected-layer">${selectedLeafParts.join("")}</g>` : ""}
+    </svg>`;
+  }
+
+  function renderWordTreeCaptionInner(leaf, prefs, showTapHint) {
+    if (!leaf) return "";
+    const thumbHtml = leaf.imageRel
+      ? `<img class="wt-cap-thumb" src="${escapeHtml(resolveBookAsset(leaf.bookId, leaf.imageRel))}" alt="" draggable="false" />`
+      : "";
+    const bookLabel = Number(leaf.bookNumber) > 0 ? `Book ${leaf.bookNumber}` : "Storybook";
+    const phHtml = leaf.phonetic
+      ? `<span class="wt-cap-ph${prefs.showPhonetic ? "" : " hidden"}">${escapeHtml(leaf.phonetic)}</span>`
+      : "";
+    const enHtml = leaf.en
+      ? `<span class="wt-cap-en${prefs.showEnglish ? "" : " hidden"}">${escapeHtml(leaf.en)}</span>`
+      : "";
+    const hintHtml = showTapHint
+      ? `<span class="wt-cap-hint">Tap any leaf to hear its Marathi word!</span>`
+      : "";
+    return `
+      <div class="wt-cap-main">
+        ${thumbHtml}
+        <div class="wt-cap-text">
+          <div class="wt-cap-top">
+            <span class="wt-cap-mr">${escapeHtml(leaf.mr)}</span>
+            <span class="wt-cap-book">${escapeHtml(bookLabel)}</span>
+          </div>
+          <div class="wt-cap-sub">${phHtml}${enHtml}</div>
+          ${hintHtml}
+        </div>
+      </div>
+      <button type="button" class="wt-listen-btn" id="wt-btn-listen" aria-label="Listen to ${escapeHtml(leaf.mr)}">&#128266; Listen</button>
+    `;
+  }
+
+  function renderWordTreePane(profile) {
+    const leaves = getWordTreeLeaves(profile);
+    const stage = getWordTreeStage(leaves.length);
+    const rounds = Number.isFinite(Number(profile.memoryRounds)) && Number(profile.memoryRounds) >= 0 ? Math.floor(Number(profile.memoryRounds)) : 0;
+    const prefs = readDisplayPrefs();
+
+    const matchedLeaf = ctx.wtSelectedKey ? leaves.find((l) => l.key === ctx.wtSelectedKey) : null;
+    const activeLeaf = matchedLeaf || (leaves.length > 0 ? leaves[leaves.length - 1] : null);
+    const selectedKey = activeLeaf ? activeLeaf.key : "";
+
+    const progressNote =
+      stage.next !== null
+        ? `${stage.next - leaves.length} more ${stage.next - leaves.length === 1 ? "leaf" : "leaves"} to ${stage.nextLabel}`
+        : "All 5 stages bloomed";
+
+    const svgHtml = renderWordTreeSvg({
+      leaves,
+      selectedKey,
+      interactive: true,
+      idPrefix: "wt-tab",
+    });
+
+    const bottomHtml =
+      leaves.length === 0
+        ? `
+          <div class="wt-empty-card">
+            <p class="wt-empty-text">Match words in Word Memory to sprout leaves on your tree!</p>
+            <button type="button" class="wt-start-btn" id="wt-btn-start-b1">Play Word Memory in Book 1</button>
+          </div>
+        `
+        : `
+          <div class="wt-caption-card" id="wt-caption-card">
+            ${renderWordTreeCaptionInner(activeLeaf, prefs, !matchedLeaf)}
+          </div>
+          <section class="wt-chips-section">
+            <h3 class="wt-chips-title">Leaves on Your Tree</h3>
+            <div class="wt-chip-list">
+              ${leaves
+                .map((leaf) => {
+                  const isSel = leaf.key === selectedKey;
+                  const phSpan = leaf.phonetic
+                    ? ` <span class="wt-chip-ph${prefs.showPhonetic ? "" : " hidden"}">${escapeHtml(leaf.phonetic)}</span>`
+                    : "";
+                  return `<button type="button" class="wt-chip${isSel ? " is-selected" : ""}" data-wt-key="${escapeHtml(leaf.key)}" aria-pressed="${isSel}">&#127807; ${escapeHtml(leaf.mr)}${phSpan}</button>`;
+                })
+                .join("")}
+            </div>
+          </section>
+        `;
+
+    return `
+      <div class="wt-pane">
+        <div class="wt-header-card">
+          <div class="wt-header-row">
+            <h3 class="wt-stage-title">शब्दवृक्ष &middot; ${escapeHtml(stage.title_mr)} &middot; ${escapeHtml(stage.title_en)}</h3>
+            <span class="wt-leaf-pill">${leaves.length} ${leaves.length === 1 ? "leaf" : "leaves"}</span>
+          </div>
+          <p class="wt-stage-meta">${escapeHtml(progressNote)} &middot; ${rounds} Memory ${rounds === 1 ? "round" : "rounds"}</p>
+        </div>
+        <div class="wt-stage-card">${svgHtml}</div>
+        ${bottomHtml}
+      </div>
+    `;
+  }
+
+  function bindWordTreeInteractions(panel) {
+    const startBtn = panel.querySelector("#wt-btn-start-b1");
+    if (startBtn) {
+      startBtn.addEventListener("click", () => {
+        if (typeof ctx.onJump === "function") {
+          ctx.onJump({ action: "memory", bookId: "marathi-01-morning-routine" });
+        }
+      });
+    }
+
+    const leaves = getWordTreeLeaves(getActiveProfile());
+    if (!leaves.length) return;
+
+    const findLeaf = (key) => leaves.find((l) => l.key === key) || null;
+    const playLeaf = (leaf, btn) => {
+      if (!leaf || !leaf.bookId || !leaf.audioSlug) return;
+      playJourneyAudio(resolveBookAudio(leaf.bookId, "assets/audio/" + leaf.audioSlug + ".mp3"), btn);
+    };
+
+    const bindListenBtn = () => {
+      const listenBtn = panel.querySelector("#wt-btn-listen");
+      if (!listenBtn) return;
+      listenBtn.addEventListener("click", () => {
+        const curLeaf = findLeaf(ctx.wtSelectedKey) || leaves[leaves.length - 1];
+        playLeaf(curLeaf, listenBtn);
+      });
+    };
+
+    const selectLeaf = (key, fallbackBtn) => {
+      const leaf = findLeaf(key);
+      if (!leaf) return;
+      ctx.wtSelectedKey = leaf.key;
+
+      const svg = panel.querySelector(".wt-svg");
+      const leavesLayer = svg ? svg.querySelector(".wt-leaves-layer") : null;
+      let selLayer = svg ? svg.querySelector(".wt-selected-layer") : null;
+      if (svg && !selLayer) {
+        selLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        selLayer.setAttribute("class", "wt-selected-layer");
+        svg.appendChild(selLayer);
+      }
+      panel.querySelectorAll(".wt-leaf-ring").forEach((r) => r.remove());
+      panel.querySelectorAll(".wt-leaf-node[data-wt-key]").forEach((node) => {
+        const isSel = node.dataset.wtKey === leaf.key;
+        node.classList.toggle("is-selected", isSel);
+        const wrapper = node.parentNode;
+        if (isSel) {
+          const scaleGroup = node.querySelector("g");
+          if (scaleGroup) {
+            const ring = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+            ring.setAttribute("class", "wt-leaf-ring");
+            ring.setAttribute("cx", "0.5");
+            ring.setAttribute("cy", "0");
+            ring.setAttribute("rx", "16.5");
+            ring.setAttribute("ry", "11.5");
+            ring.setAttribute("fill", "none");
+            ring.setAttribute("stroke", "#E0A84B");
+            ring.setAttribute("stroke-width", "2.2");
+            ring.setAttribute("stroke-opacity", "0.95");
+            scaleGroup.insertBefore(ring, scaleGroup.querySelector("path"));
+          }
+          if (selLayer && wrapper && wrapper.parentNode !== selLayer) {
+            selLayer.appendChild(wrapper);
+          }
+        } else if (leavesLayer && wrapper && wrapper.parentNode === selLayer) {
+          leavesLayer.appendChild(wrapper);
+        }
+      });
+      panel.querySelectorAll(".wt-chip[data-wt-key]").forEach((chip) => {
+        const isSel = chip.dataset.wtKey === leaf.key;
+        chip.classList.toggle("is-selected", isSel);
+        chip.setAttribute("aria-pressed", String(isSel));
+      });
+
+      const capCard = panel.querySelector("#wt-caption-card");
+      if (capCard) {
+        capCard.innerHTML = renderWordTreeCaptionInner(leaf, readDisplayPrefs(), false);
+        bindListenBtn();
+      }
+      const listenBtn = panel.querySelector("#wt-btn-listen");
+      playLeaf(leaf, listenBtn || fallbackBtn);
+    };
+
+    bindListenBtn();
+
+    panel.querySelectorAll("[data-wt-key]").forEach((el) => {
+      const handle = () => selectLeaf(el.dataset.wtKey || "", el);
+      el.addEventListener("click", handle);
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          handle();
+        }
+      });
+    });
+  }
+
   function renderJourneyPanel() {
     const panel = document.getElementById("home-panel-journey");
     if (!panel || !ctx.initialized) return;
@@ -1369,7 +2026,9 @@
     const unread = getUnreadCount(profile);
 
     let bodyHtml = "";
-    if (ctx.activeSubTab === "passport") {
+    if (ctx.activeSubTab === "wordtree") {
+      bodyHtml = renderWordTreePane(profile);
+    } else if (ctx.activeSubTab === "passport") {
       bodyHtml = renderPassportPane(profile);
     } else if (ctx.activeSubTab === "postcards") {
       bodyHtml = renderPostcardsPane(profile);
@@ -1393,6 +2052,7 @@
           </div>
           <div class="jp-subtabs" role="tablist" aria-label="Journey sections">
             <button type="button" class="jp-subtab${ctx.activeSubTab === "treehouse" ? " active" : ""}" data-jp-tab="treehouse" role="tab" aria-selected="${ctx.activeSubTab === "treehouse"}">Treehouse</button>
+            <button type="button" class="jp-subtab${ctx.activeSubTab === "wordtree" ? " active" : ""}" data-jp-tab="wordtree" role="tab" aria-selected="${ctx.activeSubTab === "wordtree"}">Word Tree</button>
             <button type="button" class="jp-subtab${ctx.activeSubTab === "passport" ? " active" : ""}" data-jp-tab="passport" role="tab" aria-selected="${ctx.activeSubTab === "passport"}">Passport</button>
             <button type="button" class="jp-subtab${ctx.activeSubTab === "postcards" ? " active" : ""}" data-jp-tab="postcards" role="tab" aria-selected="${ctx.activeSubTab === "postcards"}">Postcards${unread > 0 ? `<span class="jp-subtab-dot" aria-hidden="true"></span>` : ""}</button>
           </div>
@@ -1419,6 +2079,8 @@
 
     if (ctx.activeSubTab === "treehouse") {
       bindTreehouseInteractions(panel);
+    } else if (ctx.activeSubTab === "wordtree") {
+      bindWordTreeInteractions(panel);
     }
 
     const paintBtn = document.getElementById("jp-btn-paint-toggle");
@@ -1592,6 +2254,7 @@
     if (!ctx.store.profiles.some((p) => p.id === profileId)) return;
     stopJourneyAudio();
     ctx.thCaptionHtml = "";
+    ctx.wtSelectedKey = null;
     ctx.passportPaintMode = false;
     ctx.store.activeProfileId = profileId;
     saveStore();
@@ -2106,6 +2769,66 @@
       });
     }
     return true;
+  }
+
+  function recordWordTreeLeaf(wordMeta) {
+    const p = getActiveProfile();
+    p.wordTree = p.wordTree || {};
+    if (!wordMeta || !wordMeta.mr || !wordMeta.bookId || !wordMeta.audioSlug) {
+      return { isNew: false, key: "", leaf: null, totalLeaves: Object.keys(p.wordTree).length };
+    }
+    const key = normalizeWordTreeKey(wordMeta.mr);
+    if (!key) {
+      return { isNew: false, key: "", leaf: null, totalLeaves: Object.keys(p.wordTree).length };
+    }
+    if (p.wordTree[key]) {
+      return {
+        isNew: false,
+        key,
+        leaf: { key, ...p.wordTree[key] },
+        totalLeaves: Object.keys(p.wordTree).length,
+      };
+    }
+    const maxOrder = Object.keys(p.wordTree).reduce((max, k) => {
+      const ord = Number(p.wordTree[k] && p.wordTree[k].order) || 0;
+      return ord > max ? ord : max;
+    }, 0);
+    const rawBookNum = Number(wordMeta.bookNumber);
+    const entry = {
+      mr: String(wordMeta.mr),
+      phonetic: String(wordMeta.phonetic || ""),
+      en: String(wordMeta.en || ""),
+      bookId: String(wordMeta.bookId),
+      bookNumber: Number.isFinite(rawBookNum) && rawBookNum >= 0 ? Math.floor(rawBookNum) : 0,
+      audioSlug: String(wordMeta.audioSlug),
+      imageRel: String(wordMeta.imageRel || ""),
+      addedAt: localDateStr(),
+      order: maxOrder + 1,
+    };
+    p.wordTree[key] = entry;
+    touchActiveDay(p);
+    saveStore();
+    return {
+      isNew: true,
+      key,
+      leaf: { key, ...entry },
+      totalLeaves: Object.keys(p.wordTree).length,
+    };
+  }
+
+  function recordMemoryRoundComplete(bookId) {
+    const p = getActiveProfile();
+    const curRounds = Number(p.memoryRounds);
+    p.memoryRounds = (Number.isFinite(curRounds) && curRounds >= 0 ? Math.floor(curRounds) : 0) + 1;
+    const added = recordEffort(`memory:${bookId || "unknown"}:r${p.memoryRounds}`);
+    if (!added) {
+      touchActiveDay(p);
+      saveStore();
+    }
+    return {
+      memoryRounds: p.memoryRounds,
+      totalLeaves: Object.keys(p.wordTree || {}).length,
+    };
   }
 
   function recordSayIt(effortKey) {
@@ -2979,7 +3702,7 @@
     if (pcModal && !pcModal.classList.contains("hidden")) {
       renderPostcardModal();
     }
-    if (ctx.activeSubTab === "postcards") {
+    if (ctx.activeSubTab === "postcards" || ctx.activeSubTab === "wordtree") {
       renderJourneyPanel();
     }
   }
@@ -3002,7 +3725,7 @@
   }
 
   function openSubTab(subTab) {
-    if (subTab && ["passport", "treehouse", "postcards"].includes(subTab)) {
+    if (subTab && ["passport", "treehouse", "wordtree", "postcards"].includes(subTab)) {
       if (subTab !== "passport") ctx.passportPaintMode = false;
       ctx.activeSubTab = subTab;
       if (subTab === "postcards") markMilestonesSeen();
@@ -3021,6 +3744,11 @@
     recordSayIt,
     recordScriptStep,
     recordModeComplete,
+    normalizeWordTreeKey,
+    getWordTreeLeaves,
+    recordWordTreeLeaf,
+    recordMemoryRoundComplete,
+    renderWordTreeSvg,
     renderCompleteBanner,
     refreshDisplayPrefs,
     openEarnedReveal,

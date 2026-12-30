@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=3.17.0" />
+  <link rel="stylesheet" href="styles.css?v=3.18.0" />
 </head>
 <body>
   <div class="paper-shell">
@@ -534,8 +534,17 @@
       </section>
 
       <!-- ==================== VIEW 3C: CALM MINI-GAME (PLAY) ==================== -->
-      <section id="view-play" class="view hidden" aria-label="Morning Helper Game">
+      <section id="view-play" class="view hidden" aria-label="Play Games">
+        <div id="play-game-switcher" class="play-game-switcher hidden" role="tablist" aria-label="Choose game">
+          <button id="btn-play-mode-helper" class="play-switch-btn" data-play-mode="helper" type="button" role="tab" aria-selected="false">
+            Story Helper <span class="play-switch-mr">&middot; मदत खेळ</span>
+          </button>
+          <button id="btn-play-mode-memory" class="play-switch-btn" data-play-mode="memory" type="button" role="tab" aria-selected="false">
+            Word Memory <span class="play-switch-mr">&middot; शब्द जोडी</span>
+          </button>
+        </div>
         <div id="play-stage" class="play-stage"></div>
+        <div id="memory-stage" class="memory-stage hidden"></div>
       </section>
 
       <!-- ==================== VIEW 4: COMPLETION ==================== -->
@@ -627,8 +636,9 @@
   <!-- Dedicated printable keepsake postcard surface (hidden on screen, sole output in @media print) -->
   <div id="postcard-print-sheet" class="postcard-print-sheet" aria-hidden="true"></div>
 
-  <script src="journey.js?v=3.17.0"></script>
-  <script src="play.js?v=3.17.0"></script>
-  <script src="app.js?v=3.17.0"></script>
+  <script src="journey.js?v=3.18.0"></script>
+  <script src="play.js?v=3.18.0"></script>
+  <script src="memory.js?v=3.18.0"></script>
+  <script src="app.js?v=3.18.0"></script>
 </body>
 </html>

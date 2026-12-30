@@ -3724,7 +3724,7 @@ body.story-fullscreen #btn-ra-fullscreen {
 
 .jp-subtabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   margin-top: 14px;
   padding: 4px;
@@ -3744,6 +3744,7 @@ body.story-fullscreen #btn-ra-fullscreen {
   padding: 7px 10px;
   border-radius: var(--radius-pill);
   cursor: pointer;
+  white-space: nowrap;
   transition: background 180ms var(--ease-calm), color 180ms var(--ease-calm);
 }
 
@@ -3761,6 +3762,23 @@ body.story-fullscreen #btn-ra-fullscreen {
   vertical-align: middle;
   border-radius: 50%;
   background: var(--red);
+}
+
+@media (max-width: 440px) {
+  .jp-subtabs {
+    gap: 2px;
+    padding: 3px;
+  }
+  .jp-subtab {
+    font-size: 0.72rem;
+    padding: 7px 4px;
+    white-space: nowrap;
+  }
+  .jp-subtab-dot {
+    width: 5px;
+    height: 5px;
+    margin-left: 3px;
+  }
 }
 
 /* Passport Pane */
@@ -8247,6 +8265,965 @@ body.hide-english .play-english {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Play Game Switcher, Calm Word Memory (3x4) & Word Tree (शब्दवृक्ष)
+   v3.16.0 — Warm #FAF5EB watercolor palette, zero neon/confetti
+   ========================================================================== */
+
+/* ---- Display Pref Guards ---- */
+body.hide-phonetic .mem-word-phonetic,
+body.hide-phonetic .mem-chip-ph,
+body.hide-phonetic .wt-cap-ph,
+body.hide-phonetic .wt-chip-ph {
+  display: none !important;
+}
+
+body.hide-english .mem-english,
+body.hide-english .wt-cap-en {
+  display: none !important;
+}
+
+/* ---- Play Game Switcher ---- */
+.play-game-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 480px;
+  margin: 0 auto 10px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: #F5EEE0;
+  border: 1px solid var(--gold-soft);
+  box-shadow: 0 2px 8px rgba(58, 50, 44, 0.04);
+}
+
+.play-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 180ms var(--ease-calm), color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
+}
+
+.play-switch-btn:hover {
+  color: var(--ink);
+}
+
+.play-switch-btn.active {
+  background: var(--surface);
+  color: var(--green-deep);
+  box-shadow: 0 2px 6px rgba(58, 50, 44, 0.09);
+}
+
+.play-switch-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.play-switch-mr {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-weight: 700;
+  opacity: 0.88;
+}
+
+/* ---- Word Memory Stage ---- */
+.memory-stage {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 14px 14px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #FFFBF3 0%, #F8F1E3 100%);
+  border: 1px solid rgba(200, 146, 50, 0.34);
+  box-shadow: var(--shadow-soft);
+  overflow-x: clip;
+}
+
+.mem-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mem-pair-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  background: #EAF2E9;
+  border: 1px solid rgba(140, 179, 154, 0.55);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.mem-pair-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mem-back-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: #F1E8D6;
+  border: 1px solid var(--gold-soft);
+  flex-shrink: 0;
+}
+
+.mem-back-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms var(--ease-calm), color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
+}
+
+.mem-back-btn.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(58, 50, 44, 0.1);
+}
+
+.mem-back-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.mem-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px dashed var(--gold-line);
+  border-radius: 16px;
+}
+
+/* ---- 3x4 Flip Card Grid ---- */
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mem-card {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(102px, 14.2vh, 118px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 900px;
+  -webkit-perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mem-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.mem-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 380ms var(--ease-calm);
+}
+
+.mem-card.is-flipped .mem-card-inner,
+.mem-card.is-matched .mem-card-inner {
+  transform: rotateY(180deg);
+}
+
+.mem-card.is-pulse {
+  animation: memCardPulse 480ms var(--ease-calm);
+}
+
+@keyframes memCardPulse {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.mem-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 3px 10px rgba(58, 50, 44, 0.08);
+  transition: border-color 260ms var(--ease-calm), box-shadow 260ms var(--ease-calm);
+}
+
+/* Distinct vs. Same Card Backs */
+.mem-face-back {
+  border: 2px solid #D4A143;
+  background: #F2E7D3;
+}
+
+.mem-back-img-art,
+.mem-back-word-art,
+.mem-back-same-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mem-backs-distinct .mem-back-same-art {
+  display: none;
+}
+
+.mem-backs-distinct .mem-face-back[data-kind="image"] {
+  background: linear-gradient(155deg, #EDF4EA 0%, #E5EFE3 100%);
+  border-color: #99B594;
+}
+
+.mem-backs-distinct .mem-face-back[data-kind="word"] {
+  background: linear-gradient(155deg, #FBF1DF 0%, #F6EAD2 100%);
+  border-color: #D6B067;
+}
+
+.mem-backs-same .mem-back-img-art,
+.mem-backs-same .mem-back-word-art {
+  display: none;
+}
+
+.mem-backs-same .mem-face-back {
+  background: linear-gradient(155deg, #F7EFE0 0%, #F2E7D3 100%);
+  border-color: #D4A143;
+}
+
+.mem-card:not(.is-flipped):not(.is-matched):hover .mem-face-back {
+  border-color: var(--gold);
+  box-shadow: 0 5px 14px rgba(154, 100, 20, 0.14);
+}
+
+/* Card Fronts */
+.mem-face-front {
+  transform: rotateY(180deg);
+  background: #FFFDF8;
+  border: 2px solid rgba(200, 146, 50, 0.45);
+  padding: 6px;
+  gap: 2px;
+}
+
+.mem-face-front[data-kind="image"] {
+  background: #FBF7EC;
+  padding: 3px;
+}
+
+.mem-face-front[data-kind="word"] {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF3E5 100%);
+  padding: 8px 6px 18px;
+}
+
+.mem-card.is-matched .mem-face-front {
+  border-color: #82A77D;
+  box-shadow: 0 0 0 2px rgba(200, 146, 50, 0.24), 0 4px 12px rgba(74, 118, 78, 0.16);
+}
+
+.mem-card.is-speaking .mem-face-front {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 146, 50, 0.28);
+}
+
+.mem-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mem-corner-vol {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  font-size: 0.66rem;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(200, 146, 50, 0.3);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.mem-review-pill {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(246, 234, 210, 0.94);
+  border: 1px solid rgba(200, 146, 50, 0.45);
+  color: #7D5417;
+  pointer-events: none;
+}
+
+.mem-word-mr {
+  font-size: clamp(1.16rem, 3.6vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--ink);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.mem-word-phonetic {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-muted);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mem-word-vol {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* ---- Word Memory Round Finish Card ---- */
+.mem-finish-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 8px 4px 4px;
+  animation: calmFadeIn 280ms var(--ease-calm);
+}
+
+.mem-finish-title {
+  font-family: 'Fraunces', 'Noto Serif Devanagari', Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1.25;
+}
+
+.mem-finish-growth-mr {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #5C431C;
+  line-height: 1.35;
+}
+
+.mem-finish-growth-en {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: -4px;
+}
+
+.mem-finish-tree {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 146, 50, 0.34);
+  background: #FAF5EB;
+  box-shadow: 0 3px 10px rgba(58, 50, 44, 0.06);
+}
+
+.mem-finish-tree .wt-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mem-finish-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 4px 0 2px;
+}
+
+.mem-finish-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(58, 50, 44, 0.04);
+  transition: border-color 180ms var(--ease-calm), background 180ms var(--ease-calm), transform 180ms var(--ease-calm);
+}
+
+.mem-finish-chip:hover {
+  background: #FBF4E4;
+  border-color: var(--gold);
+}
+
+.mem-finish-chip.is-pulse {
+  animation: memCardPulse 480ms var(--ease-calm);
+}
+
+.mem-finish-chip.is-speaking {
+  background: #EAF2E9;
+  border-color: var(--green-border);
+}
+
+.mem-chip-mr {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mem-chip-ph {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mem-finish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.mem-btn-play-again,
+.mem-btn-word-tree {
+  font-size: 0.88rem;
+  padding: 10px 15px;
+}
+
+/* ---- Word Tree (शब्दवृक्ष) in My Journey ---- */
+.wt-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: calmFadeIn 240ms var(--ease-calm);
+}
+
+.wt-header-card {
+  background: var(--surface);
+  border: 1px solid var(--gold-soft);
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.wt-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wt-stage-title {
+  font-family: 'Fraunces', 'Noto Serif Devanagari', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1.3;
+}
+
+.wt-leaf-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: #EAF2E9;
+  border: 1px solid rgba(140, 179, 154, 0.55);
+  color: var(--green-deep);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.wt-stage-meta {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.wt-stage-card {
+  background: #FAF5EB;
+  border: 1px solid rgba(200, 146, 50, 0.34);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.wt-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Leaf Animations & Interactive States */
+.wt-leaf-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wt-leaf-node[data-wt-key] {
+  cursor: pointer;
+  outline: none;
+  transition: filter 180ms var(--ease-calm);
+}
+
+.wt-leaf-node[data-wt-key]:hover {
+  filter: brightness(1.06) drop-shadow(0 1px 3px rgba(76, 110, 66, 0.28));
+}
+
+.wt-leaf-node[data-wt-key]:focus-visible .wt-leaf-ring,
+.wt-leaf-node[data-wt-key]:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 4px rgba(200, 146, 50, 0.85));
+}
+
+.wt-leaf-node.is-selected {
+  filter: drop-shadow(0 1px 4px rgba(200, 146, 50, 0.45));
+}
+
+.wt-leaf-node.is-sprouting {
+  opacity: 0;
+  animation: wtLeafSprout 640ms var(--ease-calm) both;
+}
+
+.wt-leaf-node.is-shimmering {
+  animation: wtLeafShimmer 1800ms ease-in-out infinite;
+}
+
+@keyframes wtLeafSprout {
+  0% {
+    opacity: 0;
+    transform: scale(0.05);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wtLeafShimmer {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+    filter: brightness(1.12);
+  }
+}
+
+/* Word Tree Empty State */
+.wt-empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 18px 16px;
+  background: var(--surface);
+  border: 1px dashed var(--gold-line);
+  border-radius: 18px;
+}
+
+.wt-empty-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.wt-start-btn {
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: #FEFBF3;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 10px 18px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(47, 99, 71, 0.22);
+  transition: background 180ms var(--ease-calm), transform 180ms var(--ease-calm);
+}
+
+.wt-start-btn:hover {
+  background: var(--green-deep);
+  transform: translateY(-1px);
+}
+
+/* Word Tree Caption Card */
+.wt-caption-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.wt-cap-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.wt-cap-thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #FBF7EC;
+  border: 1px solid var(--gold-soft);
+  flex-shrink: 0;
+}
+
+.wt-cap-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wt-cap-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.wt-cap-mr {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.wt-cap-book {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: #F6EAD2;
+  border: 1px solid rgba(200, 146, 50, 0.42);
+  color: #7D5417;
+  white-space: nowrap;
+}
+
+.wt-cap-sub {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.wt-cap-ph {
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.wt-cap-en {
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.wt-cap-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.wt-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  border: 1px solid var(--green-border);
+  background: var(--green-tint);
+  color: var(--green-deep);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
+}
+
+.wt-listen-btn:hover {
+  background: #DFEFE4;
+}
+
+.wt-listen-btn.is-speaking {
+  background: #F6E9CE;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200, 146, 50, 0.22);
+}
+
+/* Word Tree Chip List */
+.wt-chips-section {
+  background: var(--surface);
+  border: 1px solid var(--gold-soft);
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.wt-chips-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 9px;
+}
+
+.wt-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.wt-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  background: #FBF7EE;
+  border: 1px solid rgba(200, 146, 50, 0.34);
+  color: var(--ink);
+  font-family: 'Nunito', 'Noto Serif Devanagari', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
+}
+
+.wt-chip:hover {
+  background: #F5EBD6;
+  border-color: var(--gold);
+}
+
+.wt-chip.is-selected {
+  background: #EAF2E9;
+  border-color: #7FA47A;
+  box-shadow: 0 0 0 2px rgba(200, 146, 50, 0.24);
+  color: var(--green-deep);
+}
+
+.wt-chip.is-speaking {
+  border-color: var(--gold);
+}
+
+.wt-chip-ph {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* ---- Desktop Balanced Two-Column Word Tree (fits above fold on 1280x800) ---- */
+@media (min-width: 820px) {
+  .wt-pane {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 12px 16px;
+  }
+  .wt-header-card {
+    grid-column: 1 / -1;
+  }
+  .wt-stage-card {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+  .wt-empty-card,
+  .wt-caption-card,
+  .wt-chips-section {
+    grid-column: 2;
+  }
+}
+
+/* ---- Mobile 390x844 Tight Above-the-Fold Budget ---- */
+@media (max-width: 560px) {
+  .play-game-switcher {
+    gap: 3px;
+    padding: 3px;
+    margin-bottom: 8px;
+  }
+  .play-switch-btn {
+    font-size: 0.78rem;
+    padding: 6px 6px;
+  }
+  .play-switch-mr {
+    font-size: 0.72rem;
+  }
+  .memory-stage {
+    padding: 9px 9px 11px;
+    border-radius: 18px;
+  }
+  .mem-topbar {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .mem-pair-counter {
+    font-size: 0.82rem;
+    padding: 4px 9px;
+  }
+  .mem-pair-lbl {
+    font-size: 0.72rem;
+  }
+  .mem-back-btn {
+    font-size: 0.71rem;
+    padding: 4px 8px;
+  }
+  .mem-grid {
+    gap: 8px;
+  }
+  .mem-card {
+    height: clamp(98px, 14.2vh, 132px);
+  }
+  .mem-word-mr {
+    font-size: 1.15rem;
+  }
+  .mem-word-phonetic {
+    font-size: 0.67rem;
+  }
+  .wt-header-card {
+    padding: 10px 12px;
+  }
+  .wt-stage-title {
+    font-size: 0.98rem;
+  }
+  .wt-caption-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .wt-cap-thumb {
+    width: 48px;
+    height: 48px;
+  }
+  .wt-cap-mr {
+    font-size: 1.08rem;
+  }
+  .wt-listen-btn {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .play-switch-mr {
+    display: none;
+  }
+  .play-switch-btn {
+    font-size: 0.82rem;
+  }
+  .wt-caption-card {
+    flex-wrap: wrap;
+  }
+  .wt-listen-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mem-card-inner {
+    transition: none;
+  }
+  .mem-card.is-pulse,
+  .mem-finish-chip.is-pulse,
+  .wt-leaf-node.is-sprouting,
+  .wt-leaf-node.is-shimmering {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 
 
 
