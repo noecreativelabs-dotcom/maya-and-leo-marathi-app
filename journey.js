@@ -1,17 +1,17 @@
 /* ==========================================================================
-   Maya and Leo Learn Marathi — My Journey Engine (v2.3 · v3.22.0)
+   Maya and Leo Learn Marathi — My Journey Engine (v2.3.1 · v3.22.2)
    Self-contained module for:
    - Fresh v2 multi-profile localStorage (`maya_leo_marathi_journey_v2`)
    - ZERO inheritance from legacy `maya_leo_marathi_progress_v1`
    - Up to 3 local profiles + UTF-8 safe Backup/Restore (code & JSON file)
    - 9-Color Watercolor + Metallic <canvas> Tinting Engine (masked, cached)
    - Randomized calm 3-color choice pickers + spoken Marathi color words
-   - Live interactive watercolor Treehouse + Fullscreen Treehouse modal
+   - Live interactive 2:3 watercolor Treehouse + Fullscreen Treehouse modal
    - Storybook Passport (watercolor stamp PNGs + Devanagari wax seals + L1→L2→L3 + Paint Colors mode)
    - Effort-gated floating garden toast (`effortKeys`, zero passive-Next farming)
    - Option A "Just Earned!" reveal modal with calm 3-choice color picker
    - Illustrated, voiced & printable Milestone Postcards (pc-01..pc-15) with sealed envelope 3D flip + 9 dynamic themes
-   - Single-instance calm Marathi audio sequence manager synced with app.js
+   - Single-instance calm Marathi Web Audio API sequence manager synced with app.js
    ========================================================================== */
 
 (function () {
@@ -38,12 +38,16 @@
   const imgLoadCache = new Map();
   const tintedCache = new Map();
   const tintedInflight = new Map();
+  const audioBufferCache = new Map();
+  const audioBufferInflight = new Map();
+  let sharedAudioCtx = null;
+  let activeWebAudioSources = [];
 
   const ctx = {
     data: null,
     lessonsRegistry: null,
     scriptData: null,
-    appVer: "3.22.0",
+    appVer: "3.22.2",
     storageKey: FALLBACK_STORAGE_KEY,
     maxProfiles: MAX_PROFILES_FALLBACK,
     store: null,
@@ -62,7 +66,7 @@
     thCaptionHtml: "",
     thSelected: null,
     thFsOpen: false,
-    thFsMode: "fit", // "zoom" | "fit"
+    thFsResizeObserver: null,
     toastTimer: null,
     pcQueue: [],
     pcIndex: 0,
@@ -161,11 +165,139 @@
     return "";
   }
 
+  function getOrCreateAudioContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    try {
+      if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === "suspended" && typeof sharedAudioCtx.resume === "function") {
+        const res = sharedAudioCtx.resume();
+        if (res && typeof res.catch === "function") res.catch(() => {});
+      }
+      return sharedAudioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function decodeAudioBufferCompat(audioCtx, arrayBuf) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const onOk = (decoded) => {
+        if (!settled) {
+          settled = true;
+          resolve(decoded);
+        }
+      };
+      const onErr = (err) => {
+        if (!settled) {
+          settled = true;
+          reject(err || new Error("decodeAudioData failed"));
+        }
+      };
+      try {
+        const p = audioCtx.decodeAudioData(arrayBuf, onOk, onErr);
+        if (p && typeof p.then === "function") {
+          p.then(onOk, onErr);
+        }
+      } catch (err) {
+        onErr(err);
+      }
+    });
+  }
+
+  function loadAudioBuffer(audioCtx, url) {
+    if (!audioCtx || !url) return Promise.reject(new Error("Missing AudioContext or URL"));
+    if (audioBufferCache.has(url)) {
+      return Promise.resolve(audioBufferCache.get(url));
+    }
+    if (audioBufferInflight.has(url)) {
+      return audioBufferInflight.get(url);
+    }
+    const promise = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+        return res.arrayBuffer();
+      })
+      .then((arrBuf) => decodeAudioBufferCompat(audioCtx, arrBuf.slice(0)))
+      .then((decoded) => {
+        audioBufferInflight.delete(url);
+        audioBufferCache.set(url, decoded);
+        return decoded;
+      })
+      .catch((err) => {
+        audioBufferInflight.delete(url);
+        throw err;
+      });
+    audioBufferInflight.set(url, promise);
+    return promise;
+  }
+
+  function computeTrimBounds(buf, item) {
+    if (!buf || !buf.duration) return { offset: 0, duration: 0 };
+    const tightTrim = Boolean(item && item.tightTrim);
+    const trimLeadOnly = Boolean(item && item.trimLeadOnly);
+    if (!tightTrim && !trimLeadOnly) {
+      return { offset: 0, duration: buf.duration };
+    }
+    try {
+      const data = buf.getChannelData(0);
+      const len = data.length;
+      const sr = buf.sampleRate || 44100;
+      let firstIdx = -1;
+      for (let i = 0; i < len; i += 1) {
+        if (Math.abs(data[i]) > 0.014) {
+          firstIdx = i;
+          break;
+        }
+      }
+      if (firstIdx < 0) return { offset: 0, duration: buf.duration };
+      const trimStart = Math.max(0, firstIdx / sr - 0.010);
+      let trimEnd = buf.duration;
+      if (tightTrim) {
+        let lastIdx = -1;
+        for (let i = len - 1; i >= firstIdx; i -= 1) {
+          if (Math.abs(data[i]) > 0.012) {
+            lastIdx = i;
+            break;
+          }
+        }
+        if (lastIdx >= firstIdx) {
+          trimEnd = Math.min(buf.duration, lastIdx / sr + 0.018);
+        }
+      }
+      const dur = trimEnd - trimStart;
+      if (!Number.isFinite(dur) || dur <= 0.02) {
+        return { offset: 0, duration: buf.duration };
+      }
+      return { offset: trimStart, duration: dur };
+    } catch (_) {
+      return { offset: 0, duration: buf.duration };
+    }
+  }
+
   function stopJourneyAudio() {
     ctx.audioSeqToken += 1;
     if (ctx.audioSeqTimer) {
       clearTimeout(ctx.audioSeqTimer);
       ctx.audioSeqTimer = null;
+    }
+    if (activeWebAudioSources.length) {
+      const prevSources = activeWebAudioSources;
+      activeWebAudioSources = [];
+      prevSources.forEach((src) => {
+        try {
+          src.onended = null;
+        } catch (_) {}
+        try {
+          src.stop(0);
+        } catch (_) {}
+        try {
+          src.disconnect();
+        } catch (_) {}
+      });
     }
     if (ctx.activeAudio) {
       const prev = ctx.activeAudio;
@@ -184,7 +316,7 @@
   function playAudioSequence(urls, opts) {
     const o = opts && typeof opts === "object" ? opts : {};
     const triggerBtn = o.triggerBtn || null;
-    const gapMs = Number.isFinite(Number(o.gapMs)) ? Math.max(0, Number(o.gapMs)) : 65;
+    const defaultGapMs = Number.isFinite(Number(o.gapMs)) ? Math.max(0, Number(o.gapMs)) : 20;
     const onFinish = typeof o.onFinish === "function" ? o.onFinish : null;
 
     stopJourneyAudio();
@@ -192,14 +324,40 @@
       ctx.stopAppAudio();
     }
     const voiceEnabled = typeof ctx.isVoiceOn === "function" ? ctx.isVoiceOn() : true;
-    const list = (Array.isArray(urls) ? urls : []).filter((item) => {
+    const rawList = (Array.isArray(urls) ? urls : []).filter((item) => {
       if (typeof item === "string") return Boolean(item);
       return Boolean(item && item.url);
     });
-    if (!voiceEnabled || !list.length) {
+    if (!voiceEnabled || !rawList.length) {
       if (onFinish) onFinish();
       return;
     }
+
+    const isMulti = rawList.length > 1;
+    const list = rawList.map((item, idx) => {
+      if (typeof item === "string") {
+        return {
+          url: item,
+          gapAfterMs: idx < rawList.length - 1 ? defaultGapMs : 0,
+          tightTrim: isMulti,
+          trimLeadOnly: false,
+        };
+      }
+      const gapAfterMs =
+        idx < rawList.length - 1
+          ? Number.isFinite(Number(item.gapAfterMs))
+            ? Math.max(0, Number(item.gapAfterMs))
+            : defaultGapMs
+          : 0;
+      const tightTrim =
+        typeof item.tightTrim === "boolean" ? item.tightTrim : isMulti;
+      return {
+        url: item.url,
+        gapAfterMs,
+        tightTrim,
+        trimLeadOnly: Boolean(item.trimLeadOnly),
+      };
+    });
 
     const myToken = ctx.audioSeqToken;
     ctx.activeAudioBtn = triggerBtn;
@@ -208,6 +366,11 @@
     const finish = () => {
       if (ctx.audioSeqToken !== myToken) return;
       ctx.activeAudio = null;
+      activeWebAudioSources = [];
+      if (ctx.audioSeqTimer) {
+        clearTimeout(ctx.audioSeqTimer);
+        ctx.audioSeqTimer = null;
+      }
       if (ctx.activeAudioBtn) {
         ctx.activeAudioBtn.classList.remove("is-speaking");
         ctx.activeAudioBtn = null;
@@ -216,49 +379,114 @@
       if (onFinish) onFinish();
     };
 
-    const playStep = (idx) => {
+    const playHtmlFallback = () => {
       if (ctx.audioSeqToken !== myToken) return;
-      if (idx >= list.length) {
-        finish();
-        return;
-      }
-      const item = list[idx];
-      const srcUrl = typeof item === "string" ? item : item.url;
-      const stepGap =
-        typeof item === "object" && item && Number.isFinite(Number(item.gapAfterMs))
-          ? Math.max(0, Number(item.gapAfterMs))
-          : gapMs;
-      if (!srcUrl) {
-        playStep(idx + 1);
-        return;
-      }
-      const audio = new Audio(srcUrl);
-      ctx.activeAudio = audio;
-      let advanced = false;
-      const next = () => {
-        if (advanced || ctx.audioSeqToken !== myToken) return;
-        advanced = true;
-        if (ctx.activeAudio === audio) ctx.activeAudio = null;
-        if (idx + 1 >= list.length) {
+      window.__mlJourneyLastAudio = {
+        mode: "htmlaudio",
+        token: myToken,
+        timestamp: Date.now(),
+        urls: list.map((it) => it.url),
+        gapsMs: list.slice(0, -1).map((it) => it.gapAfterMs),
+      };
+      const playStep = (idx) => {
+        if (ctx.audioSeqToken !== myToken) return;
+        if (idx >= list.length) {
           finish();
-        } else if (stepGap > 0) {
-          ctx.audioSeqTimer = setTimeout(() => {
-            ctx.audioSeqTimer = null;
+          return;
+        }
+        const item = list[idx];
+        const audio = new Audio(item.url);
+        ctx.activeAudio = audio;
+        let advanced = false;
+        const next = () => {
+          if (advanced || ctx.audioSeqToken !== myToken) return;
+          advanced = true;
+          if (ctx.activeAudio === audio) ctx.activeAudio = null;
+          if (idx + 1 >= list.length) {
+            finish();
+          } else if (item.gapAfterMs > 0) {
+            ctx.audioSeqTimer = setTimeout(() => {
+              ctx.audioSeqTimer = null;
+              playStep(idx + 1);
+            }, item.gapAfterMs);
+          } else {
             playStep(idx + 1);
-          }, stepGap);
-        } else {
-          playStep(idx + 1);
+          }
+        };
+        audio.addEventListener("ended", next, { once: true });
+        audio.addEventListener("error", next, { once: true });
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => next());
         }
       };
-      audio.addEventListener("ended", next, { once: true });
-      audio.addEventListener("error", next, { once: true });
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => next());
-      }
+      playStep(0);
     };
 
-    playStep(0);
+    // Synchronously create/resume AudioContext inside user gesture (required for iOS Safari)
+    const audioCtx = getOrCreateAudioContext();
+    if (!audioCtx || typeof window.fetch !== "function") {
+      playHtmlFallback();
+      return;
+    }
+
+    Promise.all(list.map((it) => loadAudioBuffer(audioCtx, it.url)))
+      .then((buffers) => {
+        if (ctx.audioSeqToken !== myToken) return;
+        if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+          audioCtx.resume().catch(() => {});
+        }
+        const sources = [];
+        const scheduledClips = [];
+        const startBase = audioCtx.currentTime + 0.012;
+        let cursor = startBase;
+
+        for (let i = 0; i < buffers.length; i += 1) {
+          const buf = buffers[i];
+          const item = list[i];
+          const bounds = computeTrimBounds(buf, item);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtx.destination);
+          src.start(cursor, bounds.offset, bounds.duration);
+          sources.push(src);
+          scheduledClips.push({
+            url: item.url,
+            startAt: cursor,
+            offset: bounds.offset,
+            duration: bounds.duration,
+            rawDuration: buf.duration,
+            gapAfterMs: i < buffers.length - 1 ? item.gapAfterMs : 0,
+            tightTrim: item.tightTrim,
+            trimLeadOnly: item.trimLeadOnly,
+          });
+          cursor += bounds.duration + (i < buffers.length - 1 ? item.gapAfterMs / 1000 : 0);
+        }
+
+        activeWebAudioSources = sources;
+        window.__mlJourneyLastAudio = {
+          mode: "webaudio",
+          token: myToken,
+          timestamp: Date.now(),
+          urls: scheduledClips.map((c) => c.url),
+          gapsMs: scheduledClips.slice(0, -1).map((c) => c.gapAfterMs),
+          clips: scheduledClips,
+        };
+
+        const totalMs = Math.max(0, Math.ceil((cursor - audioCtx.currentTime) * 1000));
+        const lastSrc = sources[sources.length - 1];
+        if (lastSrc) {
+          lastSrc.onended = () => finish();
+        }
+        ctx.audioSeqTimer = setTimeout(() => {
+          ctx.audioSeqTimer = null;
+          finish();
+        }, totalMs + 120);
+      })
+      .catch(() => {
+        if (ctx.audioSeqToken !== myToken) return;
+        playHtmlFallback();
+      });
   }
 
   function playJourneyAudio(srcUrl, triggerBtn) {
@@ -266,7 +494,7 @@
       stopJourneyAudio();
       return;
     }
-    playAudioSequence([srcUrl], { triggerBtn, gapMs: 0 });
+    playAudioSequence([{ url: srcUrl, gapAfterMs: 0, tightTrim: false }], { triggerBtn, gapMs: 0 });
   }
 
   function getLanternSlot(th, idx, total) {
@@ -276,9 +504,9 @@
     return {
       index: idx + 1,
       file: "lantern_blank.png",
-      x: Number((37.6 + t * 16.0).toFixed(2)),
-      y: Number((35.3 + 3.7 * (1 - Math.pow(2 * t - 1, 2))).toFixed(2)),
-      w: Number(Math.max(1.85, Math.min(2.35, 16.0 / Math.max(total, 7))).toFixed(2)),
+      x: Number((40.6 + t * 27.0).toFixed(2)),
+      y: Number((44.9 + 4.2 * (1 - Math.pow(2 * t - 1, 2))).toFixed(2)),
+      w: Number(Math.max(3.2, Math.min(4.25, 29.75 / Math.max(total, 7))).toFixed(2)),
     };
   }
 
@@ -297,6 +525,7 @@
     if (barEl && barEl.id === "th-fs-caption-bar") {
       const inlineBar = document.getElementById("th-caption-bar");
       if (inlineBar) inlineBar.innerHTML = htmlStr;
+      requestAnimationFrame(fitThFsStage);
     }
   }
 
@@ -1722,17 +1951,16 @@
     `;
   }
 
-  function buildThRecolorBarHtml(bucket, key, choices, activeId, gender) {
+  function buildThRecolorBarHtml(bucket, key, choices, activeId) {
     if (!Array.isArray(choices) || choices.length < 2) return "";
     const cur = activeId || choices[0].id;
     const btns = choices
       .map((opt) => {
-        const mrLbl = colorLabelMr(opt, gender);
+        const mrLbl = opt.mr || colorLabelMr(opt, "m");
         return `<button type="button" class="th-recolor-btn${opt.id === cur ? " is-selected" : ""}"
           data-th-recolor-bucket="${escapeHtml(bucket)}"
           data-th-recolor-key="${escapeHtml(key)}"
           data-th-recolor-id="${escapeHtml(opt.id)}"
-          data-th-recolor-gender="${escapeHtml(gender || "m")}"
           aria-pressed="${opt.id === cur}"
           aria-label="${escapeHtml(opt.en)} (${escapeHtml(mrLbl)})">
           <span class="th-rc-dot" data-color-id="${escapeHtml(opt.id)}" style="background:${escapeHtml(opt.hex)};" aria-hidden="true"></span>
@@ -1748,7 +1976,7 @@
     const color = getColorById(sel.colorId);
     const colorMr = colorLabelMr(color, sel.gender);
     const colorEn = color ? color.en : "";
-    const recolorHtml = buildThRecolorBarHtml(sel.bucket, sel.key, sel.choices, sel.colorId, sel.gender);
+    const recolorHtml = buildThRecolorBarHtml(sel.bucket, sel.key, sel.choices, sel.colorId);
 
     if (sel.kind === "keepsake") {
       const m = sel.meta || {};
@@ -1810,7 +2038,6 @@
         const bucket = swBtn.dataset.thRecolorBucket || "";
         const key = swBtn.dataset.thRecolorKey || "";
         const optId = swBtn.dataset.thRecolorId || "";
-        const gender = swBtn.dataset.thRecolorGender || "m";
         if (!bucket || !key || !optId) return;
 
         setChoiceStyle(bucket, key, optId);
@@ -1834,7 +2061,8 @@
           ctx.thCaptionHtml = bar.innerHTML;
         }
 
-        const cAudio = colorAudioUrl(optId, gender);
+        // Color swatch clicks ALWAYS speak the citation masculine Marathi color name (audio_m)
+        const cAudio = colorAudioUrl(optId, "m");
         if (cAudio) playJourneyAudio(cAudio, swBtn);
       });
     });
@@ -1912,9 +2140,9 @@
 
       playAudioSequence(
         [
-          { url: colorAudioUrl(curId, mgObj.gender || "f"), gapAfterMs: 65 },
-          { url: resolveAudioSpec(mgObj.obj_audio), gapAfterMs: 100 },
-          { url: resolveAudioSpec(mgObj.sentence_audio || tapAudio.marigold), gapAfterMs: 0 },
+          { url: colorAudioUrl(curId, mgObj.gender || "f"), gapAfterMs: 20, tightTrim: true },
+          { url: resolveAudioSpec(mgObj.obj_audio), gapAfterMs: 220, tightTrim: true },
+          { url: resolveAudioSpec(mgObj.sentence_audio || tapAudio.marigold), gapAfterMs: 0, tightTrim: false, trimLeadOnly: true },
         ],
         { triggerBtn: btn }
       );
@@ -1952,7 +2180,13 @@
       }
 
       const objUrl = ks.obj_audio ? resolveAudioSpec(ks.obj_audio) : ks.audio_rel ? resolveBookAudio(bookId, ks.audio_rel) : "";
-      playAudioSequence([colorAudioUrl(curId, gender), objUrl], { triggerBtn: btn, gapMs: 65 });
+      playAudioSequence(
+        [
+          { url: colorAudioUrl(curId, gender), gapAfterMs: 20, tightTrim: true },
+          { url: objUrl, gapAfterMs: 0, tightTrim: true },
+        ],
+        { triggerBtn: btn }
+      );
       return;
     }
 
@@ -1994,56 +2228,35 @@
 
       playAudioSequence(
         [
-          { url: colorAudioUrl(curId, gender), gapAfterMs: 65 },
-          { url: resolveAudioSpec(ltObj.obj_audio), gapAfterMs: 90 },
-          { url: slug ? resolveScriptAudio(slug) : "", gapAfterMs: 0 },
+          { url: colorAudioUrl(curId, gender), gapAfterMs: 20, tightTrim: true },
+          { url: resolveAudioSpec(ltObj.obj_audio), gapAfterMs: 180, tightTrim: true },
+          { url: slug ? resolveScriptAudio(slug) : "", gapAfterMs: 0, tightTrim: false, trimLeadOnly: true },
         ],
         { triggerBtn: btn }
       );
     }
   }
 
-  function isPortraitMobileViewport() {
-    return window.innerWidth <= 760 && window.innerHeight > window.innerWidth;
-  }
-
-  function centerTreehouseFsViewport(focusXPct) {
+  function fitThFsStage() {
+    if (!ctx.thFsOpen) return;
     const vp = document.getElementById("th-fs-viewport");
-    if (!vp) return;
-    const maxScroll = vp.scrollWidth - vp.clientWidth;
-    if (maxScroll <= 0) {
-      vp.scrollLeft = 0;
-      return;
-    }
-    if (Number.isFinite(Number(focusXPct))) {
-      const targetCenter = (Number(focusXPct) / 100) * vp.scrollWidth;
-      vp.scrollLeft = Math.max(0, Math.min(maxScroll, Math.round(targetCenter - vp.clientWidth / 2)));
-    } else {
-      vp.scrollLeft = Math.round(maxScroll / 2);
-    }
-  }
-
-  function applyThFsMode(mode, focusXPct) {
-    const modal = document.getElementById("th-fullscreen-modal");
-    const toggleBtn = document.getElementById("th-fs-zoom-toggle");
-    if (!modal) return;
-    const nextMode = mode === "zoom" ? "zoom" : "fit";
-    ctx.thFsMode = nextMode;
-    modal.classList.toggle("is-zoom", nextMode === "zoom");
-    modal.classList.toggle("is-fit", nextMode === "fit");
-    if (toggleBtn) {
-      const isZoom = nextMode === "zoom";
-      toggleBtn.textContent = isZoom ? "Fit" : "Zoom";
-      toggleBtn.setAttribute("aria-pressed", String(isZoom));
-      toggleBtn.setAttribute("aria-label", isZoom ? "Switch to fit whole Treehouse" : "Zoom in to pan Treehouse");
-    }
-    if (nextMode === "zoom") {
-      requestAnimationFrame(() => centerTreehouseFsViewport(focusXPct));
-    }
+    const mount = document.getElementById("th-fs-stage-mount");
+    const stage = mount && mount.querySelector(".th-scene-stage.is-fullscreen-stage");
+    if (!vp || !stage) return;
+    const cs = window.getComputedStyle(vp);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const availW = Math.max(120, vp.clientWidth - padX);
+    const availH = Math.max(180, vp.clientHeight - padY);
+    const fitW = Math.floor(Math.min(availW, (availH * 2) / 3));
+    const fitH = Math.floor((fitW * 3) / 2);
+    stage.style.width = `${fitW}px`;
+    stage.style.height = `${fitH}px`;
   }
 
   function openTreehouseFullscreen(opts) {
     const modal = document.getElementById("th-fullscreen-modal");
+    const vp = document.getElementById("th-fs-viewport");
     const mount = document.getElementById("th-fs-stage-mount");
     const capBar = document.getElementById("th-fs-caption-bar");
     if (!modal || !mount || !capBar) return;
@@ -2071,13 +2284,22 @@
     modal.classList.remove("hidden");
     document.body.classList.add("th-fs-open");
 
-    const defaultMode = isPortraitMobileViewport() ? "zoom" : "fit";
-    applyThFsMode(defaultMode, o.focusXPct);
+    if (typeof window.ResizeObserver === "function" && vp) {
+      if (ctx.thFsResizeObserver) {
+        try {
+          ctx.thFsResizeObserver.disconnect();
+        } catch (_) {}
+      }
+      ctx.thFsResizeObserver = new ResizeObserver(() => fitThFsStage());
+      ctx.thFsResizeObserver.observe(vp);
+    }
 
     if (o.tapSelector) {
       const targetBtn = mount.querySelector(o.tapSelector);
       if (targetBtn) {
         triggerTreehouseItemTap(targetBtn, capBar);
+        fitThFsStage();
+        requestAnimationFrame(fitThFsStage);
         return;
       }
     }
@@ -2086,6 +2308,8 @@
       ? "New flower ready! Tap the glowing bloom to pick its color!"
       : DEFAULT_TH_FS_CAPTION;
     capBar.innerHTML = `<span class="th-cap-line"><span class="th-cap-en">${escapeHtml(hintText)}</span></span>`;
+    fitThFsStage();
+    requestAnimationFrame(fitThFsStage);
   }
 
   function closeTreehouseFullscreen() {
@@ -2093,6 +2317,12 @@
     if (!modal || modal.classList.contains("hidden")) return;
     stopJourneyAudio();
     ctx.thFsOpen = false;
+    if (ctx.thFsResizeObserver) {
+      try {
+        ctx.thFsResizeObserver.disconnect();
+      } catch (_) {}
+      ctx.thFsResizeObserver = null;
+    }
     modal.classList.add("hidden");
     document.body.classList.remove("th-fs-open");
     if (ctx.activeSubTab === "treehouse") {
@@ -3327,12 +3557,9 @@
     const thFsClose = document.getElementById("th-fs-close");
     if (thFsClose) thFsClose.addEventListener("click", closeTreehouseFullscreen);
 
-    const thFsZoom = document.getElementById("th-fs-zoom-toggle");
-    if (thFsZoom) {
-      thFsZoom.addEventListener("click", () => {
-        applyThFsMode(ctx.thFsMode === "zoom" ? "fit" : "zoom");
-      });
-    }
+    window.addEventListener("resize", () => {
+      if (ctx.thFsOpen) fitThFsStage();
+    });
 
     document.addEventListener("keydown", (ev) => {
       if (ev.key !== "Escape") return;
@@ -3362,7 +3589,7 @@
   async function init(opts) {
     ctx.lessonsRegistry = (opts && opts.lessonsRegistry) || null;
     ctx.scriptData = (opts && opts.scriptData) || null;
-    ctx.appVer = (opts && opts.appVer) || "3.22.0";
+    ctx.appVer = (opts && opts.appVer) || "3.22.2";
     ctx.onProfileChange = (opts && opts.onProfileChange) || null;
     ctx.onJump = (opts && opts.onJump) || null;
     ctx.getDisplayPrefs = (opts && opts.getDisplayPrefs) || null;
@@ -3829,12 +4056,12 @@
     finishEarnedModal(null);
   }
 
-  function buildEmChoiceRowHtml(palette, selectedId, labelText, gender) {
+  function buildEmChoiceRowHtml(palette, selectedId, labelText) {
     if (!Array.isArray(palette) || palette.length < 2) return "";
     const cur = selectedId || palette[0].id;
     const btns = palette
       .map((opt) => {
-        const mrLbl = colorLabelMr(opt, gender);
+        const mrLbl = opt.mr || colorLabelMr(opt, "m");
         return `<button type="button" class="em-choice-btn${opt.id === cur ? " is-selected" : ""}"
           data-em-swatch="${escapeHtml(opt.id)}"
           aria-pressed="${opt.id === cur}"
@@ -3853,7 +4080,7 @@
     `;
   }
 
-  function openStylePickerModal({ kicker, title, sub, pill, heroHtml, palette, selectedId, gender, choiceLabel, ctaText, onSelect, onDone, nextMilestones }) {
+  function openStylePickerModal({ kicker, title, sub, pill, heroHtml, palette, selectedId, choiceLabel, ctaText, onSelect, onDone, nextMilestones }) {
     const modal = document.getElementById("earned-modal");
     const body = document.getElementById("em-modal-body");
     if (!modal || !body) {
@@ -3865,8 +4092,7 @@
     ctx.emOnContinue = typeof onDone === "function" ? onDone : null;
     ctx.emOnSwatch = typeof onSelect === "function" ? onSelect : null;
 
-    const g = gender === "f" ? "f" : "m";
-    const choiceHtml = buildEmChoiceRowHtml(palette, selectedId, choiceLabel || "Pick your color", g);
+    const choiceHtml = buildEmChoiceRowHtml(palette, selectedId, choiceLabel || "Pick your color");
     const hasMs = Array.isArray(nextMilestones) && nextMilestones.length > 0;
     body.innerHTML = `
       <p class="em-kicker">${kicker || "REWARD"}</p>
@@ -3896,7 +4122,8 @@
           void heroWrap.offsetWidth;
           heroWrap.classList.add("is-swatch-pop");
         }
-        const cAudio = colorAudioUrl(opt.id, g);
+        // Color swatch clicks ALWAYS speak the citation masculine Marathi color name (audio_m)
+        const cAudio = colorAudioUrl(opt.id, "m");
         if (cAudio) playJourneyAudio(cAudio, btn);
         if (typeof ctx.emOnSwatch === "function") {
           ctx.emOnSwatch(opt);

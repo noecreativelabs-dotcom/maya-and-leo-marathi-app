@@ -5018,8 +5018,8 @@ body.story-fullscreen #btn-ra-fullscreen {
 
 .th-stage-card {
   width: 100%;
-  max-width: 740px;
-  margin: 0 auto;
+  max-width: 380px;
+  margin: 0 auto 16px;
   background: var(--surface);
   border: 1.5px solid var(--gold-line);
   border-radius: var(--radius-lg);
@@ -5030,7 +5030,7 @@ body.story-fullscreen #btn-ra-fullscreen {
 .th-scene-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background: #FAF5EB;
   container-type: inline-size;
@@ -5115,7 +5115,7 @@ body.story-fullscreen #btn-ra-fullscreen {
   transform: translate(-50%, -50%);
   font-family: 'Noto Serif Devanagari', serif;
   font-weight: 700;
-  font-size: clamp(6px, 1.3cqi, 12px);
+  font-size: clamp(8px, 2.55cqi, 14px);
   line-height: 1;
   color: #5C3A0B;
   text-shadow: 0 0 3px rgba(255, 248, 224, 0.9);
@@ -9327,31 +9327,6 @@ body.th-fs-open {
   flex-shrink: 0;
 }
 
-.th-fs-pill-btn {
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--gold-line);
-  background: #FFFDF8;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background 160ms var(--ease-calm), border-color 160ms var(--ease-calm);
-}
-
-.th-fs-pill-btn:hover {
-  border-color: var(--gold);
-  background: #FBF3E2;
-}
-
-.th-fs-pill-btn[aria-pressed="true"] {
-  border-color: var(--green);
-  background: var(--green-tint);
-  color: var(--green-deep);
-}
-
 .th-fs-close-btn {
   min-height: 38px;
   padding: 6px 16px;
@@ -9379,7 +9354,7 @@ body.th-fs-open {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 10px 14px;
+  padding: 6px 8px;
   box-sizing: border-box;
 }
 
@@ -9387,49 +9362,22 @@ body.th-fs-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
 }
 
 .th-fs-modal .th-scene-stage.is-fullscreen-stage {
+  aspect-ratio: 2 / 3;
+  width: min(100%, calc((100dvh - 168px) * 2 / 3));
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  flex-shrink: 0;
   border-radius: 16px;
   border: 1.5px solid var(--gold-line);
   box-shadow: 0 10px 28px rgba(42, 33, 25, 0.12);
-}
-
-/* Fit mode (default on desktop / landscape) */
-.th-fs-modal.is-fit .th-fs-viewport {
-  overflow: hidden;
-  justify-content: center;
-}
-
-.th-fs-modal.is-fit .th-scene-stage.is-fullscreen-stage {
-  width: min(96vw, calc((100dvh - 156px) * 16 / 9));
-  max-width: 1440px;
-  height: auto;
-  aspect-ratio: 16 / 9;
-}
-
-/* Zoom / Pan mode (default on mobile portrait, optional via Zoom pill) */
-.th-fs-modal.is-zoom .th-fs-viewport {
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  justify-content: flex-start;
-  padding: 8px 12px;
-}
-
-.th-fs-modal.is-zoom .th-fs-stage-mount {
-  max-width: none;
-  flex-shrink: 0;
-  margin: auto;
-}
-
-.th-fs-modal.is-zoom .th-scene-stage.is-fullscreen-stage {
-  height: min(70dvh, 640px);
-  width: auto;
-  aspect-ratio: 16 / 9;
-  flex-shrink: 0;
 }
 
 @media (max-width: 760px) and (orientation: portrait) {
@@ -9443,18 +9391,6 @@ body.th-fs-open {
 
   .th-fs-title .mr-serif {
     font-size: 1.02rem;
-  }
-
-  .th-fs-modal.is-zoom .th-scene-stage.is-fullscreen-stage {
-    height: min(64dvh, 520px);
-    width: auto;
-    aspect-ratio: 16 / 9;
-  }
-
-  .th-fs-modal.is-fit .th-scene-stage.is-fullscreen-stage {
-    width: 96vw;
-    height: auto;
-    aspect-ratio: 16 / 9;
   }
 }
 

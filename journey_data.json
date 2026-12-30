@@ -635,72 +635,72 @@
   "treehouse": {
     "base_image": "journey_assets/treehouse/treehouse_base.jpg",
     "base_size": [
-      1280,
-      720
+      960,
+      1440
     ],
     "keepsakes": [
       {
         "book_id": "marathi-01-morning-routine",
         "file": "ks_01_cup.png",
-        "x": 47.4,
-        "y": 45.2,
-        "w": 2.6
+        "x": 25.4,
+        "y": 52.6,
+        "w": 7.2
       },
       {
         "book_id": "marathi-02-journey-to-school",
         "file": "ks_02_bus.png",
-        "x": 38.2,
-        "y": 47.1,
-        "w": 4.8
+        "x": 44.2,
+        "y": 54.7,
+        "w": 10.4
       },
       {
         "book_id": "marathi-03-at-school",
         "file": "ks_03_chalkboard.png",
-        "x": 54.0,
-        "y": 79.4,
-        "w": 4.6
+        "x": 70.6,
+        "y": 78.3,
+        "w": 9.8
       },
       {
         "book_id": "marathi-04-back-home",
         "file": "ks_04_mango.png",
-        "x": 50.8,
-        "y": 48.0,
-        "w": 2.7
+        "x": 64.6,
+        "y": 54.7,
+        "w": 7.6
       },
       {
         "book_id": "marathi-05-night-routine",
         "file": "ks_05_pillow.png",
-        "x": 46.8,
-        "y": 52.0,
-        "w": 3.7
+        "x": 54.8,
+        "y": 57.8,
+        "w": 8.6
       },
       {
         "book_id": "marathi-06-visiting-cousins",
         "file": "ks_06_train.png",
-        "x": 57.1,
-        "y": 81.4,
-        "w": 4.9
+        "x": 81.9,
+        "y": 83.2,
+        "w": 10.4
       },
       {
         "book_id": "marathi-07-christmas",
         "file": "ks_07_muffler.png",
-        "x": 53.8,
-        "y": 49.4,
-        "w": 4.2
+        "x": 74.2,
+        "y": 58.6,
+        "w": 10.0
       },
       {
         "book_id": "marathi-08-disney-world",
         "file": "ks_08_balloon.png",
-        "x": 34.4,
-        "y": 41.6,
-        "w": 4.3
+        "x": 34.0,
+        "y": 51.2,
+        "w": 8.2
       },
       {
         "book_id": "marathi-09-chandrachi-sobat",
         "file": "ks_09_moon.png",
-        "x": 66.8,
-        "y": 49.3,
-        "w": 4.1
+        "x": 86.2,
+        "y": 59.3,
+        "w": 9.2
       }
     ],
     "lanterns": [
@@ -708,122 +708,122 @@
         "index": 1,
         "sample_glyph": "अ",
         "file": "lantern_blank.png",
-        "x": 38.5,
-        "y": 35.3,
-        "w": 2.35
+        "x": 40.6,
+        "y": 44.9,
+        "w": 4.25
       },
       {
         "index": 2,
         "sample_glyph": "ब",
         "file": "lantern_blank.png",
-        "x": 40.9,
-        "y": 37.0,
-        "w": 2.35
+        "x": 45.1,
+        "y": 47.0,
+        "w": 4.25
       },
       {
         "index": 3,
         "sample_glyph": "घ",
         "file": "lantern_blank.png",
-        "x": 43.3,
-        "y": 38.2,
-        "w": 2.35
+        "x": 49.6,
+        "y": 48.5,
+        "w": 4.25
       },
       {
         "index": 4,
         "sample_glyph": "इ",
         "file": "lantern_blank.png",
-        "x": 45.7,
-        "y": 39.0,
-        "w": 2.35
+        "x": 54.1,
+        "y": 49.1,
+        "w": 4.25
       },
       {
         "index": 5,
         "sample_glyph": "उ",
         "file": "lantern_blank.png",
-        "x": 48.1,
-        "y": 38.4,
-        "w": 2.35
+        "x": 58.6,
+        "y": 48.8,
+        "w": 4.25
       },
       {
         "index": 6,
         "sample_glyph": "ए",
         "file": "lantern_blank.png",
-        "x": 50.5,
-        "y": 37.3,
-        "w": 2.35
+        "x": 63.1,
+        "y": 47.8,
+        "w": 4.25
       },
       {
         "index": 7,
         "sample_glyph": "ओ",
         "file": "lantern_blank.png",
-        "x": 52.8,
-        "y": 35.8,
-        "w": 2.35
+        "x": 67.6,
+        "y": 46.6,
+        "w": 4.25
       }
     ],
     "marigolds": [
       {
         "index": 1,
         "file": "marigold_1.png",
-        "x": 12.8,
-        "y": 86.2,
-        "w": 6.4
+        "x": 40.8,
+        "y": 89.2,
+        "w": 12.6
       },
       {
         "index": 2,
         "file": "marigold_2.png",
-        "x": 20.8,
-        "y": 89.2,
-        "w": 6.2
+        "x": 57.2,
+        "y": 90.8,
+        "w": 12.6
       },
       {
         "index": 3,
         "file": "marigold_1.png",
-        "x": 28.8,
-        "y": 88.2,
-        "w": 6.4
+        "x": 24.4,
+        "y": 90.8,
+        "w": 12.6
       },
       {
         "index": 4,
         "file": "marigold_2.png",
-        "x": 36.8,
-        "y": 90.0,
-        "w": 6.2
+        "x": 73.6,
+        "y": 92.2,
+        "w": 12.6
       },
       {
         "index": 5,
         "file": "marigold_1.png",
-        "x": 49.0,
-        "y": 91.2,
-        "w": 6.2
+        "x": 8.2,
+        "y": 89.6,
+        "w": 12.6
       },
       {
         "index": 6,
         "file": "marigold_2.png",
-        "x": 68.0,
-        "y": 86.8,
-        "w": 6.2
+        "x": 90.6,
+        "y": 91.8,
+        "w": 12.6
       },
       {
         "index": 7,
         "file": "marigold_1.png",
-        "x": 75.8,
-        "y": 88.8,
-        "w": 6.4
+        "x": 22.8,
+        "y": 84.0,
+        "w": 12.4
       },
       {
         "index": 8,
         "file": "marigold_2.png",
-        "x": 83.2,
-        "y": 86.2,
-        "w": 6.2
+        "x": 7.5,
+        "y": 82.6,
+        "w": 12.4
       },
       {
         "index": 9,
         "file": "marigold_1.png",
-        "x": 89.5,
-        "y": 84.5,
-        "w": 5.8
+        "x": 93.6,
+        "y": 84.6,
+        "w": 12.0
       }
     ],
     "birds": [
@@ -831,37 +831,37 @@
         "stage": 1,
         "say_it": 1,
         "file": "bird_1.png",
-        "x": 62.5,
-        "y": 41.2,
-        "w": 4.0,
-        "flipX": false
+        "x": 81.8,
+        "y": 49.6,
+        "w": 8.8,
+        "flipX": true
       },
       {
         "stage": 2,
         "say_it": 5,
         "file": "bird_2.png",
-        "x": 68.4,
-        "y": 40.4,
-        "w": 4.1,
+        "x": 92.6,
+        "y": 48.8,
+        "w": 8.8,
         "flipX": true
       },
       {
         "stage": 3,
         "say_it": 15,
         "file": "bird_1.png",
-        "x": 74.0,
-        "y": 39.6,
-        "w": 4.0,
-        "flipX": true
+        "x": 45.2,
+        "y": 27.4,
+        "w": 8.8,
+        "flipX": false
       },
       {
         "stage": 4,
         "say_it": 30,
         "file": "bird_2.png",
-        "x": 79.0,
-        "y": 38.2,
-        "w": 3.9,
-        "flipX": false
+        "x": 54.8,
+        "y": 26.2,
+        "w": 8.8,
+        "flipX": true
       }
     ],
     "duck": {
@@ -872,9 +872,9 @@
         "duck_4.png"
       ],
       "preview_stage": 2,
-      "x": 42.0,
-      "y": 75.5,
-      "w": 6.4
+      "x": 46.2,
+      "y": 77.1,
+      "w": 14.2
     },
     "objects": {
       "marigold": {
