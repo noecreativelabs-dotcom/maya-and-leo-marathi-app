@@ -112,7 +112,8 @@
     "try_again": "play_try_again",
     "gift_ready": "play_gift_ready",
     "morning_done": "play_morning_done",
-    "shabbas": "ui_shabbas"
+    "shabbas": "ui_shabbas",
+    "wake_again": "play_wake_again"
   },
   "ui_text": {
     "try_again_mr": "पुन्हा ऐकून बघ.",
@@ -120,7 +121,9 @@
     "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
     "gift_ready_en": "Well done! Here is a tiny gift for you!",
     "morning_done_mr": "मस्त मदत केलीस! सगळे शाळेला तयार झाले!",
-    "morning_done_en": "You helped so well! Everyone is ready for school!"
+    "morning_done_en": "You helped so well! Everyone is ready for school!",
+    "wake_again_mr": "परत उठव!",
+    "wake_again_en": "Wake again!"
   },
   "chapters": [
     {
@@ -184,7 +187,11 @@
               "id": "brush_duck",
               "item": "brush",
               "target": "duck",
-              "tray": ["brush", "moja", "doodh"],
+              "tray": [
+                "brush",
+                "moja",
+                "doodh"
+              ],
               "prompt_mr": "बदकाला ब्रश दे.",
               "prompt_phonetic": "bad-kaa-laa brush day.",
               "prompt_en": "Pass the brush to Duck.",
@@ -194,7 +201,11 @@
               "id": "brush_maya",
               "item": "brush",
               "target": "maya",
-              "tray": ["brush", "moja", "doodh"],
+              "tray": [
+                "brush",
+                "moja",
+                "doodh"
+              ],
               "prompt_mr": "मायाला ब्रश दे.",
               "prompt_phonetic": "Maya-laa brush day.",
               "prompt_en": "Pass the brush to Maya.",
@@ -204,7 +215,11 @@
               "id": "brush_leo",
               "item": "brush",
               "target": "leo",
-              "tray": ["brush", "moja", "doodh"],
+              "tray": [
+                "brush",
+                "moja",
+                "doodh"
+              ],
               "prompt_mr": "लिओला ब्रश दे.",
               "prompt_phonetic": "Leo-laa brush day.",
               "prompt_en": "Pass the brush to Leo.",
@@ -221,7 +236,11 @@
               "id": "moja_leo",
               "item": "moja",
               "target": "leo",
-              "tray": ["moja", "boot", "brush"],
+              "tray": [
+                "moja",
+                "boot",
+                "brush"
+              ],
               "prompt_mr": "लिओला मोजा दे.",
               "prompt_phonetic": "Leo-laa mo-jaa day.",
               "prompt_en": "Give the sock to Leo.",
@@ -231,7 +250,11 @@
               "id": "moja_maya",
               "item": "moja",
               "target": "maya",
-              "tray": ["moja", "boot", "brush"],
+              "tray": [
+                "moja",
+                "boot",
+                "brush"
+              ],
               "prompt_mr": "मायाला मोजा दे.",
               "prompt_phonetic": "Maya-laa mo-jaa day.",
               "prompt_en": "Give the sock to Maya.",
@@ -256,7 +279,11 @@
               "id": "pohe_maya",
               "item": "pohe",
               "target": "maya",
-              "tray": ["pohe", "doodh", "brush"],
+              "tray": [
+                "pohe",
+                "doodh",
+                "brush"
+              ],
               "prompt_mr": "मायाला पोहे दे.",
               "prompt_phonetic": "Maya-laa po-hay day.",
               "prompt_en": "Pass pohe to Maya.",
@@ -266,7 +293,11 @@
               "id": "pohe_leo",
               "item": "pohe",
               "target": "leo",
-              "tray": ["pohe", "doodh", "brush"],
+              "tray": [
+                "pohe",
+                "doodh",
+                "brush"
+              ],
               "prompt_mr": "लिओला पोहे दे.",
               "prompt_phonetic": "Leo-laa po-hay day.",
               "prompt_en": "Pass pohe to Leo.",
@@ -283,7 +314,11 @@
               "id": "doodh_leo",
               "item": "doodh",
               "target": "leo",
-              "tray": ["doodh", "pohe", "daptar"],
+              "tray": [
+                "doodh",
+                "pohe",
+                "daptar"
+              ],
               "prompt_mr": "लिओला दूध दे.",
               "prompt_phonetic": "Leo-laa doodh day.",
               "prompt_en": "Pass milk to Leo.",
@@ -293,7 +328,11 @@
               "id": "doodh_maya",
               "item": "doodh",
               "target": "maya",
-              "tray": ["doodh", "pohe", "daptar"],
+              "tray": [
+                "doodh",
+                "pohe",
+                "daptar"
+              ],
               "prompt_mr": "मायाला दूध दे.",
               "prompt_phonetic": "Maya-laa doodh day.",
               "prompt_en": "Pass milk to Maya.",
@@ -318,7 +357,11 @@
               "id": "daptar_maya",
               "item": "daptar",
               "target": "maya",
-              "tray": ["daptar", "boot", "pohe"],
+              "tray": [
+                "daptar",
+                "boot",
+                "pohe"
+              ],
               "prompt_mr": "मायाला दप्तर दे.",
               "prompt_phonetic": "Maya-laa dap-tar day.",
               "prompt_en": "Give the school bag to Maya.",
@@ -328,7 +371,11 @@
               "id": "daptar_leo",
               "item": "daptar",
               "target": "leo",
-              "tray": ["daptar", "boot", "pohe"],
+              "tray": [
+                "daptar",
+                "boot",
+                "pohe"
+              ],
               "prompt_mr": "लिओला दप्तर दे.",
               "prompt_phonetic": "Leo-laa dap-tar day.",
               "prompt_en": "Give the school bag to Leo.",
@@ -347,7 +394,9 @@
               "prompt_mr": "दप्तरातून बदक बाहेर काढ!",
               "prompt_phonetic": "dap-ta-raa-toon ba-dak baa-her kaadh!",
               "prompt_en": "Pull Duck out of the school bag!",
-              "audio": "play_pull_duck"
+              "audio": "play_pull_duck",
+              "arrow_dir": "up",
+              "hint_en": "Pull up or tap to help Duck out"
             }
           ]
         }

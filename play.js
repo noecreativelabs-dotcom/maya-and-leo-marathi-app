@@ -18,7 +18,7 @@
     lessonBookNumber: 1,
     lessonTitleMr: "",
     assetBase: "",
-    appVersion: "3.10.1",
+    appVersion: "3.16.0",
     dataCache: {},
     data: null,
     previousGames: [],
@@ -35,6 +35,7 @@
     pullTaps: 0,
     actionTaps: 0,
     selectedItemId: null,
+    placeSelected: false,
     charPills: {}, // { [charId]: { mr, en, tone: 'ok' | 'calm' } }
     stageWhisper: null, // { mr, en }
     lastUnlockedGift: null,
@@ -330,7 +331,7 @@
           const prevId = prevMap[slot.id];
           const isFreshInRound = (v) => {
             if (usedVariantIds.has(v.id)) return false;
-            const gk = giveKeyOf(slot.type, v);
+            const gk = giveKeyOf((v && v.type) || slot.type, v);
             if (gk && usedGiveKeys.has(gk)) return false;
             return true;
           };
@@ -346,18 +347,19 @@
                 : variants;
           chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
         }
+        const chosenType = (chosen && chosen.type) || slot.type;
         if (chosen) {
           usedVariantIds.add(chosen.id);
-          const gk = giveKeyOf(slot.type, chosen);
+          const gk = giveKeyOf(chosenType, chosen);
           if (gk) usedGiveKeys.add(gk);
         }
         nextPrev[slot.id] = chosen ? chosen.id : "";
         turns.push({
           chapter,
           slot,
-          type: slot.type,
+          type: chosenType,
           variant: chosen,
-          trayOrder: slot.type === "give" ? shuffleCopy((chosen && chosen.tray) || []) : [],
+          trayOrder: chosenType === "give" ? shuffleCopy((chosen && chosen.tray) || []) : [],
           sourceBookId: currentMeta.bookId,
           sourceBookNumber: currentMeta.bookNumber,
           sourceTitleMr: currentMeta.titleMr,
@@ -376,12 +378,13 @@
         pg.data.chapters.forEach((chapter) => {
           (chapter.slots || []).forEach((slot) => {
             (slot.variants || []).forEach((variant) => {
+              const candType = (variant && variant.type) || slot.type;
               reviewPool.push({
                 key: `${pg.bookId}::${slot.id}::${variant.id}`,
                 slotKey: `${pg.bookId}::${slot.id}`,
                 chapter,
                 slot,
-                type: slot.type,
+                type: candType,
                 variant,
                 sourceBookId: pg.bookId,
                 sourceBookNumber: pg.bookNumber,
@@ -549,6 +552,7 @@
     playState.pullTaps = 0;
     playState.actionTaps = 0;
     playState.selectedItemId = null;
+    playState.placeSelected = false;
     playState.charPills = {};
     playState.stageWhisper = null;
   }
@@ -767,14 +771,14 @@
         ? "Now tap who should get it"
         : "Drag an item up, or tap item then friend";
     } else if (turn.type === "pull") {
-      cue = playState.pullTaps === 1
-        ? "Peek-a-boo! Pull up or tap once more"
-        : v.hint_en || "Pull up or tap gently";
+      cue = v.hint_en || "Pull up or tap gently";
     } else if (turn.type === "action") {
       const allowSwipe = v.gesture === "swipe_or_tap";
-      cue = playState.actionTaps === 1
-        ? (allowSwipe ? "Almost there… tap or swipe once more" : "Almost there… tap once more gently")
-        : v.hint_en || (allowSwipe ? "Tap twice or swipe gently" : "Tap twice gently");
+      cue = v.hint_en || (allowSwipe ? "Swipe or tap gently" : "Tap gently");
+    } else if (turn.type === "place") {
+      cue = playState.placeSelected
+        ? "Now tap above to place it"
+        : v.hint_en || "Drag up to place, or tap item then picture";
     }
     return `
       <div class="play-status-row">
@@ -861,6 +865,26 @@
     `;
   }
 
+  function renderDirArrow(dir) {
+    const d = dir || "";
+    if (d !== "up" && d !== "right" && d !== "down" && d !== "flip") return "";
+    let svgPath = "";
+    if (d === "up") {
+      svgPath = `<path d="M12 19V5M6 11l6-6 6 6"/>`;
+    } else if (d === "right") {
+      svgPath = `<path d="M5 12h14M13 6l6 6-6 6"/>`;
+    } else if (d === "down") {
+      svgPath = `<path d="M12 5v14M6 13l6 6 6-6"/>`;
+    } else if (d === "flip") {
+      svgPath = `<path d="M20 11a8 8 0 1 0 2 5.3"/><path d="M20 4v7h-7"/>`;
+    }
+    return `
+      <span class="play-dir-arrow is-dir-${d}" data-arrow-dir="${d}" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${svgPath}</svg>
+      </span>
+    `;
+  }
+
   function renderPullScene(turn) {
     const v = (turn && turn.variant) || {};
     const turnData = getTurnData(turn);
@@ -875,6 +899,7 @@
     const afterRightAlt = v.after_right_alt || "Happy Duck";
     const successMr = v.success_mr || (duckChar && duckChar.thanks_mr) || "क्वॅक, धन्यवाद!";
     const successEn = v.success_en || (duckChar && duckChar.thanks_en) || "Quack, thank you!";
+    const arrowDir = v.arrow_dir || "up";
 
     if (playState.turnSolved) {
       return `
@@ -897,15 +922,9 @@
 
     return `
       <div class="play-pull-stage">
-        <button type="button" id="play-pull-target" class="play-pull-card${playState.pullTaps === 1 ? " is-stirring" : ""}" data-play-pull aria-label="${escapeHtml(v.prompt_en || beforeAlt)}">
-          <span class="play-pull-up-cue" aria-hidden="true">&uarr;</span>
+        <button type="button" id="play-pull-target" class="play-pull-card" data-play-pull aria-label="${escapeHtml(v.prompt_en || beforeAlt)}">
+          ${renderDirArrow(arrowDir)}
           <img class="play-pull-img" src="${escapeHtml(resolveTurnAsset(beforeImg, turn))}" alt="${escapeHtml(beforeAlt)}" draggable="false" />
-          ${playState.pullTaps === 1 ? `
-            <div class="play-speech-pill is-calm" role="status">
-              <span class="play-speech-mr mr-serif">क्वॅक!</span>
-              <span class="play-speech-en play-english">Quack!</span>
-            </div>
-          ` : ""}
         </button>
       </div>
     `;
@@ -931,10 +950,6 @@
               </div>
             ` : ""}
           </div>
-          <div class="play-action-progress" aria-hidden="true">
-            <span class="play-action-pdot is-lit is-complete"></span>
-            <span class="play-action-pdot is-lit is-complete"></span>
-          </div>
         </div>
       `;
     }
@@ -943,17 +958,73 @@
       <div class="play-action-stage">
         <button type="button"
           id="play-action-target"
-          class="play-action-card${playState.actionTaps === 1 ? " is-stirring" : ""}${allowSwipe ? " is-swipeable" : ""}"
+          class="play-action-card${allowSwipe ? " is-swipeable" : ""}"
           data-play-action
           aria-label="${escapeHtml(v.prompt_en || beforeAlt)}">
+          ${renderDirArrow(v.arrow_dir)}
           <div class="play-action-img-wrap">
             <img class="play-action-img" src="${escapeHtml(resolveTurnAsset(v.before_img, turn))}" alt="${escapeHtml(beforeAlt)}" draggable="false" />
           </div>
         </button>
-        <div class="play-action-progress" aria-hidden="true">
-          <span class="play-action-pdot${playState.actionTaps >= 1 ? " is-lit is-pulsing" : ""}"></span>
-          <span class="play-action-pdot"></span>
+      </div>
+    `;
+  }
+
+  function renderPlaceScene(turn) {
+    const v = (turn && turn.variant) || {};
+    const targetImg = v.target_img || v.before_img;
+    const targetAlt = v.target_alt || v.before_alt || v.prompt_en || "Target scene";
+    const afterImg = v.after_img || targetImg;
+    const afterAlt = v.after_alt || targetAlt;
+    const objAlt = v.object_alt || v.object_en || v.object_mr || "Item to place";
+
+    if (playState.turnSolved) {
+      return `
+        <div class="play-place-stage is-done">
+          <div class="play-place-target is-done" id="play-place-target">
+            <div class="play-place-target-wrap">
+              <img class="play-place-target-img is-revealed" src="${escapeHtml(resolveTurnAsset(afterImg, turn))}" alt="${escapeHtml(afterAlt)}" draggable="false" />
+            </div>
+            ${v.success_mr ? `
+              <div class="play-speech-pill is-ok" role="status">
+                <span class="play-speech-mr mr-serif">${escapeHtml(v.success_mr)}</span>
+                ${v.success_en ? `<span class="play-speech-en play-english">${escapeHtml(v.success_en)}</span>` : ""}
+              </div>
+            ` : ""}
+          </div>
         </div>
+      `;
+    }
+
+    const sel = Boolean(playState.placeSelected);
+    return `
+      <div class="play-place-stage">
+        <button type="button"
+          id="play-place-target"
+          class="play-place-target${sel ? " is-drop-ready" : ""}"
+          data-play-place-target
+          aria-label="${escapeHtml(targetAlt)}">
+          <div class="play-place-target-wrap">
+            <img class="play-place-target-img" src="${escapeHtml(resolveTurnAsset(targetImg, turn))}" alt="${escapeHtml(targetAlt)}" draggable="false" />
+          </div>
+        </button>
+        <div class="play-place-cue-arrow${sel ? " is-active" : ""}" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </div>
+        <button type="button"
+          id="play-place-object"
+          class="play-place-object${sel ? " is-selected" : ""}"
+          data-play-place-object
+          aria-pressed="${sel ? "true" : "false"}"
+          aria-label="${escapeHtml(objAlt)}">
+          <div class="play-place-object-img-wrap">
+            <img class="play-place-object-img" src="${escapeHtml(resolveTurnAsset(v.object_img, turn))}" alt="${escapeHtml(objAlt)}" draggable="false" />
+          </div>
+          <div class="play-place-object-labels">
+            <span class="play-place-object-mr mr-serif">${escapeHtml(v.object_mr || "")}</span>
+            ${v.object_en ? `<span class="play-place-object-en play-english">${escapeHtml(v.object_en)}</span>` : ""}
+          </div>
+        </button>
       </div>
     `;
   }
@@ -1106,6 +1177,8 @@
         interactiveHtml = renderPullScene(turn);
       } else if (turn.type === "action") {
         interactiveHtml = renderActionScene(turn);
+      } else if (turn.type === "place") {
+        interactiveHtml = renderPlaceScene(turn);
       }
 
       bodyHtml = `
@@ -1165,12 +1238,19 @@
     playState.stageWhisper = null;
 
     if (playState.wakeTaps === 0) {
+      const wakeAgainMr = uiText.wake_again_mr || "परत उठव!";
+      const wakeAgainEn = uiText.wake_again_en || "Wake again!";
       playState.wakeTaps = 1;
       playState.charPills = {
         [charId]: { mr: "हं…", en: "Stirring…", tone: "calm" },
       };
+      playState.stageWhisper = {
+        mr: wakeAgainMr,
+        en: wakeAgainEn,
+      };
       renderStage(false);
       pulseElement(`.play-char-card[data-char-id="${charId}"]`, "is-gentle-wiggle");
+      playClip(uiAudio.wake_again || "play_wake_again", turnAssetOpts);
       return;
     }
 
@@ -1333,6 +1413,30 @@
     });
   }
 
+  function triggerPlaceComplete() {
+    if (playState.turnSolved) return;
+    playState.turnSolved = true;
+    playState.placeSelected = false;
+    playState.stageWhisper = null;
+    renderStage(false);
+
+    const turn = playState.turns[playState.turnIndex];
+    const turnAssetOpts = getTurnAssetOpts(turn);
+    const v = (turn && turn.variant) || {};
+    const solvedIndex = playState.turnIndex;
+    playClip(v.success_audio || "", {
+      ...turnAssetOpts,
+      mutedDelayMs: 1450,
+      onDone: () => {
+        addTimer(() => {
+          if (playState.open && playState.phase === "turn" && playState.turnIndex === solvedIndex) {
+            advanceTurn();
+          }
+        }, 460);
+      },
+    });
+  }
+
   function pulseElement(selector, cls) {
     const stage = document.getElementById("play-stage");
     if (!stage) return;
@@ -1460,56 +1564,78 @@
     });
   }
 
-  function bindPullPointer(stage) {
+  function bindPullPointer(stage, turn) {
     const pullBtn = stage.querySelector("[data-play-pull]");
     if (!pullBtn) return;
+
+    const v = (turn && turn.variant) || {};
+    const arrowDir = v.arrow_dir || "up";
+
+    pullBtn.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        triggerPullRescue();
+      }
+    });
 
     pullBtn.addEventListener("pointerdown", (ev) => {
       if (playState.turnSolved) return;
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
 
       cleanupDrag();
+      const startX = ev.clientX;
       const startY = ev.clientY;
       const pointerId = ev.pointerId;
       let pulled = false;
-      let maxUp = 0;
 
       const onMove = (moveEv) => {
         if (moveEv.pointerId !== pointerId || pulled) return;
+        const dx = moveEv.clientX - startX;
         const dy = moveEv.clientY - startY;
-        if (dy < 0) {
-          maxUp = Math.min(maxUp, dy);
-          const shift = Math.max(-52, dy * 0.65);
-          pullBtn.style.transform = `translateY(${shift}px)`;
-        }
-        if (dy < -36) {
-          pulled = true;
-          pullBtn.style.transform = "";
-          cleanupDrag();
-          triggerPullRescue();
+        const dist = Math.hypot(dx, dy);
+        if (arrowDir === "right") {
+          if (dx > 0) {
+            const shift = Math.min(48, dx * 0.65);
+            pullBtn.style.transform = `translateX(${shift}px)`;
+          }
+          if (dx > 34 || dist > 42) {
+            pulled = true;
+            pullBtn.style.transform = "";
+            cleanupDrag();
+            triggerPullRescue();
+          }
+        } else if (arrowDir === "down") {
+          if (dy > 0) {
+            const shift = Math.min(48, dy * 0.65);
+            pullBtn.style.transform = `translateY(${shift}px)`;
+          }
+          if (dy > 34 || dist > 42) {
+            pulled = true;
+            pullBtn.style.transform = "";
+            cleanupDrag();
+            triggerPullRescue();
+          }
+        } else {
+          if (dy < 0) {
+            const shift = Math.max(-52, dy * 0.65);
+            pullBtn.style.transform = `translateY(${shift}px)`;
+          }
+          if (dy < -34 || dist > 42) {
+            pulled = true;
+            pullBtn.style.transform = "";
+            cleanupDrag();
+            triggerPullRescue();
+          }
         }
       };
 
       const onUp = (upEv) => {
         if (upEv.pointerId !== pointerId) return;
-        const dy = upEv.clientY - startY;
         pullBtn.style.transform = "";
         cleanupDrag();
         if (pulled) return;
-
-        if (dy < -36 || maxUp < -36) {
-          triggerPullRescue();
-          return;
-        }
-
-        // Gentle 2-tap alternative
-        if (playState.pullTaps === 0) {
-          playState.pullTaps = 1;
-          renderStage(false);
-          pulseElement("[data-play-pull]", "is-gentle-wiggle");
-        } else {
-          triggerPullRescue();
-        }
+        // Instant 1-tap or pull completion
+        triggerPullRescue();
       };
 
       const onCancel = (cancelEv) => {
@@ -1536,23 +1662,12 @@
     if (!actionBtn) return;
 
     const v = (turn && turn.variant) || {};
-    const allowSwipe = v.gesture === "swipe_or_tap";
-
-    const handleActionTapStep = () => {
-      if (playState.turnSolved) return;
-      if (playState.actionTaps === 0) {
-        playState.actionTaps = 1;
-        renderStage(false);
-        pulseElement("[data-play-action] .play-action-img", "is-gentle-wiggle");
-      } else {
-        triggerActionComplete();
-      }
-    };
+    const allowSwipe = v.gesture === "swipe_or_tap" || Boolean(v.arrow_dir);
 
     actionBtn.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter" || ev.key === " ") {
         ev.preventDefault();
-        handleActionTapStep();
+        triggerActionComplete();
       }
     });
 
@@ -1566,7 +1681,6 @@
       const pointerId = ev.pointerId;
       const imgEl = actionBtn.querySelector(".play-action-img");
       let completed = false;
-      let maxDist = 0;
 
       const resetImgShift = () => {
         if (imgEl) imgEl.style.transform = "";
@@ -1577,13 +1691,12 @@
         const dx = moveEv.clientX - startX;
         const dy = moveEv.clientY - startY;
         const dist = Math.hypot(dx, dy);
-        maxDist = Math.max(maxDist, dist);
         if (imgEl) {
           const sx = Math.max(-22, Math.min(22, dx * 0.42));
           const sy = Math.max(-22, Math.min(22, dy * 0.42));
           imgEl.style.transform = `translate(${sx}px, ${sy}px)`;
         }
-        if (dist > 36) {
+        if (dist > 34) {
           completed = true;
           resetImgShift();
           cleanupDrag();
@@ -1593,19 +1706,11 @@
 
       const onUp = (upEv) => {
         if (upEv.pointerId !== pointerId) return;
-        const dx = upEv.clientX - startX;
-        const dy = upEv.clientY - startY;
-        const dist = Math.hypot(dx, dy);
         resetImgShift();
         cleanupDrag();
         if (completed) return;
-
-        if (allowSwipe && (dist > 36 || maxDist > 36)) {
-          triggerActionComplete();
-          return;
-        }
-
-        handleActionTapStep();
+        // Instant 1-tap or 1-swipe completion
+        triggerActionComplete();
       };
 
       const onCancel = (cancelEv) => {
@@ -1616,6 +1721,124 @@
 
       playState.dragSession = {
         sourceEl: actionBtn,
+        ghostEl: null,
+        onMove,
+        onUp,
+        onCancel,
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onCancel);
+    });
+  }
+
+  function isPointOverPlaceTarget(stage, clientX, clientY) {
+    const targetEl = stage.querySelector("[data-play-place-target]");
+    if (!targetEl) return false;
+    const r = targetEl.getBoundingClientRect();
+    const pad = 18;
+    return (
+      clientX >= r.left - pad &&
+      clientX <= r.right + pad &&
+      clientY >= r.top - pad &&
+      clientY <= r.bottom + pad
+    );
+  }
+
+  function bindPlacePointer(stage, turn) {
+    const objBtn = stage.querySelector("[data-play-place-object]");
+    const targetBtn = stage.querySelector("[data-play-place-target]");
+    if (!objBtn || !targetBtn) return;
+
+    const v = (turn && turn.variant) || {};
+
+    objBtn.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (playState.turnSolved) return;
+        playState.placeSelected = !playState.placeSelected;
+        renderStage(false);
+      }
+    });
+
+    targetBtn.addEventListener("click", () => {
+      if (playState.turnSolved) return;
+      if (playState.placeSelected) {
+        triggerPlaceComplete();
+      } else {
+        pulseElement("#play-place-object", "is-tray-nudge");
+      }
+    });
+
+    objBtn.addEventListener("pointerdown", (ev) => {
+      if (playState.turnSolved) return;
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+
+      cleanupDrag();
+      const startX = ev.clientX;
+      const startY = ev.clientY;
+      const pointerId = ev.pointerId;
+      let isDragging = false;
+      let ghostEl = null;
+
+      const createGhost = (x, y) => {
+        const g = document.createElement("div");
+        g.className = "play-drag-ghost";
+        g.innerHTML = `
+          <img src="${escapeHtml(resolveTurnAsset(v.object_img, turn))}" alt="" draggable="false" />
+          <span class="mr-serif">${escapeHtml(v.object_mr || "")}</span>
+        `;
+        g.style.left = `${x}px`;
+        g.style.top = `${y}px`;
+        document.body.appendChild(g);
+        return g;
+      };
+
+      const onMove = (moveEv) => {
+        if (moveEv.pointerId !== pointerId) return;
+        const dx = moveEv.clientX - startX;
+        const dy = moveEv.clientY - startY;
+        if (!isDragging && Math.hypot(dx, dy) > 10) {
+          isDragging = true;
+          ghostEl = createGhost(moveEv.clientX, moveEv.clientY);
+          if (playState.dragSession) playState.dragSession.ghostEl = ghostEl;
+          objBtn.classList.add("is-dragging-source");
+          targetBtn.classList.add("is-drop-ready");
+        }
+        if (isDragging && ghostEl) {
+          ghostEl.style.left = `${moveEv.clientX}px`;
+          ghostEl.style.top = `${moveEv.clientY}px`;
+          const over = isPointOverPlaceTarget(stage, moveEv.clientX, moveEv.clientY);
+          targetBtn.classList.toggle("is-drop-hover", over);
+        }
+      };
+
+      const onUp = (upEv) => {
+        if (upEv.pointerId !== pointerId) return;
+        const droppedOnTarget = isDragging && isPointOverPlaceTarget(stage, upEv.clientX, upEv.clientY);
+        const wasDragging = isDragging;
+        cleanupDrag();
+
+        if (wasDragging) {
+          if (droppedOnTarget) {
+            triggerPlaceComplete();
+          }
+          return;
+        }
+
+        // Tap-to-select toggle for tap-object-then-tap-target flow
+        playState.placeSelected = !playState.placeSelected;
+        playState.stageWhisper = null;
+        renderStage(false);
+      };
+
+      const onCancel = (cancelEv) => {
+        if (cancelEv.pointerId !== pointerId) return;
+        cleanupDrag();
+      };
+
+      playState.dragSession = {
+        sourceEl: objBtn,
         ghostEl: null,
         onMove,
         onUp,
@@ -1736,9 +1959,11 @@
           });
         });
       } else if (turn.type === "pull") {
-        bindPullPointer(stage);
+        bindPullPointer(stage, turn);
       } else if (turn.type === "action") {
         bindActionPointer(stage, turn);
+      } else if (turn.type === "place") {
+        bindPlacePointer(stage, turn);
       }
     }
   }
@@ -1817,7 +2042,7 @@
     playState.lessonBookNumber = Number(ctx.lesson.book_number) || 1;
     playState.lessonTitleMr = ctx.lesson.title_mr || "";
     playState.assetBase = ctx.assetBase || ctx.lesson.asset_base || "";
-    playState.appVersion = ctx.appVersion || "3.10.1";
+    playState.appVersion = ctx.appVersion || "3.16.0";
     playState.previousGames = [];
     playState.previousGamesLoaded = false;
     playState.previousGamesPromise = loadPreviousGames(ctx.lesson, ctx.allLessons || []).catch(() => {

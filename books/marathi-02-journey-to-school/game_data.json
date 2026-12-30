@@ -127,7 +127,11 @@
               "id": "phool_maya",
               "item": "phool",
               "target": "maya",
-              "tray": ["phool", "paan", "topli"],
+              "tray": [
+                "phool",
+                "paan",
+                "topli"
+              ],
               "prompt_mr": "मायाला फूल दे.",
               "prompt_phonetic": "Maya-laa phool day.",
               "prompt_en": "Pass the flower to Maya.",
@@ -137,7 +141,11 @@
               "id": "phool_leo",
               "item": "phool",
               "target": "leo",
-              "tray": ["phool", "paan", "topli"],
+              "tray": [
+                "phool",
+                "paan",
+                "topli"
+              ],
               "prompt_mr": "लिओला फूल दे.",
               "prompt_phonetic": "Leo-laa phool day.",
               "prompt_en": "Pass the flower to Leo.",
@@ -147,7 +155,11 @@
               "id": "phool_duck",
               "item": "phool",
               "target": "duck",
-              "tray": ["phool", "paan", "topli"],
+              "tray": [
+                "phool",
+                "paan",
+                "topli"
+              ],
               "prompt_mr": "बदकाला फूल दे.",
               "prompt_phonetic": "bad-kaa-laa phool day.",
               "prompt_en": "Pass the flower to Duck.",
@@ -157,7 +169,11 @@
               "id": "topli_leo",
               "item": "topli",
               "target": "leo",
-              "tray": ["topli", "phool", "cycle"],
+              "tray": [
+                "topli",
+                "phool",
+                "cycle"
+              ],
               "prompt_mr": "लिओला टोपली दे.",
               "prompt_phonetic": "Leo-laa top-lee day.",
               "prompt_en": "Give the basket to Leo.",
@@ -167,7 +183,11 @@
               "id": "topli_maya",
               "item": "topli",
               "target": "maya",
-              "tray": ["topli", "phool", "cycle"],
+              "tray": [
+                "topli",
+                "phool",
+                "cycle"
+              ],
               "prompt_mr": "मायाला टोपली दे.",
               "prompt_phonetic": "Maya-laa top-lee day.",
               "prompt_en": "Give the basket to Maya.",
@@ -189,14 +209,15 @@
               "before_alt": "Duck sitting in bicycle basket",
               "after_left_alt": "Empty bicycle basket",
               "after_right_alt": "Happy Duck",
-              "hint_en": "Pull up or tap gently to help Duck out",
+              "hint_en": "Pull up or tap to help Duck out",
               "success_mr": "क्वॅक, धन्यवाद!",
               "success_en": "Quack, thank you!",
               "success_audio": "play_thanks_duck",
               "prompt_mr": "टोपलीतून बदक बाहेर काढ!",
               "prompt_phonetic": "top-lee-toon ba-dak baa-her kaadh!",
               "prompt_en": "Pull Duck out of the basket!",
-              "audio": "play_pull_basket"
+              "audio": "play_pull_basket",
+              "arrow_dir": "up"
             }
           ]
         }
@@ -220,14 +241,15 @@
               "after_img": "assets/play/char_duck_awake.jpg",
               "before_alt": "Leaf on Duck's eyes",
               "after_alt": "Happy Duck",
-              "hint_en": "Tap twice or swipe gently",
+              "hint_en": "Swipe right or tap to brush leaf off",
               "success_mr": "क्वॅक, धन्यवाद!",
               "success_en": "Quack, thank you!",
               "success_audio": "play_thanks_duck",
               "prompt_mr": "बदकावरचं पान काढ!",
               "prompt_phonetic": "bad-kaa-var-cha paan kaadh!",
               "prompt_en": "Brush the leaf off Duck!",
-              "audio": "play_leaf_duck"
+              "audio": "play_leaf_duck",
+              "arrow_dir": "right"
             }
           ]
         },
@@ -243,7 +265,7 @@
               "after_img": "assets/play/scene_dog_happy.jpg",
               "before_alt": "Friendly little dog",
               "after_alt": "Happy wagging dog",
-              "hint_en": "Tap twice gently to pet",
+              "hint_en": "Tap to pet the little dog",
               "success_mr": "वाह! कुत्रा खुश झाला!",
               "success_en": "Yay! The little dog is happy!",
               "success_audio": "play_dog_ok",
@@ -271,7 +293,11 @@
               "id": "chatri_maya",
               "item": "chatri",
               "target": "maya",
-              "tray": ["chatri", "phool", "cycle"],
+              "tray": [
+                "chatri",
+                "phool",
+                "cycle"
+              ],
               "prompt_mr": "मायाला छत्री दे.",
               "prompt_phonetic": "Maya-laa chhat-ree day.",
               "prompt_en": "Give the umbrella to Maya.",
@@ -281,7 +307,11 @@
               "id": "chatri_leo",
               "item": "chatri",
               "target": "leo",
-              "tray": ["chatri", "phool", "cycle"],
+              "tray": [
+                "chatri",
+                "phool",
+                "cycle"
+              ],
               "prompt_mr": "लिओला छत्री दे.",
               "prompt_phonetic": "Leo-laa chhat-ree day.",
               "prompt_en": "Give the umbrella to Leo.",
@@ -291,7 +321,11 @@
               "id": "paan_maya",
               "item": "paan",
               "target": "maya",
-              "tray": ["paan", "phool", "chatri"],
+              "tray": [
+                "paan",
+                "phool",
+                "chatri"
+              ],
               "prompt_mr": "मायाला पान दे.",
               "prompt_phonetic": "Maya-laa paan day.",
               "prompt_en": "Give the leaf to Maya.",
@@ -301,7 +335,11 @@
               "id": "paan_leo",
               "item": "paan",
               "target": "leo",
-              "tray": ["paan", "phool", "chatri"],
+              "tray": [
+                "paan",
+                "phool",
+                "chatri"
+              ],
               "prompt_mr": "लिओला पान दे.",
               "prompt_phonetic": "Leo-laa paan day.",
               "prompt_en": "Give the leaf to Leo.",
@@ -318,7 +356,11 @@
               "id": "chatri_duck",
               "item": "chatri",
               "target": "duck",
-              "tray": ["chatri", "paan", "topli"],
+              "tray": [
+                "chatri",
+                "paan",
+                "topli"
+              ],
               "prompt_mr": "बदकाला छत्री दे.",
               "prompt_phonetic": "bad-kaa-laa chhat-ree day.",
               "prompt_en": "Give the umbrella to Duck.",
@@ -328,7 +370,11 @@
               "id": "chatri_leo",
               "item": "chatri",
               "target": "leo",
-              "tray": ["chatri", "paan", "topli"],
+              "tray": [
+                "chatri",
+                "paan",
+                "topli"
+              ],
               "prompt_mr": "लिओला छत्री दे.",
               "prompt_phonetic": "Leo-laa chhat-ree day.",
               "prompt_en": "Give the umbrella to Leo.",
@@ -338,7 +384,11 @@
               "id": "chatri_maya",
               "item": "chatri",
               "target": "maya",
-              "tray": ["chatri", "paan", "topli"],
+              "tray": [
+                "chatri",
+                "paan",
+                "topli"
+              ],
               "prompt_mr": "मायाला छत्री दे.",
               "prompt_phonetic": "Maya-laa chhat-ree day.",
               "prompt_en": "Give the umbrella to Maya.",
@@ -348,7 +398,11 @@
               "id": "cycle_leo",
               "item": "cycle",
               "target": "leo",
-              "tray": ["cycle", "topli", "bus"],
+              "tray": [
+                "cycle",
+                "topli",
+                "bus"
+              ],
               "prompt_mr": "लिओला सायकल दे.",
               "prompt_phonetic": "Leo-laa cycle day.",
               "prompt_en": "Give the bicycle to Leo.",
@@ -358,7 +412,11 @@
               "id": "cycle_maya",
               "item": "cycle",
               "target": "maya",
-              "tray": ["cycle", "topli", "bus"],
+              "tray": [
+                "cycle",
+                "topli",
+                "bus"
+              ],
               "prompt_mr": "मायाला सायकल दे.",
               "prompt_phonetic": "Maya-laa cycle day.",
               "prompt_en": "Give the bicycle to Maya.",
@@ -368,7 +426,11 @@
               "id": "paan_duck",
               "item": "paan",
               "target": "duck",
-              "tray": ["paan", "chatri", "phool"],
+              "tray": [
+                "paan",
+                "chatri",
+                "phool"
+              ],
               "prompt_mr": "बदकाला पान दे.",
               "prompt_phonetic": "bad-kaa-laa paan day.",
               "prompt_en": "Give the leaf to Duck.",
@@ -396,7 +458,7 @@
               "after_img": "assets/play/scene_bus_wave.jpg",
               "before_alt": "Yellow school bus",
               "after_alt": "Children waving from the school bus",
-              "hint_en": "Tap twice to wave hello",
+              "hint_en": "Tap to wave hello",
               "success_mr": "टाटा! खूप छान!",
               "success_en": "Bye-bye! Very nice!",
               "success_audio": "play_bus_ok",
@@ -419,14 +481,15 @@
               "after_img": "assets/play/scene_bell_ring.jpg",
               "before_alt": "Brass school bell",
               "after_alt": "Ringing school bell",
-              "hint_en": "Tap twice or pull gently to ring",
+              "hint_en": "Pull down or tap to ring the bell",
               "success_mr": "शाळा आली! चला!",
               "success_en": "School is here! Let's go!",
               "success_audio": "play_bell_ok",
               "prompt_mr": "शाळेची घंटा वाजव!",
               "prompt_phonetic": "shaa-lay-chee ghan-taa vaa-jav!",
               "prompt_en": "Ring the school bell!",
-              "audio": "play_ring_bell"
+              "audio": "play_ring_bell",
+              "arrow_dir": "down"
             }
           ]
         }

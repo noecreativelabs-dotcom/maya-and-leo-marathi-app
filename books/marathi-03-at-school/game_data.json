@@ -127,7 +127,11 @@
               "id": "pustak_maya",
               "item": "pustak",
               "target": "maya",
-              "tray": ["pustak", "pencil", "thokle"],
+              "tray": [
+                "pustak",
+                "pencil",
+                "thokle"
+              ],
               "prompt_mr": "मायाला पुस्तक दे.",
               "prompt_phonetic": "Maya-laa poos-tak day.",
               "prompt_en": "Give the book to Maya.",
@@ -137,7 +141,11 @@
               "id": "pustak_leo",
               "item": "pustak",
               "target": "leo",
-              "tray": ["pustak", "pencil", "thokle"],
+              "tray": [
+                "pustak",
+                "pencil",
+                "thokle"
+              ],
               "prompt_mr": "लिओला पुस्तक दे.",
               "prompt_phonetic": "Leo-laa poos-tak day.",
               "prompt_en": "Give the book to Leo.",
@@ -147,7 +155,11 @@
               "id": "pustak_duck",
               "item": "pustak",
               "target": "duck",
-              "tray": ["pustak", "pencil", "thokle"],
+              "tray": [
+                "pustak",
+                "pencil",
+                "thokle"
+              ],
               "prompt_mr": "बदकाला पुस्तक दे.",
               "prompt_phonetic": "bad-kaa-laa poos-tak day.",
               "prompt_en": "Give the book to Duck.",
@@ -157,7 +169,11 @@
               "id": "pencil_leo",
               "item": "pencil",
               "target": "leo",
-              "tray": ["pencil", "pustak", "daba"],
+              "tray": [
+                "pencil",
+                "pustak",
+                "daba"
+              ],
               "prompt_mr": "लिओला पेन्सिल दे.",
               "prompt_phonetic": "Leo-laa pencil day.",
               "prompt_en": "Give the pencil to Leo.",
@@ -167,7 +183,11 @@
               "id": "pencil_maya",
               "item": "pencil",
               "target": "maya",
-              "tray": ["pencil", "pustak", "daba"],
+              "tray": [
+                "pencil",
+                "pustak",
+                "daba"
+              ],
               "prompt_mr": "मायाला पेन्सिल दे.",
               "prompt_phonetic": "Maya-laa pencil day.",
               "prompt_en": "Give the pencil to Maya.",
@@ -177,7 +197,11 @@
               "id": "pencil_duck",
               "item": "pencil",
               "target": "duck",
-              "tray": ["pencil", "pustak", "daba"],
+              "tray": [
+                "pencil",
+                "pustak",
+                "daba"
+              ],
               "prompt_mr": "बदकाला पेन्सिल दे.",
               "prompt_phonetic": "bad-kaa-laa pencil day.",
               "prompt_en": "Give the pencil to Duck.",
@@ -197,14 +221,15 @@
               "after_img": "assets/play/scene_duck_book_right.jpg",
               "before_alt": "Duck holding a book upside down",
               "after_alt": "Happy Duck holding the book right-side up",
-              "hint_en": "Tap twice or swipe gently to flip",
+              "hint_en": "Swipe or tap to flip the book",
               "success_mr": "क्वॅक, धन्यवाद!",
               "success_en": "Quack, thank you!",
               "success_audio": "play_thanks_duck",
               "prompt_mr": "बदकाचं पुस्तक सरळ कर!",
               "prompt_phonetic": "bad-kaa-cha poos-tak sa-ral kar!",
               "prompt_en": "Turn Duck's book right-side up!",
-              "audio": "play_flip_book"
+              "audio": "play_flip_book",
+              "arrow_dir": "flip"
             }
           ]
         }
@@ -228,14 +253,15 @@
               "after_img": "assets/play/char_duck_awake.jpg",
               "before_alt": "Duck with white chalk dust on its beak",
               "after_alt": "Clean happy Duck",
-              "hint_en": "Tap twice or swipe gently to wipe",
+              "hint_en": "Swipe right or tap to wipe chalk",
               "success_mr": "क्वॅक, धन्यवाद!",
               "success_en": "Quack, thank you!",
               "success_audio": "play_thanks_duck",
               "prompt_mr": "बदकावरचा खडू पुस!",
               "prompt_phonetic": "bad-kaa-var-chaa kha-doo poos!",
               "prompt_en": "Wipe the chalk off Duck!",
-              "audio": "play_wipe_chalk"
+              "audio": "play_wipe_chalk",
+              "arrow_dir": "right"
             }
           ]
         },
@@ -251,7 +277,7 @@
               "after_img": "assets/vocab_cards/card_06_dhol.jpg",
               "before_alt": "Big round wooden classroom drum",
               "after_alt": "Duck joyfully playing the big drum",
-              "hint_en": "Tap twice gently to play",
+              "hint_en": "Tap to play the drum",
               "success_mr": "ढम ढम! मस्त ताल!",
               "success_en": "Dum-dum! Great beat!",
               "success_audio": "play_drum_ok",
@@ -279,7 +305,11 @@
               "id": "thokle_leo",
               "item": "thokle",
               "target": "leo",
-              "tray": ["thokle", "pustak", "daba"],
+              "tray": [
+                "thokle",
+                "pustak",
+                "daba"
+              ],
               "prompt_mr": "लिओला ठोकळे दे.",
               "prompt_phonetic": "Leo-laa thok-lay day.",
               "prompt_en": "Give the blocks to Leo.",
@@ -289,7 +319,11 @@
               "id": "thokle_maya",
               "item": "thokle",
               "target": "maya",
-              "tray": ["thokle", "pustak", "daba"],
+              "tray": [
+                "thokle",
+                "pustak",
+                "daba"
+              ],
               "prompt_mr": "मायाला ठोकळे दे.",
               "prompt_phonetic": "Maya-laa thok-lay day.",
               "prompt_en": "Give the blocks to Maya.",
@@ -299,7 +333,11 @@
               "id": "thokle_duck",
               "item": "thokle",
               "target": "duck",
-              "tray": ["thokle", "pustak", "daba"],
+              "tray": [
+                "thokle",
+                "pustak",
+                "daba"
+              ],
               "prompt_mr": "बदकाला ठोकळे दे.",
               "prompt_phonetic": "bad-kaa-laa thok-lay day.",
               "prompt_en": "Give the blocks to Duck.",
@@ -309,7 +347,11 @@
               "id": "daba_maya",
               "item": "daba",
               "target": "maya",
-              "tray": ["daba", "pencil", "thokle"],
+              "tray": [
+                "daba",
+                "pencil",
+                "thokle"
+              ],
               "prompt_mr": "मायाला डबा दे.",
               "prompt_phonetic": "Maya-laa da-baa day.",
               "prompt_en": "Give the lunchbox to Maya.",
@@ -319,7 +361,11 @@
               "id": "daba_leo",
               "item": "daba",
               "target": "leo",
-              "tray": ["daba", "pencil", "thokle"],
+              "tray": [
+                "daba",
+                "pencil",
+                "thokle"
+              ],
               "prompt_mr": "लिओला डबा दे.",
               "prompt_phonetic": "Leo-laa da-baa day.",
               "prompt_en": "Give the lunchbox to Leo.",
@@ -336,7 +382,11 @@
               "id": "ladu_duck",
               "item": "ladu",
               "target": "duck",
-              "tray": ["ladu", "daba", "pencil"],
+              "tray": [
+                "ladu",
+                "daba",
+                "pencil"
+              ],
               "prompt_mr": "बदकाला लाडू दे.",
               "prompt_phonetic": "bad-kaa-laa laa-doo day.",
               "prompt_en": "Give the ladoo to Duck.",
@@ -346,7 +396,11 @@
               "id": "ladu_maya",
               "item": "ladu",
               "target": "maya",
-              "tray": ["ladu", "daba", "pencil"],
+              "tray": [
+                "ladu",
+                "daba",
+                "pencil"
+              ],
               "prompt_mr": "मायाला लाडू दे.",
               "prompt_phonetic": "Maya-laa laa-doo day.",
               "prompt_en": "Give the ladoo to Maya.",
@@ -356,7 +410,11 @@
               "id": "ladu_leo",
               "item": "ladu",
               "target": "leo",
-              "tray": ["ladu", "daba", "pencil"],
+              "tray": [
+                "ladu",
+                "daba",
+                "pencil"
+              ],
               "prompt_mr": "लिओला लाडू दे.",
               "prompt_phonetic": "Leo-laa laa-doo day.",
               "prompt_en": "Give the ladoo to Leo.",
@@ -366,7 +424,11 @@
               "id": "daba_duck",
               "item": "daba",
               "target": "duck",
-              "tray": ["daba", "ladu", "pustak"],
+              "tray": [
+                "daba",
+                "ladu",
+                "pustak"
+              ],
               "prompt_mr": "बदकाला डबा दे.",
               "prompt_phonetic": "bad-kaa-laa da-baa day.",
               "prompt_en": "Give the lunchbox to Duck.",
@@ -376,7 +438,11 @@
               "id": "daba_maya_snack",
               "item": "daba",
               "target": "maya",
-              "tray": ["daba", "ladu", "pustak"],
+              "tray": [
+                "daba",
+                "ladu",
+                "pustak"
+              ],
               "prompt_mr": "मायाला डबा दे.",
               "prompt_phonetic": "Maya-laa da-baa day.",
               "prompt_en": "Give the lunchbox to Maya.",
@@ -386,7 +452,11 @@
               "id": "daba_leo_snack",
               "item": "daba",
               "target": "leo",
-              "tray": ["daba", "ladu", "pustak"],
+              "tray": [
+                "daba",
+                "ladu",
+                "pustak"
+              ],
               "prompt_mr": "लिओला डबा दे.",
               "prompt_phonetic": "Leo-laa da-baa day.",
               "prompt_en": "Give the lunchbox to Leo.",
@@ -411,7 +481,11 @@
               "id": "tara_maya",
               "item": "tara",
               "target": "maya",
-              "tray": ["tara", "pustak", "ladu"],
+              "tray": [
+                "tara",
+                "pustak",
+                "ladu"
+              ],
               "prompt_mr": "मायाला तारा दे.",
               "prompt_phonetic": "Maya-laa taa-raa day.",
               "prompt_en": "Give the gold star to Maya.",
@@ -421,7 +495,11 @@
               "id": "tara_leo",
               "item": "tara",
               "target": "leo",
-              "tray": ["tara", "pustak", "ladu"],
+              "tray": [
+                "tara",
+                "pustak",
+                "ladu"
+              ],
               "prompt_mr": "लिओला तारा दे.",
               "prompt_phonetic": "Leo-laa taa-raa day.",
               "prompt_en": "Give the gold star to Leo.",
@@ -431,7 +509,11 @@
               "id": "tara_duck",
               "item": "tara",
               "target": "duck",
-              "tray": ["tara", "pustak", "ladu"],
+              "tray": [
+                "tara",
+                "pustak",
+                "ladu"
+              ],
               "prompt_mr": "बदकाला तारा दे.",
               "prompt_phonetic": "bad-kaa-laa taa-raa day.",
               "prompt_en": "Give the gold star to Duck.",
@@ -441,24 +523,26 @@
         },
         {
           "id": "slot_8_duck_star_finale",
-          "type": "action",
+          "type": "place",
           "default_variant": "star_on_duck",
           "variants": [
             {
               "id": "star_on_duck",
-              "gesture": "tap",
               "before_img": "assets/play/scene_duck_waiting_star.jpg",
               "after_img": "assets/vocab_cards/card_10_khush.jpg",
               "before_alt": "Duck waiting happily for a gold star",
               "after_alt": "Proud happy Duck wearing a shiny gold star",
-              "hint_en": "Tap twice gently to stick the star",
+              "hint_en": "Drag the star to Duck, or tap star then Duck",
               "success_mr": "वाह! बदक खूप खूश झालं!",
               "success_en": "Yay! Duck is so happy!",
               "success_audio": "play_star_ok",
               "prompt_mr": "बदकाला सोनेरी तारा लाव!",
               "prompt_phonetic": "bad-kaa-laa so-nay-ree taa-raa laav!",
               "prompt_en": "Put the gold star on Duck!",
-              "audio": "play_star_duck"
+              "audio": "play_star_duck",
+              "object_img": "assets/vocab_cards/card_10_tara.jpg",
+              "object_mr": "तारा",
+              "object_en": "Gold star"
             }
           ]
         }

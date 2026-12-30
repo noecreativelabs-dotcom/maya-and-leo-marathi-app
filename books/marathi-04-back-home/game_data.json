@@ -126,7 +126,11 @@
               "id": "saban_maya",
               "item": "saban",
               "target": "maya",
-              "tray": ["saban", "aamba", "khelni"],
+              "tray": [
+                "saban",
+                "aamba",
+                "khelni"
+              ],
               "prompt_mr": "मायाला साबण दे.",
               "prompt_phonetic": "Maya-laa saa-ban day.",
               "prompt_en": "Give the soap to Maya.",
@@ -136,7 +140,11 @@
               "id": "saban_leo",
               "item": "saban",
               "target": "leo",
-              "tray": ["saban", "aamba", "khelni"],
+              "tray": [
+                "saban",
+                "aamba",
+                "khelni"
+              ],
               "prompt_mr": "लिओला साबण दे.",
               "prompt_phonetic": "Leo-laa saa-ban day.",
               "prompt_en": "Give the soap to Leo.",
@@ -146,7 +154,11 @@
               "id": "saban_duck",
               "item": "saban",
               "target": "duck",
-              "tray": ["saban", "aamba", "khelni"],
+              "tray": [
+                "saban",
+                "aamba",
+                "khelni"
+              ],
               "prompt_mr": "बदकाला साबण दे.",
               "prompt_phonetic": "bad-kaa-laa saa-ban day.",
               "prompt_en": "Give the soap to Duck.",
@@ -156,7 +168,11 @@
               "id": "aamba_maya_ch1",
               "item": "aamba",
               "target": "maya",
-              "tray": ["aamba", "saban", "ushi"],
+              "tray": [
+                "aamba",
+                "saban",
+                "ushi"
+              ],
               "prompt_mr": "मायाला आंबा दे.",
               "prompt_phonetic": "Maya-laa aam-baa day.",
               "prompt_en": "Give the mango to Maya.",
@@ -166,7 +182,11 @@
               "id": "aamba_leo_ch1",
               "item": "aamba",
               "target": "leo",
-              "tray": ["aamba", "saban", "ushi"],
+              "tray": [
+                "aamba",
+                "saban",
+                "ushi"
+              ],
               "prompt_mr": "लिओला आंबा दे.",
               "prompt_phonetic": "Leo-laa aam-baa day.",
               "prompt_en": "Give the mango to Leo.",
@@ -186,14 +206,15 @@
               "after_img": "assets/play/scene_duck_soap_caught.jpg",
               "before_alt": "Duck looking up as slippery pink soap flies upward with bubbles",
               "after_alt": "Happy Duck holding the pink soap safely in both wings",
-              "hint_en": "Tap twice or swipe gently to catch",
+              "hint_en": "Swipe down or tap to catch soap",
               "success_mr": "क्वॅक, धन्यवाद!",
               "success_en": "Quack, thank you!",
               "success_audio": "play_thanks_duck",
               "prompt_mr": "उडालेला साबण पकड!",
               "prompt_phonetic": "oo-daa-lay-laa saa-ban pa-kad!",
               "prompt_en": "Catch the flying soap!",
-              "audio": "play_catch_soap"
+              "audio": "play_catch_soap",
+              "arrow_dir": "down"
             }
           ]
         }
@@ -214,7 +235,11 @@
               "id": "aamba_duck",
               "item": "aamba",
               "target": "duck",
-              "tray": ["aamba", "saban", "khelni"],
+              "tray": [
+                "aamba",
+                "saban",
+                "khelni"
+              ],
               "prompt_mr": "बदकाला आंबा दे.",
               "prompt_phonetic": "bad-kaa-laa aam-baa day.",
               "prompt_en": "Give the mango to Duck.",
@@ -224,7 +249,11 @@
               "id": "aamba_maya",
               "item": "aamba",
               "target": "maya",
-              "tray": ["aamba", "saban", "khelni"],
+              "tray": [
+                "aamba",
+                "saban",
+                "khelni"
+              ],
               "prompt_mr": "मायाला आंबा दे.",
               "prompt_phonetic": "Maya-laa aam-baa day.",
               "prompt_en": "Give the mango to Maya.",
@@ -234,7 +263,11 @@
               "id": "aamba_leo",
               "item": "aamba",
               "target": "leo",
-              "tray": ["aamba", "saban", "khelni"],
+              "tray": [
+                "aamba",
+                "saban",
+                "khelni"
+              ],
               "prompt_mr": "लिओला आंबा दे.",
               "prompt_phonetic": "Leo-laa aam-baa day.",
               "prompt_en": "Give the mango to Leo.",
@@ -244,7 +277,11 @@
               "id": "khelni_maya_ch2",
               "item": "khelni",
               "target": "maya",
-              "tray": ["khelni", "aamba", "ushi"],
+              "tray": [
+                "khelni",
+                "aamba",
+                "ushi"
+              ],
               "prompt_mr": "मायाला खेळणी दे.",
               "prompt_phonetic": "Maya-laa khayl-nee day.",
               "prompt_en": "Give the toys to Maya.",
@@ -254,7 +291,11 @@
               "id": "khelni_leo_ch2",
               "item": "khelni",
               "target": "leo",
-              "tray": ["khelni", "aamba", "ushi"],
+              "tray": [
+                "khelni",
+                "aamba",
+                "ushi"
+              ],
               "prompt_mr": "लिओला खेळणी दे.",
               "prompt_phonetic": "Leo-laa khayl-nee day.",
               "prompt_en": "Give the toys to Leo.",
@@ -271,7 +312,11 @@
               "id": "khelni_leo",
               "item": "khelni",
               "target": "leo",
-              "tray": ["khelni", "ushi", "aamba"],
+              "tray": [
+                "khelni",
+                "ushi",
+                "aamba"
+              ],
               "prompt_mr": "लिओला खेळणी दे.",
               "prompt_phonetic": "Leo-laa khayl-nee day.",
               "prompt_en": "Give the toys to Leo.",
@@ -281,7 +326,11 @@
               "id": "khelni_maya",
               "item": "khelni",
               "target": "maya",
-              "tray": ["khelni", "ushi", "aamba"],
+              "tray": [
+                "khelni",
+                "ushi",
+                "aamba"
+              ],
               "prompt_mr": "मायाला खेळणी दे.",
               "prompt_phonetic": "Maya-laa khayl-nee day.",
               "prompt_en": "Give the toys to Maya.",
@@ -291,7 +340,11 @@
               "id": "khelni_duck",
               "item": "khelni",
               "target": "duck",
-              "tray": ["khelni", "ushi", "aamba"],
+              "tray": [
+                "khelni",
+                "ushi",
+                "aamba"
+              ],
               "prompt_mr": "बदकाला खेळणी दे.",
               "prompt_phonetic": "bad-kaa-laa khayl-nee day.",
               "prompt_en": "Give the toys to Duck.",
@@ -301,7 +354,11 @@
               "id": "ushi_maya_ch2",
               "item": "ushi",
               "target": "maya",
-              "tray": ["ushi", "khelni", "goshta"],
+              "tray": [
+                "ushi",
+                "khelni",
+                "goshta"
+              ],
               "prompt_mr": "मायाला उशी दे.",
               "prompt_phonetic": "Maya-laa oo-shee day.",
               "prompt_en": "Give the pillow to Maya.",
@@ -311,7 +368,11 @@
               "id": "ushi_duck_ch2",
               "item": "ushi",
               "target": "duck",
-              "tray": ["ushi", "khelni", "goshta"],
+              "tray": [
+                "ushi",
+                "khelni",
+                "goshta"
+              ],
               "prompt_mr": "बदकाला उशी दे.",
               "prompt_phonetic": "bad-kaa-laa oo-shee day.",
               "prompt_en": "Give the pillow to Duck.",
@@ -341,14 +402,15 @@
               "before_alt": "Duck hiding behind the curtain with two orange feet peeking out",
               "after_left_alt": "Open parted cream-and-gold window curtain",
               "after_right_alt": "Happy Duck popping out",
-              "hint_en": "Pull up or tap gently to peek behind",
+              "hint_en": "Pull right or tap to open curtain",
               "success_mr": "क्वॅक! मी इथे आहे!",
               "success_en": "Quack! I'm right here!",
               "success_audio": "play_duck_here",
               "prompt_mr": "पडद्यामागून बदकाला बाहेर काढ!",
               "prompt_phonetic": "pad-dyaa-maa-goon bad-kaa-laa baa-hayr kaadh!",
               "prompt_en": "Pull Duck out from behind the curtain!",
-              "audio": "play_pull_curtain"
+              "audio": "play_pull_curtain",
+              "arrow_dir": "right"
             },
             {
               "id": "pull_duck_pillow",
@@ -359,14 +421,15 @@
               "before_alt": "Duck hiding underneath a big fluffy sofa pillow",
               "after_left_alt": "Cozy sage living-room sofa with pillows",
               "after_right_alt": "Happy Duck popping out",
-              "hint_en": "Pull up or tap gently to lift the pillow",
+              "hint_en": "Pull up or tap to lift pillow",
               "success_mr": "क्वॅक! मी इथे आहे!",
               "success_en": "Quack! I'm right here!",
               "success_audio": "play_duck_here",
               "prompt_mr": "उशीखालून बदकाला बाहेर काढ!",
               "prompt_phonetic": "oo-shee-khaa-loon bad-kaa-laa baa-hayr kaadh!",
               "prompt_en": "Pull Duck out from under the pillow!",
-              "audio": "play_pull_pillow"
+              "audio": "play_pull_pillow",
+              "arrow_dir": "up"
             }
           ]
         },
@@ -382,7 +445,7 @@
               "after_img": "assets/vocab_cards/card_08_manjar.jpg",
               "before_alt": "Duck stepping back beside the alert orange garden cat",
               "after_alt": "Maya and Leo gently greeting the calm happy orange cat",
-              "hint_en": "Tap twice gently to say hello",
+              "hint_en": "Tap gently to say hello",
               "success_mr": "म्याऊ! किती गोड!",
               "success_en": "Meow! How sweet!",
               "success_audio": "play_cat_ok",
@@ -410,7 +473,11 @@
               "id": "ushi_maya",
               "item": "ushi",
               "target": "maya",
-              "tray": ["ushi", "goshta", "khelni"],
+              "tray": [
+                "ushi",
+                "goshta",
+                "khelni"
+              ],
               "prompt_mr": "मायाला उशी दे.",
               "prompt_phonetic": "Maya-laa oo-shee day.",
               "prompt_en": "Give the pillow to Maya.",
@@ -420,7 +487,11 @@
               "id": "ushi_leo",
               "item": "ushi",
               "target": "leo",
-              "tray": ["ushi", "goshta", "khelni"],
+              "tray": [
+                "ushi",
+                "goshta",
+                "khelni"
+              ],
               "prompt_mr": "लिओला उशी दे.",
               "prompt_phonetic": "Leo-laa oo-shee day.",
               "prompt_en": "Give the pillow to Leo.",
@@ -430,7 +501,11 @@
               "id": "ushi_duck",
               "item": "ushi",
               "target": "duck",
-              "tray": ["ushi", "goshta", "khelni"],
+              "tray": [
+                "ushi",
+                "goshta",
+                "khelni"
+              ],
               "prompt_mr": "बदकाला उशी दे.",
               "prompt_phonetic": "bad-kaa-laa oo-shee day.",
               "prompt_en": "Give the pillow to Duck.",
@@ -440,7 +515,11 @@
               "id": "goshta_maya",
               "item": "goshta",
               "target": "maya",
-              "tray": ["goshta", "ushi", "aamba"],
+              "tray": [
+                "goshta",
+                "ushi",
+                "aamba"
+              ],
               "prompt_mr": "मायाला गोष्टीचं पुस्तक दे.",
               "prompt_phonetic": "Maya-laa gosh-tee-cha poos-tak day.",
               "prompt_en": "Give the storybook to Maya.",
@@ -450,7 +529,11 @@
               "id": "goshta_leo",
               "item": "goshta",
               "target": "leo",
-              "tray": ["goshta", "ushi", "aamba"],
+              "tray": [
+                "goshta",
+                "ushi",
+                "aamba"
+              ],
               "prompt_mr": "लिओला गोष्टीचं पुस्तक दे.",
               "prompt_phonetic": "Leo-laa gosh-tee-cha poos-tak day.",
               "prompt_en": "Give the storybook to Leo.",
@@ -460,7 +543,11 @@
               "id": "goshta_duck",
               "item": "goshta",
               "target": "duck",
-              "tray": ["goshta", "ushi", "aamba"],
+              "tray": [
+                "goshta",
+                "ushi",
+                "aamba"
+              ],
               "prompt_mr": "बदकाला गोष्टीचं पुस्तक दे.",
               "prompt_phonetic": "bad-kaa-laa gosh-tee-cha poos-tak day.",
               "prompt_en": "Give the storybook to Duck.",
@@ -480,7 +567,7 @@
               "after_img": "assets/play/scene_family_hug_done.jpg",
               "before_alt": "Warm cozy evening living room inside home",
               "after_alt": "Mom, Maya, Leo, and Silly Duck wrapped in a big loving evening hug",
-              "hint_en": "Tap twice gently for a big hug",
+              "hint_en": "Tap for a warm family hug",
               "success_mr": "वाह! किती गोड मिठी!",
               "success_en": "Yay! What a sweet hug!",
               "success_audio": "play_hug_ok",

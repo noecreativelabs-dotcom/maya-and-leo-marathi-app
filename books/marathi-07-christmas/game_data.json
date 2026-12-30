@@ -130,7 +130,11 @@
               "id": "maflar_maya",
               "item": "maflar",
               "target": "maya",
-              "tray": ["maflar", "topi", "gajar"],
+              "tray": [
+                "maflar",
+                "topi",
+                "gajar"
+              ],
               "prompt_mr": "मायाला मफलर दे.",
               "prompt_phonetic": "Maya-laa maf-lar day.",
               "prompt_en": "Give the muffler to Maya.",
@@ -140,7 +144,11 @@
               "id": "maflar_leo",
               "item": "maflar",
               "target": "leo",
-              "tray": ["maflar", "topi", "gajar"],
+              "tray": [
+                "maflar",
+                "topi",
+                "gajar"
+              ],
               "prompt_mr": "लिओला मफलर दे.",
               "prompt_phonetic": "Leo-laa maf-lar day.",
               "prompt_en": "Give the muffler to Leo.",
@@ -150,7 +158,11 @@
               "id": "maflar_duck",
               "item": "maflar",
               "target": "duck",
-              "tray": ["maflar", "topi", "gajar"],
+              "tray": [
+                "maflar",
+                "topi",
+                "gajar"
+              ],
               "prompt_mr": "बदकाला मफलर दे.",
               "prompt_phonetic": "bad-kaa-laa maf-lar day.",
               "prompt_en": "Give the muffler to Duck.",
@@ -160,7 +172,11 @@
               "id": "topi_leo",
               "item": "topi",
               "target": "leo",
-              "tray": ["topi", "maflar", "biskit"],
+              "tray": [
+                "topi",
+                "maflar",
+                "biskit"
+              ],
               "prompt_mr": "लिओला टोपी दे.",
               "prompt_phonetic": "Leo-laa to-pee day.",
               "prompt_en": "Give the winter hat to Leo.",
@@ -170,7 +186,11 @@
               "id": "topi_duck",
               "item": "topi",
               "target": "duck",
-              "tray": ["topi", "maflar", "biskit"],
+              "tray": [
+                "topi",
+                "maflar",
+                "biskit"
+              ],
               "prompt_mr": "बदकाला टोपी दे.",
               "prompt_phonetic": "bad-kaa-laa to-pee day.",
               "prompt_en": "Give the winter hat to Duck.",
@@ -180,40 +200,44 @@
         },
         {
           "id": "slot_2_decorate_tree",
-          "type": "action",
+          "type": "place",
           "default_variant": "decorate_tree",
           "variants": [
             {
               "id": "decorate_tree",
-              "gesture": "tap",
               "before_img": "assets/play/scene_tree_plain.jpg",
               "after_img": "assets/vocab_cards/card_10_san.jpg",
               "before_alt": "Undecorated green evergreen Christmas tree in a burlap base waiting for ornaments",
               "after_alt": "Warm glowing decorated Christmas tree with a golden star on top, ornaments, fairy lights, and paper lanterns",
-              "hint_en": "Tap twice gently to decorate the tree",
+              "hint_en": "Drag ornaments to tree, or tap both",
               "success_mr": "वाह! झाड किती छान सजलं!",
               "success_en": "Yay! The tree looks so pretty!",
               "success_audio": "play_decorate_tree_ok",
               "prompt_mr": "झाड सजव!",
               "prompt_phonetic": "jhaad saj-av!",
               "prompt_en": "Decorate the tree!",
-              "audio": "play_decorate_tree"
+              "audio": "play_decorate_tree",
+              "object_img": "assets/play/item_ornaments.jpg",
+              "object_mr": "सजावट",
+              "object_en": "Ornaments"
             },
             {
               "id": "put_under_tree",
-              "gesture": "tap",
-              "before_img": "assets/vocab_cards/card_04_bhet.jpg",
+              "before_img": "assets/play/scene_tree_plain.jpg",
               "after_img": "assets/vocab_cards/card_05_thevane.jpg",
               "before_alt": "Neatly wrapped forest-green Christmas gift box tied with a cream ribbon bow",
               "after_alt": "Gentle child hands placing the wrapped gift box underneath the green pine tree branch",
-              "hint_en": "Tap twice gently to place the gift under the tree",
+              "hint_en": "Drag gift to tree, or tap both",
               "success_mr": "छान! भेट झाडाखाली ठेवली!",
               "success_en": "Nice! You put the gift under the tree!",
               "success_audio": "play_put_under_tree_ok",
               "prompt_mr": "भेट झाडाखाली ठेव!",
               "prompt_phonetic": "bhayt jhaa-daa-khaa-lee thayv!",
               "prompt_en": "Put the gift under the tree!",
-              "audio": "play_put_under_tree"
+              "audio": "play_put_under_tree",
+              "object_img": "assets/vocab_cards/card_04_bhet.jpg",
+              "object_mr": "भेट",
+              "object_en": "Gift"
             }
           ]
         }
@@ -234,7 +258,11 @@
               "id": "bhet_leo",
               "item": "bhet",
               "target": "leo",
-              "tray": ["bhet", "maflar", "shinge"],
+              "tray": [
+                "bhet",
+                "maflar",
+                "shinge"
+              ],
               "prompt_mr": "लिओला भेट दे.",
               "prompt_phonetic": "Leo-laa bhayt day.",
               "prompt_en": "Give the gift to Leo.",
@@ -244,7 +272,11 @@
               "id": "bhet_maya",
               "item": "bhet",
               "target": "maya",
-              "tray": ["bhet", "maflar", "shinge"],
+              "tray": [
+                "bhet",
+                "maflar",
+                "shinge"
+              ],
               "prompt_mr": "मायाला भेट दे.",
               "prompt_phonetic": "Maya-laa bhayt day.",
               "prompt_en": "Give the gift to Maya.",
@@ -254,7 +286,11 @@
               "id": "bhet_duck",
               "item": "bhet",
               "target": "duck",
-              "tray": ["bhet", "maflar", "shinge"],
+              "tray": [
+                "bhet",
+                "maflar",
+                "shinge"
+              ],
               "prompt_mr": "बदकाला भेट दे.",
               "prompt_phonetic": "bad-kaa-laa bhayt day.",
               "prompt_en": "Give the gift to Duck.",
@@ -264,7 +300,11 @@
               "id": "topi_maya",
               "item": "topi",
               "target": "maya",
-              "tray": ["topi", "bhet", "gajar"],
+              "tray": [
+                "topi",
+                "bhet",
+                "gajar"
+              ],
               "prompt_mr": "मायाला टोपी दे.",
               "prompt_phonetic": "Maya-laa to-pee day.",
               "prompt_en": "Give the winter hat to Maya.",
@@ -274,7 +314,11 @@
               "id": "maflar_leo_ch2",
               "item": "maflar",
               "target": "leo",
-              "tray": ["maflar", "bhet", "biskit"],
+              "tray": [
+                "maflar",
+                "bhet",
+                "biskit"
+              ],
               "prompt_mr": "लिओला मफलर दे.",
               "prompt_phonetic": "Leo-laa maf-lar day.",
               "prompt_en": "Give the muffler to Leo.",
@@ -296,14 +340,15 @@
               "before_alt": "Silly Duck peeking playfully over the rim of an upright brown paper gift bag",
               "after_left_alt": "Empty upright kraft-brown paper gift bag with twisted handles",
               "after_right_alt": "Happy Silly Duck popping out of the gift bag",
-              "hint_en": "Pull up or tap gently to help Duck out",
+              "hint_en": "Pull up or tap to help Duck out",
               "success_mr": "क्वॅक! पिशवीत खूप मजा!",
               "success_en": "Quack! So much fun in the bag!",
               "success_audio": "play_bag_duck_ok",
               "prompt_mr": "पिशवीतून बदकाला बाहेर काढ!",
               "prompt_phonetic": "pish-vee-toon bad-kaa-laa baa-hayr kaadh!",
               "prompt_en": "Pull Duck out of the bag!",
-              "audio": "play_pull_bag"
+              "audio": "play_pull_bag",
+              "arrow_dir": "up"
             }
           ]
         }
@@ -324,7 +369,11 @@
               "id": "shinge_duck",
               "item": "shinge",
               "target": "duck",
-              "tray": ["shinge", "biskit", "bhet"],
+              "tray": [
+                "shinge",
+                "biskit",
+                "bhet"
+              ],
               "prompt_mr": "बदकाला शिंगे दे.",
               "prompt_phonetic": "bad-kaa-laa shin-gay day.",
               "prompt_en": "Give the antlers to Duck.",
@@ -334,7 +383,11 @@
               "id": "shinge_maya",
               "item": "shinge",
               "target": "maya",
-              "tray": ["shinge", "biskit", "bhet"],
+              "tray": [
+                "shinge",
+                "biskit",
+                "bhet"
+              ],
               "prompt_mr": "मायाला शिंगे दे.",
               "prompt_phonetic": "Maya-laa shin-gay day.",
               "prompt_en": "Give the antlers to Maya.",
@@ -344,7 +397,11 @@
               "id": "shinge_leo",
               "item": "shinge",
               "target": "leo",
-              "tray": ["shinge", "biskit", "bhet"],
+              "tray": [
+                "shinge",
+                "biskit",
+                "bhet"
+              ],
               "prompt_mr": "लिओला शिंगे दे.",
               "prompt_phonetic": "Leo-laa shin-gay day.",
               "prompt_en": "Give the antlers to Leo.",
@@ -354,7 +411,11 @@
               "id": "gajar_duck",
               "item": "gajar",
               "target": "duck",
-              "tray": ["gajar", "biskit", "shinge"],
+              "tray": [
+                "gajar",
+                "biskit",
+                "shinge"
+              ],
               "prompt_mr": "बदकाला गाजर दे.",
               "prompt_phonetic": "bad-kaa-laa gaa-jar day.",
               "prompt_en": "Give the carrot to Duck.",
@@ -364,7 +425,11 @@
               "id": "biskit_maya_ch3",
               "item": "biskit",
               "target": "maya",
-              "tray": ["biskit", "shinge", "topi"],
+              "tray": [
+                "biskit",
+                "shinge",
+                "topi"
+              ],
               "prompt_mr": "मायाला बिस्कीट दे.",
               "prompt_phonetic": "Maya-laa bis-keet day.",
               "prompt_en": "Give the cookie to Maya.",
@@ -384,7 +449,7 @@
               "after_img": "assets/play/scene_duck_photo.jpg",
               "before_alt": "Vintage charcoal camera resting next to a blank instant photo print",
               "after_alt": "Developed instant photo showing Silly Duck proudly wearing brown reindeer antlers and a tiny red nose",
-              "hint_en": "Tap twice gently to snap the photo",
+              "hint_en": "Tap to take Duck's photo",
               "success_mr": "वाह! बदकाचा मस्त फोटो!",
               "success_en": "Yay! What a great photo of Duck!",
               "success_audio": "play_take_photo_ok",
@@ -395,19 +460,22 @@
             },
             {
               "id": "set_santa_treat",
-              "gesture": "tap",
-              "before_img": "assets/vocab_cards/card_07_biskit.jpg",
+              "before_img": "assets/play/scene_empty_plate.jpg",
               "after_img": "assets/play/scene_duck_carrot.jpg",
               "before_alt": "Warm golden chocolate-chip cookie waiting on a small ceramic plate",
               "after_alt": "Silly Duck sitting happily beside the cookie plate and milk glass while nibbling the bright orange carrot",
-              "hint_en": "Tap twice gently to set out treats",
+              "hint_en": "Drag biscuit to plate, or tap both",
               "success_mr": "अरे! बदक गाजर खातंय!",
               "success_en": "Oh! Duck is eating the carrot!",
               "success_audio": "play_set_treat_ok",
               "prompt_mr": "सांतासाठी बिस्कीट ठेव!",
               "prompt_phonetic": "saan-taa-saa-thee bis-keet thayv!",
               "prompt_en": "Set out a cookie for Santa!",
-              "audio": "play_set_treat"
+              "audio": "play_set_treat",
+              "type": "place",
+              "object_img": "assets/vocab_cards/card_07_biskit.jpg",
+              "object_mr": "बिस्कीट",
+              "object_en": "Biscuit"
             }
           ]
         }
@@ -428,7 +496,11 @@
               "id": "biskit_maya",
               "item": "biskit",
               "target": "maya",
-              "tray": ["biskit", "gajar", "topi"],
+              "tray": [
+                "biskit",
+                "gajar",
+                "topi"
+              ],
               "prompt_mr": "मायाला बिस्कीट दे.",
               "prompt_phonetic": "Maya-laa bis-keet day.",
               "prompt_en": "Give the cookie to Maya.",
@@ -438,7 +510,11 @@
               "id": "biskit_leo",
               "item": "biskit",
               "target": "leo",
-              "tray": ["biskit", "gajar", "topi"],
+              "tray": [
+                "biskit",
+                "gajar",
+                "topi"
+              ],
               "prompt_mr": "लिओला बिस्कीट दे.",
               "prompt_phonetic": "Leo-laa bis-keet day.",
               "prompt_en": "Give the cookie to Leo.",
@@ -448,7 +524,11 @@
               "id": "biskit_duck",
               "item": "biskit",
               "target": "duck",
-              "tray": ["biskit", "gajar", "topi"],
+              "tray": [
+                "biskit",
+                "gajar",
+                "topi"
+              ],
               "prompt_mr": "बदकाला बिस्कीट दे.",
               "prompt_phonetic": "bad-kaa-laa bis-keet day.",
               "prompt_en": "Give the cookie to Duck.",
@@ -458,7 +538,11 @@
               "id": "gajar_leo",
               "item": "gajar",
               "target": "leo",
-              "tray": ["gajar", "biskit", "bhet"],
+              "tray": [
+                "gajar",
+                "biskit",
+                "bhet"
+              ],
               "prompt_mr": "लिओला गाजर दे.",
               "prompt_phonetic": "Leo-laa gaa-jar day.",
               "prompt_en": "Give the carrot to Leo.",
@@ -468,7 +552,11 @@
               "id": "gajar_maya",
               "item": "gajar",
               "target": "maya",
-              "tray": ["gajar", "biskit", "bhet"],
+              "tray": [
+                "gajar",
+                "biskit",
+                "bhet"
+              ],
               "prompt_mr": "मायाला गाजर दे.",
               "prompt_phonetic": "Maya-laa gaa-jar day.",
               "prompt_en": "Give the carrot to Maya.",
@@ -488,14 +576,15 @@
               "after_img": "assets/play/scene_duck_box_muffler.jpg",
               "before_alt": "Child hands gently lifting the ribboned lid off a colorful Christmas gift box",
               "after_alt": "Silly Duck sitting happily inside the open brown cardboard box wearing a cozy miniature red knitted muffler",
-              "hint_en": "Swipe or tap twice gently to open the gift",
+              "hint_en": "Pull up or tap to open gift",
               "success_mr": "क्वॅक! छोटा लाल मफलर! धन्यवाद!",
               "success_en": "Quack! A little red muffler! Thank you!",
               "success_audio": "play_open_gift_ok",
               "prompt_mr": "ख्रिसमसची भेट उघड!",
               "prompt_phonetic": "khris-mas-chee bhayt ugh-ad!",
               "prompt_en": "Open the Christmas gift!",
-              "audio": "play_open_gift"
+              "audio": "play_open_gift",
+              "arrow_dir": "up"
             },
             {
               "id": "celebrate_san",
@@ -504,7 +593,7 @@
               "after_img": "assets/vocab_cards/card_10_majaa.jpg",
               "before_alt": "Warm glowing decorated Christmas tree with fairy lights and paper lanterns",
               "after_alt": "Two joyful children celebrating happily amid soft golden sparkles",
-              "hint_en": "Tap twice gently to celebrate Christmas",
+              "hint_en": "Tap to celebrate Christmas",
               "success_mr": "वाह! ख्रिसमसला खूप मजा आली!",
               "success_en": "Yay! Christmas was so much fun!",
               "success_audio": "play_celebrate_san_ok",

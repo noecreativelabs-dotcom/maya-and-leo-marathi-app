@@ -7337,12 +7337,12 @@ body.hide-english .play-english {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 0 8px;
+  padding: 18px 20px 18px;
 }
 
 .play-pull-card {
   position: relative;
-  width: min(280px, 78vw);
+  width: min(272px, 74vw);
   aspect-ratio: 1 / 1;
   border-radius: 20px;
   border: 2px solid rgba(196, 114, 72, 0.5);
@@ -7439,20 +7439,64 @@ body.hide-english .play-english {
   border-radius: 12px;
 }
 
-/* Reusable Action Turn Stage (tap / swipe-or-tap prop interaction) */
+/* Directional Watercolor Arrow Badge (Pull & Swipe/Flip Action Turns) */
+.play-dir-arrow {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  border: 2px solid #C47248;
+  color: #A4512B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(45, 37, 32, 0.14), 0 0 0 3px rgba(250, 245, 235, 0.85);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.play-dir-arrow.is-dir-up {
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: playDirUp 2.2s ease-in-out infinite;
+}
+
+.play-dir-arrow.is-dir-right {
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: playDirRight 2.2s ease-in-out infinite;
+}
+
+.play-dir-arrow.is-dir-down {
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: playDirDown 2.2s ease-in-out infinite;
+}
+
+.play-dir-arrow.is-dir-flip {
+  top: -13px;
+  right: -13px;
+  animation: playDirFlip 2.8s ease-in-out infinite;
+}
+
+/* Reusable Action Turn Stage (instant 1-tap or 1-swipe prop interaction) */
 .play-action-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 10px 0 8px;
+  padding: 18px 20px 18px;
 }
 
 .play-action-card {
   position: relative;
   display: block;
-  width: min(280px, 78vw);
+  width: min(272px, 74vw);
   aspect-ratio: 1 / 1;
   border-radius: 20px;
   border: 2px solid rgba(200, 146, 50, 0.48);
@@ -7472,12 +7516,6 @@ body.hide-english .play-english {
 
 .play-action-card:hover {
   border-color: #C47248;
-}
-
-.play-action-card.is-stirring {
-  border-color: #C47248;
-  background: #FFF9EE;
-  box-shadow: 0 0 0 4px rgba(200, 146, 50, 0.2), var(--shadow-soft);
 }
 
 .play-action-card.is-done {
@@ -7509,35 +7547,157 @@ body.hide-english .play-english {
   animation: playActionReveal 360ms var(--ease-calm);
 }
 
-.play-action-progress {
-  display: inline-flex;
+/* Reusable Place Turn Stage (Move Object -> Target Scene) */
+.play-place-stage {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 14px;
+  padding: 6px 8px 6px;
 }
 
-.play-action-pdot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(108, 94, 83, 0.22);
-  border: 1.5px solid rgba(200, 146, 50, 0.35);
-  transition: background 220ms var(--ease-calm), border-color 220ms var(--ease-calm), transform 220ms var(--ease-calm);
+.play-place-target {
+  position: relative;
+  display: block;
+  width: min(232px, 64vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  border: 2px solid rgba(200, 146, 50, 0.48);
+  background: #FFFDF8;
+  padding: 9px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: var(--shadow-soft);
+  transition: transform 200ms var(--ease-calm), border-color 200ms var(--ease-calm), box-shadow 200ms var(--ease-calm), background 200ms var(--ease-calm);
 }
 
-.play-action-pdot.is-lit {
-  background: #D49B35;
-  border-color: #B97E1F;
+.play-place-target.is-drop-ready {
+  border-color: rgba(196, 114, 72, 0.72);
+  box-shadow: 0 0 0 4px rgba(196, 114, 72, 0.16), var(--shadow-soft);
 }
 
-.play-action-pdot.is-pulsing {
-  animation: playActionDotPulse 1.5s ease-in-out infinite;
+.play-place-target.is-drop-hover {
+  transform: scale(1.025);
+  border-color: var(--green);
+  background: var(--green-tint);
+  box-shadow: 0 0 0 5px rgba(47, 99, 71, 0.24);
 }
 
-.play-action-pdot.is-complete {
-  background: var(--green);
-  border-color: var(--green-deep);
+.play-place-target.is-done {
+  cursor: default;
+  width: min(264px, 72vw);
+  border-color: #D49B35;
+  background: #FFFBF0;
+  box-shadow: 0 0 0 5px rgba(212, 162, 66, 0.28), 0 10px 24px rgba(196, 134, 42, 0.22);
+}
+
+.play-place-target-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FAF5EB;
+}
+
+.play-place-target-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.play-place-target-img.is-revealed {
+  animation: playActionReveal 360ms var(--ease-calm);
+}
+
+.play-place-cue-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 22px;
+  color: #B45E34;
+  opacity: 0.85;
+  animation: playPlaceArrowUp 2.2s ease-in-out infinite;
+}
+
+.play-place-cue-arrow.is-active {
+  color: var(--green-deep);
+  opacity: 1;
+}
+
+.play-place-object {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 16px 7px 8px;
+  border-radius: 16px;
+  border: 2px solid rgba(196, 114, 72, 0.5);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms var(--ease-calm), border-color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm), opacity 180ms var(--ease-calm), background 180ms var(--ease-calm);
+}
+
+.play-place-object:hover {
+  transform: translateY(-2px);
+  border-color: #C47248;
+}
+
+.play-place-object.is-selected {
+  transform: translateY(-4px);
+  border-color: #C47248;
+  background: #FFF7EE;
+  box-shadow: 0 8px 18px rgba(196, 114, 72, 0.22), 0 0 0 3px rgba(196, 114, 72, 0.2);
+}
+
+.play-place-object.is-dragging-source {
+  opacity: 0.35;
+}
+
+.play-place-object-img-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #FAF5EB;
+  flex-shrink: 0;
+}
+
+.play-place-object-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.play-place-object-labels {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.22;
+}
+
+.play-place-object-mr {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.play-place-object-en {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 2px;
 }
 
 /* Gift Parcel Unwrap Screen */
@@ -7840,9 +8000,29 @@ body.hide-english .play-english {
   100% { opacity: 1; transform: scale(1); }
 }
 
-@keyframes playActionDotPulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 146, 50, 0.38); }
-  50% { transform: scale(1.18); box-shadow: 0 0 0 5px rgba(200, 146, 50, 0); }
+@keyframes playDirUp {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -4px); }
+}
+
+@keyframes playDirRight {
+  0%, 100% { transform: translate(0, -50%); }
+  50% { transform: translate(4px, -50%); }
+}
+
+@keyframes playDirDown {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 4px); }
+}
+
+@keyframes playDirFlip {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(24deg); }
+}
+
+@keyframes playPlaceArrowUp {
+  0%, 100% { transform: translateY(2px); opacity: 0.72; }
+  50% { transform: translateY(-3px); opacity: 1; }
 }
 
 .is-gentle-wiggle {
@@ -7986,11 +8166,19 @@ body.hide-english .play-english {
   .play-tray-sub .play-tray-dot {
     display: none;
   }
+  .play-dir-arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .play-dir-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
   .play-pull-stage {
-    padding: 16px 0 8px;
+    padding: 16px 18px 14px;
   }
   .play-pull-card {
-    width: min(230px, 68vw);
+    width: min(228px, 66vw);
   }
   .play-pull-bag-open {
     width: 110px;
@@ -7999,11 +8187,41 @@ body.hide-english .play-english {
     width: 150px;
   }
   .play-action-stage {
-    padding: 12px 0 8px;
+    padding: 16px 18px 14px;
     gap: 8px;
   }
   .play-action-card {
-    width: min(230px, 68vw);
+    width: min(228px, 66vw);
+  }
+  .play-place-stage {
+    gap: 5px;
+    padding: 4px 4px 4px;
+  }
+  .play-place-target {
+    width: min(192px, 54vw);
+    padding: 7px;
+  }
+  .play-place-target.is-done {
+    width: min(224px, 64vw);
+  }
+  .play-place-cue-arrow {
+    height: 18px;
+  }
+  .play-place-object {
+    padding: 6px 13px 6px 7px;
+    gap: 9px;
+    border-radius: 14px;
+  }
+  .play-place-object-img-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+  }
+  .play-place-object-mr {
+    font-size: 0.94rem;
+  }
+  .play-place-object-en {
+    font-size: 0.72rem;
   }
   .play-shelf-grid {
     gap: 7px;
