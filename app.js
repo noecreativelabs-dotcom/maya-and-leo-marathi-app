@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.10.0"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.10.1"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -1512,6 +1512,7 @@
     setView("play");
     window.MayaLeoPlay.open({
       lesson,
+      allLessons: (state.lessonsRegistry && state.lessonsRegistry.lessons) || [],
       assetBase: state.assetBase,
       appVersion: APP_ASSET_VER,
       isSoundOn: () => state.voiceOn,

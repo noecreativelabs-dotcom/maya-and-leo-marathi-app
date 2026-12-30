@@ -15,10 +15,16 @@
     open: false,
     ctx: null,
     lessonId: null,
+    lessonBookNumber: 1,
+    lessonTitleMr: "",
     assetBase: "",
-    appVersion: "3.10.0",
+    appVersion: "3.10.1",
     dataCache: {},
     data: null,
+    previousGames: [],
+    previousGamesLoaded: false,
+    previousGamesPromise: null,
+    reviewSeenKeys: new Set(),
     roundNum: 1,
     prevRoundVariants: {},
     turns: [],
@@ -54,18 +60,42 @@
     return `${url}${sep}v=${playState.appVersion}`;
   }
 
-  function resolveAsset(relPath) {
+  function resolveAsset(relPath, assetBaseOverride, bookIdOverride) {
     if (!relPath) return "";
+    const bid = bookIdOverride || playState.lessonId;
+    const base = assetBaseOverride != null ? assetBaseOverride : playState.assetBase;
     const bundle = window.__STANDALONE_BUNDLE__;
     if (bundle && bundle.assets) {
-      if (playState.lessonId && bundle.assets[`${playState.lessonId}::${relPath}`]) {
-        return bundle.assets[`${playState.lessonId}::${relPath}`];
+      if (bid && bundle.assets[`${bid}::${relPath}`]) {
+        return bundle.assets[`${bid}::${relPath}`];
+      }
+      if (!bookIdOverride && bundle.assets[relPath]) {
+        return bundle.assets[relPath];
       }
       if (bundle.assets[relPath]) {
         return bundle.assets[relPath];
       }
     }
-    return withVer(playState.assetBase + relPath);
+    return withVer(base + relPath);
+  }
+
+  function getTurnData(turn) {
+    return (turn && turn.sourceData) || playState.data || {};
+  }
+
+  function getTurnAssetOpts(turn) {
+    return {
+      sourceAssetBase: turn && turn.sourceAssetBase != null ? turn.sourceAssetBase : playState.assetBase,
+      sourceBookId: (turn && turn.sourceBookId) || playState.lessonId,
+    };
+  }
+
+  function resolveTurnAsset(relPath, turn) {
+    return resolveAsset(
+      relPath,
+      turn && turn.sourceAssetBase != null ? turn.sourceAssetBase : undefined,
+      (turn && turn.sourceBookId) || undefined
+    );
   }
 
   function getActiveProfileId() {
@@ -160,6 +190,8 @@
     const onDone = typeof options.onDone === "function" ? options.onDone : null;
     const triggerEl = options.triggerEl || null;
     const mutedDelayMs = typeof options.mutedDelayMs === "number" ? options.mutedDelayMs : 0;
+    const sourceAssetBase = options.sourceAssetBase != null ? options.sourceAssetBase : undefined;
+    const sourceBookId = options.sourceBookId || undefined;
 
     stopAudio();
     if (playState.ctx && typeof playState.ctx.stopMainAudio === "function") {
@@ -181,7 +213,7 @@
       return false;
     }
 
-    const src = resolveAsset(`assets/audio/${audioSlug}.mp3`);
+    const src = resolveAsset(`assets/audio/${audioSlug}.mp3`, sourceAssetBase, sourceBookId);
     const audio = new Audio(src);
     audio._cancelled = false;
     playState.activeAudio = audio;
@@ -248,7 +280,35 @@
     return data.shelf_title_mr || ui.shelf_title_mr || "सकाळचे शेल्फ";
   }
 
-  function selectRoundTurns(data, roundNum, prevRoundVariants) {
+  function pickReviewReplaceIndices(turnCount, reviewCount) {
+    if (reviewCount <= 0 || turnCount <= 1) return [];
+    if (turnCount >= 8 && reviewCount === 3) {
+      const spreads = [
+        [1, 3, 5],
+        [1, 3, 6],
+        [1, 4, 6],
+        [2, 4, 6],
+      ];
+      return spreads[Math.floor(Math.random() * spreads.length)].slice();
+    }
+    const candidates = [];
+    const start = turnCount >= 4 ? 1 : 0;
+    const end = turnCount - 2; // always preserve final slot (Slot 8 finale)
+    for (let i = start; i <= end; i += 1) candidates.push(i);
+    return shuffleCopy(candidates).slice(0, reviewCount).sort((a, b) => a - b);
+  }
+
+  function selectRoundTurns(data, roundNum, prevRoundVariants, mixOpts) {
+    const opts = mixOpts || {};
+    const currentMeta = opts.currentMeta || {
+      bookId: playState.lessonId || (data && data.book_id) || "",
+      bookNumber: Number(playState.lessonBookNumber) || 1,
+      titleMr: playState.lessonTitleMr || (data && data.title_mr) || "",
+      assetBase: playState.assetBase || "",
+    };
+    const previousGames = Array.isArray(opts.previousGames) ? opts.previousGames : [];
+    const reviewSeenKeys = opts.reviewSeenKeys instanceof Set ? opts.reviewSeenKeys : null;
+
     const turns = [];
     const nextPrev = {};
     const prevMap = prevRoundVariants || {};
@@ -298,9 +358,140 @@
           type: slot.type,
           variant: chosen,
           trayOrder: slot.type === "give" ? shuffleCopy((chosen && chosen.tray) || []) : [],
+          sourceBookId: currentMeta.bookId,
+          sourceBookNumber: currentMeta.bookNumber,
+          sourceTitleMr: currentMeta.titleMr,
+          sourceAssetBase: currentMeta.assetBase,
+          sourceData: data,
+          isReviewTurn: false,
         });
       });
     });
+
+    // Round 2+: mix up to 3 non-repeating surprise review turns from earlier books
+    if (roundNum >= 2 && previousGames.length > 0 && turns.length >= 2) {
+      const reviewPool = [];
+      previousGames.forEach((pg) => {
+        if (!pg || !pg.data || !Array.isArray(pg.data.chapters)) return;
+        pg.data.chapters.forEach((chapter) => {
+          (chapter.slots || []).forEach((slot) => {
+            (slot.variants || []).forEach((variant) => {
+              reviewPool.push({
+                key: `${pg.bookId}::${slot.id}::${variant.id}`,
+                slotKey: `${pg.bookId}::${slot.id}`,
+                chapter,
+                slot,
+                type: slot.type,
+                variant,
+                sourceBookId: pg.bookId,
+                sourceBookNumber: pg.bookNumber,
+                sourceTitleMr: pg.titleMr,
+                sourceAssetBase: pg.assetBase,
+                sourceData: pg.data,
+              });
+            });
+          });
+        });
+      });
+
+      const maxEligibleSlots = Math.max(0, turns.length >= 4 ? turns.length - 2 : turns.length - 1);
+      const targetReviewCount = Math.min(3, reviewPool.length, maxEligibleSlots);
+      const replaceIndices = pickReviewReplaceIndices(turns.length, targetReviewCount);
+
+      if (replaceIndices.length > 0) {
+        const replaceSet = new Set(replaceIndices);
+        const activeVariantIds = new Set();
+        const activeGiveKeys = new Set();
+        turns.forEach((t, idx) => {
+          if (replaceSet.has(idx)) return;
+          if (t.variant && t.variant.id) activeVariantIds.add(t.variant.id);
+          const gk = giveKeyOf(t.type, t.variant);
+          if (gk) activeGiveKeys.add(gk);
+        });
+
+        const seen = reviewSeenKeys || new Set();
+        const picked = [];
+        const pickedKeys = new Set();
+        const usedReviewSlots = new Set();
+
+        const canPick = (cand, preferDistinctSlots) => {
+          if (!cand || !cand.variant) return false;
+          if (pickedKeys.has(cand.key)) return false;
+          if (activeVariantIds.has(cand.variant.id)) return false;
+          const gk = giveKeyOf(cand.type, cand.variant);
+          if (gk && activeGiveKeys.has(gk)) return false;
+          if (preferDistinctSlots && usedReviewSlots.has(cand.slotKey)) return false;
+          return true;
+        };
+
+        const commitPick = (cand) => {
+          picked.push(cand);
+          pickedKeys.add(cand.key);
+          usedReviewSlots.add(cand.slotKey);
+          if (cand.variant && cand.variant.id) activeVariantIds.add(cand.variant.id);
+          const gk = giveKeyOf(cand.type, cand.variant);
+          if (gk) activeGiveKeys.add(gk);
+          seen.add(cand.key);
+        };
+
+        const drawFrom = (candidates, preferDistinctSlots) => {
+          for (let i = 0; i < candidates.length && picked.length < replaceIndices.length; i += 1) {
+            if (canPick(candidates[i], preferDistinctSlots)) {
+              commitPick(candidates[i]);
+            }
+          }
+        };
+
+        let unseen = reviewPool.filter((c) => !seen.has(c.key));
+        if (unseen.length === 0) {
+          reviewPool.forEach((c) => seen.delete(c.key));
+          unseen = reviewPool.slice();
+        }
+        const shuffledUnseen = shuffleCopy(unseen);
+        drawFrom(shuffledUnseen, true);
+        if (picked.length < replaceIndices.length) {
+          drawFrom(shuffledUnseen, false);
+        }
+
+        // If fewer unseen remained than needed, reset deck (keeping already-picked keys marked seen)
+        if (picked.length < replaceIndices.length) {
+          reviewPool.forEach((c) => {
+            if (!pickedKeys.has(c.key)) seen.delete(c.key);
+          });
+          const refreshed = shuffleCopy(reviewPool);
+          drawFrom(refreshed, true);
+          if (picked.length < replaceIndices.length) {
+            drawFrom(refreshed, false);
+          }
+        }
+
+        picked.forEach((cand, i) => {
+          const replaceIdx = replaceIndices[i];
+          const replacedTurn = turns[replaceIdx];
+          if (replacedTurn && replacedTurn.slot) {
+            if (prevMap[replacedTurn.slot.id]) {
+              nextPrev[replacedTurn.slot.id] = prevMap[replacedTurn.slot.id];
+            } else {
+              delete nextPrev[replacedTurn.slot.id];
+            }
+          }
+          turns[replaceIdx] = {
+            chapter: cand.chapter,
+            slot: cand.slot,
+            type: cand.type,
+            variant: cand.variant,
+            trayOrder: cand.type === "give" ? shuffleCopy((cand.variant && cand.variant.tray) || []) : [],
+            sourceBookId: cand.sourceBookId,
+            sourceBookNumber: cand.sourceBookNumber,
+            sourceTitleMr: cand.sourceTitleMr,
+            sourceAssetBase: cand.sourceAssetBase,
+            sourceData: cand.sourceData,
+            isReviewTurn: true,
+          };
+        });
+      }
+    }
+
     return { turns, nextPrev };
   }
 
@@ -308,14 +499,25 @@
     const { turns, nextPrev } = selectRoundTurns(
       playState.data,
       playState.roundNum,
-      playState.prevRoundVariants
+      playState.prevRoundVariants,
+      {
+        currentMeta: {
+          bookId: playState.lessonId || (playState.data && playState.data.book_id) || "",
+          bookNumber: Number(playState.lessonBookNumber) || 1,
+          titleMr: playState.lessonTitleMr || (playState.data && playState.data.title_mr) || "",
+          assetBase: playState.assetBase || "",
+        },
+        previousGames: playState.previousGames,
+        reviewSeenKeys: playState.reviewSeenKeys,
+      }
     );
     playState.prevRoundVariants = nextPrev;
     playState.turns = turns;
   }
 
-  function getCharacterById(charId) {
-    const chars = (playState.data && playState.data.characters) || [];
+  function getCharacterById(charId, dataOverride) {
+    const data = dataOverride || playState.data;
+    const chars = (data && data.characters) || [];
     return chars.find((c) => c.id === charId) || null;
   }
 
@@ -463,10 +665,14 @@
     const turn = playState.turns[playState.turnIndex];
     const isShelfPeek = playState.phase === "shelf-peek";
     const isGift = playState.phase === "gift-parcel" || playState.phase === "gift-shelf";
+    const isReview = Boolean(turn && turn.isReviewTurn && !isGift && !isShelfPeek);
 
     let chapterMr = (playState.data && playState.data.title_mr) || "सकाळची मदत!";
     let chapterEn = (playState.data && playState.data.title_en) || "Morning Helper";
-    if (turn && !isGift && !isShelfPeek) {
+    if (isReview) {
+      chapterMr = "आठवण!";
+      chapterEn = (turn.chapter && turn.chapter.title_en) || "Remember!";
+    } else if (turn && !isGift && !isShelfPeek) {
       chapterMr = turn.chapter.title_mr;
       chapterEn = turn.chapter.title_en;
     } else if (isGift) {
@@ -494,7 +700,8 @@
 
     return `
       <div class="play-top-bar">
-        <div class="play-chapter-pill">
+        <div class="play-chapter-pill${isReview ? " is-review" : ""}"${isReview ? ` data-review-book="${escapeHtml(turn.sourceBookNumber)}"` : ""}>
+          ${isReview ? `<span class="play-review-book">Book ${escapeHtml(turn.sourceBookNumber)}</span><span class="play-review-sep" aria-hidden="true">&middot;</span>` : ""}
           <span class="play-chapter-mr mr-serif">${escapeHtml(chapterMr)}</span>
           <span class="play-chapter-sep play-english" aria-hidden="true">&middot;</span>
           <span class="play-chapter-en play-english">${escapeHtml(chapterEn)}</span>
@@ -577,6 +784,7 @@
   }
 
   function renderCharacterCard(ch, turn) {
+    const turnData = getTurnData(turn);
     const isWake = turn.type === "wake";
     const isTarget = ch.id === turn.variant.target;
     const isSleeping = isWake && isTarget && !playState.turnSolved;
@@ -590,15 +798,15 @@
     if (turn.type === "give" && playState.selectedItemId && !playState.turnSolved) classes.push("is-drop-ready");
 
     const givenItem = playState.turnSolved && turn.type === "give" && isTarget
-      ? playState.data.items[turn.variant.item]
+      ? (turnData.items || {})[turn.variant.item]
       : null;
 
     return `
       <button type="button" class="${classes.join(" ")}" data-char-id="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name_en)}">
         <div class="play-char-art-wrap">
-          <img class="play-char-img" src="${escapeHtml(resolveAsset(imgRel))}" alt="${escapeHtml(ch.name_en)}" draggable="false" />
+          <img class="play-char-img" src="${escapeHtml(resolveTurnAsset(imgRel, turn))}" alt="${escapeHtml(ch.name_en)}" draggable="false" />
           ${isSleeping ? `<span class="play-sleepy-tag" aria-hidden="true">${playState.wakeTaps === 1 ? "✨" : "💤"}</span>` : ""}
-          ${givenItem ? `<img class="play-given-badge" src="${escapeHtml(resolveAsset(givenItem.img))}" alt="" draggable="false" />` : ""}
+          ${givenItem ? `<img class="play-given-badge" src="${escapeHtml(resolveTurnAsset(givenItem.img, turn))}" alt="" draggable="false" />` : ""}
           ${pill ? `
             <div class="play-speech-pill is-${escapeHtml(pill.tone || "calm")}" role="status">
               <span class="play-speech-mr mr-serif">${escapeHtml(pill.mr)}</span>
@@ -619,7 +827,7 @@
   }
 
   function renderGiveTray(turn) {
-    const itemsMap = (playState.data && playState.data.items) || {};
+    const itemsMap = getTurnData(turn).items || {};
     const cardsHtml = (turn.trayOrder || []).map((itemId) => {
       const it = itemsMap[itemId];
       if (!it) return "";
@@ -632,7 +840,7 @@
           aria-pressed="${selected ? "true" : "false"}"
           aria-label="${escapeHtml(it.en)}">
           <div class="play-tray-img-wrap">
-            <img class="play-tray-img" src="${escapeHtml(resolveAsset(it.img))}" alt="${escapeHtml(it.en)}" draggable="false" />
+            <img class="play-tray-img" src="${escapeHtml(resolveTurnAsset(it.img, turn))}" alt="${escapeHtml(it.en)}" draggable="false" />
           </div>
           <span class="play-tray-mr mr-serif">${escapeHtml(it.mr)}</span>
           <span class="play-tray-sub">
@@ -655,8 +863,9 @@
 
   function renderPullScene(turn) {
     const v = (turn && turn.variant) || {};
-    const pull = (playState.data && playState.data.pull_scene) || {};
-    const duckChar = getCharacterById(v.target || "duck") || getCharacterById("duck");
+    const turnData = getTurnData(turn);
+    const pull = turnData.pull_scene || {};
+    const duckChar = getCharacterById(v.target || "duck", turnData) || getCharacterById("duck", turnData);
 
     const beforeImg = v.before_img || pull.daptar_duck_img;
     const afterLeftImg = v.after_left_img || pull.daptar_open_img;
@@ -672,10 +881,10 @@
         <div class="play-pull-stage is-rescued">
           <div class="play-pull-rescued-pair">
             <div class="play-pull-bag-open">
-              <img src="${escapeHtml(resolveAsset(afterLeftImg))}" alt="${escapeHtml(afterLeftAlt)}" draggable="false" />
+              <img src="${escapeHtml(resolveTurnAsset(afterLeftImg, turn))}" alt="${escapeHtml(afterLeftAlt)}" draggable="false" />
             </div>
             <div class="play-pull-duck-pop">
-              <img src="${escapeHtml(resolveAsset(afterRightImg))}" alt="${escapeHtml(afterRightAlt)}" draggable="false" />
+              <img src="${escapeHtml(resolveTurnAsset(afterRightImg, turn))}" alt="${escapeHtml(afterRightAlt)}" draggable="false" />
               <div class="play-speech-pill is-ok" role="status">
                 <span class="play-speech-mr mr-serif">${escapeHtml(successMr)}</span>
                 ${successEn ? `<span class="play-speech-en play-english">${escapeHtml(successEn)}</span>` : ""}
@@ -690,7 +899,7 @@
       <div class="play-pull-stage">
         <button type="button" id="play-pull-target" class="play-pull-card${playState.pullTaps === 1 ? " is-stirring" : ""}" data-play-pull aria-label="${escapeHtml(v.prompt_en || beforeAlt)}">
           <span class="play-pull-up-cue" aria-hidden="true">&uarr;</span>
-          <img class="play-pull-img" src="${escapeHtml(resolveAsset(beforeImg))}" alt="${escapeHtml(beforeAlt)}" draggable="false" />
+          <img class="play-pull-img" src="${escapeHtml(resolveTurnAsset(beforeImg, turn))}" alt="${escapeHtml(beforeAlt)}" draggable="false" />
           ${playState.pullTaps === 1 ? `
             <div class="play-speech-pill is-calm" role="status">
               <span class="play-speech-mr mr-serif">क्वॅक!</span>
@@ -713,7 +922,7 @@
         <div class="play-action-stage is-done">
           <div class="play-action-card is-done">
             <div class="play-action-img-wrap">
-              <img class="play-action-img is-revealed" src="${escapeHtml(resolveAsset(v.after_img || v.before_img))}" alt="${escapeHtml(afterAlt)}" draggable="false" />
+              <img class="play-action-img is-revealed" src="${escapeHtml(resolveTurnAsset(v.after_img || v.before_img, turn))}" alt="${escapeHtml(afterAlt)}" draggable="false" />
             </div>
             ${v.success_mr ? `
               <div class="play-speech-pill is-ok" role="status">
@@ -738,7 +947,7 @@
           data-play-action
           aria-label="${escapeHtml(v.prompt_en || beforeAlt)}">
           <div class="play-action-img-wrap">
-            <img class="play-action-img" src="${escapeHtml(resolveAsset(v.before_img))}" alt="${escapeHtml(beforeAlt)}" draggable="false" />
+            <img class="play-action-img" src="${escapeHtml(resolveTurnAsset(v.before_img, turn))}" alt="${escapeHtml(beforeAlt)}" draggable="false" />
           </div>
         </button>
         <div class="play-action-progress" aria-hidden="true">
@@ -863,14 +1072,22 @@
 
     let bodyHtml = "";
     if (playState.phase === "shelf-peek") {
+      stage.dataset.reviewTurn = "false";
+      stage.dataset.sourceBook = playState.lessonId || "";
       bodyHtml = renderShelfPeekView(prog);
     } else if (playState.phase === "gift-parcel") {
+      stage.dataset.reviewTurn = "false";
+      stage.dataset.sourceBook = playState.lessonId || "";
       bodyHtml = renderGiftParcelView();
     } else if (playState.phase === "gift-shelf") {
+      stage.dataset.reviewTurn = "false";
+      stage.dataset.sourceBook = playState.lessonId || "";
       bodyHtml = renderGiftShelfView(prog);
     } else {
       const turn = playState.turns[playState.turnIndex];
-      const chars = playState.data.characters || [];
+      const chars = getTurnData(turn).characters || [];
+      stage.dataset.reviewTurn = turn && turn.isReviewTurn ? "true" : "false";
+      stage.dataset.sourceBook = (turn && turn.sourceBookId) || playState.lessonId || "";
       let interactiveHtml = "";
       if (turn.type === "wake") {
         interactiveHtml = `
@@ -914,7 +1131,7 @@
       const replayBtn = stage.querySelector("[data-play-replay]");
       addTimer(() => {
         if (playState.open && playState.phase === "turn") {
-          playClip(turn.variant.audio, { triggerEl: replayBtn });
+          playClip(turn.variant.audio, { triggerEl: replayBtn, ...getTurnAssetOpts(turn) });
         }
       }, 160);
     }
@@ -923,9 +1140,11 @@
   function handleWakeTap(charId) {
     if (playState.turnSolved) return;
     const turn = playState.turns[playState.turnIndex];
+    const turnData = getTurnData(turn);
+    const turnAssetOpts = getTurnAssetOpts(turn);
     const targetId = turn.variant.target;
-    const uiAudio = playState.data.ui_audio || {};
-    const uiText = playState.data.ui_text || {};
+    const uiAudio = turnData.ui_audio || {};
+    const uiText = turnData.ui_text || {};
 
     if (charId !== targetId) {
       playState.charPills = {
@@ -938,7 +1157,7 @@
       playState.stageWhisper = null;
       renderStage(false);
       pulseElement(`.play-char-card[data-char-id="${charId}"]`, "is-gentle-wiggle");
-      playClip(uiAudio.try_again || "play_try_again");
+      playClip(uiAudio.try_again || "play_try_again", turnAssetOpts);
       return;
     }
 
@@ -958,7 +1177,7 @@
     // Tap 2 -> Wake up!
     playState.wakeTaps = 2;
     playState.turnSolved = true;
-    const targetChar = getCharacterById(targetId);
+    const targetChar = getCharacterById(targetId, turnData);
     playState.charPills = {
       [targetId]: {
         mr: (targetChar && targetChar.wake_ok_mr) || "सुप्रभात! धन्यवाद!",
@@ -970,6 +1189,7 @@
 
     const solvedIndex = playState.turnIndex;
     playClip(targetChar && targetChar.wake_ok_audio, {
+      ...turnAssetOpts,
       mutedDelayMs: 1400,
       onDone: () => {
         addTimer(() => {
@@ -984,10 +1204,12 @@
   function evaluateGive(itemId, charId) {
     if (playState.turnSolved || !itemId || !charId) return;
     const turn = playState.turns[playState.turnIndex];
+    const turnData = getTurnData(turn);
+    const turnAssetOpts = getTurnAssetOpts(turn);
     const targetItem = turn.variant.item;
     const targetCharId = turn.variant.target;
-    const uiAudio = playState.data.ui_audio || {};
-    const uiText = playState.data.ui_text || {};
+    const uiAudio = turnData.ui_audio || {};
+    const uiText = turnData.ui_text || {};
 
     playState.selectedItemId = null;
 
@@ -995,7 +1217,7 @@
     if (itemId === targetItem && charId === targetCharId) {
       playState.turnSolved = true;
       playState.stageWhisper = null;
-      const targetChar = getCharacterById(targetCharId);
+      const targetChar = getCharacterById(targetCharId, turnData);
       playState.charPills = {
         [targetCharId]: {
           mr: (targetChar && targetChar.thanks_mr) || "धन्यवाद!",
@@ -1007,6 +1229,7 @@
 
       const solvedIndex = playState.turnIndex;
       playClip(targetChar && targetChar.thanks_audio, {
+        ...turnAssetOpts,
         mutedDelayMs: 1400,
         onDone: () => {
           addTimer(() => {
@@ -1021,7 +1244,7 @@
 
     // 2. Right item + wrong character
     if (itemId === targetItem && charId !== targetCharId) {
-      const wrongChar = getCharacterById(charId);
+      const wrongChar = getCharacterById(charId, turnData);
       playState.stageWhisper = null;
       playState.charPills = {
         [charId]: {
@@ -1032,7 +1255,7 @@
       };
       renderStage(false);
       pulseElement(`.play-char-card[data-char-id="${charId}"]`, "is-gentle-wiggle");
-      playClip((wrongChar && wrongChar.wrong_audio) || "play_wrong_char");
+      playClip((wrongChar && wrongChar.wrong_audio) || "play_wrong_char", turnAssetOpts);
       return;
     }
 
@@ -1046,12 +1269,13 @@
     pulseElement(`.play-tray-card[data-item-id="${itemId}"]`, "is-gentle-wiggle");
     const curIdx = playState.turnIndex;
     playClip(uiAudio.try_again || "play_try_again", {
+      ...turnAssetOpts,
       mutedDelayMs: 0,
       onDone: () => {
         addTimer(() => {
           if (playState.open && playState.phase === "turn" && !playState.turnSolved && playState.turnIndex === curIdx) {
             const replayBtn = document.getElementById("play-btn-replay");
-            playClip(turn.variant.audio, { triggerEl: replayBtn });
+            playClip(turn.variant.audio, { triggerEl: replayBtn, ...turnAssetOpts });
           }
         }, 260);
       },
@@ -1066,11 +1290,14 @@
     renderStage(false);
 
     const turn = playState.turns[playState.turnIndex];
+    const turnData = getTurnData(turn);
+    const turnAssetOpts = getTurnAssetOpts(turn);
     const v = (turn && turn.variant) || {};
-    const duckChar = getCharacterById(v.target || "duck") || getCharacterById("duck");
+    const duckChar = getCharacterById(v.target || "duck", turnData) || getCharacterById("duck", turnData);
     const solvedIndex = playState.turnIndex;
     const successAudio = v.success_audio || (duckChar && duckChar.thanks_audio) || "play_thanks_duck";
     playClip(successAudio, {
+      ...turnAssetOpts,
       mutedDelayMs: 1500,
       onDone: () => {
         addTimer(() => {
@@ -1090,9 +1317,11 @@
     renderStage(false);
 
     const turn = playState.turns[playState.turnIndex];
+    const turnAssetOpts = getTurnAssetOpts(turn);
     const v = (turn && turn.variant) || {};
     const solvedIndex = playState.turnIndex;
     playClip(v.success_audio || "", {
+      ...turnAssetOpts,
       mutedDelayMs: 1450,
       onDone: () => {
         addTimer(() => {
@@ -1136,8 +1365,9 @@
     return null;
   }
 
-  function bindGiveTrayPointer(stage) {
+  function bindGiveTrayPointer(stage, turn) {
     const trayCards = stage.querySelectorAll(".play-tray-card");
+    const itemsMap = getTurnData(turn).items || {};
     trayCards.forEach((card) => {
       card.addEventListener("pointerdown", (ev) => {
         if (playState.turnSolved) return;
@@ -1153,11 +1383,12 @@
         let ghostEl = null;
 
         const createGhost = (x, y) => {
-          const it = playState.data.items[itemId];
+          const it = itemsMap[itemId];
+          if (!it) return null;
           const g = document.createElement("div");
           g.className = "play-drag-ghost";
           g.innerHTML = `
-            <img src="${escapeHtml(resolveAsset(it.img))}" alt="" draggable="false" />
+            <img src="${escapeHtml(resolveTurnAsset(it.img, turn))}" alt="" draggable="false" />
             <span class="mr-serif">${escapeHtml(it.mr)}</span>
           `;
           g.style.left = `${x}px`;
@@ -1427,7 +1658,7 @@
       replayBtn.addEventListener("click", () => {
         const turn = playState.turns[playState.turnIndex];
         if (turn && turn.variant) {
-          playClip(turn.variant.audio, { triggerEl: replayBtn });
+          playClip(turn.variant.audio, { triggerEl: replayBtn, ...getTurnAssetOpts(turn) });
         }
       });
     }
@@ -1444,7 +1675,23 @@
 
     const againBtn = stage.querySelector("[data-play-again]");
     if (againBtn) {
-      againBtn.addEventListener("click", () => startRound(playState.roundNum + 1));
+      let startingNext = false;
+      againBtn.addEventListener("click", () => {
+        if (startingNext) return;
+        const launch = () => {
+          if (!playState.open) return;
+          startRound(playState.roundNum + 1);
+        };
+        if (!playState.previousGamesLoaded && playState.previousGamesPromise) {
+          startingNext = true;
+          playState.previousGamesPromise.finally(() => {
+            startingNext = false;
+            launch();
+          });
+        } else {
+          launch();
+        }
+      });
     }
 
     const backBookBtn = stage.querySelector("[data-play-back-book]");
@@ -1477,7 +1724,7 @@
           card.addEventListener("click", () => handleWakeTap(card.dataset.charId));
         });
       } else if (turn.type === "give") {
-        bindGiveTrayPointer(stage);
+        bindGiveTrayPointer(stage, turn);
         stage.querySelectorAll(".play-char-card").forEach((card) => {
           card.addEventListener("click", () => {
             if (playState.turnSolved) return;
@@ -1513,6 +1760,53 @@
     return json;
   }
 
+  async function loadPreviousGames(currentLesson, allLessons) {
+    const curBookNum = Number(currentLesson && currentLesson.book_number) || 0;
+    const earlierLessons = (Array.isArray(allLessons) ? allLessons : [])
+      .filter((l) => (
+        l &&
+        l.status === "available" &&
+        Boolean(l.game_path) &&
+        l.id !== currentLesson.id &&
+        Number(l.book_number) > 0 &&
+        Number(l.book_number) < curBookNum
+      ))
+      .sort((a, b) => Number(a.book_number) - Number(b.book_number));
+
+    if (!earlierLessons.length) {
+      if (playState.lessonId === currentLesson.id) {
+        playState.previousGames = [];
+        playState.previousGamesLoaded = true;
+      }
+      return [];
+    }
+
+    const results = await Promise.allSettled(
+      earlierLessons.map(async (l) => {
+        const data = await loadGameData(l);
+        const assetBase = l.asset_base || (l.game_path ? l.game_path.replace(/[^/]+$/, "") : "");
+        return {
+          lesson: l,
+          bookId: l.id,
+          bookNumber: Number(l.book_number) || 1,
+          titleMr: l.title_mr || (data && data.title_mr) || "",
+          assetBase,
+          data,
+        };
+      })
+    );
+
+    const loaded = results
+      .filter((r) => r.status === "fulfilled" && r.value && r.value.data)
+      .map((r) => r.value);
+
+    if (playState.lessonId === currentLesson.id) {
+      playState.previousGames = loaded;
+      playState.previousGamesLoaded = true;
+    }
+    return loaded;
+  }
+
   async function open(ctx) {
     close();
     if (!ctx || !ctx.lesson || !ctx.lesson.game_path) return;
@@ -1520,8 +1814,19 @@
     playState.open = true;
     playState.ctx = ctx;
     playState.lessonId = ctx.lesson.id;
+    playState.lessonBookNumber = Number(ctx.lesson.book_number) || 1;
+    playState.lessonTitleMr = ctx.lesson.title_mr || "";
     playState.assetBase = ctx.assetBase || ctx.lesson.asset_base || "";
-    playState.appVersion = ctx.appVersion || "3.10.0";
+    playState.appVersion = ctx.appVersion || "3.10.1";
+    playState.previousGames = [];
+    playState.previousGamesLoaded = false;
+    playState.previousGamesPromise = loadPreviousGames(ctx.lesson, ctx.allLessons || []).catch(() => {
+      if (playState.lessonId === ctx.lesson.id) {
+        playState.previousGames = [];
+        playState.previousGamesLoaded = true;
+      }
+      return [];
+    });
 
     const stage = document.getElementById("play-stage");
     if (stage) {
@@ -1558,11 +1863,38 @@
     }
   }
 
+  function getDebugState() {
+    return {
+      open: playState.open,
+      lessonId: playState.lessonId,
+      lessonBookNumber: playState.lessonBookNumber,
+      roundNum: playState.roundNum,
+      turnIndex: playState.turnIndex,
+      phase: playState.phase,
+      previousGamesLoaded: playState.previousGamesLoaded,
+      previousBookIds: playState.previousGames.map((g) => g.bookId),
+      reviewSeenKeys: Array.from(playState.reviewSeenKeys),
+      turns: playState.turns.map((t) => ({
+        type: t.type,
+        slotId: t.slot && t.slot.id,
+        variantId: t.variant && t.variant.id,
+        item: t.variant && t.variant.item,
+        target: t.variant && t.variant.target,
+        audio: t.variant && t.variant.audio,
+        sourceBookId: t.sourceBookId,
+        sourceBookNumber: t.sourceBookNumber,
+        sourceAssetBase: t.sourceAssetBase,
+        isReviewTurn: Boolean(t.isReviewTurn),
+      })),
+    };
+  }
+
   window.MayaLeoPlay = {
     open,
     close,
     stopAudio,
     refreshDisplayPrefs,
     _selectRoundTurns: selectRoundTurns,
+    _getDebugState: getDebugState,
   };
 })();

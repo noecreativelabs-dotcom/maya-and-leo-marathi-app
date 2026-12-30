@@ -6847,6 +6847,27 @@ body.hide-english .play-english {
   text-overflow: ellipsis;
 }
 
+.play-chapter-pill.is-review {
+  background: var(--green-tint);
+  border-color: var(--green-border);
+}
+
+.play-review-book {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  letter-spacing: 0.01em;
+}
+
+.play-review-sep {
+  color: var(--green-border);
+  font-weight: 700;
+}
+
+.play-chapter-pill.is-review .play-chapter-mr {
+  color: var(--green-deep);
+}
+
 .play-chapter-mr {
   font-size: 0.9rem;
   font-weight: 700;
@@ -7865,6 +7886,9 @@ body.hide-english .play-english {
   }
   .play-chapter-mr {
     font-size: 0.82rem;
+  }
+  .play-review-book {
+    font-size: 0.72rem;
   }
   .play-chapter-en,
   .play-chapter-sep {
