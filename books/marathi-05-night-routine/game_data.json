@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "marathi-05-night-routine",
+  "title_mr": "शुभरात्रीची मदत!",
+  "title_phonetic": "shoo-bha-raa-tree-chee ma-dat!",
+  "title_en": "Bedtime Helper",
+  "subtitle_en": "Listen in Marathi and help Maya, Leo, and Duck get ready for bed!",
+  "shelf_title_mr": "शुभरात्रीचे शेल्फ",
+  "shelf_title_en": "Bedtime Shelf",
+  "characters": [
+    {
+      "id": "maya",
+      "name_mr": "माया",
+      "name_phonetic": "Maa-yaa",
+      "name_en": "Maya",
+      "awake_img": "assets/play/char_maya_awake.jpg",
+      "sleepy_img": "assets/play/char_maya_sleepy.jpg",
+      "thanks_audio": "play_thanks_maya",
+      "thanks_mr": "धन्यवाद! खूप छान.",
+      "thanks_en": "Thank you! Very nice.",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "leo",
+      "name_mr": "लिओ",
+      "name_phonetic": "Lee-oh",
+      "name_en": "Leo",
+      "awake_img": "assets/play/char_leo_awake.jpg",
+      "sleepy_img": "assets/play/char_leo_sleepy.jpg",
+      "thanks_audio": "play_thanks_leo",
+      "thanks_mr": "वाह, धन्यवाद!",
+      "thanks_en": "Yay, thank you!",
+      "wrong_audio": "play_wrong_char",
+      "wrong_mr": "अरे, हे माझ्यासाठी नाही!",
+      "wrong_en": "Oh, this isn't for me!"
+    },
+    {
+      "id": "duck",
+      "name_mr": "बदक",
+      "name_phonetic": "ba-dak",
+      "name_en": "Duck",
+      "awake_img": "assets/play/char_duck_awake.jpg",
+      "sleepy_img": "assets/play/char_duck_sleepy.jpg",
+      "thanks_audio": "play_thanks_duck",
+      "thanks_mr": "क्वॅक, धन्यवाद!",
+      "thanks_en": "Quack, thank you!",
+      "wrong_audio": "play_wrong_duck",
+      "wrong_mr": "क्वॅक! हे माझ्यासाठी नाही!",
+      "wrong_en": "Quack! This isn't for me!"
+    }
+  ],
+  "items": {
+    "jevan": {
+      "img": "assets/vocab_cards/card_02_jevan.jpg",
+      "mr": "जेवण",
+      "phonetic": "jay-van",
+      "en": "Dinner",
+      "audio": "mr_02_jevan"
+    },
+    "taat": {
+      "img": "assets/vocab_cards/card_03_taat.jpg",
+      "mr": "ताट",
+      "phonetic": "taat",
+      "en": "Plate",
+      "audio": "mr_03_taat"
+    },
+    "vati": {
+      "img": "assets/play/item_vati.jpg",
+      "mr": "वाटी",
+      "phonetic": "vaa-tee",
+      "en": "Bowl",
+      "audio": "mr_03_vati"
+    },
+    "pajama": {
+      "img": "assets/vocab_cards/card_04_pajama.jpg",
+      "mr": "पजामा",
+      "phonetic": "pa-jaa-maa",
+      "en": "Pajamas",
+      "audio": "mr_04_pajama"
+    },
+    "panghrun": {
+      "img": "assets/vocab_cards/card_07_panghrun.jpg",
+      "mr": "पांघरूण",
+      "phonetic": "paangh-roon",
+      "en": "Blanket",
+      "audio": "mr_07_panghrun"
+    }
+  },
+  "pull_scene": {
+    "daptar_duck_img": "assets/vocab_cards/card_07_mau.jpg",
+    "daptar_open_img": "assets/vocab_cards/card_07_panghrun.jpg",
+    "duck_img": "assets/play/char_duck_awake.jpg"
+  },
+  "gift_parcel_img": "assets/play/gift_parcel.jpg",
+  "ui_audio": {
+    "try_again": "play_try_again",
+    "gift_ready": "play_gift_ready",
+    "morning_done": "play_bedtime_done",
+    "shabbas": "ui_shabbas"
+  },
+  "ui_text": {
+    "try_again_mr": "पुन्हा ऐकून बघ.",
+    "try_again_en": "Listen again and try.",
+    "gift_ready_mr": "शाब्बास! तुझ्यासाठी एक छोटी भेट आहे!",
+    "gift_ready_en": "Well done! Here is a tiny gift for you!",
+    "morning_done_mr": "मस्त मदत केलीस! सगळे गोड झोपलेत, शुभरात्री!",
+    "morning_done_en": "You helped so well! Everyone is sleeping sweetly, goodnight!",
+    "shelf_title_mr": "शुभरात्रीचे शेल्फ",
+    "shelf_title_en": "Bedtime Shelf"
+  },
+  "chapters": [
+    {
+      "id": "ratra_jevan",
+      "title_mr": "रात्र आणि जेवण!",
+      "title_en": "Night & Dinner",
+      "theme_class": "dawn",
+      "slots": [
+        {
+          "id": "slot_1_dinner_give",
+          "type": "give",
+          "default_variant": "jevan_maya",
+          "variants": [
+            {
+              "id": "jevan_maya",
+              "item": "jevan",
+              "target": "maya",
+              "tray": ["jevan", "taat", "vati"],
+              "prompt_mr": "मायाला जेवण दे.",
+              "prompt_phonetic": "Maya-laa jay-van day.",
+              "prompt_en": "Give dinner to Maya.",
+              "audio": "play_jevan_maya"
+            },
+            {
+              "id": "jevan_leo",
+              "item": "jevan",
+              "target": "leo",
+              "tray": ["jevan", "taat", "vati"],
+              "prompt_mr": "लिओला जेवण दे.",
+              "prompt_phonetic": "Leo-laa jay-van day.",
+              "prompt_en": "Give dinner to Leo.",
+              "audio": "play_jevan_leo"
+            },
+            {
+              "id": "jevan_duck",
+              "item": "jevan",
+              "target": "duck",
+              "tray": ["jevan", "taat", "vati"],
+              "prompt_mr": "बदकाला जेवण दे.",
+              "prompt_phonetic": "bad-kaa-laa jay-van day.",
+              "prompt_en": "Give dinner to Duck.",
+              "audio": "play_jevan_duck"
+            },
+            {
+              "id": "taat_maya_ch1",
+              "item": "taat",
+              "target": "maya",
+              "tray": ["taat", "jevan", "pajama"],
+              "prompt_mr": "मायाला ताट दे.",
+              "prompt_phonetic": "Maya-laa taat day.",
+              "prompt_en": "Give the plate to Maya.",
+              "audio": "play_taat_maya"
+            },
+            {
+              "id": "taat_leo_ch1",
+              "item": "taat",
+              "target": "leo",
+              "tray": ["taat", "jevan", "pajama"],
+              "prompt_mr": "लिओला ताट दे.",
+              "prompt_phonetic": "Leo-laa taat day.",
+              "prompt_en": "Give the plate to Leo.",
+              "audio": "play_taat_leo"
+            }
+          ]
+        },
+        {
+          "id": "slot_2_bowl_give",
+          "type": "give",
+          "default_variant": "vati_duck",
+          "variants": [
+            {
+              "id": "vati_duck",
+              "item": "vati",
+              "target": "duck",
+              "tray": ["vati", "taat", "pajama"],
+              "prompt_mr": "बदकाला वाटी दे.",
+              "prompt_phonetic": "bad-kaa-laa vaa-tee day.",
+              "prompt_en": "Give the bowl to Duck.",
+              "audio": "play_vati_duck"
+            },
+            {
+              "id": "vati_maya",
+              "item": "vati",
+              "target": "maya",
+              "tray": ["vati", "taat", "pajama"],
+              "prompt_mr": "मायाला वाटी दे.",
+              "prompt_phonetic": "Maya-laa vaa-tee day.",
+              "prompt_en": "Give the bowl to Maya.",
+              "audio": "play_vati_maya"
+            },
+            {
+              "id": "vati_leo",
+              "item": "vati",
+              "target": "leo",
+              "tray": ["vati", "taat", "pajama"],
+              "prompt_mr": "लिओला वाटी दे.",
+              "prompt_phonetic": "Leo-laa vaa-tee day.",
+              "prompt_en": "Give the bowl to Leo.",
+              "audio": "play_vati_leo"
+            },
+            {
+              "id": "taat_duck_ch1",
+              "item": "taat",
+              "target": "duck",
+              "tray": ["taat", "vati", "jevan"],
+              "prompt_mr": "बदकाला ताट दे.",
+              "prompt_phonetic": "bad-kaa-laa taat day.",
+              "prompt_en": "Give the plate to Duck.",
+              "audio": "play_taat_duck"
+            },
+            {
+              "id": "taat_maya_ch1b",
+              "item": "taat",
+              "target": "maya",
+              "tray": ["taat", "vati", "jevan"],
+              "prompt_mr": "मायाला ताट दे.",
+              "prompt_phonetic": "Maya-laa taat day.",
+              "prompt_en": "Give the plate to Maya.",
+              "audio": "play_taat_maya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pajama_chaandanyaa",
+      "title_mr": "पजामा आणि चांदण्या!",
+      "title_en": "Pajamas & Stars",
+      "theme_class": "fresh",
+      "slots": [
+        {
+          "id": "slot_3_pajama_give",
+          "type": "give",
+          "default_variant": "pajama_leo",
+          "variants": [
+            {
+              "id": "pajama_leo",
+              "item": "pajama",
+              "target": "leo",
+              "tray": ["pajama", "panghrun", "taat"],
+              "prompt_mr": "लिओला पजामा दे.",
+              "prompt_phonetic": "Leo-laa pa-jaa-maa day.",
+              "prompt_en": "Give the pajamas to Leo.",
+              "audio": "play_pajama_leo"
+            },
+            {
+              "id": "pajama_maya",
+              "item": "pajama",
+              "target": "maya",
+              "tray": ["pajama", "panghrun", "taat"],
+              "prompt_mr": "मायाला पजामा दे.",
+              "prompt_phonetic": "Maya-laa pa-jaa-maa day.",
+              "prompt_en": "Give the pajamas to Maya.",
+              "audio": "play_pajama_maya"
+            },
+            {
+              "id": "pajama_duck",
+              "item": "pajama",
+              "target": "duck",
+              "tray": ["pajama", "panghrun", "taat"],
+              "prompt_mr": "बदकाला पजामा दे.",
+              "prompt_phonetic": "bad-kaa-laa pa-jaa-maa day.",
+              "prompt_en": "Give the pajamas to Duck.",
+              "audio": "play_pajama_duck"
+            },
+            {
+              "id": "panghrun_leo_ch2",
+              "item": "panghrun",
+              "target": "leo",
+              "tray": ["panghrun", "pajama", "jevan"],
+              "prompt_mr": "लिओला पांघरूण दे.",
+              "prompt_phonetic": "Leo-laa paangh-roon day.",
+              "prompt_en": "Give the blanket to Leo.",
+              "audio": "play_panghrun_leo"
+            },
+            {
+              "id": "panghrun_maya_ch2",
+              "item": "panghrun",
+              "target": "maya",
+              "tray": ["panghrun", "pajama", "jevan"],
+              "prompt_mr": "मायाला पांघरूण दे.",
+              "prompt_phonetic": "Maya-laa paangh-roon day.",
+              "prompt_en": "Give the blanket to Maya.",
+              "audio": "play_panghrun_maya"
+            }
+          ]
+        },
+        {
+          "id": "slot_4_count_stars",
+          "type": "action",
+          "default_variant": "count_stars_window",
+          "variants": [
+            {
+              "id": "count_stars_window",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_05_khidki.jpg",
+              "after_img": "assets/play/scene_stars_twinkle.jpg",
+              "before_alt": "Silly Duck raising its wings at the bedroom window looking for stars",
+              "after_alt": "Happy Duck gazing at the starry night sky twinkling with golden stars and a crescent moon",
+              "hint_en": "Tap twice gently to count stars",
+              "success_mr": "वाह! किती सुंदर चांदण्या!",
+              "success_en": "Yay! What pretty stars!",
+              "success_audio": "play_stars_ok",
+              "prompt_mr": "खिडकीतून चांदण्या मोज!",
+              "prompt_phonetic": "khid-kee-toon chaan-da-nyaa moj!",
+              "prompt_en": "Count the stars out the window!",
+              "audio": "play_count_stars"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mau_panghrun",
+      "title_mr": "मऊ पांघरूण!",
+      "title_en": "Soft Blanket",
+      "theme_class": "sunny",
+      "slots": [
+        {
+          "id": "slot_5_blanket_give",
+          "type": "give",
+          "default_variant": "panghrun_maya",
+          "variants": [
+            {
+              "id": "panghrun_maya",
+              "item": "panghrun",
+              "target": "maya",
+              "tray": ["panghrun", "pajama", "vati"],
+              "prompt_mr": "मायाला पांघरूण दे.",
+              "prompt_phonetic": "Maya-laa paangh-roon day.",
+              "prompt_en": "Give the blanket to Maya.",
+              "audio": "play_panghrun_maya"
+            },
+            {
+              "id": "panghrun_leo",
+              "item": "panghrun",
+              "target": "leo",
+              "tray": ["panghrun", "pajama", "vati"],
+              "prompt_mr": "लिओला पांघरूण दे.",
+              "prompt_phonetic": "Leo-laa paangh-roon day.",
+              "prompt_en": "Give the blanket to Leo.",
+              "audio": "play_panghrun_leo"
+            },
+            {
+              "id": "panghrun_duck",
+              "item": "panghrun",
+              "target": "duck",
+              "tray": ["panghrun", "pajama", "vati"],
+              "prompt_mr": "बदकाला पांघरूण दे.",
+              "prompt_phonetic": "bad-kaa-laa paangh-roon day.",
+              "prompt_en": "Give the blanket to Duck.",
+              "audio": "play_panghrun_duck"
+            },
+            {
+              "id": "pajama_maya_ch3",
+              "item": "pajama",
+              "target": "maya",
+              "tray": ["pajama", "panghrun", "jevan"],
+              "prompt_mr": "मायाला पजामा दे.",
+              "prompt_phonetic": "Maya-laa pa-jaa-maa day.",
+              "prompt_en": "Give the pajamas to Maya.",
+              "audio": "play_pajama_maya"
+            },
+            {
+              "id": "jevan_duck_ch3",
+              "item": "jevan",
+              "target": "duck",
+              "tray": ["jevan", "panghrun", "vati"],
+              "prompt_mr": "बदकाला जेवण दे.",
+              "prompt_phonetic": "bad-kaa-laa jay-van day.",
+              "prompt_en": "Give dinner to Duck.",
+              "audio": "play_jevan_duck"
+            }
+          ]
+        },
+        {
+          "id": "slot_6_unroll_duck_pull",
+          "type": "pull",
+          "default_variant": "pull_duck_blanket",
+          "variants": [
+            {
+              "id": "pull_duck_blanket",
+              "target": "duck",
+              "before_img": "assets/vocab_cards/card_07_mau.jpg",
+              "after_left_img": "assets/vocab_cards/card_07_panghrun.jpg",
+              "after_right_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Silly Duck rolled snugly inside a fluffy soft cream blanket with its beak poking out",
+              "after_left_alt": "Neatly folded soft sage-and-cream patchwork blanket",
+              "after_right_alt": "Happy Silly Duck popping out of the blanket",
+              "hint_en": "Pull up or tap gently to unroll Duck",
+              "success_mr": "क्वॅक! किती मऊ पांघरूण!",
+              "success_en": "Quack! What a soft blanket!",
+              "success_audio": "play_blanket_duck_ok",
+              "prompt_mr": "पांघरूणातून बदकाला बाहेर काढ!",
+              "prompt_phonetic": "paangh-roo-naa-toon bad-kaa-laa baa-hayr kaadh!",
+              "prompt_en": "Pull Duck out of the blanket roll!",
+              "audio": "play_pull_blanket"
+            },
+            {
+              "id": "pull_duck_pajama",
+              "target": "duck",
+              "before_img": "assets/vocab_cards/card_04_laamb.jpg",
+              "after_left_img": "assets/vocab_cards/card_04_pajama.jpg",
+              "after_right_img": "assets/play/char_duck_awake.jpg",
+              "before_alt": "Silly Duck tangled inside oversized striped pajama pants with long legs trailing",
+              "after_left_alt": "Neatly folded sage-green starry pajamas",
+              "after_right_alt": "Happy Silly Duck popping out",
+              "hint_en": "Pull up or tap gently to help Duck out",
+              "success_mr": "क्वॅक, धन्यवाद!",
+              "success_en": "Quack, thank you!",
+              "success_audio": "play_thanks_duck",
+              "prompt_mr": "लांब पजाम्यातून बदकाला बाहेर काढ!",
+              "prompt_phonetic": "laamb pa-jaa-myaa-toon bad-kaa-laa baa-hayr kaadh!",
+              "prompt_en": "Help Duck out of the long pajamas!",
+              "audio": "play_pull_pajama"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shanta_shubharatri",
+      "title_mr": "शांत रात्र आणि शुभरात्री!",
+      "title_en": "Quiet Night & Goodnight",
+      "theme_class": "doorway",
+      "slots": [
+        {
+          "id": "slot_7_lamp_off",
+          "type": "action",
+          "default_variant": "turn_off_lamp",
+          "variants": [
+            {
+              "id": "turn_off_lamp",
+              "gesture": "tap",
+              "before_img": "assets/play/scene_lamp_on.jpg",
+              "after_img": "assets/vocab_cards/card_08_andhar.jpg",
+              "before_alt": "Warm glowing bedside lamp on the wooden nightstand",
+              "after_alt": "Peaceful dim moonlit bedroom lit gently by a tiny golden star nightlight",
+              "hint_en": "Tap twice gently to turn off the lamp",
+              "success_mr": "खोलीत शांत अंधार झाला.",
+              "success_en": "The room is peacefully dark.",
+              "success_audio": "ans_08_correct",
+              "prompt_mr": "दिवा बंद कर!",
+              "prompt_phonetic": "di-vaa band kar!",
+              "prompt_en": "Turn off the lamp!",
+              "audio": "play_lamp_off"
+            }
+          ]
+        },
+        {
+          "id": "slot_8_goodnight_finale",
+          "type": "action",
+          "default_variant": "goodnight_all",
+          "variants": [
+            {
+              "id": "goodnight_all",
+              "gesture": "tap",
+              "before_img": "assets/vocab_cards/card_06_palang.jpg",
+              "after_img": "assets/play/scene_goodnight_sleep.jpg",
+              "before_alt": "Cozy wooden bed with soft pillows and patchwork quilt ready for bedtime",
+              "after_alt": "Maya, Leo, and Silly Duck peacefully fast asleep under their cozy quilts",
+              "hint_en": "Tap twice gently to tuck everyone in",
+              "success_mr": "गोड झोप, शुभरात्री!",
+              "success_en": "Sweet sleep, goodnight!",
+              "success_audio": "play_goodnight_ok",
+              "prompt_mr": "सगळ्यांना शुभरात्री म्हण!",
+              "prompt_phonetic": "sag-lyaan-naa shoo-bha-raa-tree mhan!",
+              "prompt_en": "Say goodnight to everyone!",
+              "audio": "play_goodnight_all"
+            },
+            {
+              "id": "tuck_duck",
+              "gesture": "tap",
+              "before_img": "assets/play/char_duck_awake.jpg",
+              "after_img": "assets/play/char_duck_sleepy.jpg",
+              "before_alt": "Wide-awake Silly Duck ready for bed",
+              "after_alt": "Peaceful sleepy Silly Duck resting gently",
+              "hint_en": "Tap twice gently to tuck Duck in",
+              "success_mr": "गोड झोप, शुभरात्री!",
+              "success_en": "Sweet sleep, goodnight!",
+              "success_audio": "play_goodnight_ok",
+              "prompt_mr": "बदकाला हळूच झोपव!",
+              "prompt_phonetic": "bad-kaa-laa ha-looch jho-pav!",
+              "prompt_en": "Gently tuck Duck into bed!",
+              "audio": "play_tuck_duck"
+            },
+            {
+              "id": "tuck_maya",
+              "gesture": "tap",
+              "before_img": "assets/play/char_maya_awake.jpg",
+              "after_img": "assets/play/char_maya_sleepy.jpg",
+              "before_alt": "Maya getting ready for sleep",
+              "after_alt": "Maya resting peacefully with eyes gently closed",
+              "hint_en": "Tap twice gently to tuck Maya in",
+              "success_mr": "गोड झोप, शुभरात्री!",
+              "success_en": "Sweet sleep, goodnight!",
+              "success_audio": "play_goodnight_ok",
+              "prompt_mr": "मायाला हळूच झोपव!",
+              "prompt_phonetic": "Maya-laa ha-looch jho-pav!",
+              "prompt_en": "Gently tuck Maya into bed!",
+              "audio": "play_tuck_maya"
+            },
+            {
+              "id": "tuck_leo",
+              "gesture": "tap",
+              "before_img": "assets/play/char_leo_awake.jpg",
+              "after_img": "assets/play/char_leo_sleepy.jpg",
+              "before_alt": "Leo getting ready for sleep",
+              "after_alt": "Leo resting peacefully with eyes gently closed",
+              "hint_en": "Tap twice gently to tuck Leo in",
+              "success_mr": "गोड झोप, शुभरात्री!",
+              "success_en": "Sweet sleep, goodnight!",
+              "success_audio": "play_goodnight_ok",
+              "prompt_mr": "लिओला हळूच झोपव!",
+              "prompt_phonetic": "Leo-laa ha-looch jho-pav!",
+              "prompt_en": "Gently tuck Leo into bed!",
+              "audio": "play_tuck_leo"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gifts": [
+    {
+      "id": "chandra",
+      "title_mr": "चंद्र",
+      "title_phonetic": "chan-dra",
+      "title_en": "Crescent Moon",
+      "img": "assets/vocab_cards/card_01_chandra.jpg",
+      "audio": "mr_01_chandra",
+      "note_mr": "आकाशातला सुंदर पांढरा चंद्र!",
+      "note_en": "The pretty silver moon in the sky!"
+    },
+    {
+      "id": "jevan",
+      "title_mr": "जेवण",
+      "title_phonetic": "jay-van",
+      "title_en": "Warm Dinner",
+      "img": "assets/vocab_cards/card_02_jevan.jpg",
+      "audio": "mr_02_jevan",
+      "note_mr": "रात्रीचं उबदार छान जेवण!",
+      "note_en": "A warm cozy night dinner!"
+    },
+    {
+      "id": "pajama",
+      "title_mr": "पजामा",
+      "title_phonetic": "pa-jaa-maa",
+      "title_en": "Starry Pajamas",
+      "img": "assets/vocab_cards/card_04_pajama.jpg",
+      "audio": "mr_04_pajama",
+      "note_mr": "चांदण्यांचा मऊ पजामा!",
+      "note_en": "Soft starry bedtime pajamas!"
+    },
+    {
+      "id": "chaandanyaa",
+      "title_mr": "चांदण्या",
+      "title_phonetic": "chaan-da-nyaa",
+      "title_en": "Twinkling Stars",
+      "img": "assets/vocab_cards/card_05_chaandanyaa.jpg",
+      "audio": "mr_05_chaandanyaa",
+      "note_mr": "आकाशात चमकणाऱ्या चांदण्या!",
+      "note_en": "Golden stars twinkling in the sky!"
+    },
+    {
+      "id": "panghrun",
+      "title_mr": "पांघरूण",
+      "title_phonetic": "paangh-roon",
+      "title_en": "Soft Blanket",
+      "img": "assets/vocab_cards/card_07_panghrun.jpg",
+      "audio": "mr_07_panghrun",
+      "note_mr": "रात्रीचं मऊशार उबदार पांघरूण!",
+      "note_en": "A soft warm bedtime blanket!"
+    },
+    {
+      "id": "svapna",
+      "title_mr": "स्वप्न",
+      "title_phonetic": "svap-na",
+      "title_en": "Sweet Dream",
+      "img": "assets/vocab_cards/card_09_svapna.jpg",
+      "audio": "mr_09_svapna",
+      "note_mr": "आंब्याचं आणि लाडूचं गोड स्वप्न!",
+      "note_en": "A sweet dream of mango and ladoo!"
+    }
+  ]
+}
