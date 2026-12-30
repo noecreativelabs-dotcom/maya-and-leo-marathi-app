@@ -1,5 +1,5 @@
 {
-  "app_version": "3.19.0",
+  "app_version": "3.20.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -18,6 +18,20 @@
       "game_path": "books/marathi-01-morning-routine/game_data.json",
       "game_subtitle": "Morning Helper · सकाळची मदत",
       "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_02_daat",
+        "mr_02_phuge",
+        "mr_03_paani",
+        "mr_04_kapade",
+        "mr_04_moja",
+        "mr_05_kes",
+        "mr_05_pees",
+        "mr_06_pohe",
+        "mr_06_chamcha",
+        "mr_07_doodh",
+        "mr_08_boot",
+        "mr_09_daptar"
+      ],
       "asset_base": "books/marathi-01-morning-routine/",
       "cover_image": "books/marathi-01-morning-routine/assets/scenes/cover.jpg",
       "description": "Wake up, brush teeth, eat warm pohe, pack your daptar — and watch Silly Duck turn every step into comedy!"
@@ -34,6 +48,24 @@
       "data_path": "books/marathi-02-journey-to-school/book_data.json",
       "game_path": "books/marathi-02-journey-to-school/game_data.json",
       "game_subtitle": "Way to School · शाळेची मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_rasta",
+        "mr_01_dabke",
+        "mr_02_phool",
+        "mr_02_madhmashi",
+        "mr_03_cycle",
+        "mr_03_topli",
+        "mr_05_jhad",
+        "mr_05_paan",
+        "mr_06_kutra",
+        "mr_07_bus",
+        "mr_07_khidki",
+        "mr_08_mitra",
+        "mr_09_chatri",
+        "mr_10_shala",
+        "mr_10_ghanta"
+      ],
       "asset_base": "books/marathi-02-journey-to-school/",
       "cover_image": "books/marathi-02-journey-to-school/assets/scenes/cover.jpg",
       "description": "Sidewalks, marigolds, bicycles, traffic lights, school bus, rain umbrellas — and Silly Duck's outdoor mischief!"
@@ -50,6 +82,24 @@
       "data_path": "books/marathi-03-at-school/book_data.json",
       "game_path": "books/marathi-03-at-school/game_data.json",
       "game_subtitle": "School Helper · शाळेतली मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_varga",
+        "mr_01_khurchi",
+        "mr_02_pustak",
+        "mr_03_pencil",
+        "mr_03_khadu",
+        "mr_04_chitra",
+        "mr_04_ranga",
+        "mr_05_thokle",
+        "mr_06_dhol",
+        "mr_07_daba",
+        "mr_07_ladu",
+        "mr_08_jhoka",
+        "mr_08_chendu",
+        "mr_09_ghasargundi",
+        "mr_10_tara"
+      ],
       "asset_base": "books/marathi-03-at-school/",
       "cover_image": "books/marathi-03-at-school/assets/scenes/cover.jpg",
       "description": "Classroom desks, upside-down books, chalk clouds, tall blocks, drum music, golden ladoos, playground fun, and gold stars!"
@@ -66,6 +116,21 @@
       "data_path": "books/marathi-04-back-home/book_data.json",
       "game_path": "books/marathi-04-back-home/game_data.json",
       "game_subtitle": "Evening Helper · संध्याकाळची मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_ghar",
+        "mr_01_daar",
+        "mr_02_haat",
+        "mr_02_saban",
+        "mr_03_aamba",
+        "mr_03_table",
+        "mr_05_khelni",
+        "mr_05_padada",
+        "mr_06_sofa",
+        "mr_06_ushi",
+        "mr_07_baag",
+        "mr_08_manjar"
+      ],
       "asset_base": "books/marathi-04-back-home/",
       "cover_image": "books/marathi-04-back-home/assets/scenes/cover.jpg",
       "description": "Flying pink soap, sweet mango, hide-and-seek behind curtains & sofa pillows, a sassy garden cat, and cozy family hugs!"
@@ -82,6 +147,18 @@
       "data_path": "books/marathi-05-night-routine/book_data.json",
       "game_path": "books/marathi-05-night-routine/game_data.json",
       "game_subtitle": "Bedtime Helper · शुभरात्रीची मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_chandra",
+        "mr_02_jevan",
+        "mr_03_taat",
+        "mr_03_vati",
+        "mr_04_pajama",
+        "mr_05_chaandanyaa",
+        "mr_06_palang",
+        "mr_07_panghrun",
+        "mr_09_dole"
+      ],
       "asset_base": "books/marathi-05-night-routine/",
       "cover_image": "books/marathi-05-night-routine/assets/scenes/cover.jpg",
       "description": "Warm chapati dinner, starry pajamas, bedtime stories, moonlit windows, blanket rolls, and sweet dreams!"
@@ -98,6 +175,25 @@
       "data_path": "books/marathi-06-visiting-cousins/book_data.json",
       "game_path": "books/marathi-06-visiting-cousins/game_data.json",
       "game_subtitle": "At Mama's · मामाच्या घरची मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_vimaan",
+        "mr_01_dhag",
+        "mr_02_mama",
+        "mr_02_mami",
+        "mr_03_rop",
+        "mr_03_jhari",
+        "mr_04_veni",
+        "mr_04_aarsa",
+        "mr_05_piano",
+        "mr_07_fase",
+        "mr_08_cake",
+        "mr_08_peeth",
+        "mr_09_dukaan",
+        "mr_09_aaggaadi",
+        "mr_10_gaadi",
+        "mr_10_dive"
+      ],
       "asset_base": "books/marathi-06-visiting-cousins/",
       "cover_image": "books/marathi-06-visiting-cousins/assets/scenes/cover.jpg",
       "description": "Fly to Mama and Mami's house with Meera-tai and Rohan-dada—watering plants, braiding hair, piano, dancing, board games, cake baking, toy-train & funny-socks shopping, and a starry night drive!"
@@ -114,6 +210,22 @@
       "data_path": "books/marathi-07-christmas/book_data.json",
       "game_path": "books/marathi-07-christmas/game_data.json",
       "game_subtitle": "Christmas Helper · ख्रिसमसची मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_maflar",
+        "mr_01_lokar",
+        "mr_02_barf",
+        "mr_02_topi",
+        "mr_03_maal",
+        "mr_04_bhet",
+        "mr_04_riban",
+        "mr_05_pishvi",
+        "mr_06_photo",
+        "mr_06_shinge",
+        "mr_07_biskit",
+        "mr_07_gajar",
+        "mr_08_khoka"
+      ],
       "asset_base": "books/marathi-07-christmas/",
       "cover_image": "books/marathi-07-christmas/assets/scenes/cover.jpg",
       "description": "Knitting woolly mufflers, snowy cousin arrivals, decorating the tree, wrapping gifts, cookies & carrot, and Silly Duck tangled in yarn and ribbon!"
@@ -130,6 +242,21 @@
       "data_path": "books/marathi-08-disney-world/book_data.json",
       "game_path": "books/marathi-08-disney-world/game_data.json",
       "game_subtitle": "Park Trip · सहलीची मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_nakasha",
+        "mr_02_mahal",
+        "mr_03_ghoda",
+        "mr_03_mukut",
+        "mr_04_kap",
+        "mr_05_hodi",
+        "mr_05_pool",
+        "mr_06_icecream",
+        "mr_07_dora",
+        "mr_08_hatti",
+        "mr_09_mirvanuk",
+        "mr_10_phatake"
+      ],
       "asset_base": "books/marathi-08-disney-world/",
       "cover_image": "books/marathi-08-disney-world/assets/scenes/cover.jpg",
       "description": "Magic castle, golden carousel, spinning cups, calm boat ride, ice cream, pink balloons, sky elephants, parade, fireworks — and Silly Duck's upside-down map!"
@@ -146,6 +273,14 @@
       "data_path": "books/marathi-09-chandrachi-sobat/book_data.json",
       "game_path": "books/marathi-09-chandrachi-sobat/game_data.json",
       "game_subtitle": "Moon Walk · चंद्राची मदत",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_angan",
+        "mr_01_chandra",
+        "mr_04_bot",
+        "mr_05_jhaad",
+        "mr_10_mitra"
+      ],
       "asset_base": "books/marathi-09-chandrachi-sobat/",
       "cover_image": "books/marathi-09-chandrachi-sobat/assets/scenes/cover.jpg",
       "description": "Walk across the moonlit backyard with Maya, Leo, and Mom to discover why the distant moon keeps coming along everywhere!"
@@ -160,6 +295,7 @@
       "word_count": 22,
       "spread_count": 11,
       "data_path": "books/marathi-10-badkache-moje/book_data.json",
+      "memory_word_slugs": [],
       "asset_base": "books/marathi-10-badkache-moje/",
       "cover_image": "books/marathi-10-badkache-moje/assets/scenes/cover.jpg",
       "description": "Join Maya, Leo, Aai, Bird, and Silly Duck on a cozy chilly-day hunt for Duck's flower woolen socks—learning 22 everyday Marathi action verbs!"
@@ -174,6 +310,12 @@
       "word_count": 19,
       "spread_count": 10,
       "data_path": "books/marathi-11-obstacle-course/book_data.json",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_05_ghasargundi",
+        "mr_08_choch",
+        "mr_08_topli"
+      ],
       "asset_base": "books/marathi-11-obstacle-course/",
       "cover_image": "books/marathi-11-obstacle-course/assets/scenes/cover.jpg",
       "description": "Season 2 begins! Join Maya, Leo, Bird, and loophole-master Silly Duck on a sunny backyard obstacle course—stones, cushions, a slide, and a ball toss with real spoken Marathi like तुला जमतंय! and आणि बदक?!"
@@ -188,6 +330,18 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-12-pretend-cafe/book_data.json",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_hotel",
+        "mr_01_khurchi",
+        "mr_02_doodh",
+        "mr_03_sarbat",
+        "mr_04_limbu",
+        "mr_05_ladu",
+        "mr_06_icecream",
+        "mr_06_cake",
+        "mr_07_chamcha"
+      ],
       "asset_base": "books/marathi-12-pretend-cafe/",
       "cover_image": "books/marathi-12-pretend-cafe/assets/scenes/cover.jpg",
       "description": "Season 2, Book 2! Maya and Leo open a sunny backyard pretend cafe for calm Bird and picky Silly Duck—hot milk, a sour lemon bite, a sweet overload, and a cozy cooled-milk payoff with real spoken Marathi like तुम्हाला काय हवंय? and आई गं!"
@@ -202,6 +356,15 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-13-whose-box/book_data.json",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_khoka",
+        "mr_02_rocket",
+        "mr_03_sofa",
+        "mr_05_ushi",
+        "mr_06_panghrun",
+        "mr_09_killa"
+      ],
       "asset_base": "books/marathi-13-whose-box/",
       "cover_image": "books/marathi-13-whose-box/assets/scenes/cover.jpg",
       "description": "Season 2, Book 3! A giant empty cardboard box lands in the living room—Leo wants a rocket, Maya wants a castle, and Silly Duck claims the whole box until a blanket tumble turns mine vs. yours into ours! Practice 20 ownership and turn-taking Marathi words with side-by-side pairs like माझं ↔ तुझा, घेणे ↔ देणे, and बंद करणे ↔ उघडणे."
@@ -216,6 +379,14 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-14-kite-challenge/book_data.json",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_kagad",
+        "mr_02_jhad",
+        "mr_05_bak",
+        "mr_06_gola",
+        "mr_07_topli"
+      ],
       "asset_base": "books/marathi-14-kite-challenge/",
       "cover_image": "books/marathi-14-kite-challenge/assets/scenes/cover.jpg",
       "description": "Season 2, Book 4! Maya and Leo fold and launch paper planes across the sunny backyard lawn while boastful Silly Duck flops three hilarious ways—then softly asks for help to turn a rescued yellow sheet into a soaring triumph! Practice 20 ability, trying, and helping words with side-by-side pairs like रिकामी ↔ भरलेली, सोपे ↔ कठीण, and वाकडे ↔ सरळ."
@@ -231,6 +402,14 @@
       "word_count": 20,
       "spread_count": 10,
       "data_path": "books/marathi-15-mystery-bag/book_data.json",
+      "memory_enabled": true,
+      "memory_word_slugs": [
+        "mr_01_pishvi",
+        "mr_03_chendu",
+        "mr_04_chatai",
+        "mr_09_chamcha",
+        "mr_10_moja"
+      ],
       "asset_base": "books/marathi-15-mystery-bag/",
       "cover_image": "books/marathi-15-mystery-bag/assets/scenes/cover.jpg",
       "description": "Season 2, Book 5! Maya, Leo, Calling Bird, and Silly Duck play a calm guessing game on the living room rug: small or big? Round or long? Soft or hard? Heavy or light? Silly Duck's secret stash—including Leo's striped sock!—makes every clue giggle-worthy. Practice 20 descriptive opposite words with side-by-side pairs like लहान ↔ मोठा, जड ↔ हलका, and कडक ↔ मऊ."

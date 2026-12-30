@@ -256,6 +256,9 @@
     const skipSlugs = new Set(
       Array.isArray(meta.memory_skip_slugs) ? meta.memory_skip_slugs : []
     );
+    const allowSlugs = Array.isArray(meta.memory_word_slugs)
+      ? new Set(meta.memory_word_slugs)
+      : null;
     const seenNorms = new Set();
     const out = [];
 
@@ -267,7 +270,8 @@
         !w.mr ||
         !w.audio_slug ||
         !w.vocab_card_image ||
-        skipSlugs.has(w.audio_slug)
+        skipSlugs.has(w.audio_slug) ||
+        (allowSlugs && !allowSlugs.has(w.audio_slug))
       ) {
         return;
       }
@@ -360,8 +364,9 @@
     const currentPool = memState.currentWords;
     if (!currentPool.length) return [];
 
+    const needsFill = currentPool.length < PAIRS_PER_ROUND;
     const reviewCandidates = [];
-    if (rNum >= 2 && memState.previousBooks.length > 0) {
+    if ((rNum >= 2 || needsFill) && memState.previousBooks.length > 0) {
       memState.previousBooks.forEach((b) => {
         if (b.bookNumber < memState.lessonBookNumber && Array.isArray(b.words)) {
           b.words.forEach((w) => reviewCandidates.push(w));
@@ -374,7 +379,51 @@
     let reviewPicked = [];
     const usedNorms = new Set();
 
-    if (rNum >= 2 && reviewCandidates.length > 0) {
+    if (needsFill) {
+      const currentCap =
+        rNum === 1
+          ? currentPool.length
+          : Math.min(PAIRS_PER_ROUND - REVIEW_COUNT_PER_ROUND, currentPool.length);
+
+      currentPicked = pickUniqueFromPool(
+        currentPool,
+        currentCap,
+        memState.seenCurrentNorms,
+        (w) => w.normMr,
+        memState.lastRoundCurrentNorms,
+        usedNorms
+      );
+      currentPicked.forEach((w) => usedNorms.add(w.normMr));
+
+      const reviewNeed = Math.max(0, totalTarget - currentPicked.length);
+      if (reviewNeed > 0 && reviewCandidates.length > 0) {
+        reviewPicked = pickUniqueFromPool(
+          reviewCandidates,
+          reviewNeed,
+          memState.seenReviewUids,
+          (w) => w.uid,
+          memState.lastRoundReviewUids,
+          usedNorms
+        );
+        reviewPicked.forEach((w) => usedNorms.add(w.normMr));
+      }
+
+      if (currentPicked.length + reviewPicked.length < totalTarget) {
+        const deficit = totalTarget - (currentPicked.length + reviewPicked.length);
+        const filler = pickUniqueFromPool(
+          currentPool,
+          deficit,
+          memState.seenCurrentNorms,
+          (w) => w.normMr,
+          memState.lastRoundCurrentNorms,
+          usedNorms
+        );
+        filler.forEach((w) => {
+          usedNorms.add(w.normMr);
+          currentPicked.push(w);
+        });
+      }
+    } else if (rNum >= 2 && reviewCandidates.length > 0) {
       const initialCurrentTarget = Math.max(0, totalTarget - REVIEW_COUNT_PER_ROUND);
       currentPicked = pickUniqueFromPool(
         currentPool,
@@ -440,7 +489,9 @@
           other.status === "available" &&
           other.id !== currentLesson.id &&
           Number(other.book_number) > 0 &&
-          Number(other.book_number) < curBookNum
+          Number(other.book_number) < curBookNum &&
+          (other.memory_enabled === true ||
+            (Array.isArray(other.memory_word_slugs) && other.memory_word_slugs.length > 0))
       )
       .sort((a, b) => Number(a.book_number) - Number(b.book_number));
 
@@ -921,6 +972,28 @@
     memState.currentWords = opts.bookData
       ? extractMemoryWords(opts.bookData, currentMeta)
       : [];
+
+    if (memState.currentWords.length < PAIRS_PER_ROUND) {
+      const stage = document.getElementById("memory-stage");
+      if (stage) {
+        applyBackModeClass(stage);
+        stage.innerHTML = '<div class="mem-empty">Preparing cards&hellip;</div>';
+      }
+      loadPreviousBooks(lesson, opts.allLessons || [], tok)
+        .catch(() => {
+          if (memState.lessonId === lesson.id && memState.loadToken === tok) {
+            memState.previousBooks = [];
+            memState.previousBooksLoaded = true;
+          }
+        })
+        .then(() => {
+          if (!memState.open || memState.lessonId !== lesson.id || memState.loadToken !== tok) {
+            return;
+          }
+          startRound(1);
+        });
+      return;
+    }
 
     loadPreviousBooks(lesson, opts.allLessons || [], tok).catch(() => {
       if (memState.lessonId === lesson.id && memState.loadToken === tok) {
