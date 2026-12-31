@@ -8267,6 +8267,11 @@ body.hide-english .wt-cap-en {
   box-shadow: 0 2px 8px rgba(58, 50, 44, 0.04);
 }
 
+.play-game-switcher.has-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 540px;
+}
+
 .play-switch-btn {
   border: none;
   background: transparent;
@@ -8281,6 +8286,21 @@ body.hide-english .wt-cap-en {
   overflow: hidden;
   text-overflow: ellipsis;
   transition: background 180ms var(--ease-calm), color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
+}
+
+.play-game-switcher.has-three .play-switch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 6px;
+  line-height: 1.15;
+  font-size: 0.78rem;
+}
+
+.play-game-switcher.has-three .play-switch-sep {
+  display: none;
 }
 
 .play-switch-btn:hover {
@@ -8302,6 +8322,10 @@ body.hide-english .wt-cap-en {
   font-family: 'Noto Sans Devanagari', sans-serif;
   font-weight: 700;
   opacity: 0.88;
+}
+
+.play-game-switcher.has-three .play-switch-mr {
+  font-size: 0.72rem;
 }
 
 /* ---- Word Memory Stage ---- */
@@ -9421,3 +9445,532 @@ body.th-fs-open {
     font-size: 0.68rem;
   }
 }
+
+/* ==========================================================================
+   Word Stream (शब्द नदी) — Calm Origami Paper Boats on a Watercolor Stream
+   ========================================================================== */
+.stream-stage {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 12px 14px 14px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #FFFBF3 0%, #F8F1E3 100%);
+  border: 1px solid rgba(200, 146, 50, 0.34);
+  box-shadow: var(--shadow-soft);
+  overflow-x: clip;
+}
+
+.stream-empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.stream-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.stream-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  background: #EAF2E9;
+  border: 1px solid rgba(140, 179, 154, 0.55);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.stream-counter-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.stream-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--gold-soft);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
+}
+
+.stream-pause-btn:hover {
+  background: #FBF3E2;
+  border-color: var(--gold);
+}
+
+.stream-pause-btn.is-paused {
+  background: #EAF2E9;
+  border-color: rgba(111, 148, 112, 0.65);
+  color: var(--green-deep);
+}
+
+.stream-pause-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.stream-pause-ico {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+/* Upper Riverbank Target Watercolor Picture */
+.stream-bank-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stream-prompt-line {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.stream-prompt-line .mr-serif {
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+body.hide-english .stream-prompt-en {
+  display: none;
+}
+
+.stream-target-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 20px;
+  background: #FFFDF8;
+  border: 2px solid rgba(212, 161, 67, 0.48);
+  box-shadow: 0 6px 18px rgba(58, 50, 44, 0.07);
+  cursor: pointer;
+  transition: transform 220ms var(--ease-calm), border-color 220ms var(--ease-calm), box-shadow 220ms var(--ease-calm);
+}
+
+.stream-target-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 22px rgba(200, 146, 50, 0.16);
+}
+
+.stream-target-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.stream-target-card.is-fresh {
+  animation: streamCardAppear 340ms var(--ease-calm);
+}
+
+.stream-target-card.is-speaking {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(212, 161, 67, 0.22), 0 8px 22px rgba(200, 146, 50, 0.16);
+}
+
+.stream-target-card.is-pulse {
+  animation: streamSoftPulse 520ms var(--ease-calm);
+}
+
+.stream-target-card.is-caught {
+  border-color: #6B9471;
+  background: #FAFDF7;
+  box-shadow: 0 0 0 5px rgba(140, 179, 154, 0.3), 0 10px 24px rgba(90, 126, 91, 0.16);
+}
+
+.stream-target-img-wrap {
+  display: block;
+  width: 196px;
+  height: 196px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FAF5EB;
+}
+
+.stream-target-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.stream-target-hear-pill {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(200, 146, 50, 0.5);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(58, 50, 44, 0.08);
+  pointer-events: none;
+}
+
+.stream-target-card.is-speaking .stream-target-hear-pill {
+  background: #FDF3DC;
+  border-color: var(--gold);
+}
+
+.stream-caught-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: #EAF4E8;
+  border: 1.5px solid #6B9471;
+  color: var(--green-deep);
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(42, 68, 45, 0.14);
+  animation: streamBadgePop 260ms var(--ease-calm);
+}
+
+.stream-target-card.is-caught .stream-target-hear-pill {
+  opacity: 0;
+}
+
+.stream-caught-check {
+  color: #4A7A50;
+  font-weight: 900;
+}
+
+.stream-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.stream-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E4DAC6;
+  border: 1px solid rgba(185, 146, 80, 0.35);
+  transition: transform 240ms var(--ease-calm), background 240ms var(--ease-calm), border-color 240ms var(--ease-calm);
+}
+
+.stream-dot.is-current {
+  background: #E6BF6F;
+  border-color: #B98839;
+  transform: scale(1.22);
+}
+
+.stream-dot.is-done {
+  background: #7CA57F;
+  border-color: #577D5A;
+}
+
+/* Lower Watercolor Stream & Origami Paper Boats */
+.stream-river-zone {
+  position: relative;
+  width: 100%;
+  height: 176px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(140, 179, 154, 0.45);
+  box-shadow: inset 0 2px 10px rgba(80, 118, 114, 0.09);
+  background: #D7EAE6;
+}
+
+.stream-river-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.stream-ripples {
+  animation: streamRippleDrift 14s ease-in-out infinite alternate;
+}
+
+.stream-water-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stream-boat-btn {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 158px;
+  max-width: 210px;
+  padding: 2px 4px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 280ms var(--ease-calm), filter 280ms var(--ease-calm);
+}
+
+.stream-boat-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+.stream-boat-sail {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 126px;
+  padding: 10px 18px;
+  margin-bottom: -14px;
+  border-radius: 16px 16px 10px 10px;
+  background: var(--boat-sail-bg, #FFFDF7);
+  border: 2px solid var(--boat-sail-border, #D9AD5B);
+  box-shadow: 0 4px 12px rgba(58, 50, 44, 0.1);
+  transition: box-shadow 220ms var(--ease-calm), border-color 220ms var(--ease-calm), background 220ms var(--ease-calm);
+}
+
+.stream-boat-word {
+  font-size: 1.48rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #2D2620;
+  white-space: nowrap;
+}
+
+.stream-boat-vol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--boat-trim, #B98839);
+  opacity: 0.85;
+  transition: transform 200ms var(--ease-calm), opacity 200ms var(--ease-calm);
+}
+
+.stream-spk-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.stream-target-hear-pill .stream-spk-svg {
+  width: 14px;
+  height: 14px;
+  color: #B57F2A;
+}
+
+.stream-boat-btn.is-speaking .stream-boat-sail {
+  box-shadow: 0 0 0 4px rgba(212, 161, 67, 0.24), 0 6px 16px rgba(58, 50, 44, 0.12);
+}
+
+.stream-boat-btn.is-speaking .stream-boat-vol {
+  opacity: 1;
+  transform: scale(1.16);
+}
+
+.stream-boat-svg {
+  position: relative;
+  z-index: 1;
+  width: 172px;
+  height: 58px;
+  display: block;
+  pointer-events: none;
+}
+
+.stream-boat-btn.is-caught .stream-boat-sail {
+  background: #F4FBF2;
+  border-color: #5E8E63;
+  box-shadow: 0 0 0 6px rgba(140, 179, 154, 0.36), 0 8px 20px rgba(74, 122, 80, 0.18);
+}
+
+.stream-boat-btn.is-missed {
+  opacity: 0.52;
+  filter: saturate(0.65);
+  cursor: default;
+}
+
+.stream-boat-btn.is-miss-rock .stream-boat-sail {
+  animation: streamGentleRock 420ms ease-in-out;
+}
+
+@keyframes streamCardAppear {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes streamSoftPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes streamBadgePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes streamGentleRock {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  28% {
+    transform: rotate(-3.2deg);
+  }
+  64% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes streamRippleDrift {
+  0% {
+    transform: translateX(-8px);
+  }
+  100% {
+    transform: translateX(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-ripples,
+  .stream-target-card.is-fresh,
+  .stream-target-card.is-pulse,
+  .stream-caught-badge,
+  .stream-boat-btn.is-miss-rock .stream-boat-sail {
+    animation: none;
+  }
+}
+
+/* Mobile 390x844 Above-the-Fold Fit for Word Stream & 3-Tab Switcher */
+@media (max-width: 560px) {
+  .play-game-switcher.has-three {
+    gap: 2px;
+    padding: 3px;
+  }
+  .play-game-switcher.has-three .play-switch-btn {
+    font-size: 0.72rem;
+    padding: 5px 4px;
+  }
+  .play-game-switcher.has-three .play-switch-mr {
+    display: block;
+    font-size: 0.67rem;
+  }
+  .stream-stage {
+    padding: 10px 10px 12px;
+    border-radius: 18px;
+  }
+  .stream-topbar {
+    margin-bottom: 6px;
+  }
+  .stream-counter {
+    font-size: 0.82rem;
+    padding: 4px 9px;
+  }
+  .stream-counter-lbl {
+    font-size: 0.72rem;
+  }
+  .stream-pause-btn {
+    font-size: 0.73rem;
+    padding: 4px 10px;
+  }
+  .stream-bank-zone {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .stream-prompt-line {
+    font-size: 0.82rem;
+  }
+  .stream-prompt-line .mr-serif {
+    font-size: 0.9rem;
+  }
+  .stream-target-card {
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .stream-target-img-wrap {
+    width: 168px;
+    height: 168px;
+  }
+  .stream-river-zone {
+    height: 160px;
+    border-radius: 16px;
+  }
+  .stream-boat-btn {
+    top: 20px;
+    min-width: 148px;
+  }
+  .stream-boat-sail {
+    min-width: 118px;
+    padding: 9px 15px;
+    margin-bottom: -13px;
+  }
+  .stream-boat-word {
+    font-size: 1.36rem;
+  }
+  .stream-boat-svg {
+    width: 158px;
+    height: 54px;
+  }
+}
+

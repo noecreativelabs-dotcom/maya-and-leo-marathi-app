@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const APP_ASSET_VER = "3.22.3"; // Progress stored in fresh v2 key via journey.js
+  const APP_ASSET_VER = "3.23.0"; // Progress stored in fresh v2 key via journey.js
 
   function withVer(url) {
     if (!url || /^(data:|blob:)/i.test(url)) return url;
@@ -1135,6 +1135,9 @@
     if (window.MayaLeoMemory && typeof window.MayaLeoMemory.stopAudio === "function") {
       window.MayaLeoMemory.stopAudio();
     }
+    if (window.MayaLeoStream && typeof window.MayaLeoStream.stopAudio === "function") {
+      window.MayaLeoStream.stopAudio();
+    }
   }
 
   function playMarathiAudio(audioSlug, fallbackMrText, triggerEl, onEndedCallback, onProgressCallback, opts) {
@@ -1335,8 +1338,12 @@
     return Boolean(lesson && lesson.memory_enabled);
   }
 
+  function lessonHasStreamGame(lesson) {
+    return Boolean(lesson && lesson.stream_enabled);
+  }
+
   function lessonHasAnyPlay(lesson) {
-    return lessonHasHelperGame(lesson) || lessonHasMemoryGame(lesson);
+    return lessonHasHelperGame(lesson) || lessonHasMemoryGame(lesson) || lessonHasStreamGame(lesson);
   }
 
   // ---------- View Switching ----------
@@ -1498,6 +1505,9 @@
       if (window.MayaLeoMemory && typeof window.MayaLeoMemory.close === "function") {
         window.MayaLeoMemory.close();
       }
+      if (window.MayaLeoStream && typeof window.MayaLeoStream.close === "function") {
+        window.MayaLeoStream.close();
+      }
     }
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.closePostcardModal === "function") {
       window.MayaLeoJourney.closePostcardModal();
@@ -1525,67 +1535,68 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function syncPlaySwitcher(targetMode, hasHelper, hasMemory) {
+  function syncPlaySwitcher(targetMode, hasHelper, hasMemory, hasStream) {
+    const enabledCount = (hasHelper ? 1 : 0) + (hasMemory ? 1 : 0) + (hasStream ? 1 : 0);
     const switcher = document.getElementById("play-game-switcher");
     if (switcher) {
-      switcher.classList.toggle("hidden", !(hasHelper && hasMemory));
+      switcher.classList.toggle("hidden", enabledCount < 2);
+      switcher.classList.toggle("has-three", enabledCount >= 3);
     }
     const helperBtn = document.getElementById("btn-play-mode-helper");
     const memoryBtn = document.getElementById("btn-play-mode-memory");
+    const streamBtn = document.getElementById("btn-play-mode-stream");
     if (helperBtn) {
       const active = targetMode === "helper";
+      helperBtn.classList.toggle("hidden", !hasHelper);
       helperBtn.classList.toggle("active", active);
       helperBtn.setAttribute("aria-selected", String(active));
     }
     if (memoryBtn) {
       const active = targetMode === "memory";
+      memoryBtn.classList.toggle("hidden", !hasMemory);
       memoryBtn.classList.toggle("active", active);
       memoryBtn.setAttribute("aria-selected", String(active));
+    }
+    if (streamBtn) {
+      const active = targetMode === "stream";
+      streamBtn.classList.toggle("hidden", !hasStream);
+      streamBtn.classList.toggle("active", active);
+      streamBtn.setAttribute("aria-selected", String(active));
     }
   }
 
   function switchPlaySubMode(subMode) {
-    if (subMode !== "helper" && subMode !== "memory") return;
+    if (subMode !== "helper" && subMode !== "memory" && subMode !== "stream") return;
     if (state.view === "play" && state.playSubMode === subMode) return;
     openPlayGame(subMode);
   }
 
   function openPlayGame(preferredSubMode) {
     const lesson = state.activeLessonMeta;
-    const hasHelper = lessonHasHelperGame(lesson);
-    const hasMemory = lessonHasMemoryGame(lesson);
-    if (!hasHelper && !hasMemory) return;
+    const hasHelper = lessonHasHelperGame(lesson) && Boolean(window.MayaLeoPlay && typeof window.MayaLeoPlay.open === "function");
+    const hasMemory = lessonHasMemoryGame(lesson) && Boolean(window.MayaLeoMemory && typeof window.MayaLeoMemory.open === "function");
+    const hasStream = lessonHasStreamGame(lesson) && Boolean(window.MayaLeoStream && typeof window.MayaLeoStream.open === "function");
+    if (!hasHelper && !hasMemory && !hasStream) return;
 
     let targetMode = null;
     if (preferredSubMode === "helper" && hasHelper) {
       targetMode = "helper";
     } else if (preferredSubMode === "memory" && hasMemory) {
       targetMode = "memory";
+    } else if (preferredSubMode === "stream" && hasStream) {
+      targetMode = "stream";
     } else if (state.playSubMode === "helper" && hasHelper) {
       targetMode = "helper";
     } else if (state.playSubMode === "memory" && hasMemory) {
       targetMode = "memory";
+    } else if (state.playSubMode === "stream" && hasStream) {
+      targetMode = "stream";
     } else {
-      targetMode = hasMemory ? "memory" : "helper";
-    }
-
-    if (targetMode === "memory" && (!window.MayaLeoMemory || typeof window.MayaLeoMemory.open !== "function")) {
-      if (hasHelper && window.MayaLeoPlay && typeof window.MayaLeoPlay.open === "function") {
-        targetMode = "helper";
-      } else {
-        return;
-      }
-    }
-    if (targetMode === "helper" && (!window.MayaLeoPlay || typeof window.MayaLeoPlay.open !== "function")) {
-      if (hasMemory && window.MayaLeoMemory && typeof window.MayaLeoMemory.open === "function") {
-        targetMode = "memory";
-      } else {
-        return;
-      }
+      targetMode = hasMemory ? "memory" : hasStream ? "stream" : "helper";
     }
 
     state.playSubMode = targetMode;
-    syncPlaySwitcher(targetMode, hasHelper, hasMemory);
+    syncPlaySwitcher(targetMode, hasHelper, hasMemory, hasStream);
 
     if (state.view !== "play") {
       setView("play");
@@ -1595,12 +1606,60 @@
 
     const playStage = document.getElementById("play-stage");
     const memoryStage = document.getElementById("memory-stage");
+    const streamStage = document.getElementById("stream-stage");
 
-    if (targetMode === "memory") {
+    const closePlay = () => {
       if (window.MayaLeoPlay && typeof window.MayaLeoPlay.close === "function") {
         window.MayaLeoPlay.close();
       }
       if (playStage) playStage.classList.add("hidden");
+    };
+    const closeMemory = () => {
+      if (window.MayaLeoMemory && typeof window.MayaLeoMemory.close === "function") {
+        window.MayaLeoMemory.close();
+      }
+      if (memoryStage) memoryStage.classList.add("hidden");
+    };
+    const closeStream = () => {
+      if (window.MayaLeoStream && typeof window.MayaLeoStream.close === "function") {
+        window.MayaLeoStream.close();
+      }
+      if (streamStage) streamStage.classList.add("hidden");
+    };
+
+    const onOpenWordTree = () => {
+      setView("library");
+      setHomeTab("journey");
+      if (window.MayaLeoJourney && typeof window.MayaLeoJourney.openSubTab === "function") {
+        window.MayaLeoJourney.openSubTab("wordtree");
+      }
+    };
+
+    if (targetMode === "stream") {
+      closePlay();
+      closeMemory();
+      if (streamStage) streamStage.classList.remove("hidden");
+      window.MayaLeoStream.open({
+        lesson,
+        bookData: state.bookData,
+        allLessons: (state.lessonsRegistry && state.lessonsRegistry.lessons) || [],
+        assetBase: state.assetBase,
+        appVersion: APP_ASSET_VER,
+        isSoundOn: () => state.voiceOn,
+        isCalmPaceOn: () => isCalmPaceOn(),
+        getDisplayPrefs: () => ({
+          showPhonetic: state.showPhonetic,
+          showEnglish: state.showEnglish,
+        }),
+        stopMainAudio: () => stopAppAudioOnly(),
+        onBackToBook: () => {
+          if (state.activeLessonMeta) openBookHub(state.activeLessonMeta);
+        },
+        onOpenWordTree,
+      });
+    } else if (targetMode === "memory") {
+      closePlay();
+      closeStream();
       if (memoryStage) memoryStage.classList.remove("hidden");
       window.MayaLeoMemory.open({
         lesson,
@@ -1617,19 +1676,11 @@
         onBackToBook: () => {
           if (state.activeLessonMeta) openBookHub(state.activeLessonMeta);
         },
-        onOpenWordTree: () => {
-          setView("library");
-          setHomeTab("journey");
-          if (window.MayaLeoJourney && typeof window.MayaLeoJourney.openSubTab === "function") {
-            window.MayaLeoJourney.openSubTab("wordtree");
-          }
-        },
+        onOpenWordTree,
       });
     } else {
-      if (window.MayaLeoMemory && typeof window.MayaLeoMemory.close === "function") {
-        window.MayaLeoMemory.close();
-      }
-      if (memoryStage) memoryStage.classList.add("hidden");
+      closeMemory();
+      closeStream();
       if (playStage) playStage.classList.remove("hidden");
       window.MayaLeoPlay.open({
         lesson,
@@ -1684,15 +1735,26 @@
     if (hubPlayBtn) {
       const hasHelper = lessonHasHelperGame(lesson);
       const hasMemory = lessonHasMemoryGame(lesson);
-      hubPlayBtn.classList.toggle("hidden", !(hasHelper || hasMemory));
+      const hasStream = lessonHasStreamGame(lesson);
+      hubPlayBtn.classList.toggle("hidden", !(hasHelper || hasMemory || hasStream));
       const playSubEl = hubPlayBtn.querySelector(".hub-opt-sub");
       if (playSubEl) {
-        if (hasHelper && hasMemory) {
+        if (hasHelper && hasMemory && hasStream) {
+          const rawSub = String(lesson.game_subtitle || "");
+          const helperShort = rawSub.includes("·")
+            ? rawSub.split("·")[0].trim()
+            : rawSub.trim();
+          playSubEl.textContent = `${helperShort || "Helper"}, Memory & Stream`;
+        } else if (hasHelper && hasMemory) {
           const rawSub = String(lesson.game_subtitle || "");
           const helperShort = rawSub.includes("·")
             ? rawSub.split("·")[0].trim()
             : rawSub.trim();
           playSubEl.textContent = `${helperShort || "Helper"} & Word Memory`;
+        } else if (hasMemory && hasStream) {
+          playSubEl.textContent = "Word Memory & Word Stream";
+        } else if (hasStream) {
+          playSubEl.textContent = "Word Stream · शब्द नदी";
         } else if (hasMemory) {
           playSubEl.textContent = "Word Memory · शब्द जोडी";
         } else {
@@ -1901,6 +1963,8 @@
             openScriptLesson(req.scriptId || pickPairedScriptForBook(lesson.id), "book", "letters");
           } else if (req.action === "memory") {
             openPlayGame("memory");
+          } else if (req.action === "stream") {
+            openPlayGame("stream");
           }
         },
       });
@@ -4849,6 +4913,9 @@
       if (window.MayaLeoMemory && typeof window.MayaLeoMemory.refreshDisplayPrefs === "function") {
         window.MayaLeoMemory.refreshDisplayPrefs();
       }
+      if (window.MayaLeoStream && typeof window.MayaLeoStream.refreshDisplayPrefs === "function") {
+        window.MayaLeoStream.refreshDisplayPrefs();
+      }
     });
 
     // Stage 1 controls
@@ -5344,6 +5411,10 @@
     if (playModeMemoryBtn) {
       playModeMemoryBtn.addEventListener("click", () => switchPlaySubMode("memory"));
     }
+    const playModeStreamBtn = document.getElementById("btn-play-mode-stream");
+    if (playModeStreamBtn) {
+      playModeStreamBtn.addEventListener("click", () => switchPlaySubMode("stream"));
+    }
 
     // Calm keyboard navigation
     document.addEventListener("keydown", (ev) => {
@@ -5393,6 +5464,9 @@
     }
     if (window.MayaLeoMemory && typeof window.MayaLeoMemory.refreshDisplayPrefs === "function") {
       window.MayaLeoMemory.refreshDisplayPrefs();
+    }
+    if (window.MayaLeoStream && typeof window.MayaLeoStream.refreshDisplayPrefs === "function") {
+      window.MayaLeoStream.refreshDisplayPrefs();
     }
     if (window.MayaLeoJourney && typeof window.MayaLeoJourney.refreshDisplayPrefs === "function") {
       window.MayaLeoJourney.refreshDisplayPrefs();

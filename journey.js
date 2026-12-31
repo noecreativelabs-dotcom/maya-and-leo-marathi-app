@@ -4193,6 +4193,21 @@
     };
   }
 
+  function recordStreamRoundComplete(bookId) {
+    const p = getActiveProfile();
+    const curRounds = Number(p.streamRounds);
+    p.streamRounds = (Number.isFinite(curRounds) && curRounds >= 0 ? Math.floor(curRounds) : 0) + 1;
+    const added = recordEffort(`stream:${bookId || "unknown"}:r${p.streamRounds}`);
+    if (!added) {
+      touchActiveDay(p);
+      saveStore();
+    }
+    return {
+      streamRounds: p.streamRounds,
+      totalLeaves: Object.keys(p.wordTree || {}).length,
+    };
+  }
+
   function recordSayIt(effortKey) {
     const p = getActiveProfile();
     const beforeBirds = getBirdCount(p);
@@ -5200,6 +5215,7 @@
     getWordTreeLeaves,
     recordWordTreeLeaf,
     recordMemoryRoundComplete,
+    recordStreamRoundComplete,
     renderWordTreeSvg,
     renderCompleteBanner,
     refreshDisplayPrefs,
