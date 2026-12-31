@@ -9471,7 +9471,7 @@ body.th-fs-open {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 8px;
 }
 
@@ -9484,30 +9484,71 @@ body.th-fs-open {
   color: var(--green-deep);
   background: #EAF2E9;
   border: 1px solid rgba(140, 179, 154, 0.55);
-  padding: 4px 11px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 
 .stream-counter-lbl {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--ink-muted);
+}
+
+.stream-pace-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: #F4ECDC;
+  border: 1px solid rgba(200, 146, 50, 0.36);
+}
+
+.stream-pace-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms var(--ease-calm), color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
+}
+
+.stream-pace-btn:hover {
+  color: var(--ink);
+}
+
+.stream-pace-btn.is-active {
+  background: var(--surface);
+  color: var(--green-deep);
+  box-shadow: 0 1px 4px rgba(58, 50, 44, 0.1);
+}
+
+.stream-pace-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .stream-pause-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   border: 1px solid var(--gold-soft);
   background: #FFFDF8;
   color: var(--ink);
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  padding: 5px 12px;
+  padding: 5px 10px;
   border-radius: var(--radius-pill);
   cursor: pointer;
+  white-space: nowrap;
   transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm), box-shadow 180ms var(--ease-calm);
 }
 
@@ -9921,18 +9962,26 @@ body.hide-english .stream-prompt-en {
     border-radius: 18px;
   }
   .stream-topbar {
+    gap: 5px;
     margin-bottom: 6px;
   }
   .stream-counter {
-    font-size: 0.82rem;
-    padding: 4px 9px;
+    font-size: 0.78rem;
+    padding: 4px 8px;
   }
   .stream-counter-lbl {
-    font-size: 0.72rem;
+    display: none;
+  }
+  .stream-pace-btn {
+    font-size: 0.7rem;
+    padding: 4px 7px;
   }
   .stream-pause-btn {
-    font-size: 0.73rem;
-    padding: 4px 10px;
+    font-size: 0.71rem;
+    padding: 4px 8px;
+  }
+  .stream-pause-txt {
+    display: none;
   }
   .stream-bank-zone {
     gap: 6px;

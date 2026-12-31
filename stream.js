@@ -11,13 +11,18 @@
 (function () {
   "use strict";
 
+  const PREFS_STORAGE_KEY = "maya_leo_marathi_stream_prefs_v1";
   const WORDS_PER_ROUND = 6;
-  const BASE_GLIDE_MS = 5600; // Calm 5.6s glide across the stream
-  const CALM_PACE_GLIDE_MS = 6400; // Extra gentle when Calm Pace is enabled
-  const INTER_BOAT_BREATH_MS = 650; // Quiet water pause between boats
-  const CATCH_CELEBRATE_MS = 1250; // Warm golden pause before next picture
-  const FINISH_DELAY_MS = 1050;
-  const WRONG_EXIT_BOOST = 1.45; // Gently drifts faded wrong boat onward
+  const PACE_PRESETS = {
+    slow: 5600,   // Gentle 5.6s glide
+    normal: 4200, // Default steady 4.2s glide (-1.4s vs 5.6s)
+    fast: 3400,   // Lively 3.4s glide (-2.2s vs 5.6s)
+  };
+  const WORD_REPEAT_GAP_MS = 2000; // Repeat boat word once after 2s
+  const INTER_BOAT_BREATH_MS = 450; // Quiet water pause between boats
+  const CATCH_CELEBRATE_MS = 1150; // Warm golden pause before next picture
+  const FINISH_DELAY_MS = 1000;
+  const WRONG_EXIT_BOOST = 1.5; // Gently drifts faded wrong boat onward
   const PULSE_MS = 550;
 
   // Calm storybook paper-boat tints (all high-contrast with warm dark ink)
@@ -142,7 +147,8 @@
     seenLessonId: null,
     lessonBookNumber: 0,
     assetBase: "",
-    appVersion: "3.23.0",
+    appVersion: "3.23.1",
+    pace: "normal", // "slow" (5.6s) | "normal" (4.2s) | "fast" (3.4s)
     currentWords: [],
     seenCurrentNorms: new Set(),
     lastRoundCurrentNorms: new Set(),
@@ -154,7 +160,7 @@
     phase: "play", // "play" | "caught" | "finish"
     paused: false,
     boatQueue: [],
-    activeBoat: null, // { id, word, isTarget, paletteIdx, t, durationMs, spoken, missed, caught, el }
+    activeBoat: null, // { id, word, isTarget, paletteIdx, t, durationMs, spoken, speakCount, elapsedSinceSpeakMs, repeatDone, missed, caught, el }
     boatCounter: 0,
     rafId: null,
     lastRafTs: 0,
@@ -217,6 +223,26 @@
     return withVer(joinAssetPath(streamState.assetBase, relPath));
   }
 
+  function loadPacePref() {
+    try {
+      const raw = window.localStorage.getItem(PREFS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Object.prototype.hasOwnProperty.call(PACE_PRESETS, parsed.pace)) {
+          return parsed.pace;
+        }
+      }
+    } catch (_) {}
+    return isCalmPaceOn() ? "slow" : "normal";
+  }
+
+  function savePacePref(pace) {
+    const valid = Object.prototype.hasOwnProperty.call(PACE_PRESETS, pace) ? pace : "normal";
+    try {
+      window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({ pace: valid }));
+    } catch (_) {}
+  }
+
   function addTimer(fn, ms) {
     const id = setTimeout(() => {
       streamState.timers = streamState.timers.filter((t) => t !== id);
@@ -260,7 +286,7 @@
   }
 
   function getGlideDurationMs() {
-    return isCalmPaceOn() ? CALM_PACE_GLIDE_MS : BASE_GLIDE_MS;
+    return PACE_PRESETS[streamState.pace] || PACE_PRESETS.normal;
   }
 
   function stopMainAudio() {
@@ -534,15 +560,32 @@
   }
 
   function renderTopBarHtml() {
-    const pauseLabel = streamState.paused ? "Resume · सुरू" : "Pause · थांबा";
+    const pauseLabel = streamState.paused ? "Resume" : "Pause";
+    const pauseAria = streamState.paused ? "Resume Word Stream" : "Pause Word Stream";
     const pauseIcon = streamState.paused ? "&#9654;" : "&#10074;&#10074;";
+    const paceButtons = [
+      { id: "slow", label: "Slow" },
+      { id: "normal", label: "Normal" },
+      { id: "fast", label: "Fast" },
+    ]
+      .map((opt) => {
+        const active = streamState.pace === opt.id;
+        return (
+          `<button type="button" class="stream-pace-btn${active ? " is-active" : ""}" data-stream-pace="${opt.id}" aria-pressed="${active ? "true" : "false"}">` +
+          `${opt.label}</button>`
+        );
+      })
+      .join("");
     return (
       '<div class="stream-topbar">' +
-      `<span class="stream-counter" id="stream-counter">${streamState.caughtCount} / ${streamState.totalTargets} <span class="stream-counter-lbl">शब्द &middot; Words</span></span>` +
-      '<button type="button" class="stream-pause-btn" id="stream-pause-btn" aria-pressed="' +
+      `<span class="stream-counter" id="stream-counter">${streamState.caughtCount} / ${streamState.totalTargets} <span class="stream-counter-lbl">शब्द</span></span>` +
+      `<div class="stream-pace-toggle" role="group" aria-label="Boat speed">${paceButtons}</div>` +
+      '<button type="button" class="stream-pause-btn" id="stream-pause-btn" aria-label="' +
+      pauseAria +
+      '" aria-pressed="' +
       (streamState.paused ? "true" : "false") +
       '">' +
-      `<span class="stream-pause-ico" aria-hidden="true">${pauseIcon}</span> ` +
+      `<span class="stream-pause-ico" aria-hidden="true">${pauseIcon}</span>` +
       `<span class="stream-pause-txt">${pauseLabel}</span>` +
       "</button>" +
       "</div>"
@@ -552,7 +595,7 @@
   function updateCounterAndDots() {
     const counter = document.getElementById("stream-counter");
     if (counter) {
-      counter.innerHTML = `${streamState.caughtCount} / ${streamState.totalTargets} <span class="stream-counter-lbl">शब्द &middot; Words</span>`;
+      counter.innerHTML = `${streamState.caughtCount} / ${streamState.totalTargets} <span class="stream-counter-lbl">शब्द</span>`;
     }
     const dotsWrap = document.getElementById("stream-dots");
     if (dotsWrap) {
@@ -568,10 +611,28 @@
     if (!btn) return;
     btn.classList.toggle("is-paused", streamState.paused);
     btn.setAttribute("aria-pressed", streamState.paused ? "true" : "false");
+    btn.setAttribute("aria-label", streamState.paused ? "Resume Word Stream" : "Pause Word Stream");
     const ico = btn.querySelector(".stream-pause-ico");
     const txt = btn.querySelector(".stream-pause-txt");
     if (ico) ico.innerHTML = streamState.paused ? "&#9654;" : "&#10074;&#10074;";
-    if (txt) txt.textContent = streamState.paused ? "Resume · सुरू" : "Pause · थांबा";
+    if (txt) txt.textContent = streamState.paused ? "Resume" : "Pause";
+  }
+
+  function setStreamPace(nextPace) {
+    if (!Object.prototype.hasOwnProperty.call(PACE_PRESETS, nextPace)) return;
+    streamState.pace = nextPace;
+    savePacePref(nextPace);
+    if (streamState.activeBoat) {
+      streamState.activeBoat.durationMs = getGlideDurationMs();
+    }
+    const stage = document.getElementById("stream-stage");
+    if (stage) {
+      stage.querySelectorAll("[data-stream-pace]").forEach((btn) => {
+        const active = btn.dataset.streamPace === nextPace;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
   }
 
   function renderPlayShell() {
@@ -621,10 +682,19 @@
       targetBtn.addEventListener("click", () => {
         const target = streamState.roundWords[streamState.targetIndex];
         if (!target) return;
+        if (streamState.activeBoat) {
+          streamState.activeBoat.repeatDone = true;
+        }
         pulseElement(targetBtn);
         playWordAudio(target, targetBtn);
       });
     }
+
+    stage.querySelectorAll("[data-stream-pace]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setStreamPace(btn.dataset.streamPace);
+      });
+    });
 
     const pauseBtn = document.getElementById("stream-pause-btn");
     if (pauseBtn) {
@@ -745,6 +815,9 @@
       t: 0,
       durationMs: getGlideDurationMs(),
       spoken: false,
+      speakCount: 0,
+      elapsedSinceSpeakMs: 0,
+      repeatDone: false,
       missed: false,
       caught: false,
       el: null,
@@ -784,10 +857,19 @@
       const speedMul = boat.missed ? WRONG_EXIT_BOOST : 1;
       boat.t += (dt * speedMul) / Math.max(1200, boat.durationMs);
 
-      // Speak the Marathi word warmly just as the boat glides onto the water
-      if (!boat.spoken && boat.t >= 0.06) {
+      // Speak the Marathi word twice: once on entry, and once again after a calm 2s gap
+      if (!boat.spoken && boat.t >= 0.04) {
         boat.spoken = true;
+        boat.speakCount = 1;
+        boat.elapsedSinceSpeakMs = 0;
         playWordAudio(boat.word, boat.el);
+      } else if (boat.spoken && !boat.repeatDone && !boat.missed && !boat.caught) {
+        boat.elapsedSinceSpeakMs += dt;
+        if (boat.elapsedSinceSpeakMs >= WORD_REPEAT_GAP_MS && boat.t < 0.88) {
+          boat.repeatDone = true;
+          boat.speakCount = 2;
+          playWordAudio(boat.word, boat.el);
+        }
       }
 
       positionBoatAt(boat, ts);
@@ -1084,7 +1166,8 @@
     streamState.lessonId = lesson.id;
     streamState.lessonBookNumber = Number(lesson.book_number || 0);
     streamState.assetBase = opts.assetBase || lesson.asset_base || `../projects/${lesson.id}/`;
-    streamState.appVersion = opts.appVersion || "3.23.0";
+    streamState.appVersion = opts.appVersion || "3.23.1";
+    streamState.pace = loadPacePref();
     streamState.reducedMotion = Boolean(
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
@@ -1135,6 +1218,8 @@
       open: streamState.open,
       lessonId: streamState.lessonId,
       roundNum: streamState.roundNum,
+      pace: streamState.pace,
+      durationMs: getGlideDurationMs(),
       phase: streamState.phase,
       paused: streamState.paused,
       targetIndex: streamState.targetIndex,
@@ -1148,7 +1233,9 @@
             audioSlug: boat.word.audioSlug,
             isTarget: boat.isTarget,
             t: Number(boat.t.toFixed(3)),
+            durationMs: boat.durationMs,
             spoken: boat.spoken,
+            speakCount: boat.speakCount,
             missed: boat.missed,
             caught: boat.caught,
           }
