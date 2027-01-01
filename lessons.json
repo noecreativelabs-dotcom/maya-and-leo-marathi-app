@@ -1,5 +1,5 @@
 {
-  "app_version": "3.23.1",
+  "app_version": "3.24.0",
   "series_title_en": "Maya and Leo Learn Marathi",
   "series_title_mr": "माया आणि लिओ मराठी शिकतात",
   "author_credit": "By Sukhada Fadnavis • Created with Antigravity",
@@ -50,6 +50,7 @@
       "game_path": "books/marathi-02-journey-to-school/game_data.json",
       "game_subtitle": "Way to School · शाळेची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_rasta",
         "mr_01_dabke",
@@ -84,6 +85,7 @@
       "game_path": "books/marathi-03-at-school/game_data.json",
       "game_subtitle": "School Helper · शाळेतली मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_varga",
         "mr_01_khurchi",
@@ -118,6 +120,7 @@
       "game_path": "books/marathi-04-back-home/game_data.json",
       "game_subtitle": "Evening Helper · संध्याकाळची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_ghar",
         "mr_01_daar",
@@ -149,6 +152,7 @@
       "game_path": "books/marathi-05-night-routine/game_data.json",
       "game_subtitle": "Bedtime Helper · शुभरात्रीची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_chandra",
         "mr_02_jevan",
@@ -177,6 +181,7 @@
       "game_path": "books/marathi-06-visiting-cousins/game_data.json",
       "game_subtitle": "At Mama's · मामाच्या घरची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_vimaan",
         "mr_01_dhag",
@@ -212,6 +217,7 @@
       "game_path": "books/marathi-07-christmas/game_data.json",
       "game_subtitle": "Christmas Helper · ख्रिसमसची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_maflar",
         "mr_01_lokar",
@@ -244,6 +250,7 @@
       "game_path": "books/marathi-08-disney-world/game_data.json",
       "game_subtitle": "Park Trip · सहलीची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_nakasha",
         "mr_02_mahal",
@@ -275,6 +282,7 @@
       "game_path": "books/marathi-09-chandrachi-sobat/game_data.json",
       "game_subtitle": "Moon Walk · चंद्राची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_angan",
         "mr_01_chandra",
@@ -299,6 +307,7 @@
       "game_path": "books/marathi-10-badkache-moje/game_data.json",
       "game_subtitle": "Sock Hunt · मोज्यांची मदत",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [],
       "asset_base": "books/marathi-10-badkache-moje/",
       "cover_image": "books/marathi-10-badkache-moje/assets/scenes/cover.jpg",
@@ -315,6 +324,7 @@
       "spread_count": 10,
       "data_path": "books/marathi-11-obstacle-course/book_data.json",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_05_ghasargundi",
         "mr_08_choch",
@@ -335,6 +345,7 @@
       "spread_count": 10,
       "data_path": "books/marathi-12-pretend-cafe/book_data.json",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_hotel",
         "mr_01_khurchi",
@@ -361,6 +372,7 @@
       "spread_count": 10,
       "data_path": "books/marathi-13-whose-box/book_data.json",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_khoka",
         "mr_02_rocket",
@@ -384,6 +396,7 @@
       "spread_count": 10,
       "data_path": "books/marathi-14-kite-challenge/book_data.json",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_kagad",
         "mr_02_jhad",
@@ -407,6 +420,7 @@
       "spread_count": 10,
       "data_path": "books/marathi-15-mystery-bag/book_data.json",
       "memory_enabled": true,
+      "stream_enabled": true,
       "memory_word_slugs": [
         "mr_01_pishvi",
         "mr_03_chendu",

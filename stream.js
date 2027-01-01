@@ -13,6 +13,7 @@
 
   const PREFS_STORAGE_KEY = "maya_leo_marathi_stream_prefs_v1";
   const WORDS_PER_ROUND = 6;
+  const REVIEW_COUNT_PER_ROUND = 2;
   const PACE_PRESETS = {
     slow: 5600,   // Gentle 5.6s glide
     normal: 4200, // Default steady 4.2s glide (-1.4s vs 5.6s)
@@ -123,7 +124,7 @@
 
   function buildPaperBoatSvg(pal) {
     return (
-      '<svg class="stream-boat-svg" viewBox="0 0 180 62" fill="none" aria-hidden="true">' +
+      '<svg class="stream-boat-svg" viewBox="0 0 180 62" preserveAspectRatio="none" fill="none" aria-hidden="true">' +
       // Soft water shadow / wake ripple under hull
       '<ellipse cx="90" cy="54" rx="64" ry="5.5" fill="#89B3B2" opacity="0.28"/>' +
       '<path d="M22 53 Q56 58 90 54 T158 53" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>' +
@@ -147,11 +148,17 @@
     seenLessonId: null,
     lessonBookNumber: 0,
     assetBase: "",
-    appVersion: "3.23.1",
+    appVersion: "3.24.0",
     pace: "normal", // "slow" (5.6s) | "normal" (4.2s) | "fast" (3.4s)
     currentWords: [],
+    previousWordsCache: {}, // { [bookId]: word[] }
+    previousBooks: [], // [{ bookId, bookNumber, words }]
+    previousBooksLoaded: false,
+    loadToken: 0,
     seenCurrentNorms: new Set(),
+    seenReviewUids: new Set(),
     lastRoundCurrentNorms: new Set(),
+    lastRoundReviewUids: new Set(),
     roundNum: 1,
     roundWords: [],
     targetIndex: 0,
@@ -448,13 +455,21 @@
     return out;
   }
 
-  function selectRoundWords() {
-    const pool = streamState.currentWords;
-    if (!pool.length) return [];
+  function pickUniqueFromPool(pool, count, seenSet, keyFn, avoidKeysSet, excludeNormsSet) {
+    if (count <= 0 || !Array.isArray(pool) || !pool.length) return [];
 
-    const need = Math.min(WORDS_PER_ROUND, pool.length);
-    const shuffled = shuffleCopy(pool);
-    const unseen = shuffled.filter((w) => !streamState.seenCurrentNorms.has(w.normMr));
+    // Deduplicate eligible entries by normMr after shuffling for cross-book fairness.
+    const eligible = [];
+    const seenEligibleNorms = new Set();
+    shuffleCopy(pool).forEach((w) => {
+      if (!w || excludeNormsSet.has(w.normMr) || seenEligibleNorms.has(w.normMr)) return;
+      seenEligibleNorms.add(w.normMr);
+      eligible.push(w);
+    });
+
+    if (!eligible.length) return [];
+    const need = Math.min(count, eligible.length);
+    const unseen = eligible.filter((w) => !seenSet.has(keyFn(w)));
     const picked = [];
     const pickedNorms = new Set();
 
@@ -468,25 +483,241 @@
       unseen.forEach(take);
     } else {
       unseen.forEach(take);
-      streamState.seenCurrentNorms.clear();
-      const fresh = shuffled.filter(
-        (w) => !pickedNorms.has(w.normMr) && !streamState.lastRoundCurrentNorms.has(w.normMr)
-      );
+      seenSet.clear();
+
+      const fresh = eligible.filter((w) => !pickedNorms.has(w.normMr) && !avoidKeysSet.has(keyFn(w)));
       fresh.forEach(take);
+
       if (picked.length < need) {
-        shuffled.forEach(take);
+        const fallback = eligible.filter((w) => !pickedNorms.has(w.normMr));
+        fallback.forEach(take);
       }
     }
 
-    picked.forEach((w) => streamState.seenCurrentNorms.add(w.normMr));
-    streamState.lastRoundCurrentNorms = new Set(picked.map((w) => w.normMr));
+    picked.forEach((w) => {
+      seenSet.add(keyFn(w));
+    });
     return picked;
   }
 
-  function buildBoatQueueForTarget(targetWord) {
-    const distractorsPool = shuffleCopy(
-      streamState.currentWords.filter((w) => w.normMr !== targetWord.normMr)
+  function selectRoundWords(roundNum) {
+    const rNum = Number(roundNum) || 1;
+    const currentPool = streamState.currentWords;
+
+    const needsFill = currentPool.length < WORDS_PER_ROUND;
+    const reviewCandidates = [];
+    if ((rNum >= 2 || needsFill) && streamState.previousBooks.length > 0) {
+      streamState.previousBooks.forEach((b) => {
+        if (b.bookNumber < streamState.lessonBookNumber && Array.isArray(b.words)) {
+          b.words.forEach((w) => reviewCandidates.push(w));
+        }
+      });
+    }
+
+    const totalTarget = Math.min(WORDS_PER_ROUND, currentPool.length + reviewCandidates.length);
+    if (totalTarget === 0) return [];
+    let currentPicked = [];
+    let reviewPicked = [];
+    const usedNorms = new Set();
+
+    if (needsFill) {
+      const currentCap =
+        rNum === 1
+          ? currentPool.length
+          : Math.min(WORDS_PER_ROUND - REVIEW_COUNT_PER_ROUND, currentPool.length);
+
+      currentPicked = pickUniqueFromPool(
+        currentPool,
+        currentCap,
+        streamState.seenCurrentNorms,
+        (w) => w.normMr,
+        streamState.lastRoundCurrentNorms,
+        usedNorms
+      );
+      currentPicked.forEach((w) => usedNorms.add(w.normMr));
+
+      const reviewNeed = Math.max(0, totalTarget - currentPicked.length);
+      if (reviewNeed > 0 && reviewCandidates.length > 0) {
+        reviewPicked = pickUniqueFromPool(
+          reviewCandidates,
+          reviewNeed,
+          streamState.seenReviewUids,
+          (w) => w.uid,
+          streamState.lastRoundReviewUids,
+          usedNorms
+        );
+        reviewPicked.forEach((w) => usedNorms.add(w.normMr));
+      }
+
+      if (currentPicked.length + reviewPicked.length < totalTarget) {
+        const deficit = totalTarget - (currentPicked.length + reviewPicked.length);
+        const filler = pickUniqueFromPool(
+          currentPool,
+          deficit,
+          streamState.seenCurrentNorms,
+          (w) => w.normMr,
+          streamState.lastRoundCurrentNorms,
+          usedNorms
+        );
+        filler.forEach((w) => {
+          usedNorms.add(w.normMr);
+          currentPicked.push(w);
+        });
+      }
+    } else if (rNum >= 2 && reviewCandidates.length > 0) {
+      const initialCurrentTarget = Math.max(0, totalTarget - REVIEW_COUNT_PER_ROUND);
+      currentPicked = pickUniqueFromPool(
+        currentPool,
+        Math.min(initialCurrentTarget, currentPool.length),
+        streamState.seenCurrentNorms,
+        (w) => w.normMr,
+        streamState.lastRoundCurrentNorms,
+        usedNorms
+      );
+      currentPicked.forEach((w) => usedNorms.add(w.normMr));
+
+      const maxReview = Math.min(REVIEW_COUNT_PER_ROUND, Math.max(0, totalTarget - currentPicked.length));
+      reviewPicked = pickUniqueFromPool(
+        reviewCandidates,
+        maxReview,
+        streamState.seenReviewUids,
+        (w) => w.uid,
+        streamState.lastRoundReviewUids,
+        usedNorms
+      );
+      reviewPicked.forEach((w) => usedNorms.add(w.normMr));
+
+      if (currentPicked.length + reviewPicked.length < totalTarget) {
+        const deficit = totalTarget - (currentPicked.length + reviewPicked.length);
+        const filler = pickUniqueFromPool(
+          currentPool,
+          deficit,
+          streamState.seenCurrentNorms,
+          (w) => w.normMr,
+          streamState.lastRoundCurrentNorms,
+          usedNorms
+        );
+        filler.forEach((w) => {
+          usedNorms.add(w.normMr);
+          currentPicked.push(w);
+        });
+      }
+    } else {
+      currentPicked = pickUniqueFromPool(
+        currentPool,
+        Math.min(WORDS_PER_ROUND, currentPool.length),
+        streamState.seenCurrentNorms,
+        (w) => w.normMr,
+        streamState.lastRoundCurrentNorms,
+        usedNorms
+      );
+    }
+
+    streamState.lastRoundCurrentNorms = new Set(currentPicked.map((w) => w.normMr));
+    streamState.lastRoundReviewUids = new Set(reviewPicked.map((w) => w.uid));
+
+    const taggedCurrent = currentPicked.map((w) => Object.assign({}, w, { isReview: false }));
+    const taggedReview = reviewPicked.map((w) => Object.assign({}, w, { isReview: true }));
+    return shuffleCopy(taggedCurrent.concat(taggedReview));
+  }
+
+  async function loadPreviousBooks(currentLesson, allLessons, tok) {
+    const curBookNum = Number(currentLesson && currentLesson.book_number) || 0;
+    const earlier = (Array.isArray(allLessons) ? allLessons : [])
+      .filter(
+        (other) =>
+          other &&
+          other.status === "available" &&
+          other.id !== currentLesson.id &&
+          Number(other.book_number) > 0 &&
+          Number(other.book_number) < curBookNum &&
+          !(Array.isArray(other.memory_word_slugs) && other.memory_word_slugs.length === 0) &&
+          !(Array.isArray(other.stream_word_slugs) && other.stream_word_slugs.length === 0) &&
+          (other.stream_enabled === true ||
+            other.memory_enabled === true ||
+            (Array.isArray(other.memory_word_slugs) && other.memory_word_slugs.length > 0))
+      )
+      .sort((a, b) => Number(a.book_number) - Number(b.book_number));
+
+    if (!earlier.length) {
+      if (streamState.lessonId === currentLesson.id && streamState.loadToken === tok) {
+        streamState.previousBooks = [];
+        streamState.previousBooksLoaded = true;
+      }
+      return [];
+    }
+
+    const bundle = window.__STANDALONE_BUNDLE__;
+    const results = await Promise.allSettled(
+      earlier.map(async (other) => {
+        if (streamState.previousWordsCache[other.id]) {
+          return {
+            bookId: other.id,
+            bookNumber: Number(other.book_number) || 0,
+            words: streamState.previousWordsCache[other.id],
+          };
+        }
+
+        let data = null;
+        if (bundle && bundle.books && bundle.books[other.id]) {
+          data = bundle.books[other.id];
+        } else if (other.data_path) {
+          const resp = await fetch(withVer(other.data_path));
+          if (!resp.ok) throw new Error(`Failed to fetch ${other.id} (${resp.status})`);
+          data = await resp.json();
+        } else {
+          return null;
+        }
+
+        const words = extractStreamWords(data, other);
+        streamState.previousWordsCache[other.id] = words;
+        return {
+          bookId: other.id,
+          bookNumber: Number(other.book_number) || 0,
+          words,
+        };
+      })
     );
+
+    const loaded = results
+      .filter((r) => r.status === "fulfilled" && r.value && Array.isArray(r.value.words))
+      .map((r) => r.value);
+
+    if (streamState.lessonId === currentLesson.id && streamState.loadToken === tok) {
+      streamState.previousBooks = loaded;
+      streamState.previousBooksLoaded = true;
+    }
+    return loaded;
+  }
+
+  function getDistractorPool(targetWord) {
+    const combined = streamState.currentWords.slice();
+    if (
+      streamState.currentWords.length < 8 ||
+      streamState.roundNum >= 2 ||
+      (targetWord && targetWord.isReview)
+    ) {
+      streamState.previousBooks.forEach((b) => {
+        if (b.bookNumber < streamState.lessonBookNumber && Array.isArray(b.words)) {
+          b.words.forEach((w) => combined.push(w));
+        }
+      });
+    }
+
+    const seenNorms = new Set();
+    const out = [];
+    combined.forEach((w) => {
+      if (!w || !w.normMr) return;
+      if (targetWord && w.normMr === targetWord.normMr) return;
+      if (seenNorms.has(w.normMr)) return;
+      seenNorms.add(w.normMr);
+      out.push(w);
+    });
+    return out;
+  }
+
+  function buildBoatQueueForTarget(targetWord) {
+    const distractorsPool = shuffleCopy(getDistractorPool(targetWord));
     // Mix 2 or 3 distractors so the child practices waiting and listening without fatigue
     const distractorCount = Math.min(
       distractorsPool.length,
@@ -525,14 +756,10 @@
   }
 
   function pickFreshDistractor(targetWord, avoidNorm) {
-    const candidates = shuffleCopy(
-      streamState.currentWords.filter(
-        (w) => w.normMr !== targetWord.normMr && w.normMr !== avoidNorm
-      )
-    );
+    const pool = getDistractorPool(targetWord);
+    const candidates = shuffleCopy(pool.filter((w) => w.normMr !== avoidNorm));
     if (candidates.length) return candidates[0];
-    const fallback = streamState.currentWords.find((w) => w.normMr !== targetWord.normMr);
-    return fallback || targetWord;
+    return pool[0] || targetWord;
   }
 
   function getTotalWordTreeLeaves() {
@@ -667,6 +894,7 @@
       '<span class="stream-target-img-wrap">' +
       '<img class="stream-target-img" id="stream-target-img" src="" alt="" draggable="false" />' +
       "</span>" +
+      '<span class="stream-review-pill hidden" id="stream-review-pill"></span>' +
       `<span class="stream-target-hear-pill" aria-hidden="true">${SVG_SPEAKER_ICON} <span class="mr-serif">ऐका</span> &middot; Hear</span>` +
       '<span class="stream-caught-badge hidden" id="stream-caught-badge" aria-live="polite"></span>' +
       "</button>" +
@@ -709,6 +937,7 @@
     const cardBtn = document.getElementById("stream-target-card");
     const imgEl = document.getElementById("stream-target-img");
     const badgeEl = document.getElementById("stream-caught-badge");
+    const reviewEl = document.getElementById("stream-review-pill");
     if (cardBtn) {
       cardBtn.classList.remove("is-caught", "is-speaking", "is-pulse");
       cardBtn.classList.add("is-fresh");
@@ -717,6 +946,15 @@
     if (imgEl && targetWord) {
       imgEl.src = resolveWordAsset(targetWord, targetWord.imageRel);
       imgEl.alt = "";
+    }
+    if (reviewEl) {
+      if (targetWord && targetWord.isReview && targetWord.bookNumber) {
+        reviewEl.textContent = `Book ${targetWord.bookNumber}`;
+        reviewEl.classList.remove("hidden");
+      } else {
+        reviewEl.textContent = "";
+        reviewEl.classList.add("hidden");
+      }
     }
     if (badgeEl) {
       badgeEl.classList.add("hidden");
@@ -1135,7 +1373,7 @@
     streamState.roundShimmerKeys = [];
     streamState.lastKnownTreeTotal = null;
 
-    const chosen = selectRoundWords();
+    const chosen = selectRoundWords(streamState.roundNum);
     streamState.roundWords = chosen;
     streamState.totalTargets = chosen.length;
 
@@ -1166,8 +1404,12 @@
     streamState.lessonId = lesson.id;
     streamState.lessonBookNumber = Number(lesson.book_number || 0);
     streamState.assetBase = opts.assetBase || lesson.asset_base || `../projects/${lesson.id}/`;
-    streamState.appVersion = opts.appVersion || "3.23.1";
+    streamState.appVersion = opts.appVersion || "3.24.0";
     streamState.pace = loadPacePref();
+    streamState.previousBooks = [];
+    streamState.previousBooksLoaded = false;
+    streamState.loadToken += 1;
+    const tok = streamState.loadToken;
     streamState.reducedMotion = Boolean(
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
@@ -1175,7 +1417,9 @@
     if (isNewLesson) {
       streamState.seenLessonId = lesson.id;
       streamState.seenCurrentNorms = new Set();
+      streamState.seenReviewUids = new Set();
       streamState.lastRoundCurrentNorms = new Set();
+      streamState.lastRoundReviewUids = new Set();
     }
 
     if (!streamState.visHandlerBound) {
@@ -1191,6 +1435,34 @@
     streamState.currentWords = opts.bookData
       ? extractStreamWords(opts.bookData, currentMeta)
       : [];
+
+    if (streamState.currentWords.length < WORDS_PER_ROUND) {
+      const stage = document.getElementById("stream-stage");
+      if (stage) {
+        stage.innerHTML = '<div class="stream-empty">Preparing boats&hellip;</div>';
+      }
+      loadPreviousBooks(lesson, opts.allLessons || [], tok)
+        .catch(() => {
+          if (streamState.lessonId === lesson.id && streamState.loadToken === tok) {
+            streamState.previousBooks = [];
+            streamState.previousBooksLoaded = true;
+          }
+        })
+        .then(() => {
+          if (!streamState.open || streamState.lessonId !== lesson.id || streamState.loadToken !== tok) {
+            return;
+          }
+          startRound(1);
+        });
+      return;
+    }
+
+    loadPreviousBooks(lesson, opts.allLessons || [], tok).catch(() => {
+      if (streamState.lessonId === lesson.id && streamState.loadToken === tok) {
+        streamState.previousBooks = [];
+        streamState.previousBooksLoaded = true;
+      }
+    });
 
     startRound(1);
   }
@@ -1225,7 +1497,23 @@
       targetIndex: streamState.targetIndex,
       caughtCount: streamState.caughtCount,
       totalTargets: streamState.totalTargets,
-      currentTarget: target ? { mr: target.mr, audioSlug: target.audioSlug } : null,
+      previousBooksLoaded: streamState.previousBooksLoaded,
+      previousBookIds: streamState.previousBooks.map((b) => b.bookId),
+      currentTarget: target
+        ? {
+            mr: target.mr,
+            audioSlug: target.audioSlug,
+            bookId: target.bookId,
+            bookNumber: target.bookNumber,
+            isReview: Boolean(target.isReview),
+          }
+        : null,
+      roundWords: streamState.roundWords.map((w) => ({
+        mr: w.mr,
+        audioSlug: w.audioSlug,
+        bookNumber: w.bookNumber,
+        isReview: Boolean(w.isReview),
+      })),
       activeBoat: boat
         ? {
             id: boat.id,

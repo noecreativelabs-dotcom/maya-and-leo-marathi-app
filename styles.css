@@ -9190,10 +9190,11 @@ body.hide-english .wt-cap-en {
 
 @media (max-width: 400px) {
   .play-switch-mr {
-    display: none;
+    display: block;
+    font-size: 0.69rem;
   }
   .play-switch-btn {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
   .wt-caption-card {
     flex-wrap: wrap;
@@ -9685,6 +9686,22 @@ body.hide-english .stream-prompt-en {
   border-color: var(--gold);
 }
 
+.stream-review-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(246, 234, 210, 0.95);
+  border: 1px solid rgba(200, 146, 50, 0.48);
+  color: #7D5417;
+  box-shadow: 0 2px 6px rgba(58, 50, 44, 0.08);
+  pointer-events: none;
+}
+
 .stream-caught-badge {
   position: absolute;
   left: 50%;
@@ -9781,8 +9798,9 @@ body.hide-english .stream-prompt-en {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+  width: max-content;
   min-width: 158px;
-  max-width: 210px;
+  max-width: 260px;
   padding: 2px 4px 0;
   border: none;
   background: transparent;
@@ -9856,7 +9874,8 @@ body.hide-english .stream-prompt-en {
 .stream-boat-svg {
   position: relative;
   z-index: 1;
-  width: 172px;
+  width: calc(100% + 14px);
+  min-width: 172px;
   height: 58px;
   display: block;
   pointer-events: none;
@@ -9943,8 +9962,24 @@ body.hide-english .stream-prompt-en {
   }
 }
 
-/* Mobile 390x844 Above-the-Fold Fit for Word Stream & 3-Tab Switcher */
+/* Mobile 390x844 Above-the-Fold Fit for Word Stream & 2/3-Tab Switcher */
 @media (max-width: 560px) {
+  .play-game-switcher .play-switch-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1.15;
+    padding: 5px 6px;
+  }
+  .play-game-switcher .play-switch-sep {
+    display: none;
+  }
+  .play-game-switcher .play-switch-mr {
+    display: block;
+    font-size: 0.69rem;
+  }
   .play-game-switcher.has-three {
     gap: 2px;
     padding: 3px;
@@ -10001,6 +10036,12 @@ body.hide-english .stream-prompt-en {
     width: 168px;
     height: 168px;
   }
+  .stream-review-pill {
+    top: 10px;
+    left: 10px;
+    font-size: 0.64rem;
+    padding: 3px 7px;
+  }
   .stream-river-zone {
     height: 160px;
     border-radius: 16px;
@@ -10008,6 +10049,7 @@ body.hide-english .stream-prompt-en {
   .stream-boat-btn {
     top: 20px;
     min-width: 148px;
+    max-width: 244px;
   }
   .stream-boat-sail {
     min-width: 118px;
@@ -10018,7 +10060,8 @@ body.hide-english .stream-prompt-en {
     font-size: 1.36rem;
   }
   .stream-boat-svg {
-    width: 158px;
+    width: calc(100% + 12px);
+    min-width: 158px;
     height: 54px;
   }
 }
